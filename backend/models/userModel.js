@@ -3,32 +3,27 @@ const mongoose = require('mongoose');
 // New Schema object
 const Scheme = mongoose.Schema;
 
-const eventSchema = new Scheme({
+const UserSchema = new Scheme({
     name: {
         type: String,
         required: true,
     },
-    date: {
-        type: Date,
+    email: {
+        type: String,
         required: true,
+        unique: true
     },
-    location: {
+    password: {
         type: String,
         required: true,
     },
-    description: {
-        type: String,
+    dateOfBirth: {
+        type: Date,
         required: true,
     },
-    createdAt: {
-        type: Date,
-        default: Date.now,
-    },
-    timestamp: {
-        type: Date,
-        default: Date.now,
-    }
-});
+}, {
+    timestamps: true
+})
 
 // Export the model in the DB which uses eventSchema in the collection 'events'
-module.exports = mongoose.model('Event', eventSchema);
+module.exports = mongoose.model('Users', UserSchema);
