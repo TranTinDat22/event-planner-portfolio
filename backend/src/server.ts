@@ -1,27 +1,32 @@
 // server.ts
 import express, { Application } from 'express';
 import dotenv from 'dotenv';
-import connectDB from '../config/test_db.ts';
-import userRoutes from '../routers/users.routers.ts';
+import http from 'http';
+import cors from 'cors';
+import connectDB from './db/db'; // Import the database connection function
+import userRoutes from './routers/users.router'; // Import user routes
 
 dotenv.config();
 
 const app: Application = express();
 
-// Middleware to parse JSON bodies
+// Middleware to parse JSON bodies 
 app.use(express.json());
+app.use(cors({
+    credentials: true,
+}));
 
 // Routing to specific routes
 app.use('/users', userRoutes);
 
+// Create the server instance
+const server = http.createServer(app);
+
 // Connect to the database first, then start the server
-connectDB()
-  .then(() => {
-    const port = process.env.PORT || 5000;
-    app.listen(port, () => {
-      console.log(`Server is running on port ${port}`);
+connectDB().then(() => {
+    server.listen(process.env.PORT, () => {
+        console.log(`Server is running on http://localhost:${process.env.PORT}`);
     });
-  })
-  .catch((error: unknown) => {
-    console.error('Failed to connect to the database.', error);
-  });
+}).catch((err) => {
+    console.error('Failed to connect to the database:', err);
+});
