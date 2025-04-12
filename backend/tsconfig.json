@@ -1,0 +1,13 @@
+{
+    "compilerOptions": {
+        "module": "NodeNext",
+        "target": "es6",
+        "outDir": "./dist",
+        "rootDir": "./src",
+        "sourceMap": true,
+        "moduleResolution": "NodeNext",
+    },
+    "include": [
+        "src/**/*"  
+    ],
+}

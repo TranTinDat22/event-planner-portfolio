@@ -1,15 +1,29 @@
-const mongoose = require('mongoose');
-require('dotenv').config();
-
-const connectDB = async () => {
-    try {
-        await mongoose.connect(process.env.MONGO_URI); // Add MONGO_URI to .env file for connection
-        console.log('MongoDB connected'); // Log success message
-    } catch (error) {
-        console.error('MongoDB connection error:', error); // Log error message
-        process.exit(1); // exit operation
-    };
+var __awaiter = (this && this.__awaiter) || function (thisArg, _arguments, P, generator) {
+    function adopt(value) { return value instanceof P ? value : new P(function (resolve) { resolve(value); }); }
+    return new (P || (P = Promise))(function (resolve, reject) {
+        function fulfilled(value) { try { step(generator.next(value)); } catch (e) { reject(e); } }
+        function rejected(value) { try { step(generator["throw"](value)); } catch (e) { reject(e); } }
+        function step(result) { result.done ? resolve(result.value) : adopt(result.value).then(fulfilled, rejected); }
+        step((generator = generator.apply(thisArg, _arguments || [])).next());
+    });
 };
-
-// Export the connectDB function to use it in other files
-module.exports = connectDB;
+import mongoose from 'mongoose';
+import dotenv from 'dotenv';
+dotenv.config();
+const connectDB = () => __awaiter(void 0, void 0, void 0, function* () {
+    const uri = process.env.MONGO_URI;
+    if (!uri) {
+        console.error('MONGO_URI is not defined in the environment variables.');
+        process.exit(1);
+    }
+    try {
+        yield mongoose.connect(uri);
+        console.log('MongoDB connected');
+    }
+    catch (error) {
+        console.error('MongoDB connection error:', error);
+        process.exit(1);
+    }
+});
+export default connectDB;
+//# sourceMappingURL=test_db.js.map
