@@ -2,7 +2,7 @@ import { Request, Response, NextFunction } from 'express';
 import mongoose from 'mongoose';
 import User, { IUser } from '../models/users.model';
 
-// ✅ GET all users
+// GET all users
 export const getAllUsers = async (
   req: Request,
   res: Response,
@@ -16,7 +16,7 @@ export const getAllUsers = async (
   }
 };
 
-// ✅ GET user by ID
+// GET user by ID
 export const getUserById = async (
   req: Request,
   res: Response,
@@ -39,7 +39,7 @@ export const getUserById = async (
   }
 };
 
-// ✅ GET user by name
+// GET user by name
 export const getUserByName = async (
   req: Request,
   res: Response,
@@ -58,16 +58,17 @@ export const getUserByName = async (
   }
 };
 
-// ✅ CREATE user
+// CREATE user
 export const createUser = async (
   req: Request,
   res: Response,
   next: NextFunction
 ): Promise<void> => {
-  const { name, email, password, dateOfBirth } = req.body;
+  const { username, name, email, password, dateOfBirth } = req.body;
 
   try {
     const newUser: IUser = await User.create({
+      username,
       name,
       email,
       password,
@@ -79,7 +80,7 @@ export const createUser = async (
   }
 };
 
-// ✅ DELETE user
+// DELETE user
 export const deleteUser = async (
   req: Request,
   res: Response,
@@ -102,7 +103,7 @@ export const deleteUser = async (
   }
 };
 
-// ✅ UPDATE user
+// UPDATE user
 export const updateUser = async (
   req: Request,
   res: Response,

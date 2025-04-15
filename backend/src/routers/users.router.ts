@@ -10,7 +10,7 @@ import {
 
 const router = express.Router();
 
-// ✅ Let the controller handle the response
+// Let the controller handle the response
 router.get('/', getAllUsers);
 router.get('/id/:id', getUserById);
 router.get('/name/:name', getUserByName);
