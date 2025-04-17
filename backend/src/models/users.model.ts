@@ -1,28 +1,30 @@
 import { compareValues } from '../utils/bcrypt';
-import { NOT_FOUND } from '../constants/http';
 import mongoose, { Document, Schema } from 'mongoose';
 import bcrypt from 'bcrypt';
 
 // 1. Interface for User TypeScript object
-export interface IUser extends Document {
+export interface userModel extends Document {
   username: string;
   name: string;
   email: string;
   password: string;
   dateOfBirth: Date;
+  verified: boolean;
   avatar?: string;
   createdAt?: Date;
   updatedAt?: Date;
   __v?: number; // Version for controlling OCC (Optimistic Concurrency Control)
 
+  // Compare password method 
   comparePassword(candidatePassword: string): Promise<boolean>;
-  omitPassword(): Pick<
-    IUser,
+  omitPassword(): Pick< // Hide passwords method
+    userModel,
     | '_id'
     | 'username'
     | 'name'
     | 'email'
     | 'dateOfBirth'
+    | 'verified'
     | 'avatar'
     | 'createdAt'
     | 'updatedAt'
@@ -31,20 +33,21 @@ export interface IUser extends Document {
 }
 
 // 2. Mongoose Schema
-const UserSchema: Schema = new Schema<IUser>(
+const UserSchema: Schema = new Schema<userModel>(
   {
     username: { type: String, required: true, unique: true },
     name: { type: String, required: true },
     email: { type: String, required: true, unique: true },
     password: { type: String, required: true },
     dateOfBirth: { type: Date, required: true },
+    verified: { type: Boolean, default: false, required: true},
     avatar: { type: String },
   },
   { timestamps: true }
 );
 
 // Hashed the password before saving it to the database
-UserSchema.pre('save', async function (this: IUser, next) {
+UserSchema.pre('save', async function (this: userModel, next) {
   if (!this.isModified('password')) return next();
 
   const saltRounds = 10;
@@ -54,7 +57,7 @@ UserSchema.pre('save', async function (this: IUser, next) {
 
 // Instance method to compare password
 UserSchema.methods.comparePassword = function (
-  this: IUser,
+  this: userModel,
   candidatePassword: string
 ) {
   return compareValues(candidatePassword, this.password);
@@ -67,5 +70,5 @@ UserSchema.methods.omitPassword = function () {
 }
 
 // 3. Model export
-const User = mongoose.model<IUser>('User', UserSchema);
-export default User;
+const UserModel = mongoose.model<userModel>('User', UserSchema);
+export default UserModel;

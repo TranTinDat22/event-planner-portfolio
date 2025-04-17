@@ -1,6 +1,6 @@
 import { Request, Response, NextFunction } from 'express';
 import mongoose from 'mongoose';
-import User, { IUser } from '../models/users.model';
+import UserModel, { userModel } from '../models/users.model';
 
 // GET all users
 export const getAllUsers = async (
@@ -9,7 +9,7 @@ export const getAllUsers = async (
   next: NextFunction
 ): Promise<void> => {
   try {
-    const users = await User.find({});
+    const users = await UserModel.find({});
     res.status(200).json(users);
   } catch (error) {
     next(error); // Passing error to error handler
@@ -29,7 +29,7 @@ export const getUserById = async (
   }
 
   try {
-    const user = await User.findById(id);
+    const user = await UserModel.findById(id);
     if (!user) {
       res.status(404).json({ message: 'User not found' });
     }
@@ -48,7 +48,7 @@ export const getUserByName = async (
   const { name } = req.params;
 
   try {
-    const users = await User.find({ name: new RegExp(name, 'i') }); // case-insensitive
+    const users = await UserModel.find({ name: new RegExp(name, 'i') }); // case-insensitive
     if (!users.length) {
       res.status(404).json({ message: 'User not found' });
     }
@@ -67,7 +67,7 @@ export const createUser = async (
   const { username, name, email, password, dateOfBirth } = req.body;
 
   try {
-    const newUser: IUser = await User.create({
+    const newUser: userModel = await UserModel.create({
       username,
       name,
       email,
@@ -93,7 +93,7 @@ export const deleteUser = async (
   }
 
   try {
-    const deletedUser = await User.findByIdAndDelete(id);
+    const deletedUser = await UserModel.findByIdAndDelete(id);
     if (!deletedUser) {
       res.status(404).json({ message: 'User not found' });
     }
@@ -116,7 +116,7 @@ export const updateUser = async (
   }
 
   try {
-    const updatedUser = await User.findByIdAndUpdate(id, req.body, {
+    const updatedUser = await UserModel.findByIdAndUpdate(id, req.body, {
       new: true,
       runValidators: true,
     });

@@ -1,6 +1,5 @@
 import { BAD_REQUEST, INTERNAL_SERVER_ERROR } from '../constants/http';
 import { ErrorRequestHandler, Response, NextFunction } from 'express';
-import { Error } from 'mongoose';
 import AppError from '../utils/appError';
 import { z, ZodError } from 'zod';
 

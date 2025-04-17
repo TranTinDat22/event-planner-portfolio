@@ -1,4 +1,4 @@
-import mongoose, { mongo } from 'mongoose';
+import mongoose from 'mongoose';
 import { thirtyDaysFromNow } from '../utils/date';
 
 export interface sessionModel extends mongoose.Document {

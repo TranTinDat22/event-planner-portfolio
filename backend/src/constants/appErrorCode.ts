@@ -1,5 +1,3 @@
-
-
 const enum AppErrorCode {
     InvalidAccessToken = "InvalidAccessToken",
 }
