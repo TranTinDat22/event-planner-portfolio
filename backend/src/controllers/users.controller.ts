@@ -1,130 +1,98 @@
 import { Request, Response, NextFunction } from 'express';
+import catchError from '../utils/catchErrors';
 import mongoose from 'mongoose';
 import UserModel, { userModel } from '../models/users.model';
+import { NOT_FOUND, OK } from '../constants/http';
+import appAssert from '../utils/appAssert';
 
-// GET all users
-export const getAllUsers = async (
-  req: Request,
-  res: Response,
-  next: NextFunction
-): Promise<void> => {
-  try {
-    const users = await UserModel.find({});
-    res.status(200).json(users);
-  } catch (error) {
-    next(error); // Passing error to error handler
+// LOGGED IN USER functions:
+
+// GET logged in user
+export const getAllUsers = catchError(
+  async (req: Request, res: Response): Promise<void> => {
+    const user = await UserModel.findById(req.userId);
+    appAssert(user, NOT_FOUND, 'User not found');
+    res.status(OK).json(user);
   }
-};
+);
+
+// ADMIN user functions:
 
 // GET user by ID
-export const getUserById = async (
-  req: Request,
-  res: Response,
-  next: NextFunction
-): Promise<void> => {
-  const { id } = req.params;
+export const getUserById = catchError(
+  async (req: Request, res: Response): Promise<void> => {
+    const { id } = req.params;
 
-  if (!mongoose.Types.ObjectId.isValid(id)) {
-    res.status(400).json({ message: 'Invalid user ID' });
-  }
+    if (!mongoose.Types.ObjectId.isValid(id)) {
+      res.status(400).json({ message: 'Invalid user ID' });
+      return;
+    }
 
-  try {
     const user = await UserModel.findById(id);
     if (!user) {
       res.status(404).json({ message: 'User not found' });
+      return;
     }
+
     res.status(200).json(user);
-  } catch (error) {
-    next(error); // Pass error to next middleware
   }
-};
+);
 
 // GET user by name
-export const getUserByName = async (
-  req: Request,
-  res: Response,
-  next: NextFunction
-): Promise<void> => {
-  const { name } = req.params;
+export const getUserByName = catchError(
+  async (req: Request, res: Response): Promise<void> => {
+    const { name } = req.params;
 
-  try {
     const users = await UserModel.find({ name: new RegExp(name, 'i') }); // case-insensitive
     if (!users.length) {
       res.status(404).json({ message: 'User not found' });
+      return;
     }
+
     res.status(200).json(users);
-  } catch (error) {
-    next(error); // Pass error to next middleware
   }
-};
-
-// CREATE user
-export const createUser = async (
-  req: Request,
-  res: Response,
-  next: NextFunction
-): Promise<void> => {
-  const { username, name, email, password, dateOfBirth } = req.body;
-
-  try {
-    const newUser: userModel = await UserModel.create({
-      username,
-      name,
-      email,
-      password,
-      dateOfBirth,
-    });
-    res.status(201).json(newUser);
-  } catch (error) {
-    next(error); // Pass error to next middleware
-  }
-};
+);
 
 // DELETE user
-export const deleteUser = async (
-  req: Request,
-  res: Response,
-  next: NextFunction
-): Promise<void> => {
-  const { id } = req.params;
+export const deleteUser = catchError(
+  async (req: Request, res: Response): Promise<void> => {
+    const { id } = req.params;
 
-  if (!mongoose.Types.ObjectId.isValid(id)) {
-    res.status(400).json({ message: 'Invalid user ID' });
-  }
+    if (!mongoose.Types.ObjectId.isValid(id)) {
+      res.status(400).json({ message: 'Invalid user ID' });
+      return;
+    }
 
-  try {
     const deletedUser = await UserModel.findByIdAndDelete(id);
     if (!deletedUser) {
       res.status(404).json({ message: 'User not found' });
+      return;
     }
+
     res.status(200).json(deletedUser);
-  } catch (error) {
-    next(error); // Pass error to next middleware
   }
-};
+);
 
 // UPDATE user
-export const updateUser = async (
-  req: Request,
-  res: Response,
-  next: NextFunction
-): Promise<void> => {
-  const { id } = req.params;
+export const updateUser = catchError(
+  async (req: Request, res: Response): Promise<void> => {
+    const { id } = req.params;
 
-  if (!mongoose.Types.ObjectId.isValid(id)) {
-    res.status(400).json({ message: 'Invalid user ID' });
-  }
+    if (!mongoose.Types.ObjectId.isValid(id)) {
+      res.status(400).json({ message: 'Invalid user ID' });
+      return;
+    }
 
-  try {
     const updatedUser = await UserModel.findByIdAndUpdate(id, req.body, {
       new: true,
       runValidators: true,
     });
+
     if (!updatedUser) {
       res.status(404).json({ message: 'User not found' });
+      return;
     }
+
     res.status(200).json(updatedUser);
-  } catch (error) {
-    next(error); // Pass error to next middleware
   }
-};
+);

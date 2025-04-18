@@ -1,4 +1,4 @@
-import { sessionModel } from 'models/session.model';
+import { sessionModel } from '../models/session.model';
 import { userModel } from '../models/users.model';
 import jwt, { JwtPayload, SignOptions, VerifyOptions } from 'jsonwebtoken';
 import { JWT_REFRESH_SECRET, JWT_SECRET } from '../constants/env';
