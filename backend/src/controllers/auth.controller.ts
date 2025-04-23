@@ -4,15 +4,17 @@ import loginUser, {
   sendResetPasswordEmailToUser,
   verifyResetTokenPayload,
   updateUserPassword,
+  createAccount,
 } from '../services/auth.service';
 import { Request, Response } from 'express';
-import { OK, UNAUTHORIZED } from '../constants/http';
+import { OK, UNAUTHORIZED, CREATED } from '../constants/http';
 import {
   emailSchema,
   forgotPasswordSchema,
   loginSchema,
   resetPasswordSchema,
   verificationCodeSchema,
+  registerSchema,
 } from '../validation/auth.schema';
 import { verifyToken } from '../utils/jwt';
 import appAssert from '../utils/appAssert';
@@ -23,7 +25,20 @@ import {
   getRefreshTokenCookieOptions,
   setAuthCookies,
 } from '../utils/cookies';
-import SessionModel from '../models/session.model';
+import SessionModel from '../models/session.model'; 
+
+// Register function
+export const registerHandler = catchErrors(async (req, res) => {
+  const request = registerSchema.parse({
+    ...req.body,
+    userAgent: req.headers["user-agent"],
+  });
+
+  const { user, accessToken, refreshToken } = await createAccount(request);
+  return setAuthCookies({ res, accessToken, refreshToken })
+    .status(CREATED)
+    .json(user);
+});
 
 // Validate Login function
 export const loginHandler = catchErrors(async (req, res) => {

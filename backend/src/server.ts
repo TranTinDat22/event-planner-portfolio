@@ -5,6 +5,7 @@ import cors from 'cors';
 import connectDB from './config/db'; // Import the database connection function
 import userRoutes from './routers/users.router'; // Import user routes
 import authRoutes from './routers/auth.router'; // Import authentication routes
+import eventRoutes from "./routers/events.router";
 import cookieParser from 'cookie-parser';
 import errorHandler from './middleware/errorHandler';
 import dotenv from 'dotenv';
@@ -39,11 +40,14 @@ app.get(
 );
 
 // Authenticate user login
-app.use('/auth', authRoutes);
+app.use('/api/auth', authRoutes); 
 
 // Protected routes (Each route requires authentication)
-app.use('/users', authenticate, userRoutes);
-app.use('/sessions', authenticate, sessionRoutes)
+app.use('/api/users', authenticate, userRoutes); 
+
+app.use("/api/events", eventRoutes);
+
+app.use('/api/sessions', authenticate, sessionRoutes)
 
 // Middleware to handle errors
 app.use(errorHandler);

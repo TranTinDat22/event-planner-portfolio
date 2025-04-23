@@ -1,9 +1,11 @@
 import express from 'express';
-import { forgotPasswordHandler, loginHandler, logoutHandler, refreshHandler, resetPasswordHandler } from '../controllers/auth.controller';
+import { forgotPasswordHandler, loginHandler, logoutHandler, refreshHandler, resetPasswordHandler, registerHandler } from '../controllers/auth.controller';
 
 const router = express.Router();
 
-// prefix: /auth/
+// prefix: /auth/ 
+router.post('/register', registerHandler)
+
 router.post('/login', loginHandler);
 router.get('/logout', logoutHandler);
 router.get('/refresh', refreshHandler);

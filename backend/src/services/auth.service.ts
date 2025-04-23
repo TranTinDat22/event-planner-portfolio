@@ -15,12 +15,70 @@ import {
   accessTokenSignOptions,
   verifyResetToken,
 } from '../utils/jwt';
-import { ONE_DAY_MS, thirtyDaysFromNow } from '../utils/date';
+import { ONE_DAY_MS, thirtyDaysFromNow, oneYearFromNow } from '../utils/date';
 import VerificationCodeModel from '../models/verificationCode.model';
 import VerificationCodeType from '../constants/verificationCodeTypes';
 import { sendResetPasswordEmail } from '../utils/nodemailer';
 
-// LOGIN & REGISTER USER SERVICE
+// LOGIN & REGISTER USER SERVICE 
+export type CreateAccountParams = {
+  username: string;
+  name: string;
+  email: string;
+  password: string; 
+  dateOfBirth: Date;
+  userAgent?: string;
+};
+
+export const createAccount = async (data: CreateAccountParams) => {
+  // verify existing user 
+  const existingUsername = await UserModel.exists({name: data.name})
+
+  const existingUSer = await UserModel.exists({ email: data.email });
+  if (existingUSer) {
+    throw new Error("User already exists");
+  }
+  // create new user
+  const user = await UserModel.create({
+    username: data.username, 
+    name: data.name,
+    email: data.email,
+    password: data.password, 
+    dateOfBirth: data.dateOfBirth
+  });
+
+  //create verification code
+  const verificationCode = await VerificationCodeModel.create({
+    userId: user._id,
+    type: VerificationCodeType.EmailVerification,
+    expiresAt: oneYearFromNow(),
+  });
+
+  //create a session
+  const session = await SessionModel.create({
+    userId: user._id,
+    userAgent: data.userAgent,
+  });
+
+  //sign tokens
+  const refreshToken = signToken(
+    { sessionId: session._id },
+    refreshTokenSignOptions
+  );
+
+  const accessToken = signToken({
+    userId: user._id,
+    sessionId: session._id,
+  });
+
+  return {
+    user: user.omitPassword(),
+    refreshToken,
+    accessToken,
+  };
+};
+
+
 // Create a parameter for the login service, this takes in only the user's entered username and password
 export type loginAccountParams = {
   email: string;
