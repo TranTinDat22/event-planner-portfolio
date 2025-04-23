@@ -1,3 +1,4 @@
+
 // server.ts
 import express, { Application } from 'express';
 import http from 'http';
@@ -67,3 +68,4 @@ connectDB()
   .catch((err) => {
     console.error('Failed to connect to the database:', err);
   });
+

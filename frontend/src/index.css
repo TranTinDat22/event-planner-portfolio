@@ -1,0 +1,5 @@
+@import "tailwindcss";
+
+h1{
+  @apply text-red-500 bg-amber-300 text-center font-bold;
+}
