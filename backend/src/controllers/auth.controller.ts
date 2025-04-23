@@ -1,0 +1,133 @@
+import loginUser, {
+  refreshUserAccessToken,
+  verifyEmail,
+  sendResetPasswordEmailToUser,
+  verifyResetTokenPayload,
+  updateUserPassword,
+  createAccount,
+} from '../services/auth.service';
+import { Request, Response } from 'express';
+import { OK, UNAUTHORIZED, CREATED } from '../constants/http';
+import {
+  emailSchema,
+  forgotPasswordSchema,
+  loginSchema,
+  resetPasswordSchema,
+  verificationCodeSchema,
+  registerSchema,
+} from '../validation/auth.schema';
+import { verifyToken } from '../utils/jwt';
+import appAssert from '../utils/appAssert';
+import catchErrors from '../utils/catchErrors';
+import {
+  clearAuthCookies,
+  getAccessTokenCookieOptions,
+  getRefreshTokenCookieOptions,
+  setAuthCookies,
+} from '../utils/cookies';
+import SessionModel from '../models/session.model'; 
+
+// Register function
+export const registerHandler = catchErrors(async (req, res) => {
+  const request = registerSchema.parse({
+    ...req.body,
+    userAgent: req.headers["user-agent"],
+  });
+
+  const { user, accessToken, refreshToken } = await createAccount(request);
+  return setAuthCookies({ res, accessToken, refreshToken })
+    .status(CREATED)
+    .json(user);
+});
+
+// Validate Login function
+export const loginHandler = catchErrors(async (req, res) => {
+  const request = loginSchema.parse({
+    ...req.body,
+    userAgent: req.headers['user-agent'],
+  });
+  const { accessToken, refreshToken } = await loginUser(request);
+
+  // set cookies
+  return setAuthCookies({ res, accessToken, refreshToken })
+    .status(OK)
+    .json({ message: 'Login successful' });
+});
+
+// Logout the user
+export const logoutHandler = catchErrors(async (req, res) => {
+  const accessToken = req.cookies.accessToken as string | undefined;
+  const { payload } = verifyToken(accessToken || '');
+
+  if (payload) {
+    await SessionModel.findByIdAndDelete(payload.sessionId); // Determine the payload is actually the access token not the refresh token
+  }
+
+  return clearAuthCookies(res);
+});
+
+// Refresh Token
+export const refreshHandler = catchErrors(async (req, res) => {
+  const refreshToken = req.cookies.refreshToken as string | undefined;
+  // Check for the refresh token availability
+  appAssert(refreshToken, UNAUTHORIZED, 'Missing refresh token!');
+
+  // Get the next access token and refresh token (if needed)
+  const { accessToken, newRefreshToken } = await refreshUserAccessToken(
+    refreshToken
+  );
+
+  if (newRefreshToken) {
+    // Only get the new refresh cookie token when the newRefreshToken variable is defined
+    res.cookie('refreshToken', newRefreshToken, getRefreshTokenCookieOptions());
+  }
+
+  // Return the new tokens and status code
+  return res
+    .cookie('accessToken', accessToken, getAccessTokenCookieOptions())
+    .status(OK)
+    .json({ message: 'Refresh token successful' });
+});
+
+// Get a verify email
+export const verifyEmailHandler = catchErrors(async (req, res) => {
+  const verificationCode = verificationCodeSchema.parse(req.params); // Get the user ID from the code
+
+  await verifyEmail(verificationCode);
+
+  return res.status(OK).json({ message: 'Email verified' });
+});
+
+// Forgot password handler
+export const forgotPasswordHandler = catchErrors(async (req, res) => {
+  // Extract email in the schema format
+  const { email } = forgotPasswordSchema.parse(req.body);
+
+  await sendResetPasswordEmailToUser(email);
+
+  return res
+    .status(OK)
+    .json({
+      message:
+        'Verification code sent, please check your email to reset password',
+    });
+});
+
+// Reset password handler
+export const resetPasswordHandler = catchErrors(async (req, res) => {
+  // 1. Get the new password and jwt token (must be verified) and update the user
+  const { password, verificationCode } = resetPasswordSchema.parse(req.body);
+  // Verify token and get the user ID
+  const userId = await verifyResetTokenPayload(verificationCode);
+  appAssert(userId, UNAUTHORIZED, 'Invalid or expired reset token');
+
+  // 2. Save the password 
+  await updateUserPassword(userId, password);
+
+  // 3. Send the message
+  return (
+    res
+      .status(OK)
+      .json({ message: 'Password updated successfully' })
+  )
+});

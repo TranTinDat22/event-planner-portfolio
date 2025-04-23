@@ -1,0 +1,19 @@
+import express from 'express';
+import {
+  getAllUsers,
+  getUserById,
+  getUserByName,
+  deleteUser,
+  updateUser,
+} from '../controllers/users.controller';
+
+const router = express.Router();
+
+// Let the controller handle the response
+router.get('/', getAllUsers);
+router.get('/id/:id', getUserById);
+router.get('/name/:name', getUserByName);
+router.delete('/delete/:id', deleteUser);
+router.patch('/update/:id', updateUser);
+
+export default router;
