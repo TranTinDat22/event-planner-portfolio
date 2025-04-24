@@ -4,7 +4,6 @@ export const emailSchema = z.string().email().min(1).max(255);
 const passwordSchema = z.string().min(6).max(255);
 export const verificationCodeSchema = z.string().min(1).max(512);
 
-
 const dobSchema = z.coerce.date().refine(
   (date) => {
     const today = new Date();

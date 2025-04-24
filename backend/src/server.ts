@@ -1,4 +1,3 @@
-
 // server.ts
 import express, { Application } from 'express';
 import http from 'http';
@@ -14,7 +13,7 @@ import catchErrors from './utils/catchErrors';
 import * as httpStatus from './constants/http';
 import { NODE_ENV, PORT } from './constants/env';
 import authenticate from './middleware/authenticate';
-import sessionRoutes from './routers/session.router';
+import sessionRoutes from './routers/sessions.router';
 
 dotenv.config(); // Load environment variables from .env file
 const app: Application = express();
@@ -68,4 +67,3 @@ connectDB()
   .catch((err) => {
     console.error('Failed to connect to the database:', err);
   });
-

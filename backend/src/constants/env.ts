@@ -1,3 +1,4 @@
+// Fetch ENV specific variables from .env file using shorten function and variables
 const getEnv = (key: string, defaultValue?: string): string => {
   const value = process.env[key] || '';
 

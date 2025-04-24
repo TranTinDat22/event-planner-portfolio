@@ -25,13 +25,13 @@ import {
   getRefreshTokenCookieOptions,
   setAuthCookies,
 } from '../utils/cookies';
-import SessionModel from '../models/session.model'; 
+import SessionModel from '../models/session.model';
 
 // Register function
 export const registerHandler = catchErrors(async (req, res) => {
   const request = registerSchema.parse({
     ...req.body,
-    userAgent: req.headers["user-agent"],
+    userAgent: req.headers['user-agent'],
   });
 
   const { user, accessToken, refreshToken } = await createAccount(request);
@@ -40,7 +40,7 @@ export const registerHandler = catchErrors(async (req, res) => {
     .json(user);
 });
 
-// Validate Login function
+// Login function
 export const loginHandler = catchErrors(async (req, res) => {
   const request = loginSchema.parse({
     ...req.body,
@@ -105,12 +105,10 @@ export const forgotPasswordHandler = catchErrors(async (req, res) => {
 
   await sendResetPasswordEmailToUser(email);
 
-  return res
-    .status(OK)
-    .json({
-      message:
-        'Verification code sent, please check your email to reset password',
-    });
+  return res.status(OK).json({
+    message:
+      'Verification code sent, please check your email to reset password',
+  });
 });
 
 // Reset password handler
@@ -121,13 +119,9 @@ export const resetPasswordHandler = catchErrors(async (req, res) => {
   const userId = await verifyResetTokenPayload(verificationCode);
   appAssert(userId, UNAUTHORIZED, 'Invalid or expired reset token');
 
-  // 2. Save the password 
+  // 2. Save the password
   await updateUserPassword(userId, password);
 
   // 3. Send the message
-  return (
-    res
-      .status(OK)
-      .json({ message: 'Password updated successfully' })
-  )
+  return res.status(OK).json({ message: 'Password updated successfully' });
 });

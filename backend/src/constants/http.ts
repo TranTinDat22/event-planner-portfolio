@@ -1,3 +1,4 @@
+// This file is responsible for loading environment variables and providing them to the application.
 export const OK = 200;
 export const CREATED = 201;
 export const NO_CONTENT = 204;

@@ -3,6 +3,10 @@ import { ErrorRequestHandler, Response, NextFunction } from 'express';
 import AppError from '../utils/appError';
 import { z, ZodError } from 'zod';
 
+// Error handling middleware for Express.js applications
+// Handles specific errors:
+
+// Handles Zod validation errors
 const handleZodError = (res: Response, error: z.ZodError) => {
   const errors = error.issues.map((error) => ({
     path: error.path.join('.'),
@@ -14,6 +18,7 @@ const handleZodError = (res: Response, error: z.ZodError) => {
   });
 };
 
+// Handles application-specific errors
 const handleAppError = (res: Response, err: AppError) => {
   return res.status(err.statusCode).json({ 
     message: err.message, 
@@ -21,6 +26,7 @@ const handleAppError = (res: Response, err: AppError) => {
   });
 };
 
+// Main error handler function
 const errorHandler: ErrorRequestHandler = (error, req, res, next): void => {
   console.log(`PATH: ${req.path}`, error);
 

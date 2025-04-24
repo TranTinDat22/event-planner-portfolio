@@ -1,6 +1,7 @@
 import mongoose from 'mongoose';
 import { thirtyDaysFromNow } from '../utils/date';
 
+// Define the session model interface
 export interface sessionModel extends mongoose.Document {
   userId: mongoose.Types.ObjectId;
   userAgent?: string;
@@ -8,6 +9,7 @@ export interface sessionModel extends mongoose.Document {
   expiresAt: Date;
 }
 
+// Define the session schema controlling the session data
 const sessionSchema = new mongoose.Schema(
   {
     userId: { 

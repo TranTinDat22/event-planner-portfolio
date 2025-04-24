@@ -4,6 +4,8 @@ import SessionModel from '../models/session.model';
 import catchErrors from '../utils/catchErrors';
 import appAssert from '../utils/appAssert';
 
+// Get sessions for the logged-in user
+// This function retrieves all active sessions for the user
 export const getSessionsHandler = catchErrors(async (req, res) => {
   console.log(req.userId, req.sessionId); // Print user and session IDs for debugging
 
@@ -33,6 +35,7 @@ export const getSessionsHandler = catchErrors(async (req, res) => {
   );
 });
 
+// Delete a session by ID
 export const deleteSessionHandler = catchErrors(async (req, res) => {
   const sessionId = z.string().parse(req.params.id);
   const deleted = await SessionModel.findOneAndDelete({

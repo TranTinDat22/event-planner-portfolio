@@ -42,5 +42,5 @@ const eventSchema: Schema<EventDocument> = new Schema(
 );
 
 // 3. Export the model
-const Event = model<EventDocument>('Event', eventSchema);
-export default Event;
+const EventModel = model<EventDocument>('Event', eventSchema);
+export default EventModel;

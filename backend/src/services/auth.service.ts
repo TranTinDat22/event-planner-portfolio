@@ -78,7 +78,6 @@ export const createAccount = async (data: CreateAccountParams) => {
   };
 };
 
-
 // Create a parameter for the login service, this takes in only the user's entered username and password
 export type loginAccountParams = {
   email: string;

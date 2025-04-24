@@ -1,98 +1,83 @@
-import { Request, Response, NextFunction } from 'express';
+import { Request, Response } from 'express';
 import catchError from '../utils/catchErrors';
+import { BAD_REQUEST, NOT_FOUND, OK } from '../constants/http';
 import mongoose from 'mongoose';
-import UserModel, { userModel } from '../models/users.model';
-import { NOT_FOUND, OK } from '../constants/http';
 import appAssert from '../utils/appAssert';
+import UserService from '../services/user.service';
 
-// LOGGED IN USER functions:
-
-// GET logged in user
-export const getAllUsers = catchError(
+// GET: logged in user
+export const getCurrentUser = catchError(
   async (req: Request, res: Response): Promise<void> => {
-    const user = await UserModel.findById(req.userId);
+    const user = await UserService.getCurrentUser(req.userId);
     appAssert(user, NOT_FOUND, 'User not found');
     res.status(OK).json(user);
   }
 );
 
-// ADMIN user functions:
-
-// GET user by ID
+// GET: user by ID
 export const getUserById = catchError(
   async (req: Request, res: Response): Promise<void> => {
     const { id } = req.params;
+    appAssert(
+      mongoose.Types.ObjectId.isValid(id),
+      BAD_REQUEST,
+      'Invalid user ID'
+    );
 
-    if (!mongoose.Types.ObjectId.isValid(id)) {
-      res.status(400).json({ message: 'Invalid user ID' });
-      return;
-    }
-
-    const user = await UserModel.findById(id);
-    if (!user) {
-      res.status(404).json({ message: 'User not found' });
-      return;
-    }
-
-    res.status(200).json(user);
+    const user = await UserService.getUserById(id);
+    appAssert(user, NOT_FOUND, 'User not found');
+    res.status(OK).json(user);
   }
 );
 
-// GET user by name
+// GET: user by name
 export const getUserByName = catchError(
   async (req: Request, res: Response): Promise<void> => {
     const { name } = req.params;
+    appAssert(name, BAD_REQUEST, 'Name parameter is required');
 
-    const users = await UserModel.find({ name: new RegExp(name, 'i') }); // case-insensitive
-    if (!users.length) {
-      res.status(404).json({ message: 'User not found' });
-      return;
-    }
-
-    res.status(200).json(users);
+    const users = await UserService.getUserByName(name);
+    appAssert(users, NOT_FOUND, 'User not found');
+    res.status(OK).json(users);
   }
 );
 
-// DELETE user
-export const deleteUser = catchError(
-  async (req: Request, res: Response): Promise<void> => {
-    const { id } = req.params;
-
-    if (!mongoose.Types.ObjectId.isValid(id)) {
-      res.status(400).json({ message: 'Invalid user ID' });
-      return;
-    }
-
-    const deletedUser = await UserModel.findByIdAndDelete(id);
-    if (!deletedUser) {
-      res.status(404).json({ message: 'User not found' });
-      return;
-    }
-
-    res.status(200).json(deletedUser);
-  }
-);
-
-// UPDATE user
+// UPDATE: user's account details
 export const updateUser = catchError(
   async (req: Request, res: Response): Promise<void> => {
     const { id } = req.params;
+    appAssert(
+      mongoose.Types.ObjectId.isValid(id),
+      BAD_REQUEST,
+      'Invalid user ID'
+    );
 
-    if (!mongoose.Types.ObjectId.isValid(id)) {
-      res.status(400).json({ message: 'Invalid user ID' });
-      return;
-    }
+    const updatedUser = await UserService.updateUser(id, req.body);
+    appAssert(updatedUser, NOT_FOUND, 'User not found');
+    res.status(OK).json(updatedUser);
+  }
+);
 
-    const updatedUser = await UserModel.findByIdAndUpdate(id, req.body, {
-      new: true,
-      runValidators: true,
-    });
+// ADMIN: DELETE user
+export const deleteUser = catchError(
+  async (req: Request, res: Response): Promise<void> => {
+    const { id } = req.params;
+    appAssert(
+      mongoose.Types.ObjectId.isValid(id),
+      BAD_REQUEST,
+      'Invalid user ID'
+    );
 
-    if (!updatedUser) {
-      res.status(404).json({ message: 'User not found' });
-      return;
-    }
+    const deletedUser = await UserService.deleteUser(id);
+    appAssert(deletedUser, NOT_FOUND, 'User not found');
+    res.status(OK).json(deletedUser);
+  }
+);
 
-    res.status(200).json(updatedUser);
+// ADMIN: CREATE USER
+export const createUser = catchError(
+  async (req: Request, res: Response): Promise<void> => {
+    const newUser = await UserService.createUser(req.body);
+    res.status(OK).json(newUser);
   }
 );
