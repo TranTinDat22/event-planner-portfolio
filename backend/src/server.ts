@@ -14,6 +14,7 @@ import { NODE_ENV, PORT } from "./constants/env";
 import authenticate from "./middleware/authenticate";
 import sessionRoutes from "./routers/session.router";
 import messageRouter from "./routers/messages.router";
+import discussionRouter from "./routers/discussion.router";
 
 dotenv.config(); // Load environment variables from .env file
 const app: Application = express();
@@ -45,6 +46,7 @@ app.use("/auth", authRoutes);
 // Protected routes (Each route requires authentication)
 app.use("/users", authenticate, userRoutes);
 app.use("/sessions", authenticate, sessionRoutes);
+app.use("/discussion", authenticate, discussionRouter);
 app.use("/messages", authenticate, messageRouter);
 
 // Middleware to handle errors
