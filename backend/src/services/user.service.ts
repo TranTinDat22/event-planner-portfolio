@@ -1,5 +1,8 @@
-import mongoose from 'mongoose';
+import mongoose, { Types } from 'mongoose';
 import UserModel from '../models/users.model';
+import EventModel from '../models/events.model';
+import appAssert from '../utils/appAssert';
+import { NOT_FOUND } from '../constants/http';
 
 interface UpdateUserData {
   username?: string;
@@ -16,7 +19,8 @@ export default class UserService {
 
   // Get user by ID
   static async getUserById(userId: string) {
-    return await UserModel.findById(userId);
+    const user = await UserModel.findById(userId);
+    return await UserModel.findById(user);
   }
 
   // Search users by name (case-insensitive)
@@ -33,8 +37,10 @@ export default class UserService {
 
   // Update user profile
   static async updateUser(userId: string, updateData: UpdateUserData) {
+    const user = new Types.ObjectId(userId);
+
     return await UserModel.findByIdAndUpdate(
-      userId, 
+      user, 
       updateData, 
       { 
         new: true,
@@ -45,7 +51,8 @@ export default class UserService {
 
   // Delete user (admin only)
   static async deleteUser(userId: string) {
-    return await UserModel.findByIdAndDelete(userId);
+    const user = new Types.ObjectId(userId);
+    return await UserModel.findByIdAndDelete(user);
   }
 
   // Additional useful methods could include:
@@ -63,5 +70,29 @@ export default class UserService {
   // Get all users (for admin)
   static async getAllUsers() {
     return await UserModel.find({});
+  }
+
+  // Join event handler
+  static async joinEvent(userId: Types.ObjectId, eventId: string) {
+    appAssert(Types.ObjectId.isValid(eventId), NOT_FOUND, "Event not found");
+    appAssert(Types.ObjectId.isValid(userId), NOT_FOUND, "User not found");
+
+    return await EventModel.findByIdAndUpdate(
+        eventId,
+        { $addToSet: { attendees: userId } },
+        { new: true }
+    );
+  }
+
+  // Leave event handler
+  static async leaveEvent(userId: Types.ObjectId, eventId: string) {
+    appAssert(Types.ObjectId.isValid(eventId), NOT_FOUND, "Event not found");
+    appAssert(Types.ObjectId.isValid(userId), NOT_FOUND, "User not found");
+
+    return await EventModel.findByIdAndUpdate(
+        eventId,
+        { $pull: { attendees: userId } },
+        { new: true },
+    );
   }
 }

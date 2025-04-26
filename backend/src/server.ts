@@ -45,7 +45,7 @@ app.use('/api/auth', authRoutes);
 // Protected routes (Each route requires authentication)
 app.use('/api/users', authenticate, userRoutes); 
 
-app.use("/api/events", eventRoutes);
+app.use("/api/events", authenticate, eventRoutes);
 
 app.use('/api/sessions', authenticate, sessionRoutes)
 

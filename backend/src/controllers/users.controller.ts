@@ -81,3 +81,35 @@ export const createUser = catchError(
     res.status(OK).json(newUser);
   }
 );
+
+// USER: JOIN EVENT
+export const joinEvent = catchError(
+  async (req: Request, res: Response): Promise<void> => {
+    const { eventId } = req.params;
+    appAssert(
+      mongoose.Types.ObjectId.isValid(eventId),
+      BAD_REQUEST,
+      'Invalid event ID'
+    );
+
+    const updatedUser = await UserService.joinEvent(req.userId, eventId);
+    appAssert(updatedUser, NOT_FOUND, 'User not found');
+    res.status(OK).json(updatedUser);
+  }
+);
+
+// USER: LEAVE EVENT
+export const leaveEvent = catchError(
+  async (req: Request, res: Response): Promise<void> => {
+    const { eventId } = req.params;
+    appAssert(
+      mongoose.Types.ObjectId.isValid(eventId),
+      BAD_REQUEST,
+      'Invalid event ID'
+    );
+
+    const updatedUser = await UserService.leaveEvent(req.userId, eventId);
+    appAssert(updatedUser, NOT_FOUND, 'User not found');
+    res.status(OK).json(updatedUser);
+  }
+)

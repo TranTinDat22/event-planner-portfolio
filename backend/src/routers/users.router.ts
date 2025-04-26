@@ -6,6 +6,8 @@ import {
   createUser,
   deleteUser,
   updateUser,
+  joinEvent,
+  leaveEvent,
 } from '../controllers/users.controller';
 
 const router = express.Router();
@@ -14,8 +16,12 @@ const router = express.Router();
 router.get('/me', getCurrentUser);
 router.get('/id/:id', getUserById);
 router.get('/name/:name', getUserByName);
-router.post('/create', createUser)
+router.post('/create', createUser);
 router.delete('/delete/:id', deleteUser);
 router.patch('/update/:id', updateUser);
+
+// Join and Leave events routes
+router.post('/join/:eventId', joinEvent);
+router.post('/leave/:eventId', leaveEvent);
 
 export default router;
