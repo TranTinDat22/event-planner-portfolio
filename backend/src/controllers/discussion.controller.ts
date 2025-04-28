@@ -1,65 +1,60 @@
-import { Request, Response, NextFunction } from "express";
+import { Request, Response } from "express";
 import catchError from "../utils/catchErrors";
-import mongoose from "mongoose";
-import DiscussionModel, { Discussion } from "../models/discussion.model";
-import UserModel, { userModel } from "../models/users.model";
-// import EventModel, { eventModel } from '../models/event.model';
-import { NOT_FOUND, OK } from "../constants/http";
-import appAssert from "../utils/appAssert";
+import DiscussionService from "../services/discussion.service";
+// import EventModel from '../models/event.model';
+import { OK, CREATED } from "../constants/http";
 
-export const createDiscussion = async (
-  req: Request,
-  res: Response
-): Promise<void> => {
-  try {
+export const getAllDiscussions = catchError(
+  async (req: Request, res: Response) => {
+    const discussions = await DiscussionService.getAllDiscussions();
+    res.status(OK).json(discussions);
+  }
+);
+
+export const getDiscussionById = catchError(
+  async (req: Request, res: Response) => {
+    const { id } = req.params;
+
+    const discussions = await DiscussionService.getDiscussionById(id);
+    res.status(OK).json(discussions);
+  }
+);
+
+export const getDiscussionsByOrganizerId = catchError(
+  async (req: Request, res: Response) => {
+    const { organizerId } = req.params;
+
+    const discussions = await DiscussionService.getDiscussionsByOrganizerId(
+      organizerId
+    );
+    res.status(OK).json(discussions);
+  }
+);
+
+export const getDiscussionsByEventId = catchError(
+  async (req: Request, res: Response) => {
+    const { eventId } = req.params;
+    const discussions = await DiscussionService.getDiscussionsByEventId(
+      eventId
+    );
+    res.status(OK).json(discussions);
+  }
+);
+
+export const createDiscussion = catchError(
+  async (req: Request, res: Response) => {
     const { title, content } = req.body;
-    const event_id = req.params.eventId;
+    const event_id = req.body; // bo
+    // const event_id = await EventModel.findOne({ organizer_id: req.userId });
     const organizer_id = req.userId; // comes from global Express type (thanks to express.d.ts)
 
-    // const event = await EventModel.findById(event_id);
-    // if(!event) return res.status(404).json({message: "Event not found"});
-
-    const organizer = await UserModel.findById(organizer_id);
-    if (!organizer) res.status(404).json({ message: "User not found" });
-
-    if (!title) {
-      res.status(400).json({ error: "Discussion Post must have title!" });
-    }
-
-    const newDiscussion = new DiscussionModel({
-      event: event_id,
-      organizer: organizer_id,
+    const newDiscussion = await DiscussionService.createDiscussion({
+      organizer_id,
+      event_id,
       title,
       content,
     });
 
-    await newDiscussion.save();
-    res.status(201).json(newDiscussion);
-  } catch (err: any) {
-    res.status(500).json({ error: "Internal server error" });
-    console.log("Error in createDiscussion controller: ", err);
+    res.status(CREATED).json(newDiscussion);
   }
-};
-
-/* Admin role */
-export const getAllDiscussions = async (
-  req: Request,
-  res: Response
-): Promise<void> => {
-  try {
-    //createdAt: -1: means sort the latest discussion first
-    const discussions = await DiscussionModel.find().sort({ createdAt: -1 }).populate({
-        path: "user",
-        select: "-password"
-    });
-
-    if (discussions.length === 0) {
-      res.status(200).json([]);
-    }
-
-    res.status(200).json(discussions);
-  } catch (error) {
-    console.log("Error in getAllDiscussions controller: ", error);
-    res.status(500).json({ error: "Internal server error" });
-  }
-};
+);

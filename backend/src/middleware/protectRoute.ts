@@ -42,7 +42,7 @@ export const protectRoute = async (
 
     // Assign user and optionally userId to the request
     req.user = user;
-    // req.userId = user._id as mongoose.Types.ObjectId;
+    req.userId = user._id as mongoose.Types.ObjectId;
 
     next();
   } catch (error: any) {
