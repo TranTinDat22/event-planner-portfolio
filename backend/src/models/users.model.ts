@@ -41,7 +41,7 @@ const UserSchema: Schema = new Schema<userModel>(
     password: { type: String, required: true },
     dateOfBirth: { type: Date, required: true },
     verified: { type: Boolean, default: false, required: true},
-    avatar: { type: String },
+    avatar: { type: String, default: null },
   },
   { timestamps: true }
 );

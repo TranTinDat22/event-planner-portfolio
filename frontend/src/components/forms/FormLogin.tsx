@@ -1,22 +1,89 @@
+import { useState } from 'react';
+import { useNavigate } from 'react-router-dom';
+import { authApi } from '../../constants/api';
+import { isAxiosError } from 'axios';
+
 export default function FormLogin() {
+  // State management for form fields and UI
+  const [email, setEmail] = useState(''); // Stores email input value
+  const [password, setPassword] = useState(''); // Stores password input value
+  const [error, setError] = useState('');
+  const [isLoading, setIsLoading] = useState(false); // Tracks loading state
+  const navigate = useNavigate(); // Hook for programmatic navigation
+
+  // Form submission handler
+  const handleSubmit = async (e: React.FormEvent) => {
+    e.preventDefault(); // Prevent default form submission behavior
+
+    // Validate inputs before submission
+    if (!email || !password) {
+      setError('Missing email or password!');
+      return;
+    }
+
+    setIsLoading(true); // Start loading indicator
+
+    try {
+      // API request to login endpoint
+      const response = await authApi.post(
+        '/login',
+        { email, password },
+        {
+          headers: {
+            'Content-Type': 'application/json',
+          },
+          withCredentials: true, // Include credentials for cookies
+        }
+      );
+
+      // Handle successful response
+      const { token, user } = response.data as { token: string; user: any };
+
+      // Store authentication data
+      localStorage.setItem('token', token); // Store JWT token
+      localStorage.setItem('user', JSON.stringify(user)); // Store user data
+
+      // Redirect to homepage after successful login
+      navigate('/');
+    } catch (err) {
+      // Error handling
+      if (isAxiosError(err)) {
+        const backendMessage = err.response?.data?.message; // Retrieve backend error message
+        setError(backendMessage || 'Login failed. Please try again.'); // Display the message
+      }
+    } finally {
+      setIsLoading(false); // Stop loading indicator regardless of outcome
+    }
+  };
+
   return (
     <div className="bg-white bg-opacity-80 backdrop-blur-md rounded-2xl shadow-lg p-8 max-w-md w-full">
       {/* Logo */}
       <h1 className="text-4xl text-center text-blue-400 font-bold mb-6">
         PlanBro?
       </h1>
+      {error && (
+        <div className="mb-4 p-3 text-red-500 text-center bg-red-50 rounded-lg">
+          {error}
+        </div>
+      )}
 
       {/* Form */}
-      <form className="space-y-6">
+      <form
+        onSubmit={handleSubmit} // Handle form submission
+        className="space-y-6"
+      >
         <div>
-          <label htmlFor="username" className="block text-blue-500 mb-1">
-            Username
+          <label htmlFor="email" className="block text-blue-500 mb-1">
+            Email
           </label>
           <input
-            id="username"
+            id="email"
             type="text"
-            placeholder="Enter username"
+            placeholder="Enter your email"
             className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-300"
+            onChange={(e) => setEmail(e.target.value)} // Update email state on input change
+            required
           />
         </div>
 
@@ -29,14 +96,20 @@ export default function FormLogin() {
             type="password"
             placeholder="Enter password"
             className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-300"
+            onChange={(e) => setPassword(e.target.value)} // Update password state on input change
+            required
           />
         </div>
 
         <button
           type="submit"
-          className="w-full bg-blue-400 hover:bg-blue-500 text-white font-medium py-2 rounded-lg transition"
+          disabled={isLoading} // Disable button if loading
+          className={`w-full bg-blue-400 hover:bg-blue-500 text-white font-medium py-2 rounded-lg transition
+            ${
+              isLoading ? 'opacity-50 cursor-not-allowed' : '' // Disable button if loading
+            }`}
         >
-          Sign In
+          {isLoading ? 'Signing in...' : 'Sign in'}
         </button>
       </form>
 
@@ -50,7 +123,10 @@ export default function FormLogin() {
       {/* Register line */}
       <p className="text-center text-sm text-gray-600 mt-6">
         Don’t have an account?{' '}
-        <a href="#" className="text-blue-500 hover:underline">
+        <a
+          onClick={() => navigate('/register')}
+          className="text-blue-500 hover:underline cursor-pointer"
+        >
           Register here
         </a>
       </p>

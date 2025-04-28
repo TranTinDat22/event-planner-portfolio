@@ -2,6 +2,7 @@
 import express, { Application } from 'express';
 import http from 'http';
 import cors from 'cors';
+import path from 'path';
 import connectDB from './config/db'; // Import the database connection function
 import userRoutes from './routers/users.router'; // Import user routes
 import authRoutes from './routers/auth.router'; // Import authentication routes
@@ -23,11 +24,13 @@ app.use(express.json());
 app.use(express.urlencoded({ extended: true }));
 app.use(
   cors({
-    origin: '*', // Allow all origins for development purposes
+    origin: 'http://localhost:5173', // Allow all origins for development purposes
     credentials: true, // Allow credentials (cookies, authorization headers, etc.)
   })
 );
 app.use(cookieParser()); // Middleware to parse cookies
+// Serve static files from uploads directory
+app.use('/uploads', express.static(path.join(process.cwd(), 'uploads')));
 
 // Verify website status
 app.get(
