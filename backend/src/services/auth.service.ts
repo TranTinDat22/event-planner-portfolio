@@ -27,24 +27,30 @@ export type CreateAccountParams = {
   email: string;
   password: string; 
   dateOfBirth: Date;
+  avatar?: string;
   userAgent?: string;
 };
 
 export const createAccount = async (data: CreateAccountParams) => {
   // verify existing user 
   const existingUsername = await UserModel.exists({name: data.name})
+  if(existingUsername){
+    throw new Error("Username already exists");
+  }
 
   const existingUSer = await UserModel.exists({ email: data.email });
   if (existingUSer) {
-    throw new Error("User already exists");
+    throw new Error("This email already exists");
   }
+
   // create new user
   const user = await UserModel.create({
     username: data.username, 
     name: data.name,
     email: data.email,
     password: data.password, 
-    dateOfBirth: data.dateOfBirth
+    dateOfBirth: data.dateOfBirth,
+    avatar: data.avatar
   });
 
   //create verification code

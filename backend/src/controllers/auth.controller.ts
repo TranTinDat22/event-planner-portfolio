@@ -34,7 +34,11 @@ export const registerHandler = catchErrors(async (req, res) => {
     userAgent: req.headers['user-agent'],
   });
 
-  const { user, accessToken, refreshToken } = await createAccount(request);
+  const { user, accessToken, refreshToken } = await createAccount({
+    ...request,
+    avatar: req.file?.filename || undefined,
+  });
+
   return setAuthCookies({ res, accessToken, refreshToken })
     .status(CREATED)
     .json(user);
