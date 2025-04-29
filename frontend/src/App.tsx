@@ -1,17 +1,28 @@
-import { Route, Routes } from 'react-router-dom';
-import Login from './pages/auth/Login';
-import Register from './pages/auth/Register';
+import { BrowserRouter, Route, Routes } from "react-router-dom";
+import { Provider } from "react-redux";
+import { store } from "@/redux/store";
+import Login from "./pages/auth/login";
+import Register from "./pages/auth/register";
+import Page404 from "@/pages/Page404";
+import TestPage from "@/pages/TestPage";
 
 function App() {
-  return (
-    <>
-      <Routes>
-        <Route path="/" element={<h1>Home</h1>} />
-        <Route path="/login" element={<Login/>} />
-        <Route path="/register" element={<Register/>} />
-      </Routes>
-    </>
-  )
+    return (
+        <TestPage />
+        // <Provider store={store}>
+        //     <BrowserRouter>
+        // <Routes>
+        //     <Routes>
+        //         <Route path="/" element={<h1>Home</h1>} />
+        //         <Route path="/login" element={<Login />} />
+        //         <Route path="/register" element={<Register />} />
+        //     </Routes>
+
+        //     <Route path="*" element={<Page404 />} />
+        // </Routes>
+        //     </BrowserRouter>
+        // </Provider>
+    );
 }
 
-export default App
+export default App;
