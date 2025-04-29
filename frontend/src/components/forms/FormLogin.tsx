@@ -2,6 +2,8 @@ import { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { authApi } from '../../constants/api';
 import { isAxiosError } from 'axios';
+import { useAppDispatch } from '../../hooks/useAuth';
+import { loginStart, loginSuccess, loginFailure } from '../../store/authSlice';
 
 export default function FormLogin() {
   // State management for form fields and UI
@@ -10,10 +12,12 @@ export default function FormLogin() {
   const [error, setError] = useState('');
   const [isLoading, setIsLoading] = useState(false); // Tracks loading state
   const navigate = useNavigate(); // Hook for programmatic navigation
+  const dispatch = useAppDispatch(); // Hook to access Redux dispatch function
 
   // Form submission handler
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault(); // Prevent default form submission behavior
+    localStorage.clear();
 
     // Validate inputs before submission
     if (!email || !password) {
@@ -21,6 +25,7 @@ export default function FormLogin() {
       return;
     }
 
+    dispatch(loginStart());
     setIsLoading(true); // Start loading indicator
 
     try {
@@ -36,12 +41,14 @@ export default function FormLogin() {
         }
       );
 
-      // Handle successful response
-      const { token, user } = response.data as { token: string; user: any };
+      console.log(response.data);
+      const user = response.data;
 
-      // Store authentication data
-      localStorage.setItem('token', token); // Store JWT token
-      localStorage.setItem('user', JSON.stringify(user)); // Store user data
+      localStorage.setItem('user', JSON.stringify(user));
+
+      console.log('Data being dispatched: ', user);
+
+      dispatch(loginSuccess(user)); // Pass user data into redux auth slice for processing and usage throughout the app
 
       // Redirect to homepage after successful login
       navigate('/');
@@ -50,6 +57,7 @@ export default function FormLogin() {
       if (isAxiosError(err)) {
         const backendMessage = err.response?.data?.message; // Retrieve backend error message
         setError(backendMessage || 'Login failed. Please try again.'); // Display the message
+        dispatch(loginFailure(backendMessage));
       }
     } finally {
       setIsLoading(false); // Stop loading indicator regardless of outcome
@@ -132,4 +140,7 @@ export default function FormLogin() {
       </p>
     </div>
   );
+}
+function dispatch(arg0: any) {
+  throw new Error('Function not implemented.');
 }
