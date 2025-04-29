@@ -4,6 +4,7 @@
     "@types/react-redux": "^7.1.34"
   },
   "dependencies": {
+    "express": "^5.1.0",
     "react-redux": "^9.2.0"
   }
 }
