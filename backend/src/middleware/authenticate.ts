@@ -5,6 +5,7 @@ import appAssert from '../utils/appAssert';
 import { verifyToken, AccessTokenPayload } from '../utils/jwt';
 import mongoose from 'mongoose';
 
+
 // Middleware to authenticate the user check the user's access token
 const authenticate: RequestHandler = (req, res, next) => {
   /* Check if the access token is present in the cookies

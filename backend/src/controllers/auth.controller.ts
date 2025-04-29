@@ -4,6 +4,7 @@ import loginUser, {
   sendResetPasswordEmailToUser,
   verifyResetTokenPayload,
   updateUserPassword,
+
   createAccount,
 } from '../services/auth.service';
 import { Request, Response } from 'express';
@@ -26,6 +27,8 @@ import {
   setAuthCookies,
 } from '../utils/cookies';
 import SessionModel from '../models/session.model';
+
+// Validate Login function
 
 // Register function
 export const registerHandler = catchErrors(async (req, res) => {
@@ -50,7 +53,9 @@ export const loginHandler = catchErrors(async (req, res) => {
     ...req.body,
     userAgent: req.headers['user-agent'],
   });
+
   const { user, accessToken, refreshToken } = await loginUser(request);
+
 
   // set cookies
   return setAuthCookies({ res, accessToken, refreshToken })

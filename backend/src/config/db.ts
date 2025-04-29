@@ -4,6 +4,7 @@ import mongoose from 'mongoose';
 import { MONGO_URI } from '../constants/env';
 
 const connectDB = async () => {
+
   const uri = MONGO_URI; // Fetch MONGO_URI from environment variables
   if (!uri) throw new Error('MONGODB_URI is undefined in .env'); // Check if the URI is defined
 
