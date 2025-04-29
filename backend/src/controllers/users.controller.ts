@@ -1,0 +1,117 @@
+
+import { Request, Response } from 'express';
+import catchError from '../utils/catchErrors';
+import { BAD_REQUEST, NOT_FOUND, OK } from '../constants/http';
+import mongoose from 'mongoose';
+import appAssert from '../utils/appAssert';
+import UserService from '../services/user.service';
+
+// GET: logged in user
+export const getCurrentUser = catchError(
+  async (req: Request, res: Response): Promise<void> => {
+    const user = await UserService.getCurrentUser(req.userId);
+    appAssert(user, NOT_FOUND, 'User not found');
+    res.status(OK).json(user);
+  }
+);
+
+
+// GET: user by ID
+export const getUserById = catchError(
+  async (req: Request, res: Response): Promise<void> => {
+    const { id } = req.params;
+    appAssert(
+      mongoose.Types.ObjectId.isValid(id),
+      BAD_REQUEST,
+      'Invalid user ID'
+    );
+
+    const user = await UserService.getUserById(id);
+    appAssert(user, NOT_FOUND, 'User not found');
+    res.status(OK).json(user);
+  }
+);
+
+// GET: user by name
+export const getUserByName = catchError(
+  async (req: Request, res: Response): Promise<void> => {
+    const { name } = req.params;
+    appAssert(name, BAD_REQUEST, 'Name parameter is required');
+
+    const users = await UserService.getUserByName(name);
+    appAssert(users, NOT_FOUND, 'User not found');
+    res.status(OK).json(users);
+  }
+);
+
+// UPDATE: user's account details
+export const updateUser = catchError(
+  async (req: Request, res: Response): Promise<void> => {
+    const { id } = req.params;
+    appAssert(
+      mongoose.Types.ObjectId.isValid(id),
+      BAD_REQUEST,
+      'Invalid user ID'
+    );
+
+    const updatedUser = await UserService.updateUser(id, req.body);
+    appAssert(updatedUser, NOT_FOUND, 'User not found');
+    res.status(OK).json(updatedUser);
+  }
+);
+
+// ADMIN: DELETE user
+export const deleteUser = catchError(
+  async (req: Request, res: Response): Promise<void> => {
+    const { id } = req.params;
+    appAssert(
+      mongoose.Types.ObjectId.isValid(id),
+      BAD_REQUEST,
+      'Invalid user ID'
+    );
+
+    const deletedUser = await UserService.deleteUser(id);
+    appAssert(deletedUser, NOT_FOUND, 'User not found');
+    res.status(OK).json(deletedUser);
+  }
+);
+
+// ADMIN: CREATE USER
+export const createUser = catchError(
+  async (req: Request, res: Response): Promise<void> => {
+    const newUser = await UserService.createUser(req.body);
+    res.status(OK).json(newUser);
+  }
+);
+
+// USER: JOIN EVENT
+export const joinEvent = catchError(
+  async (req: Request, res: Response): Promise<void> => {
+    const { eventId } = req.params;
+    appAssert(
+      mongoose.Types.ObjectId.isValid(eventId),
+      BAD_REQUEST,
+      'Invalid event ID'
+    );
+
+    const updatedUser = await UserService.joinEvent(req.userId, eventId);
+    appAssert(updatedUser, NOT_FOUND, 'User not found');
+    res.status(OK).json(updatedUser);
+  }
+);
+
+// USER: LEAVE EVENT
+export const leaveEvent = catchError(
+  async (req: Request, res: Response): Promise<void> => {
+    const { eventId } = req.params;
+    appAssert(
+      mongoose.Types.ObjectId.isValid(eventId),
+      BAD_REQUEST,
+      'Invalid event ID'
+    );
+
+    const updatedUser = await UserService.leaveEvent(req.userId, eventId);
+    appAssert(updatedUser, NOT_FOUND, 'User not found');
+    res.status(OK).json(updatedUser);
+  }
+)

@@ -1,10 +1,20 @@
-import Navbar from '../src/components/layout/Navbar/Navbar.tsx';
-import React from 'react';
+import { Route, Routes } from 'react-router-dom';
+import Login from './pages/auth/login';
+import Register from './pages/auth/register';
+import WelcomeBanner from './components/common/Banner_Welcome';
+import { Provider } from 'react-redux';
+import { store } from './store';
 
 function App() {
   return (
-    <Navbar/>
-  )
+    <Provider store={store}>
+      <Routes>
+        <Route path="/" element={<><WelcomeBanner /></>} />
+        <Route path="/login" element={<Login />} />
+        <Route path="/register" element={<Register />} />
+      </Routes>
+    </Provider>
+  );
 }
 
 export default App;
