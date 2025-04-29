@@ -1,3 +1,4 @@
+import WelcomeBanner from './components/common/Banner_Welcome';
 import { BrowserRouter, Route, Routes } from "react-router-dom";
 import { Provider } from "react-redux";
 import { store } from "@/redux/store";
@@ -13,7 +14,7 @@ function App() {
         //     <BrowserRouter>
         // <Routes>
         //     <Routes>
-        //         <Route path="/" element={<h1>Home</h1>} />
+        // <Route path="/" element={<><WelcomeBanner /></>} />
         //         <Route path="/login" element={<Login />} />
         //         <Route path="/register" element={<Register />} />
         //     </Routes>

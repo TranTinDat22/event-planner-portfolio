@@ -1,7 +1,7 @@
 import FormRegister from "../../components/forms/FormRegister";
 import Page_Ribbon from '../../assets/Page_Ribbon.png';
 
-const Register = () => {
+export default function Register() {
   return (
     <div className="relative min-h-screen bg-blue-50 flex items-center justify-center overflow-hidden">
       {/* Centered login form */}
@@ -18,5 +18,3 @@ const Register = () => {
     </div>
   );
 }
-
-export default Register;

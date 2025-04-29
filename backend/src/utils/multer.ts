@@ -1,25 +1,17 @@
-import multer from 'multer';
-import path from 'path';
-import fs from 'fs';
+import multer from "multer";
+import path from "path" 
 
-
-// Create absolute path to uploads directory
-const uploadsDir = path.join(process.cwd(), 'uploads', 'avatars');
-
-// Ensure upload directory exists
-if (!fs.existsSync(uploadsDir)) {
-  fs.mkdirSync(uploadsDir, { recursive: true });
-}
 
 const storage = multer.diskStorage({
-  destination: (req, file, cb) => {
-    cb(null, uploadsDir); // save in 'uploads/avatars' folder
+  destination: function (req, file, cb) {
+    cb(null , 'uploads/avatars');
   },
-  filename: (req, file, cb) => {
-    const ext = path.extname(file.originalname); // Get file extension
-    cb(null, Date.now() + '-' + file.fieldname + ext);
+  filename: function (req, file, cb) {
+    
+    cb(null, Date.now() + '-' + file.originalname);
   }
 });
+
 
 const upload = multer({
   storage,

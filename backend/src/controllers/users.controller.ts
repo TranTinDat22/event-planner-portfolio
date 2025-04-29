@@ -1,3 +1,4 @@
+
 import { Request, Response } from 'express';
 import catchError from '../utils/catchErrors';
 import { BAD_REQUEST, NOT_FOUND, OK } from '../constants/http';
@@ -13,6 +14,7 @@ export const getCurrentUser = catchError(
     res.status(OK).json(user);
   }
 );
+
 
 // GET: user by ID
 export const getUserById = catchError(
