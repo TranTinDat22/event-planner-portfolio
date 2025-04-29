@@ -1,3 +1,4 @@
+
 const enum AppErrorCode {
   InvalidAccessToken = "InvalidAccessToken",
   UNAUTHORIZED = "UNAUTHORIZED",
@@ -7,3 +8,4 @@ const enum AppErrorCode {
 }
 
 export default AppErrorCode;
+
