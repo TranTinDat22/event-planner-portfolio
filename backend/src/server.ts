@@ -29,8 +29,6 @@ app.use(
   })
 );
 app.use(cookieParser()); // Middleware to parse cookies
-// Serve static files from uploads directory
-app.use('/uploads', express.static(path.join(process.cwd(), 'uploads')));
 
 // Verify website status
 app.get(
@@ -41,7 +39,7 @@ app.get(
     });
   })
 );
-
+//http://localhost:5173/uploads/avatars
 // Authenticate user login
 app.use('/api/auth', authRoutes); 
 
@@ -51,6 +49,10 @@ app.use('/api/users', authenticate, userRoutes);
 app.use("/api/events", authenticate, eventRoutes);
 
 app.use('/api/sessions', authenticate, sessionRoutes)
+
+// Serve static files from uploads directory
+app.use('/uploads', cors(),express.static(path.join(__dirname, 'uploads')));
+app.use('/uploads/avatars', cors(),  express.static(path.join(__dirname, '../uploads/avatars')));
 
 // Middleware to handle errors
 app.use(errorHandler);

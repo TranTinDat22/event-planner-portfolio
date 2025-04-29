@@ -50,12 +50,12 @@ export const loginHandler = catchErrors(async (req, res) => {
     ...req.body,
     userAgent: req.headers['user-agent'],
   });
-  const { accessToken, refreshToken } = await loginUser(request);
+  const { user, accessToken, refreshToken } = await loginUser(request);
 
   // set cookies
   return setAuthCookies({ res, accessToken, refreshToken })
     .status(OK)
-    .json({ message: 'Login successful' });
+    .json(user);
 });
 
 // Logout the user

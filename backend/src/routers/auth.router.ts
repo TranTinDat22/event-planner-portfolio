@@ -5,7 +5,7 @@ import upload from '../utils/multer';
 const router = express.Router();
 
 // prefix: /auth/ 
-router.post('/register',upload.single('avatar') , registerHandler)
+router.post('/register', upload.single('avatar') , registerHandler)
 router.post('/login', loginHandler);
 router.get('/logout', logoutHandler);
 router.get('/refresh', refreshHandler);
