@@ -15,6 +15,7 @@ import * as httpStatus from './constants/http';
 import { NODE_ENV, PORT } from './constants/env';
 import authenticate from './middleware/authenticate';
 import sessionRoutes from './routers/sessions.router';
+import discussionRoutes from './routers/discussion.router';
 
 dotenv.config(); // Load environment variables from .env file
 const app: Application = express();
@@ -48,7 +49,9 @@ app.use('/api/users', authenticate, userRoutes);
 
 app.use("/api/events", authenticate, eventRoutes);
 
-app.use('/api/sessions', authenticate, sessionRoutes)
+app.use('/api/sessions', authenticate, sessionRoutes);
+
+app.use('/api/discussions', authenticate, discussionRoutes);
 
 // Serve static files from uploads directory
 app.use('/uploads', cors(),express.static(path.join(__dirname, 'uploads')));
