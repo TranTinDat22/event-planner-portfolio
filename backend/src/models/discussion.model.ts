@@ -5,6 +5,7 @@ export interface Discussion extends Document {
   content?: string; // Optional: brief description of the topic
   event_id:  mongoose.Schema.Types.ObjectId; // Associated event (if this is tied to a specific event)
   organizer_id:  mongoose.Schema.Types.ObjectId; // ID of the user who started the discussion
+  attendees?: mongoose.Schema.Types.ObjectId[];
   created_at?: Date; // Timestamp of when the discussion was created
   updated_at?: Date; // Timestamp for last activity
   is_locked: boolean; // Optional: whether new messages can be added
@@ -29,6 +30,11 @@ const discussionSchema: Schema = new Schema<Discussion>(
     content: {
       type: String,
     },
+    attendees: [
+      {
+        type: mongoose.Schema.Types.ObjectId, ref: 'User' // Users collection
+      }
+    ]
   },
   {
     timestamps: true,
