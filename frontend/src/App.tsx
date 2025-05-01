@@ -1,5 +1,5 @@
 import { Route, Routes } from 'react-router-dom';
-import Login from './pages/auth/Login';
+import Login from './pages/auth/login';
 import Register from './pages/auth/register';
 import WelcomeBanner from './components/layout/Banner_Welcome';
 import { Provider } from 'react-redux';

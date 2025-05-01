@@ -23,7 +23,9 @@ const authorizeDiscussionAccess: RequestHandler = async (req, res, next) => {
   const event = await EventModel.findById(discussion.event_id);
   appAssert(event, NOT_FOUND, "Event not found", AppErrorCode.ResourceNotFound);
 
-  // 3. Check if user is a member of the event
+  
+
+  // 4. Check if user is a member of the event
   // const isMember = event.attendees?.includes(userId); // This works as well but it's not type safe
   const isMember = event.attendees?.some( // Ensures type safety between attendeeId and userId
     (attendeeId) => attendeeId.toString() === userId.toString()
