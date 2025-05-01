@@ -7,7 +7,7 @@ export interface Message extends Document {
   messageId: string; // Unique identifier for the Message
   discussionId: string; // ID of the discussion this Message belongs to
   parentMessageId?: string; // Optional ID of the parent Message if it's a reply to another Message
-  authorId: string; // ID of the user who discussioned the Message
+  authorId: string; // ID of the user who discussed the Message
   content: string; // The text content of the Message
   createdAt?: Date; // Timestamp for when the Message was created (auto-generated)
   updatedAt?: Date; // Timestamp for when the Message was last updated (auto-generated)

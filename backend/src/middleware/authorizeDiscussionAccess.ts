@@ -1,35 +1,39 @@
 import { RequestHandler } from "express";
-// import DiscussionModel from "../models/discussion.model"; // or wherever you store discussion
-// import EventModel from "../models/event.model"; // assuming discussions belong to events
+import DiscussionModel from "../models/discussion.model";
+import EventModel from "../models/events.model";
 import { FORBIDDEN, NOT_FOUND } from "../constants/http";
 import AppErrorCode from "../constants/appErrorCode";
 import appAssert from "../utils/appAssert";
+import mongoose from "mongoose";
 
 const authorizeDiscussionAccess: RequestHandler = async (req, res, next) => {
   const userId = req.userId;
   const discussionId = req.params.discussionId;
 
+  // 1. Find the discussion
+  const discussion = await DiscussionModel.findOne({ _id: discussionId });
+  appAssert(
+    discussion,
+    NOT_FOUND,
+    "Discussion not found",
+    AppErrorCode.ResourceNotFound
+  );
+
   // 2. Get the event from the discussion
-//   const event = await EventModel.findOne({ eventId: DiscussionModel.eventId });
+  const event = await EventModel.findById(discussion.event_id);
   appAssert(event, NOT_FOUND, "Event not found", AppErrorCode.ResourceNotFound);
 
   // 3. Check if user is a member of the event
-//   const isMember = event.members.includes(userId.toString());
-//   appAssert(
-//     isMember,
-//     FORBIDDEN,
-//     "You do not have access to this discussion",
-//     AppErrorCode.Forbidden
-//   );
-
-//   // 1. Find the discussion
-//   const discussion = await DiscussionModel.findOne({ discussionId });
-//   appAssert(
-//     discussion,
-//     NOT_FOUND,
-//     "Discussion not found",
-//     AppErrorCode.ResourceNotFound
-//   );
+  // const isMember = event.attendees?.includes(userId); // This works as well but it's not type safe
+  const isMember = event.attendees?.some( // Ensures type safety between attendeeId and userId
+    (attendeeId) => attendeeId.toString() === userId.toString()
+  );
+  appAssert(
+    isMember,
+    FORBIDDEN,
+    "You do not have access to this discussion",
+    AppErrorCode.Forbidden
+  );
 
   next();
 };
