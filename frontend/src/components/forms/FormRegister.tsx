@@ -2,6 +2,8 @@ import { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { authApi } from '../../constants/api';
 import { isAxiosError } from 'axios';
+import { loginFailure, loginStart, loginSuccess } from '../../store/authSlice';
+import { useAppDispatch } from '../../hooks/useAuth';
 
 export default function FormRegister() {
   const [username, setUsername] = useState('');
@@ -14,6 +16,7 @@ export default function FormRegister() {
   const [error, setError] = useState('');
   const [isLoading, setIsLoading] = useState(false);
   const navigate = useNavigate();
+  const dispatch = useAppDispatch(); // Redux dispatch
 
   const handleAvatarChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     // Handle avatar file input change
@@ -27,10 +30,9 @@ export default function FormRegister() {
   };
 
   const handleSubmit = async (e: React.FormEvent) => {
-    e.preventDefault(); // Prevent default form submission behavior
-    setIsLoading(true); // Stop loading indicator
+    e.preventDefault();
+    localStorage.clear();
 
-    // Validate inputs before submission
     if (
       !username ||
       !fullName ||
@@ -48,45 +50,46 @@ export default function FormRegister() {
       return;
     }
 
-    setIsLoading(true); // Start loading indicator
+    dispatch(loginStart()); // Begin Redux auth state update
+    setIsLoading(true);
+    setError('');
 
     const formData = new FormData();
     formData.append('username', username);
     formData.append('name', fullName);
     formData.append('email', email);
     formData.append('password', password);
-    formData.append('confirmPassword', confirmPassword)
+    formData.append('confirmPassword', confirmPassword);
     formData.append('dateOfBirth', birthDate);
-    if (avatar) {
-      formData.append('avatar', avatar); // Append the file to the FormData
-    }
+    if (avatar) formData.append('avatar', avatar);
 
     try {
-      // API request to register endpoint
       const response = await authApi.post('/register', formData, {
         headers: {
           'Content-Type': 'multipart/form-data',
         },
-        withCredentials: true, // Include credentials for cookies
+        withCredentials: true,
       });
 
-      // Handle successful response
-      const { token, user } = response.data as { token: string; user: any };
+      console.log(response.data);
+      const user = response.data;
 
-      // Store authentication data
-      localStorage.setItem('token', token); // Store JWT token
-      localStorage.setItem('user', JSON.stringify(user)); // Store user data
+      localStorage.setItem('user', JSON.stringify(user));
 
-      // Redirect to homepage after successful registration
+      console.log('Data being dispatched: ', user);
+
+      dispatch(loginSuccess(user));
       navigate('/');
     } catch (err) {
-      // Error handling
       if (isAxiosError(err)) {
-        const backendMessage = err.response?.data?.message; // Retrieve backend error message
-        setError(backendMessage || 'Registration failed. Please try again.'); // Display the message
+        const backendMessage =
+          err.response?.data?.message ||
+          'Registration failed. Please try again.';
+        setError(backendMessage);
+        dispatch(loginFailure(backendMessage));
       }
     } finally {
-      setIsLoading(false); // Stop loading indicator regardless of outcome
+      setIsLoading(false);
     }
   };
 
@@ -251,6 +254,7 @@ export default function FormRegister() {
         <button
           type="submit"
           disabled={isLoading}
+          onClick={handleSubmit}
           className={`w-full bg-blue-400 hover:bg-blue-500 text-white font-medium py-2 rounded-lg transition mt-4 ${
             isLoading ? 'opacity-50 cursor-not-allowed' : ''
           }`}

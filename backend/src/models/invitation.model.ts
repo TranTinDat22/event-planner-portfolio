@@ -7,7 +7,7 @@ export interface IInvitation extends Document {
   description: string;
   createdAt?: Date;
   senderId: Types.ObjectId;
-  recieverId: Types.ObjectId;
+  receiverId: Types.ObjectId;
   rsvpStatus: boolean;
   event: Types.ObjectId;
 }
@@ -35,7 +35,7 @@ const invitationSchema: Schema<IInvitation> = new Schema({
     ref: "User",
     required: false,
   },
-  recieverId: {
+  receiverId: {
     type: Schema.Types.ObjectId,
     ref: "User",
     required: true,

@@ -5,7 +5,7 @@ import {
   createInvitation,
   responseToInvitation,
   getInvitationBySender,
-  getInvitationByReciever
+  getInvitationByReceiver
 } from "../controllers/invitation.controller";
 import model from "../models/invitation.model"; // Optional if used elsewhere
 
@@ -23,10 +23,10 @@ router.post("/", createInvitation);
 // Get an invitation by the senderID
 router.get("/sender/:id", getInvitationBySender)
 
-// Get an Invitation by the recieverID
-router.get("/reciever/:id", getInvitationByReciever)
+// Get an Invitation by the receiverID
+router.get("/receiver/:id", getInvitationByReceiver)
 
-// Response to an Invitaion (Update the RSVP status)
+// Response to an Invitation (Update the RSVP status)
 router.patch("/:id/:decision", responseToInvitation)
 
 export default router;
