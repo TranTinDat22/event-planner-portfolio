@@ -1,0 +1,32 @@
+import express from "express";
+import {
+  getAllInvitation,
+  getInvitationByID,
+  createInvitation,
+  responseToInvitation,
+  getInvitationBySender,
+  getInvitationByReciever
+} from "../controller/invitationController";
+import model from "../models/invitationModel"; // Optional if used elsewhere
+
+const router = express.Router();
+
+// Get all invitations
+router.get("/", getAllInvitation);
+
+// Get a single invitation by ID
+router.get("/:id", getInvitationByID);
+
+// Create an invitation
+router.post("/", createInvitation);
+
+// Get an invitation by the senderID
+router.get("/sender/:id", getInvitationBySender)
+
+// Get an Invitation by the recieverID
+router.get("/reciever/:id", getInvitationByReciever)
+
+// Response to an Invitaion (Update the RSVP status)
+router.patch("/:id/:decision", responseToInvitation)
+
+export default router;
