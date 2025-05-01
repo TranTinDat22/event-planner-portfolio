@@ -6,8 +6,8 @@ import {
   responseToInvitation,
   getInvitationBySender,
   getInvitationByReciever
-} from "../controller/invitationController";
-import model from "../models/invitationModel"; // Optional if used elsewhere
+} from "../controllers/invitation.controller";
+import model from "../models/invitation.model"; // Optional if used elsewhere
 
 const router = express.Router();
 
