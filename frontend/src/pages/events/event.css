@@ -1,0 +1,25 @@
+@import "tailwindcss";
+
+body {
+  @apply bg-white;
+}
+
+.event-detail-header {
+  @apply flex items-center justify-between px-6 py-4;
+}
+
+.event-title-container {
+  @apply flex items-center justify-center gap-3;
+}
+
+.event-title {
+  @apply text-cyan-500 lg:text-4xl text-2xl font-bold font-['SF_Pro'] leading-none;
+}
+
+.event-status-tag {
+  @apply px-2.5 py-1 bg-white rounded-[10px] outline-1 outline-black/10 inline-flex justify-center items-center;
+}
+
+.user-role {
+@apply justify-start text-cyan-500/50 text-2xl font-bold font-['SF_Pro'] leading-snug;
+}
