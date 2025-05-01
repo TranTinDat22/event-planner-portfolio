@@ -64,9 +64,9 @@ app.use('/api/messages', authenticate, messagesRoutes);
 
 app.use('/api/invitations', invitationRoutes);
 
-// Serve static files from uploads directory
-app.use('/uploads', cors(),express.static(path.join(__dirname, 'uploads')));
-app.use('/uploads/avatars', cors(),  express.static(path.join(__dirname, '../uploads/avatars')));
+// This serves everything under /uploads
+app.use('/uploads/events', express.static(path.join(__dirname, '../uploads/events'))); 
+app.use('/uploads/avatars', express.static(path.join(__dirname, '../uploads/avatars')));
 
 // Middleware to handle errors
 app.use(errorHandler);
