@@ -16,3 +16,7 @@ export const discussionApi = axios.create({
   withCredentials: true,
 });
 
+export const messageApi = axios.create({
+  baseURL: "http://localhost:5000/api/messages",
+  withCredentials: true,
+});

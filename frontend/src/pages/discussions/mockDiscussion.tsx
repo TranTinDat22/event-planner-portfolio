@@ -1,10 +1,9 @@
 import { useState } from 'react';
 import { faker } from '@faker-js/faker';
 import { formatDistanceToNow } from 'date-fns';
-import { useAppSelector } from '../../hooks/useAuth';
-import { discussionApi } from '../../constants/api';
 
-// // Generate fake data for mock frontend application
+
+// Generate fake data for mock frontend application
 interface Message {
   messageId: string;
   discussionId: string;
@@ -76,12 +75,16 @@ const { discussions, messages } = generateFakeData();
 const MockDiscussion = () => {
   const [showInput, setShowInput] = useState(false);
   const [newMessage, setNewMessage] = useState('');
+  // Set state for selected discussion
   const [selectedDiscussionId, setSelectedDiscussionId] = useState<string>(
     discussions[0]?._id ?? ''
   );
+
+  // From the selected discussion, get the messages that belong to it
   const selectedDiscussion = discussions.find(
     (d) => d._id === selectedDiscussionId
   );
+  
   const rootMessages = messages.filter(
     (msg) => msg.discussionId === selectedDiscussionId && !msg.parentMessageId
   );
