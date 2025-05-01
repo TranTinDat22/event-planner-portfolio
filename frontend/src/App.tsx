@@ -1,7 +1,8 @@
 import { Route, Routes } from 'react-router-dom';
 import Login from './pages/auth/login';
 import Register from './pages/auth/register';
-import WelcomeBanner from './components/layout/Banner_Welcome'; 
+import WelcomeBanner from './components/layout/Banner_Welcome';
+import EventDetails from './pages/events/EventDetails';
 import { Provider } from 'react-redux';
 import { store } from './store'; 
 import EventForm from './components/event/CreateEvent/EventForm';
@@ -27,6 +28,7 @@ function App() {
         </Route>
         <Route path="/login" element={<Login />} />
         <Route path="/register" element={<Register />} /> 
+        <Route path="/event/details" element={<EventDetails />} />
       </Routes>
     </Provider>
   );
