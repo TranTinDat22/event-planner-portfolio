@@ -1,9 +1,11 @@
 // src/components/common/WelcomeBanner.tsx
-import React from "react";
-import { useAppSelector } from "../../hooks/useAuth";
-import fullBlueLine from "../../assets/Full_blueLine.png";
-import fullRibbon from "../../assets/Full_ribbon.png";
+import React from 'react';
+import { useAppSelector } from '../../hooks/useAuth';
+import fullBlueLine from '../../assets/Full_blueLine.png';
+import fullRibbon from '../../assets/Full_ribbon.png';
+import SideBar from '../../components/dashboard/Sidebar';
 import defaultAvatar from "../../assets/default-avatar.jpg";
+
 
 const WelcomeBanner: React.FC = () => {
   const { user } = useAppSelector((state) => state.auth);
@@ -16,6 +18,12 @@ const WelcomeBanner: React.FC = () => {
     : defaultAvatar; // fallback image
 
   return (
+    <div className="relative">
+    {/* Sidebar always on top */}
+    <div className="z-50 fixed top-4 left-4">
+      <SideBar />
+    </div>
+    
     <div className="relative bg-[#E5F6FB] rounded-md p-6 sm:p-10 overflow-hidden">
       {/* Decorative backgrounds */}
       <img
@@ -50,6 +58,7 @@ const WelcomeBanner: React.FC = () => {
         </div>
       </div>
     </div>
+  </div>
   );
 };
 

@@ -36,28 +36,32 @@ export const getInvitationByReceiver = catchError(
       res.status(500).json({ error: error.error.message });
     }
   }
-);
-
+   try {
+    const notificationsRecievers = await Invitation.find({recieverId: receiverId1});
+    res.status(200).json(notificationsRecievers);
+    return;
+   }catch(error: any){
+      res.status(500).json({error: error.error.message})
+   }
+}
 //GET a Invitation by SenderID
-export const getInvitationBySender = catchError(
-  async (req: Request, res: Response): Promise<void> => {
-    const { SenderID1 } = req.params;
-    if (!mongoose.Types.ObjectId.isValid(SenderID1)) {
-      res.status(400).json({ error: 'id is invalid' });
-    }
-    try {
-      const notificationsSenders = await Invitation.findOne({
-        senderId: SenderID1,
-      });
-      res.status(200).json(notificationsSenders);
-      return;
-    } catch (error: any) {
-      res.status(500).json({ error: error.error.message });
-    }
+export const getInvitationBySender = async (
+  req: Request,
+  res: Response,
+): Promise<void> => {
+  const {senderID1} = req.params;
+  if (!mongoose.Types.ObjectId.isValid(senderID1)){
+    res.status(400).json({error: "id is invalid"})
   }
-);
-
-//Get a Invitation by both the sender and the receiver (to be added)
+   try {
+    const notificationsSenders = await Invitation.find({senderId: senderID1});
+    res.status(200).json(notificationsSenders);
+    return;
+   }catch(error: any){
+      res.status(500).json({error: error.error.message})
+   }
+}
+//Get a Invitation by both the sender and the reciever (to be added)
 // GET a single Invitation by ID
 export const getInvitationByID = catchError(
   async (req: Request, res: Response): Promise<void> => {
@@ -111,16 +115,46 @@ export const createInvitation = catchError(
 
 //Response to the invitation function (for private event)
 
-export const responseToInvitation = catchError(
-  async (req: Request, res: Response): Promise<void> => {
-    const { receiverId, eventID, decision } = req.params;
+export const responseToInvitation = async (
+  req: Request,
+  res: Response,
+): Promise<void> => {
+  const { recieverId, decision } = req.params;
 
-    // Validate input
-    if (
-      !mongoose.Types.ObjectId.isValid(receiverId) ||
-      !mongoose.Types.ObjectId.isValid(eventID)
-    ) {
-      res.status(BAD_REQUEST).json({ error: 'Invalid receiver or event ID' });
+  // Validate input
+  if (!mongoose.Types.ObjectId.isValid(recieverId)) {
+    res.status(BAD_REQUEST).json({ error: "Invalid receiver or event ID" });
+    return;
+  }
+
+  // Confirm user making the request is the actual receiver
+  const receiverObj = await UserModel.findById(recieverId);
+  appAssert(receiverObj, BAD_REQUEST, "Receiver not found");
+
+  if (String(req.userId) !== String(receiverObj._id)) {
+
+    res.status(CONFLICT).json({
+      error: "You must be the receiver of the invitation to respond to it.",
+    });
+    return;
+  }
+
+  // Validate decision
+  const acceptedDecisions = ["accept", "deny"];
+  if (!acceptedDecisions.includes(decision)) {
+    res.status(BAD_REQUEST).json({ error: "Decision must be 'accept' or 'deny'" });
+    return;
+  }
+
+  try {
+    const updatedInvitation = await Invitation.findOneAndUpdate(
+      { recieverId },
+      { rsvpStatus: decision === "accept" },
+      { new: true }
+    );
+
+    if (!updatedInvitation) {
+      res.status(404).json({ error: "Invitation not found" });
       return;
     }
 
