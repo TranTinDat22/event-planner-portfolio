@@ -7,7 +7,7 @@ const EventDetails = () => {
     <section className="event-details-container">
       <div className="event-detail-header">
         {/* Back Button */}
-        <button className="ml-2">
+        <button className="ml-2 py-1">
           <svg
             xmlns="http://www.w3.org/2000/svg"
             fill="none"
@@ -24,51 +24,56 @@ const EventDetails = () => {
           </svg>
         </button>
 
-        {/* Title and Tag Grouped */}
-        <div className="event-title-container">
-          <div className="event-title">Event Title: The Road Ahead</div>
-          <div className="event-status-tag">
-            <span className="text-cyan-500 text-base font-normal leading-tight">
-              Upcoming
-            </span>
+        <div className="flex flex-col items-center space-y-1">
+          {/* Title and Tag Grouped */}
+          <div className="event-title-container">
+            <div className="event-title">Event Title: The Road Ahead</div>
+            <span className="event-status-tag">Upcoming</span>
+          </div>
+
+          {/* User Role */}
+          <div className="user-role text-center">(Attendee)</div>
+
+          {/* Date & Time */}
+          <div className="w-full flex justify-center">
+            <div className="event-date-time px-6 inline-flex items-center gap-4">
+              
+              {/* Calendar Icon Circle */}
+              <div className="flex items-center justify-center w-6 h-6 rounded-[100px] bg-cyan-500/30 outline-[10px] outline-cyan-500/30">
+                <svg
+                  xmlns="http://www.w3.org/2000/svg"
+                  viewBox="0 0 24 24"
+                  fill="#FFFFFF"
+                  className="size-6"
+                >
+                  <path d="M12.75 12.75a.75.75 0 1 1-1.5 0 .75.75 0 0 1 1.5 0ZM7.5 15.75a.75.75 0 1 0 0-1.5.75.75 0 0 0 0 1.5ZM8.25 17.25a.75.75 0 1 1-1.5 0 .75.75 0 0 1 1.5 0ZM9.75 15.75a.75.75 0 1 0 0-1.5.75.75 0 0 0 0 1.5ZM10.5 17.25a.75.75 0 1 1-1.5 0 .75.75 0 0 1 1.5 0ZM12 15.75a.75.75 0 1 0 0-1.5.75.75 0 0 0 0 1.5ZM12.75 17.25a.75.75 0 1 1-1.5 0 .75.75 0 0 1 1.5 0ZM14.25 15.75a.75.75 0 1 0 0-1.5.75.75 0 0 0 0 1.5ZM15 17.25a.75.75 0 1 1-1.5 0 .75.75 0 0 1 1.5 0ZM16.5 15.75a.75.75 0 1 0 0-1.5.75.75 0 0 0 0 1.5ZM15 12.75a.75.75 0 1 1-1.5 0 .75.75 0 0 1 1.5 0ZM16.5 13.5a.75.75 0 1 0 0-1.5.75.75 0 0 0 0 1.5Z" />
+                  <path
+                    fill-rule="evenodd"
+                    d="M6.75 2.25A.75.75 0 0 1 7.5 3v1.5h9V3A.75.75 0 0 1 18 3v1.5h.75a3 3 0 0 1 3 3v11.25a3 3 0 0 1-3 3H5.25a3 3 0 0 1-3-3V7.5a3 3 0 0 1 3-3H6V3a.75.75 0 0 1 .75-.75Zm13.5 9a1.5 1.5 0 0 0-1.5-1.5H5.25a1.5 1.5 0 0 0-1.5 1.5v7.5a1.5 1.5 0 0 0 1.5 1.5h13.5a1.5 1.5 0 0 0 1.5-1.5v-7.5Z"
+                    clip-rule="evenodd"
+                  />
+                </svg>
+              </div>
+
+              {/* Date and Time Text */}
+              <div className="flex flex-col text-zinc-500 font-['SF_Pro'] text-xl leading-relaxed">
+                <div>
+                  <span className="font-bold">Date:</span>
+                  <span className="ml-1 font-normal">May 15, 2025</span>
+                </div>
+                <div>
+                  <span className="font-bold">Time:</span>
+                  <span className="ml-1 font-normal">7:00 PM - 8:00 PM</span>
+                </div>
+              </div>
+            </div>
           </div>
         </div>
 
         {/* Optional right spacer to keep center alignment balanced */}
         <div className="w-6" />
       </div>
-      <div className="user-role text-center">(Attendee)</div>
-      <div className="w-full flex justify-center">
-        <div className="event-date-time px-6 py-4 inline-flex items-center gap-4">
-          {/* Calendar Icon Circle */}
-          <div className="flex items-center justify-center w-6 h-6 rounded-[100px] bg-cyan-500/30 outline-[10px] outline-cyan-500/30">
-            <svg
-              xmlns="http://www.w3.org/2000/svg"
-              viewBox="0 0 24 24"
-              fill="#FFFFFF"
-              className="size-6"
-            >
-              <path d="M12.75 12.75a.75.75 0 1 1-1.5 0 .75.75 0 0 1 1.5 0ZM7.5 15.75a.75.75 0 1 0 0-1.5.75.75 0 0 0 0 1.5ZM8.25 17.25a.75.75 0 1 1-1.5 0 .75.75 0 0 1 1.5 0ZM9.75 15.75a.75.75 0 1 0 0-1.5.75.75 0 0 0 0 1.5ZM10.5 17.25a.75.75 0 1 1-1.5 0 .75.75 0 0 1 1.5 0ZM12 15.75a.75.75 0 1 0 0-1.5.75.75 0 0 0 0 1.5ZM12.75 17.25a.75.75 0 1 1-1.5 0 .75.75 0 0 1 1.5 0ZM14.25 15.75a.75.75 0 1 0 0-1.5.75.75 0 0 0 0 1.5ZM15 17.25a.75.75 0 1 1-1.5 0 .75.75 0 0 1 1.5 0ZM16.5 15.75a.75.75 0 1 0 0-1.5.75.75 0 0 0 0 1.5ZM15 12.75a.75.75 0 1 1-1.5 0 .75.75 0 0 1 1.5 0ZM16.5 13.5a.75.75 0 1 0 0-1.5.75.75 0 0 0 0 1.5Z" />
-              <path
-                fill-rule="evenodd"
-                d="M6.75 2.25A.75.75 0 0 1 7.5 3v1.5h9V3A.75.75 0 0 1 18 3v1.5h.75a3 3 0 0 1 3 3v11.25a3 3 0 0 1-3 3H5.25a3 3 0 0 1-3-3V7.5a3 3 0 0 1 3-3H6V3a.75.75 0 0 1 .75-.75Zm13.5 9a1.5 1.5 0 0 0-1.5-1.5H5.25a1.5 1.5 0 0 0-1.5 1.5v7.5a1.5 1.5 0 0 0 1.5 1.5h13.5a1.5 1.5 0 0 0 1.5-1.5v-7.5Z"
-                clip-rule="evenodd"
-              />
-            </svg>
-          </div>
-          {/* Date and Time Text */}
-          <div className="flex flex-col text-zinc-500 font-['SF_Pro'] text-xl leading-relaxed">
-            <div>
-              <span className="font-bold">Date:</span>
-              <span className="ml-1 font-normal">May 15, 2025</span>
-            </div>
-            <div>
-              <span className="font-bold">Time:</span>
-              <span className="ml-1 font-normal">7:00 PM - 8:00 PM</span>
-            </div>
-          </div>
-        </div>
-      </div>
+
       {/* Image with Tag */}
       <div className="w-full flex justify-center">
         <div className="relative w-[80vw] max-w-[1100px]">
@@ -91,7 +96,7 @@ const EventDetails = () => {
           />
         </div>
       </div>
-      <div className="w-[80vw] pt-5 mx-auto lg:text-xl text-justify space-y-5">
+      <div className="w-[80vw] pt-5 mx-auto lg:text-xl text-justify space-y-5 font-['SF_Pro']">
         <p>
           Join us for an exciting day of creativity and collaboration at the
           Spring Coding Hackathon! Whether you're a beginner or an expert, come
@@ -117,45 +122,49 @@ const EventDetails = () => {
           </span>
         </p>
       </div>
+
       {/* Organizer info */}
-      <br />
-      <div className="w-[1100px] h-56 px-96 bg-cyan-500/5 rounded-[10px] inline-flex flex-col justify-start items-center gap-[5px]">
-        <div className="justify-start text-cyan-500 text-2xl font-bold font-['SF_Pro'] leading-[60px]">
-          Organizer
-        </div>
-        <div
-          data-state="Enabled"
-          data-style="Surface"
-          className="h-10 min-w-20 px-[5px] rounded-[40px] outline-1 outline-cyan-500/30 flex flex-col justify-center items-center overflow-hidden"
-        >
-          <div className="self-stretch flex-1 px-2.5 inline-flex justify-center items-center gap-2.5">
-            <div className="w-6 h-6 relative">
-              <img
-                className="w-6 h-6 left-0 top-0 absolute"
-                src="https://placehold.co/24x24"
-              />
-            </div>
-            <div className="text-center justify-center text-black text-2xl font-['SF_Pro'] leading-tight">
+      <div className="w-full flex justify-center bg-white py-5">
+        <div className="w-[80vw] max-w-[1100px] bg-cyan-500/5 rounded-[10px] flex flex-col items-center gap-3 px-6 py-4">
+          <div className="text-cyan-500 lg:text-xl font-bold font-['SF_Pro']">
+            Organizer
+          </div>
+
+          <div
+            data-state="Enabled"
+            data-style="Surface"
+            className="min-h-10 px-4 py-1 rounded-[40px] outline-1 outline-cyan-500/30 flex justify-center items-center gap-2"
+          >
+            <img
+              className="w-6 h-6"
+              src="https://placehold.co/24x24"
+              alt="Organizer avatar"
+            />
+            <div className="text-black lg:text-xl font-['SF_Pro'] leading-tight">
               Jame Hemlington
             </div>
           </div>
-        </div>
-        <div className="justify-start">
-          <span className="text-black text-2xl font-bold font-['SF_Pro'] leading-[50px]">
-            Phone:
-          </span>
-          <span className="text-black text-2xl font-normal font-['SF_Pro'] leading-[50px]">
-            {" "}
-            (84) 0909 456 234
-            <br />
-          </span>
-          <span className="text-black text-2xl font-bold font-['SF_Pro'] leading-[50px]">
-            Email:
-          </span>
-          <span className="text-black text-2xl font-normal font-['SF_Pro'] leading-[50px]">
-            {" "}
-            jame123@gmail.com
-          </span>
+
+          <div className="text-center space-y-2">
+            <p>
+              <span className="text-black lg:text-xl font-bold font-['SF_Pro']">
+                Phone:
+              </span>
+              <span className="text-black lg:text-xl font-normal font-['SF_Pro']">
+                {" "}
+                (84) 0909 456 234
+              </span>
+            </p>
+            <p>
+              <span className="text-black lg:text-xl font-bold font-['SF_Pro']">
+                Email:
+              </span>
+              <span className="text-black lg:text-xl font-normal font-['SF_Pro']">
+                {" "}
+                jame123@gmail.com
+              </span>
+            </p>
+          </div>
         </div>
       </div>
     </section>

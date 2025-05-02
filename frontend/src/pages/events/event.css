@@ -1,11 +1,15 @@
 @import "tailwindcss";
 
+* {
+ @apply box-border;
+}
+
 body {
   @apply bg-white;
 }
 
 .event-detail-header {
-  @apply flex items-center justify-between px-6 py-4;
+  @apply flex items-start justify-between px-6 py-4;
 }
 
 .event-title-container {
@@ -13,13 +17,13 @@ body {
 }
 
 .event-title {
-  @apply text-cyan-500 lg:text-4xl text-2xl font-bold font-['SF_Pro'] leading-none;
+  @apply text-cyan-500 lg:text-4xl text-2xl font-bold font-['SF_Pro'];
 }
 
 .event-status-tag {
-  @apply px-2.5 py-1 bg-white rounded-[10px] outline-1 outline-black/10 inline-flex justify-center items-center;
+  @apply px-1.5 lg:px-2.5 lg:py-1 bg-white rounded-[10px] outline-1 outline-black/10 inline-flex justify-center items-center text-cyan-500 text-base font-normal;
 }
 
 .user-role {
-@apply justify-start text-cyan-500/50 text-2xl font-bold font-['SF_Pro'] leading-snug;
+  @apply justify-start text-cyan-500/50 text-2xl font-bold font-['SF_Pro'];
 }
