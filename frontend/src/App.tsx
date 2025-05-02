@@ -2,7 +2,6 @@ import { Route, Routes } from 'react-router-dom';
 import Login from './pages/auth/login';
 import Register from './pages/auth/register';
 import WelcomeBanner from './components/layout/Banner_Welcome';
-import EventDetails from './pages/events/EventDetails';
 import { Provider } from 'react-redux';
 import { store } from './store'; 
 import EventForm from './components/event/CreateEvent/EventForm';
@@ -12,6 +11,7 @@ import ProfilePage from './components/user/ProfilePage';
 import Layout from './pages/layout';
 import MockDiscussion from './pages/discussions/mockDiscussion';
 import Discussion from './pages/discussions/discussion';
+import EventDetails from './pages/events/EventDetails';
 
 function App() {
   return (
