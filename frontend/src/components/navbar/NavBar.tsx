@@ -1,20 +1,20 @@
 import { NavLink } from "react-router-dom";
 
 type NavBarProps = {
-    children?: React.ReactNode;
-    // you can also add other props here, like title, links, etc.
-  };
+  children?: React.ReactNode;
+  // You can also add other props here, like title, links, etc.
+};
 
-const NavBar: React.FC<NavBarProps> =  ({children}) => {
-  const baseLinkStyle = "text-sm px-3 py-2";
+const NavBar: React.FC<NavBarProps> = ({ children }) => {
+  const baseLinkStyle = "text-base px-4 py-3"; // Increased text and padding
   const activeStyle = "text-sky-600 font-bold border-b-2 border-sky-600";
 
   return (
-    <header className="bg-white shadow-md py-4 px-6 flex justify-between items-center">
-      <h1 className="text-xl font-bold text-sky-600">PlanBro?</h1>
-      <nav className="flex space-x-4">
+    <header className="bg-white border-b border-gray-200 py-5 px-8 flex justify-between items-center">
+      <h1 className="text-2xl font-bold text-sky-600">PlanBro?</h1>
+      <nav className="flex space-x-6">
         <NavLink
-          to="/Home"
+          to="/"
           className={({ isActive }) =>
             `${baseLinkStyle} ${isActive ? activeStyle : "text-gray-600"}`
           }
@@ -37,7 +37,6 @@ const NavBar: React.FC<NavBarProps> =  ({children}) => {
         >
           Create Event
         </NavLink>
-
         <NavLink
           to="/MyEvent"
           className={({ isActive }) =>
@@ -46,9 +45,16 @@ const NavBar: React.FC<NavBarProps> =  ({children}) => {
         >
           My Events
         </NavLink>
-        {/* Add more NavLinks here as needed */} 
+        <NavLink
+          to="/discussions"
+          className={({ isActive }) =>
+            `${baseLinkStyle} ${isActive ? activeStyle : "text-gray-600"}`
+          }
+        >
+          Discussions
+        </NavLink>
         <div>
-            {children}
+          {children}
         </div>
       </nav>
     </header>

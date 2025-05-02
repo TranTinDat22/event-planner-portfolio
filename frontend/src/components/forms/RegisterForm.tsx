@@ -61,7 +61,7 @@ export default function FormRegister() {
     formData.append('password', password);
     formData.append('confirmPassword', confirmPassword);
     formData.append('dateOfBirth', birthDate);
-    if (avatar) formData.append('avatar', avatar);
+    if (avatar) formData.append('avatars', avatar);
 
     try {
       const response = await authApi.post('/register', formData, {
@@ -78,8 +78,18 @@ export default function FormRegister() {
 
       console.log('Data being dispatched: ', user);
 
-      dispatch(loginSuccess(user));
+      dispatch(loginSuccess(user)); // Dispatch User and set isLoading to false
       navigate('/');
+
+      // Clear form fields
+      setUsername('');
+      setFullName('');
+      setEmail('');
+      setPassword('');
+      setConfirmPassword('');
+      setBirthDate('');
+      setAvatar(null);
+
     } catch (err) {
       if (isAxiosError(err)) {
         const backendMessage =

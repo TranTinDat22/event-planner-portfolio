@@ -17,6 +17,8 @@ function App() {
   return (
     <Provider store={store}> 
       <Routes>
+        <Route path="/login" element={<Login />} />
+
         <Route path="/" element={<Layout />}>
           <Route path="/" element={<WelcomeBanner />} />
           <Route path="/mockdiscussion" element={<MockDiscussion />} />
@@ -26,7 +28,6 @@ function App() {
           <Route path="/MyEvent" element={<MyEventsPage />}/> 
           <Route path="/EventForm/EventView/:id" element={<EventView />} />
         </Route>
-        <Route path="/login" element={<Login />} />
         <Route path="/register" element={<Register />} /> 
         <Route path="/event/:id/details" element={<EventDetails />} />
       </Routes>
