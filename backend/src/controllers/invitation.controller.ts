@@ -30,7 +30,7 @@ export const getInvitationByReciever = async (
     res.status(400).json({error: "id is invalid"})
   }
    try {
-    const notificationsRecievers = await Invitation.findOne({recieverId: receiverId1});
+    const notificationsRecievers = await Invitation.find({recieverId: receiverId1});
     res.status(200).json(notificationsRecievers);
     return;
    }catch(error: any){
@@ -42,12 +42,12 @@ export const getInvitationBySender = async (
   req: Request,
   res: Response,
 ): Promise<void> => {
-  const {SenderID1} = req.params;
-  if (!mongoose.Types.ObjectId.isValid(SenderID1)){
+  const {senderID1} = req.params;
+  if (!mongoose.Types.ObjectId.isValid(senderID1)){
     res.status(400).json({error: "id is invalid"})
   }
    try {
-    const notificationsSenders = await Invitation.findOne({senderId: SenderID1});
+    const notificationsSenders = await Invitation.find({senderId: senderID1});
     res.status(200).json(notificationsSenders);
     return;
    }catch(error: any){
@@ -117,10 +117,10 @@ export const responseToInvitation = async (
   req: Request,
   res: Response,
 ): Promise<void> => {
-  const { recieverId, eventID, decision } = req.params;
+  const { recieverId, decision } = req.params;
 
   // Validate input
-  if (!mongoose.Types.ObjectId.isValid(recieverId) || !mongoose.Types.ObjectId.isValid(eventID)) {
+  if (!mongoose.Types.ObjectId.isValid(recieverId)) {
     res.status(BAD_REQUEST).json({ error: "Invalid receiver or event ID" });
     return;
   }
@@ -146,7 +146,7 @@ export const responseToInvitation = async (
 
   try {
     const updatedInvitation = await Invitation.findOneAndUpdate(
-      { recieverId, event: eventID },
+      { recieverId },
       { rsvpStatus: decision === "accept" },
       { new: true }
     );
