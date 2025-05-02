@@ -28,7 +28,7 @@ function App() {
         </Route>
         <Route path="/login" element={<Login />} />
         <Route path="/register" element={<Register />} /> 
-        <Route path="/event/details" element={<EventDetails />} />
+        <Route path="/event/:id/details" element={<EventDetails />} />
       </Routes>
     </Provider>
   );

@@ -131,7 +131,7 @@ const EventForm: React.FC = () => {
 
     try {
       const res = await axios.post(
-        "http://localhost:5000/api/events/",
+        "http://localhost:4000/api/events/",
         formData,
         { headers: { "Content-Type": "multipart/form-data" }, withCredentials: true, } // <-- this is required }
       );

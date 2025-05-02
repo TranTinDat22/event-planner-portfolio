@@ -12,7 +12,7 @@ const EventView = () => {
     console.log('fetch event reached');
     try {
       const response = await axios.get(
-        `http://localhost:5000/api/events/${id}`, {withCredentials: true}
+        `http://localhost:4000/api/events/${id}`, {withCredentials: true}
       );
       console.log(response);
       setEvent(response.data);
@@ -44,7 +44,7 @@ const EventView = () => {
       <p className="text-gray-700 mt-4">{event.description}</p>
       {event.image_url && (
         <img
-          src={`http://localhost:5000/uploads/events/${event.image_url}`}
+          src={`http://localhost:4000/uploads/events/${event.image_url}`}
           alt="Event"
           className="mt-6 rounded-lg"
         />

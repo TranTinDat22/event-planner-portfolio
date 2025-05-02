@@ -2,21 +2,21 @@
 import axios from "axios";
 
 export const authApi = axios.create({
-  baseURL: "http://localhost:5000/api/auth",
+  baseURL: "http://localhost:4000/api/auth",
   withCredentials: true,
 });
 
 export const userApi = axios.create({
-  baseURL: "http://localhost:5000/api/users",
+  baseURL: "http://localhost:4000/api/users",
   withCredentials: true,
 });
 
 export const discussionApi = axios.create({
-  baseURL: "http://localhost:5000/api/discussions",
+  baseURL: "http://localhost:4000/api/discussions",
   withCredentials: true,
 });
 
 export const messageApi = axios.create({
-  baseURL: "http://localhost:5000/api/messages",
+  baseURL: "http://localhost:4000/api/messages",
   withCredentials: true,
 });

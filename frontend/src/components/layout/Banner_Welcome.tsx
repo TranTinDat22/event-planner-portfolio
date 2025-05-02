@@ -12,7 +12,7 @@ const WelcomeBanner: React.FC = () => {
   const avatarFilename = user?.avatar; // e.g., "yy898357-avatar.jpg"
   console.log(avatarFilename);
   const avatarURL = avatarFilename
-    ? `http://localhost:5000/uploads/avatars/${avatarFilename}`
+    ? `http://localhost:4000/uploads/avatars/${avatarFilename}`
     : defaultAvatar; // fallback image
 
   return (

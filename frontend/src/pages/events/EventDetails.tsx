@@ -1,13 +1,78 @@
 import "./event.css";
+import { useNavigate } from "react-router-dom";
+import { useEffect, useState } from "react";
+import { useParams } from "react-router-dom";
+import axios from "axios";
 
 const EventDetails = () => {
-  const isPublic = true;
+  const navigate = useNavigate();
+
+  const { id } = useParams(); // Grab the event ID from URL
+  const [event, setEvent] = useState<any>(null);
+  const [organizer, setOrganizer] = useState<any>(null);
+
+  console.log(id);
+
+  const fetchEvent = async () => {
+    console.log("fetch event reached");
+    try {
+      const response = await axios.get(
+        `http://localhost:4000/api/events/${id}`,
+        { withCredentials: true }
+      );
+      console.log(response);
+      setEvent(response.data);
+    } catch (error) {
+      console.error(error);
+    }
+  };
+
+  const fetchOrganizer = async () => {
+    console.log("fetch organizer reached");
+    try {
+      const response = await axios.get(
+        `http://localhost:4000/api/users/id/${event.organizer_id}`,
+        { withCredentials: true }
+      );
+      console.log(response);
+      setOrganizer(response.data);
+    } catch (error) {
+      console.error(error);
+    }
+  };
+
+  useEffect(() => {
+    if (id) {
+      fetchEvent();
+    }
+  }, [id]);
+
+  useEffect(() => {
+    if (event && event.organizer_id) {
+      fetchOrganizer();
+    }
+  }, [event]); // Only run when 'event' has been fetched
+
+  if (!event) return <div className="text-center mt-8">Loading event...</div>;
+  if (!organizer)
+    return <div className="text-center mt-8">Loading organizer...</div>;
+
+  console.log(event.organizer_id);
+  const isPublic = event.type === "Public";
+
+  const handleReturn = () => {
+    // Navigate to My Events Page
+    navigate("/MyEvent");
+  };
 
   return (
     <section className="event-details-container">
       <div className="event-detail-header">
         {/* Back Button */}
-        <button className="ml-2 py-1">
+        <button
+          onClick={handleReturn}
+          className="ml-2 py-1 hover:bg-black/5 rounded-[100px]"
+        >
           <svg
             xmlns="http://www.w3.org/2000/svg"
             fill="none"
@@ -27,8 +92,8 @@ const EventDetails = () => {
         <div className="flex flex-col items-center space-y-1">
           {/* Title and Tag Grouped */}
           <div className="event-title-container">
-            <div className="event-title">Event Title: The Road Ahead</div>
-            <span className="event-status-tag">Upcoming</span>
+            <div className="event-title">Event Title: {event.title}</div>
+            <span className="event-status-tag">{event.status}</span>
           </div>
 
           {/* User Role */}
@@ -36,10 +101,9 @@ const EventDetails = () => {
 
           {/* Date & Time */}
           <div className="w-full flex justify-center">
-            <div className="event-date-time px-6 inline-flex items-center gap-4">
-              
+            <div className="event-date-time px-6 inline-flex items-center gap-6">
               {/* Calendar Icon Circle */}
-              <div className="flex items-center justify-center w-6 h-6 rounded-[100px] bg-cyan-500/30 outline-[10px] outline-cyan-500/30">
+              <div className="flex items-center justify-center w-8 h-8 rounded-[100px] bg-cyan-500/30 outline-[10px] outline-cyan-500/30">
                 <svg
                   xmlns="http://www.w3.org/2000/svg"
                   viewBox="0 0 24 24"
@@ -56,14 +120,18 @@ const EventDetails = () => {
               </div>
 
               {/* Date and Time Text */}
-              <div className="flex flex-col text-zinc-500 font-['SF_Pro'] text-xl leading-relaxed">
+              <div className="flex flex-col text-zinc-500 text-xl leading-relaxed">
                 <div>
                   <span className="font-bold">Date:</span>
-                  <span className="ml-1 font-normal">May 15, 2025</span>
+                  <span className="ml-1 font-normal">
+                    {new Date(event.date).toLocaleDateString()}
+                  </span>
                 </div>
                 <div>
                   <span className="font-bold">Time:</span>
-                  <span className="ml-1 font-normal">7:00 PM - 8:00 PM</span>
+                  <span className="ml-1 font-normal">
+                    {event.start_time} - {event.end_time}
+                  </span>
                 </div>
               </div>
             </div>
@@ -83,85 +151,86 @@ const EventDetails = () => {
               isPublic ? "bg-green-500" : "bg-red-500"
             }`}
           >
-            <span className="text-white lg:text-xl font-bold font-['SF_Pro'] leading-snug">
+            <span className="text-white lg:text-xl font-bold leading-snug">
               {isPublic ? "Public" : "Private"}
             </span>
           </div>
 
           {/* Event Image */}
-          <img
-            className="w-full aspect-[2.2] object-cover rounded-[20px]"
-            src="https://images.unsplash.com/photo-1745750747233-c09276a878b3?w=1400&auto=format&fit=crop&q=60"
-            alt="Event"
-          />
+          <div className="w-full aspect-[2.2] object-cover rounded-[20px]">
+            {/* Event Image */}
+            {event.image_url && (
+              <img
+                src={`http://localhost:4000/uploads/events/${event.image_url}`}
+                alt={event.title}
+                className="w-full aspect-[2.2] object-cover rounded-[20px]"
+              />
+            )}
+          </div>
         </div>
       </div>
-      <div className="w-[80vw] pt-5 mx-auto lg:text-xl text-justify space-y-5 font-['SF_Pro']">
+      <div className="w-[80vw] pt-5 mx-auto lg:text-xl text-justify space-y-5">
+        <p>{event.description}</p>
+
         <p>
-          Join us for an exciting day of creativity and collaboration at the
-          Spring Coding Hackathon! Whether you're a beginner or an expert, come
-          team up, solve real-world problems, and build amazing projects.
-          Prizes, snacks, and lots of fun guaranteed!
+          <span className="text-cyan-500 font-bold">Location:</span>
+          <span className="text-black font-normal"> {event.location}</span>
         </p>
 
         <p>
-          <span className="text-cyan-500 font-bold font-['SF_Pro']">
-            Location:
-          </span>
-          <span className="text-black font-normal font-['SF_Pro']">
-            {` `}Innovation Hub, City Center
-          </span>
-        </p>
-
-        <p>
-          <span className="text-cyan-500 font-bold font-['SF_Pro']">
-            Event Theme:
-          </span>
-          <span className="text-black font-normal font-['SF_Pro']">
-            {` `}Tech Hub, California
-          </span>
+          <span className="text-cyan-500 font-bold">Event Theme:</span>
+          <span className="text-black font-normal"> {event.theme}</span>
         </p>
       </div>
 
       {/* Organizer info */}
       <div className="w-full flex justify-center bg-white py-5">
         <div className="w-[80vw] max-w-[1100px] bg-cyan-500/5 rounded-[10px] flex flex-col items-center gap-3 px-6 py-4">
-          <div className="text-cyan-500 lg:text-xl font-bold font-['SF_Pro']">
-            Organizer
-          </div>
+          <div className="text-cyan-500 lg:text-xl font-bold">Organizer</div>
 
           <div
             data-state="Enabled"
             data-style="Surface"
-            className="min-h-10 px-4 py-1 rounded-[40px] outline-1 outline-cyan-500/30 flex justify-center items-center gap-2"
+            className="min-h-10 px-4 py-1 rounded-[40px] outline-1 outline-cyan-500/30 flex relative justify-center items-center gap-2"
           >
-            <img
-              className="w-6 h-6"
-              src="https://placehold.co/24x24"
-              alt="Organizer avatar"
-            />
-            <div className="text-black lg:text-xl font-['SF_Pro'] leading-tight">
-              Jame Hemlington
+            {/* Organizer avatar + username */}
+            <div className="flex items-center gap-2">
+              {organizer.avatar && (
+                <img
+                  src={`http://localhost:4000/uploads/avatars/${organizer.avatar}`}
+                  alt="Organizer's Avatar"
+                  className="w-full h-40 object-cover"
+                />
+              )}
+
+              {/* Test Organizer's Avatar */}
+              <img
+                src={`http://localhost:4000/uploads/avatars/1745905661817-avatar.jpg`}
+                alt="Organizer's Avatar"
+                className="w-6 h-6 rounded-full object-cover"
+              />
+
+              <div className="text-black lg:text-xl leading-tight">
+                {organizer.username}
+              </div>
             </div>
           </div>
 
           <div className="text-center space-y-2">
             <p>
-              <span className="text-black lg:text-xl font-bold font-['SF_Pro']">
-                Phone:
+              <span className="text-black lg:text-xl font-bold">
+                Full name:
               </span>
-              <span className="text-black lg:text-xl font-normal font-['SF_Pro']">
+              <span className="text-black lg:text-xl font-normal">
                 {" "}
-                (84) 0909 456 234
+                {organizer.name}
               </span>
             </p>
             <p>
-              <span className="text-black lg:text-xl font-bold font-['SF_Pro']">
-                Email:
-              </span>
-              <span className="text-black lg:text-xl font-normal font-['SF_Pro']">
+              <span className="text-black lg:text-xl font-bold">Email:</span>
+              <span className="text-black lg:text-xl font-normal">
                 {" "}
-                jame123@gmail.com
+                {organizer.email}
               </span>
             </p>
           </div>

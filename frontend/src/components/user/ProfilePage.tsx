@@ -53,7 +53,7 @@ const ProfilePage = () => {
   useEffect(() => {
     try {
       axios
-        .get(`http://localhost:5000/api/user/id/${userId}`, { withCredentials: true })
+        .get(`http://localhost:4000/api/user/id/${userId}`, { withCredentials: true })
         .then((response) => {
           setPersonalInfo(response.data);
         });

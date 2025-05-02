@@ -1,7 +1,7 @@
 @import "tailwindcss";
 
 * {
- @apply box-border;
+ @apply box-border font-sans;
 }
 
 body {
@@ -17,7 +17,7 @@ body {
 }
 
 .event-title {
-  @apply text-cyan-500 lg:text-4xl text-2xl font-bold font-['SF_Pro'];
+  @apply text-cyan-500 lg:text-4xl text-2xl font-bold;
 }
 
 .event-status-tag {
@@ -25,5 +25,5 @@ body {
 }
 
 .user-role {
-  @apply justify-start text-cyan-500/50 text-2xl font-bold font-['SF_Pro'];
+  @apply justify-start text-cyan-500/50 text-2xl font-bold;
 }
