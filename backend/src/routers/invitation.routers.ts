@@ -21,12 +21,12 @@ router.get("/:id", getInvitationByID);
 router.post("/", createInvitation);
 
 // Get an invitation by the senderID
-router.get("/sender/:id", getInvitationBySender)
+router.get("/sender/:senderID1", getInvitationBySender)
 
-// Get an Invitation by the receiverID
-router.get("/receiver/:id", getInvitationByReceiver)
+// Get an Invitation by the recieverID
+router.get("/reciever/:receiverId1", getInvitationByReciever)
 
-// Response to an Invitation (Update the RSVP status)
-router.patch("/:id/:decision", responseToInvitation)
+// Response to an Invitaion (Update the RSVP status)
+router.patch("/:recieverId/:decision", responseToInvitation)
 
 export default router;

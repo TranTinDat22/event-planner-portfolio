@@ -39,7 +39,7 @@ export const registerHandler = catchErrors(async (req, res) => {
 
   const { user, accessToken, refreshToken } = await createAccount({
     ...request,
-    avatar: req.file?.filename || undefined,
+    avatar: req.body.file?.filename || undefined,
   });
 
   return setAuthCookies({ res, accessToken, refreshToken })
