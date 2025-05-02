@@ -18,6 +18,7 @@ export default function Discussion() {
     repliesMap,
     loading,
     error,
+    createNewMessage,
   } = useDiscussionData(userId || '');
 
   const [showInput, setShowInput] = useState(false);
@@ -32,7 +33,9 @@ export default function Discussion() {
     <div className="flex h-screen bg-[#e9f8fc] font-sans">
       {/* Sidebar */}
       <div className="w-1/4 p-4 border-r overflow-y-auto bg-white">
-        <h2 className="text-xl font-semibold mb-4 text-[#00a0c6]">Discussions</h2>
+        <h2 className="text-xl font-semibold mb-4 text-[#00a0c6]">
+          Discussions
+        </h2>
         {discussions.map((d) => (
           <div
             key={d._id}
@@ -55,16 +58,22 @@ export default function Discussion() {
       <div className="w-3/4 p-6 overflow-y-auto pb-20 scroll-smooth">
         {selectedDiscussion ? (
           <>
-            <h1 className="text-2xl font-bold mb-2">{selectedDiscussion.title}</h1>
+            <h1 className="text-2xl font-bold mb-2">
+              {selectedDiscussion.title}
+            </h1>
             <p className="text-gray-700 mb-6">{selectedDiscussion.content}</p>
 
             {rootMessages.map((msg) => (
               <div key={msg.messageId} className="mb-6">
                 <div className="p-4 border rounded bg-white shadow">
-                  <p className="font-semibold text-sm text-blue-700">Organizer</p>
+                  <p className="font-semibold text-sm text-blue-700">
+                    Organizer
+                  </p>
                   <p className="text-gray-800 mt-1">{msg.content}</p>
                   <p className="text-xs text-gray-500 mt-1">
-                    {formatDistanceToNow(new Date(msg.createdAt), { addSuffix: true })}
+                    {formatDistanceToNow(new Date(msg.createdAt), {
+                      addSuffix: true,
+                    })}
                   </p>
                 </div>
                 <div className="ml-6 mt-2">
@@ -92,7 +101,7 @@ export default function Discussion() {
       </div>
 
       {/* Chat Bar */}
-      <div className="fixed bottom-0 right-0 w-3/4 bg-white border-t p-4">
+      <div className="absolute bottom-0 right-0 w-3/4 bg-white border-t p-4">
         {!showInput ? (
           <button
             onClick={() => setShowInput(true)}
@@ -110,12 +119,17 @@ export default function Discussion() {
               onChange={(e) => setNewMessage(e.target.value)}
             />
             <button
-              onClick={() => {
-                // handle submit
+              onClick={async () => {
+                if (newMessage.trim()) {
+                  await createNewMessage(newMessage);
+                }
               }}
-              className="bg-green-500 text-white px-4 py-2 rounded hover:bg-green-600 transition"
+              disabled={loading || !newMessage.trim()}
+              className={`bg-green-500 text-white px-4 py-2 rounded hover:bg-green-600 transition ${
+                loading ? 'opacity-50' : ''
+              }`}
             >
-              Submit
+              {loading ? 'Sending...' : 'Submit'}
             </button>
             <button
               onClick={() => {

@@ -1,4 +1,4 @@
-import { Route, Routes } from 'react-router-dom';
+import { Route, Routes, useNavigate } from 'react-router-dom';
 import Login from './pages/auth/login';
 import Register from './pages/auth/register';
 import WelcomeBanner from './components/layout/Banner_Welcome';
@@ -12,13 +12,16 @@ import Layout from './pages/layout';
 import MockDiscussion from './pages/discussions/mockDiscussion';
 import Discussion from './pages/discussions/discussion';
 import EventDetails from './pages/events/EventDetails';
+import { setNavigate } from './constants/navigate';
 
 function App() {
+  const navigate = useNavigate();
+  setNavigate(navigate);
+
   return (
     <Provider store={store}> 
       <Routes>
         <Route path="/login" element={<Login />} />
-
         <Route path="/" element={<Layout />}>
           <Route path="/" element={<WelcomeBanner />} />
           <Route path="/mockdiscussion" element={<MockDiscussion />} />

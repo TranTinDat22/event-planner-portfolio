@@ -1,14 +1,16 @@
-import MessageModel from "../models/messages.model";
-
+import MessageModel from '../models/messages.model';
+import { v4 as uuidv4 } from 'uuid';
 class MessageService {
   async createMessage(data: {
-    messageId: string;
     discussionId: string;
     parentMessageId?: string;
     authorId: string;
     content: string;
   }) {
-    const message = new MessageModel(data);
+    const message = new MessageModel({
+      ...data,
+      messageId: uuidv4(),
+    });
     return await message.save();
   }
 
@@ -21,7 +23,11 @@ class MessageService {
   }
 
   async updateMessage(messageId: string, content: string) {
-    return await MessageModel.findOneAndUpdate({messageId, content, new: true});
+    return await MessageModel.findOneAndUpdate({
+      messageId,
+      content,
+      new: true,
+    });
   }
 
   async deleteMessage(messageId: string) {

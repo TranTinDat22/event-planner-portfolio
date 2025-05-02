@@ -1,9 +1,9 @@
 import { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
-import { authApi } from '../../constants/api';
 import { isAxiosError } from 'axios';
 import { loginFailure, loginStart, loginSuccess } from '../../store/authSlice';
 import { useAppDispatch } from '../../hooks/useAuth';
+import { authApi } from '../../constants/api';
 
 export default function FormRegister() {
   const [username, setUsername] = useState('');

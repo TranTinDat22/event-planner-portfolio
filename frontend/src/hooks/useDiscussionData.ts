@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
-import { discussionApi, messageApi } from '../constants/api';
 import { isAxiosError } from 'axios';
+import { discussionApi, messageApi } from '../constants/api';
 
 interface Discussion {
   _id: string;
@@ -21,15 +21,21 @@ interface Message {
   createdAt: Date;
 }
 
+// Create/Add new messages to the discussion
+
 export function useDiscussionData(userId: string) {
   const [discussions, setDiscussions] = useState<Discussion[]>([]);
   const [selectedDiscussionId, setSelectedDiscussionId] = useState<string>('');
   const [rootMessages, setRootMessages] = useState<Message[]>([]);
-  const [repliesMap, setRepliesMap] = useState<{ [key: string]: Message[] }>({});
+  const [repliesMap, setRepliesMap] = useState<{ [key: string]: Message[] }>(
+    {}
+  );
   const [error, setError] = useState('');
   const [loading, setLoading] = useState(false);
 
-  const selectedDiscussion = discussions.find(d => d._id === selectedDiscussionId);
+  const selectedDiscussion = discussions.find(
+    (d) => d._id === selectedDiscussionId
+  );
 
   const fetchDiscussions = async () => {
     setLoading(true);
@@ -56,10 +62,17 @@ export function useDiscussionData(userId: string) {
       const messages: Message[] = res.data;
       if (!selectedDiscussion) return;
 
-      const roots = messages.filter(m => m.authorId === selectedDiscussion.organizer_id);
+      // const roots = messages.filter(
+      //   (m) => m.authorId === selectedDiscussion.organizer_id
+      // );
+      // show all top-level messages (no parent)
+      const roots = messages.filter((m) => !m.parentMessageId);
       const replies: { [key: string]: Message[] } = {};
-      messages.forEach(m => {
-        if (m.authorId !== selectedDiscussion.organizer_id && m.parentMessageId) {
+      messages.forEach((m) => {
+        if (
+          m.authorId !== selectedDiscussion.organizer_id &&
+          m.parentMessageId
+        ) {
           replies[m.parentMessageId] = replies[m.parentMessageId] || [];
           replies[m.parentMessageId].push(m);
         }
@@ -72,6 +85,35 @@ export function useDiscussionData(userId: string) {
         setError(err.response?.data?.message || 'Failed to fetch messages.');
       }
     }
+  };
+
+  const createNewMessage = async (content: string, parentMessageId?: string) => {
+    setLoading(true); // Set loading to true
+    console.log(content);
+    try {
+      const res = await messageApi.post(
+        `/newMessage`,
+        {
+          discussionId: selectedDiscussionId,
+          authorId: userId,
+          content: content,
+          ...(parentMessageId && { parentMessageId }) // include only if it exists
+        },
+        { withCredentials: true }
+      );
+
+      const newMessage: Message = res.data;
+      console.log(newMessage);
+
+      await fetchMessages(selectedDiscussionId);
+    } catch (err) {
+      if (isAxiosError(err)) {
+        setError(err.response?.data?.message || 'Failed to fetch discussions.');
+      }
+    } finally{
+      setLoading(false);
+    }
+    console.log(content);
   };
 
   useEffect(() => {
@@ -93,5 +135,6 @@ export function useDiscussionData(userId: string) {
     repliesMap,
     loading,
     error,
+    createNewMessage,
   };
 }

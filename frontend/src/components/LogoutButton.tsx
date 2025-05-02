@@ -16,7 +16,7 @@ export default function LogoutButton() {
     Cookies.remove('accessToken'); // If stored in cookies
     localStorage.removeItem('accessToken'); // If using localStorage
     try { // Delete cookies from backend using logout api
-      const response = authApi.post('/logout', {}, { withCredentials: true });
+      const response = authApi.get('/logout', { withCredentials: true });
       console.log(response); // Console log user's details to check
     } catch (err) {
       console.log(err);

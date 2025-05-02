@@ -4,11 +4,10 @@ import EventModel from "../models/events.model";
 import { FORBIDDEN, NOT_FOUND } from "../constants/http";
 import AppErrorCode from "../constants/appErrorCode";
 import appAssert from "../utils/appAssert";
-import mongoose from "mongoose";
 
 const authorizeDiscussionAccess: RequestHandler = async (req, res, next) => {
   const userId = req.userId;
-  const discussionId = req.params.discussionId;
+  const discussionId = req.params.discussionId || req.body.discussionId;
 
   // 1. Find the discussion
   const discussion = await DiscussionModel.findOne({ _id: discussionId });

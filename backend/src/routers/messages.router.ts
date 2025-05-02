@@ -3,24 +3,28 @@ import {
   getMessages,
   updateMessage,
   deleteMessage,
-} from "../controllers/messages.controller";
-import express from "express";
-import authorizeDiscussionAccess from "../middleware/authorizeDiscussionAccess";
-import authenticate from "../middleware/authenticate";
+} from '../controllers/messages.controller';
+import express from 'express';
+import authorizeDiscussionAccess from '../middleware/authorizeDiscussionAccess';
+import authenticate from '../middleware/authenticate';
 
 const router = express.Router();
 
-router.post("/", authenticate, authorizeDiscussionAccess, createMessage);
+// Create new message function
+router.post('/newMessage', authenticate, authorizeDiscussionAccess, createMessage);
 
+// Get all messages
 router.get(
-  "/:discussionId",
+  '/:discussionId',
   authenticate,
   authorizeDiscussionAccess,
   getMessages
 );
 
-router.put("/:messageId", authenticate, updateMessage);
+// Update message
+router.put('/:messageId', authenticate, updateMessage);
 
-router.delete("/:messageId", authenticate, deleteMessage);
+// Delete message
+router.delete('/:messageId', authenticate, deleteMessage);
 
 export default router;
