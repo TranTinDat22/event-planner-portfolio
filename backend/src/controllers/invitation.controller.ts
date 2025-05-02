@@ -57,7 +57,7 @@ export const getInvitationBySender = async (
       res.status(500).json({error: error.error.message})
    }
 }
-//Get a Invitation by both the sender and the receiver (to be added)
+//Get a Invitation by both the sender and the reciever (to be added)
 // GET a single Invitation by ID
 export const getInvitationByID = catchError(
   async (req: Request, res: Response): Promise<void> => {
@@ -147,10 +147,10 @@ export const responseToInvitation = async (
   }
 
   // Confirm user making the request is the actual receiver
-  const invitationObj = await Invitation.findById(invitationId);
-  appAssert(invitationObj, BAD_REQUEST, "Receiver not found");
+  const receiverObj = await UserModel.findById(recieverId);
+  appAssert(receiverObj, BAD_REQUEST, "Receiver not found");
 
-  if (String(req.userId) !== String(invitationObj.recieverId)) {
+  if (String(req.userId) !== String(receiverObj._id)) {
 
     res.status(CONFLICT).json({
       error: "You must be the receiver of the invitation to respond to it.",
