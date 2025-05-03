@@ -32,7 +32,7 @@ app.use(express.json());
 app.use(express.urlencoded({ extended: true }));
 app.use(
   cors({
-    origin: 'http://localhost:5173', // Allow all origins for development purposes
+    origin: ['http://localhost:5173','http://localhost:5174'], // Allow all origins for development purposes
     credentials: true, // Allow credentials (cookies, authorization headers, etc.)
   })
 );
@@ -52,7 +52,7 @@ app.get(
 app.use('/api/auth', authRoutes); 
 
 // Protected routes (Each route requires authentication)
-app.use('/api/users', authenticate, userRoutes); 
+app.use('/api/users',authenticate, userRoutes); 
 
 app.use("/api/events", authenticate, eventRoutes);
 
