@@ -42,8 +42,9 @@ export const createEvent = catchError(async (req: Request, res: Response) => {
     ...req.body,
     image_url: req.file?.filename || undefined, // Add this line
   };
-
-  const newEvent = await EventService.createEvent(eventData);
+  
+  const newEvent = await EventService.createEvent(eventData); 
+  
   res.status(CREATED).json(newEvent);
 });
 
