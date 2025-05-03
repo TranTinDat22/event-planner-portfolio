@@ -4,6 +4,7 @@ import Invitation, { IInvitation } from "../models/invitation.model";
 import UserModel from '../models/users.model'
 import { BAD_REQUEST, CONFLICT, CREATED } from "../constants/http";
 import appAssert from "../utils/appAssert";
+import EventModel from "../models/events.model";
 import { request } from "http";
 
 
@@ -84,7 +85,7 @@ export const createInvitation = async (
   req: Request,
   res: Response
 ): Promise<void> => {
-  const { title, description, recieverId, eventID } = req.body;
+  const { title, description, recieverId, event } = req.body;
   if (!title || !description || !recieverId) {
     res
       .status(400)
@@ -96,14 +97,17 @@ export const createInvitation = async (
   try {
     
     const sender = await UserModel.findById(req.userId);
-    appAssert(sender, BAD_REQUEST, "Missing sender ID")
+    appAssert(sender, BAD_REQUEST, "Missing sender ID");
+    const findevent = await EventModel.findById(event);
+    appAssert(findevent, BAD_REQUEST, "Missing event ID");
+
     const invitation: IInvitation = await Invitation.create({
       title,
       description,
       senderId: sender._id,
       recieverId,
       rsvpStatus: false,
-      event: eventID
+      event: findevent._id,
     });
     res.status(CREATED).json(invitation);
   } catch (error: any) {
@@ -117,7 +121,7 @@ export const responseToInvitation = async (
   req: Request,
   res: Response,
 ): Promise<void> => {
-  const { recieverId, decision } = req.params;
+  const { recieverId,eventId, decision } = req.params;
 
   // Validate input
   if (!mongoose.Types.ObjectId.isValid(recieverId)) {
@@ -146,7 +150,7 @@ export const responseToInvitation = async (
 
   try {
     const updatedInvitation = await Invitation.findOneAndUpdate(
-      { recieverId },
+      { recieverId, event: eventId },
       { rsvpStatus: decision === "accept" },
       { new: true }
     );

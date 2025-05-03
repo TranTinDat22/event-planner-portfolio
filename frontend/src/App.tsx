@@ -4,6 +4,7 @@ import Register from './pages/auth/register';
 import WelcomeBanner from './components/common/Banner_Welcome';
 import { Provider } from 'react-redux';
 import { store } from './store';
+import InvitationTestPage from "./components/invitation/testInvitationPage"
 
 function App() {
   return (
@@ -12,6 +13,7 @@ function App() {
         <Route path="/" element={<><WelcomeBanner /></>} />
         <Route path="/login" element={<Login />} />
         <Route path="/register" element={<Register />} />
+        <Route path="/admin/invitations" element={<InvitationTestPage />} />
       </Routes>
     </Provider>
   );

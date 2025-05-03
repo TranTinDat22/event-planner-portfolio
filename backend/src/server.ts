@@ -51,7 +51,7 @@ app.use("/api/events", authenticate, eventRoutes);
 
 app.use('/api/sessions', authenticate, sessionRoutes);
 
-app.use('/api/invitation', authenticate, invitationRoutes)
+app.use('/api/invitation', invitationRoutes)
 
 // Serve static files from uploads directory
 app.use('/uploads', cors(),express.static(path.join(__dirname, 'uploads')));
