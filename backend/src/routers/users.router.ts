@@ -22,6 +22,11 @@ router.patch('/update/:id', updateUser);
 
 // Join and Leave events routes
 router.post('/join/:eventId', joinEvent);
-router.post('/leave/:eventId', leaveEvent);
+router.post('/leave/:eventId', leaveEvent); 
+
+//Update password 
+router.patch("/password/:id", changeUserPassword) 
+
+
 
 export default router;
