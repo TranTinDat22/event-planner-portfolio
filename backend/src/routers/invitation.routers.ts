@@ -27,6 +27,6 @@ router.get("/sender/:senderID1", getInvitationBySender)
 router.get("/reciever/:receiverId1", getInvitationByReceiver)
 
 // Response to an Invitaion (Update the RSVP status)
-router.patch("/:recieverId/:decision", responseToInvitation)
+router.patch("/:recieverId/:eventId/:decision", responseToInvitation)
 
 export default router;

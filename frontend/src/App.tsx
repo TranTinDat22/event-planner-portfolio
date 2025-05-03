@@ -13,6 +13,7 @@ import MockDiscussion from './pages/discussions/mockDiscussion';
 import Discussion from './pages/discussions/discussion';
 import EventDetails from './pages/events/EventDetails';
 import { setNavigate } from './constants/navigate';
+import InvitationTestPage from "./components/invitation/testInvitationPage"
 
 function App() {
   // A global navigate access point
@@ -31,6 +32,7 @@ function App() {
           <Route path="/EventForm" element={<EventForm />} />
           <Route path="/MyEvent" element={<MyEventsPage />}/> 
           <Route path="/EventForm/EventView/:id" element={<EventView />} />
+          <Route path="/admin/invitations" element={<InvitationTestPage />} />
         </Route>
         <Route path="/register" element={<Register />} /> 
         <Route path="/event/:id/details" element={<EventDetails />} />
