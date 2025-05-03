@@ -52,7 +52,7 @@ app.get(
 app.use('/api/auth', authRoutes); 
 
 // Protected routes (Each route requires authentication)
-app.use('/api/users',authenticate, userRoutes); 
+app.use('/api/users', userRoutes); 
 
 app.use("/api/events", authenticate, eventRoutes);
 
