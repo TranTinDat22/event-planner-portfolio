@@ -18,7 +18,7 @@ export interface Message extends Document {
  */
 const MessageSchema: Schema<Message> = new Schema(
   {
-    messageId: { type: String, required: true, unique: true }, // e.g., UUID for the Message
+    messageId: { type: String, required: true },
     discussionId: { type: String, required: true }, // Associated discussion's ID
     parentMessageId: { type: String, required: false }, // Optional parent Message ID for nested replies
     authorId: { type: String, required: true }, // User who authored the Message

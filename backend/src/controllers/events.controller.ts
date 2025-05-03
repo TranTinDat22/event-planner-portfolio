@@ -1,7 +1,7 @@
 import { Request, Response } from 'express';
 import catchError from '../utils/catchErrors';
 import EventService from '../services/events.service';
-import { OK, CREATED } from '../constants/http'; 
+import { OK, CREATED } from '../constants/http';
 
 import { eventSchema } from '../models/events.model';
 
@@ -41,9 +41,9 @@ export const getEventsByAttendeesId = catchError(
 export const createEvent = catchError(async (req: Request, res: Response) => {
   const eventData = {
     ...req.body,
-    image_url: req.file?.filename || undefined // Add this line
+    image_url: req.file?.filename || undefined, // Add this line
   };
-  
+
   const newEvent = await EventService.createEvent(eventData);
   res.status(CREATED).json(newEvent);
 });

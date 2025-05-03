@@ -1,9 +1,9 @@
 import { useState } from 'react';
-import { useNavigate } from 'react-router-dom';
-import { authApi } from '../../constants/api';
 import { isAxiosError } from 'axios';
 import { loginFailure, loginStart, loginSuccess } from '../../store/authSlice';
 import { useAppDispatch } from '../../hooks/useAuth';
+import { authApi } from '../../constants/api';
+import { navigate } from '../../constants/navigate';
 
 export default function FormRegister() {
   const [username, setUsername] = useState('');
@@ -15,7 +15,6 @@ export default function FormRegister() {
   const [avatar, setAvatar] = useState<File | null>(null);
   const [error, setError] = useState('');
   const [isLoading, setIsLoading] = useState(false);
-  const navigate = useNavigate();
   const dispatch = useAppDispatch(); // Redux dispatch
 
   const handleAvatarChange = (e: React.ChangeEvent<HTMLInputElement>) => {
@@ -61,7 +60,7 @@ export default function FormRegister() {
     formData.append('password', password);
     formData.append('confirmPassword', confirmPassword);
     formData.append('dateOfBirth', birthDate);
-    if (avatar) formData.append('avatar', avatar);
+    if (avatar) formData.append('avatars', avatar);
 
     try {
       const response = await authApi.post('/register', formData, {
@@ -78,8 +77,18 @@ export default function FormRegister() {
 
       console.log('Data being dispatched: ', user);
 
-      dispatch(loginSuccess(user));
+      dispatch(loginSuccess(user)); // Dispatch User and set isLoading to false
       navigate('/');
+
+      // Clear form fields
+      setUsername('');
+      setFullName('');
+      setEmail('');
+      setPassword('');
+      setConfirmPassword('');
+      setBirthDate('');
+      setAvatar(null);
+
     } catch (err) {
       if (isAxiosError(err)) {
         const backendMessage =

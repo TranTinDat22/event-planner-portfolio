@@ -1,6 +1,6 @@
-import { useEffect, useState } from "react";
-import { useParams } from "react-router-dom";
-import axios from "axios";
+import { useEffect, useState } from 'react';
+import { useParams } from 'react-router-dom';
+import { eventsApi } from '../../../constants/api';
 
 const EventView = () => {
   const { id } = useParams(); // Grab the event ID from URL
@@ -11,10 +11,7 @@ const EventView = () => {
   const fetchEvent = async () => {
     console.log("fetch event reached");
     try {
-      const response = await axios.get(
-        `http://localhost:5000/api/events/${id}`,
-        { withCredentials: true }
-      );
+      const response = await eventsApi.get(`/${id}`, { withCredentials: true });
       console.log(response);
       setEvent(response.data);
     } catch (error) {
