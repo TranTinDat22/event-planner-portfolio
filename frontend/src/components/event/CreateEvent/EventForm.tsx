@@ -2,6 +2,7 @@ import axios from 'axios';
 import React, { useState, ChangeEvent, FormEvent } from 'react';
 import { useAppSelector } from '../../../hooks/useAuth';
 import { navigate } from '../../../constants/navigate';
+import { eventsApi } from '../../../constants/api';
 
 export interface EventData {
   title: string;
@@ -129,8 +130,8 @@ const EventForm: React.FC = () => {
     }
 
     try {
-      const res = await axios.post(
-        'http://localhost:5000/api/events/',
+      const res = await eventsApi.post(
+        '/',
         formData,
         {
           headers: { 'Content-Type': 'multipart/form-data' },

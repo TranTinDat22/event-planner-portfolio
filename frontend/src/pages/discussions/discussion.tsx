@@ -1,13 +1,12 @@
 import { useAppSelector } from '../../hooks/useAuth';
 import { getUserId } from '../../store/authSlice';
-import { useNavigate } from 'react-router-dom';
 import { formatDistanceToNow } from 'date-fns';
 import { useDiscussionData } from '../../hooks/useDiscussionData';
 import { useState } from 'react';
+import { navigate } from '../../constants/navigate';
 
 export default function Discussion() {
   const userId = useAppSelector(getUserId);
-  const navigate = useNavigate();
 
   const {
     discussions,

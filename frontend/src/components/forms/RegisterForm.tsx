@@ -1,9 +1,9 @@
 import { useState } from 'react';
-import { useNavigate } from 'react-router-dom';
 import { isAxiosError } from 'axios';
 import { loginFailure, loginStart, loginSuccess } from '../../store/authSlice';
 import { useAppDispatch } from '../../hooks/useAuth';
 import { authApi } from '../../constants/api';
+import { navigate } from '../../constants/navigate';
 
 export default function FormRegister() {
   const [username, setUsername] = useState('');
@@ -15,7 +15,6 @@ export default function FormRegister() {
   const [avatar, setAvatar] = useState<File | null>(null);
   const [error, setError] = useState('');
   const [isLoading, setIsLoading] = useState(false);
-  const navigate = useNavigate();
   const dispatch = useAppDispatch(); // Redux dispatch
 
   const handleAvatarChange = (e: React.ChangeEvent<HTMLInputElement>) => {

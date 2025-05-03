@@ -1,10 +1,9 @@
 import { useState } from 'react';
-import { useNavigate } from 'react-router-dom';
 import { isAxiosError } from 'axios';
 import { useAppDispatch } from '../../hooks/useAuth';
 import { loginStart, loginSuccess, loginFailure } from '../../store/authSlice';
-import API from '../../constants/apiClient';
 import { authApi } from '../../constants/api';
+import { navigate } from '../../constants/navigate';
 
 export default function FormLogin() {
   // State management for form fields and UI
@@ -12,7 +11,6 @@ export default function FormLogin() {
   const [password, setPassword] = useState(''); // Stores password input value
   const [error, setError] = useState('');
   const [isLoading, setIsLoading] = useState(false); // Tracks loading state
-  const navigate = useNavigate(); // Hook for programmatic navigation
   const dispatch = useAppDispatch(); // Hook to access Redux dispatch function
 
   // Form submission handler

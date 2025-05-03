@@ -1,15 +1,16 @@
-import React, { useEffect, useState } from "react";
-import { EventCard } from "../MyEvent/EventCard";
-import { FiltersPanel } from "../MyEvent/FilterPanel";
-import { SearchBar } from "../MyEvent/SearchBar";
-import { Event } from "../../../types/eventTypes";
-import axios from "axios";
-import { useAppSelector } from "../../../hooks/useAuth";
+import React, { useEffect, useState } from 'react';
+import { EventCard } from '../MyEvent/EventCard';
+import { FiltersPanel } from '../MyEvent/FilterPanel';
+import { SearchBar } from '../MyEvent/SearchBar';
+import { Event } from '../../../types/eventTypes';
+import axios from 'axios';
+import { useAppSelector } from '../../../hooks/useAuth';
+import { eventsApi } from '../../../constants/api';
 
 const MyEventsPage: React.FC = () => {
   const [events, setEvents] = useState<Event[]>([]);
   const [loading, setLoading] = useState<boolean>(true);
-  const [searchTerm, setSearchTerm] = useState("");
+  const [searchTerm, setSearchTerm] = useState('');
   const [filters, setFilters] = useState<Record<string, string>>({});
   const [error, setError] = useState<string | null>(null);
   const { user } = useAppSelector((state) => state.auth);
@@ -22,8 +23,8 @@ const MyEventsPage: React.FC = () => {
 
   useEffect(() => {
     if (!userId) return;
-    axios
-      .get<Event[]>(`http://localhost:5000/api/events/organizer/${userId}`, {
+    eventsApi
+      .get<Event[]>(`/organizer/${userId}`, {
         withCredentials: true,
       })
       .then((res) => setEvents(res.data))
@@ -36,7 +37,7 @@ const MyEventsPage: React.FC = () => {
     option: string,
     checked: boolean
   ) => {
-    setFilters((prev) => ({ ...prev, [key]: checked ? option : "" }));
+    setFilters((prev) => ({ ...prev, [key]: checked ? option : '' }));
   };
 
   const filteredEvents = events.filter((ev) => {
@@ -63,7 +64,7 @@ const MyEventsPage: React.FC = () => {
         <FiltersPanel filters={filters} onChange={handleFilterChange} />
         <div className="flex-1">
           <SearchBar value={searchTerm} onChange={setSearchTerm} />
-          <div className="mt-6 flex flex-wrap gap-6 justify-start">
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 mt-4">
             {filteredEvents.map((event) => (
               <EventCard key={event._id} event={event} />
             ))}
