@@ -1,16 +1,16 @@
 import express from "express";
 
 import {
-    getCurrentUser,
-    getUserById,
-    getUserByName,
-    createUser,
-    deleteUser,
-    updateUser,
-    joinEvent,
-    leaveEvent,
-    changeUserPassword,
-} from "@/controllers/users.controller";
+  getCurrentUser,
+  getUserById,
+  getUserByName,
+  createUser,
+  deleteUser,
+  updateUser,
+  joinEvent,
+  leaveEvent, 
+  changeUserPassword
+} from '../controllers/users.controller';
 
 const router = express.Router();
 
@@ -23,10 +23,10 @@ router.delete("/delete/:id", deleteUser);
 router.patch("/update/:id", updateUser);
 
 // Join and Leave events routes
-router.post("/join/:eventId", joinEvent);
-router.post("/leave/:eventId", leaveEvent);
+router.post('/join/:eventId', joinEvent);
+router.post('/leave/:eventId', leaveEvent); 
 
-//Update password
-router.patch("/password/:id", changeUserPassword);
+//Update password 
+router.patch("/password/:id", changeUserPassword)
 
 export default router;

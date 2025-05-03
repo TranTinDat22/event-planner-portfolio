@@ -1,7 +1,7 @@
 import { useAppSelector } from '@/hooks/useAuth';
 import { getUserId } from '@/store/authSlice';
 import { formatDistanceToNow } from 'date-fns';
-import { useDiscussionData } from '@/hooks/useDiscussionData';
+import { useDiscussionData } from '../../hooks/useDiscussionData.ts';
 import { useState } from 'react';
 import { navigate } from '@/helpers/navigate';
 

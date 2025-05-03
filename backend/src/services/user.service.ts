@@ -1,8 +1,8 @@
-import mongoose, { Types } from "mongoose";
-import UserModel from "@/models/users.model";
-import EventModel from "@/models/events.model";
-import appAssert from "@/utils/appAssert";
-import { NOT_FOUND } from "@/constants/http";
+import mongoose, { Types } from 'mongoose';
+import UserModel from '../models/users.model';
+import EventModel from '../models/events.model';
+import appAssert from '../utils/appAssert';
+import { NOT_FOUND } from '../constants/http'; 
 import bcrypt from "bcrypt";
 
 interface UpdateUserData {
@@ -85,6 +85,7 @@ export default class UserService {
         );
     }
 
+
     // Leave event handler
     static async leaveEvent(userId: Types.ObjectId, eventId: string) {
         appAssert(
@@ -120,3 +121,6 @@ export default class UserService {
         return { message: "Password updated successfully" };
     }
 }
+
+  
+
