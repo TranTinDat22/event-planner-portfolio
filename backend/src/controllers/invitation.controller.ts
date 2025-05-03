@@ -86,12 +86,12 @@ export const createInvitation = async (
   req: Request,
   res: Response
 ): Promise<void> => {
-  const { title, description, receiverId, eventID } = req.body;
-  if (!title || !description || !receiverId) {
+  const { title, description, recieverId, event } = req.body;
+  if (!title || !description || !recieverId) {
     res
       .status(400)
       .json({
-        error: "Title and description and the receiver id are required",
+        error: "Title and description and the reciever id are required",
       });
       return;
     }

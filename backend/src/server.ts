@@ -58,7 +58,7 @@ app.use("/api/events", authenticate, eventRoutes);
 
 app.use('/api/sessions', authenticate, sessionRoutes);
 
-app.use('/api/invitation', authenticate, invitationRoutes)
+app.use('/api/invitation', invitationRoutes)
 
 app.use('/api/discussions', authenticate, discussionRoutes);
 
