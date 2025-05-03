@@ -11,7 +11,7 @@ import ProfilePage from './components/user/ProfilePage';
 import Layout from './pages/layout';
 import MockDiscussion from './pages/discussions/mockDiscussion';
 import Discussion from './pages/discussions/discussion';
-import EventDetails from './pages/events/EventDetails';
+import EventDetails from './pages/events/eventDetails';
 import { setNavigate } from './constants/navigate';
 
 function App() {

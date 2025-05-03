@@ -78,7 +78,7 @@ const EventDetails = () => {
         {/* Back Button */}
         <button
           onClick={handleReturn}
-          className="lg:ml-10 py-1 hover:bg-black/5 rounded-[100px]"
+          className="lg:ml-10 py-1 hover:bg-black/5 rounded-[100px] hover:cursor-pointer"
         >
           <svg
             xmlns="http://www.w3.org/2000/svg"

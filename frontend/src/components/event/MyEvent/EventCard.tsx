@@ -1,6 +1,6 @@
-import React, { useState } from "react";
-import { useNavigate } from "react-router-dom";
-import { Event } from "../../../types/eventTypes";
+import React, { useState } from 'react';
+import { useNavigate } from 'react-router-dom';
+import { Event } from '../../../types/eventTypes';
 
 interface EventCardProps {
   event: Event;
@@ -11,7 +11,7 @@ export const EventCard: React.FC<EventCardProps> = ({ event }) => {
   const [hovered, setHovered] = useState(false);
 
   // Check the Event Type is Public/Private
-  const isPublic = event.type === "Public";
+  const isPublic = event.type === 'Public';
 
   const handleViewEventDetails = () => {
     navigate(`/event/${event._id}/details`);
@@ -20,12 +20,12 @@ export const EventCard: React.FC<EventCardProps> = ({ event }) => {
   const HoverOverlay = ({ visible }: { visible: boolean }) => (
     <div
       className={`absolute left-0 top-0 w-full h-full bg-black/25 flex justify-center items-end transition-opacity duration-300 ${
-        visible ? "opacity-100" : "opacity-0"
+        visible ? 'opacity-100' : 'opacity-0'
       }`}
     >
       <button
         onClick={handleViewEventDetails}
-        className="w-60 h-7 px-2.5 py-1 bg-white rounded-[10px] inline-flex justify-center items-center gap-[3px] text-neutral-950 text-base font-sans leading-tight mb-4"
+        className="w-60 h-7 px-2.5 py-1 bg-white rounded-[10px] inline-flex justify-center items-center gap-[3px] text-neutral-950 text-base font-sans leading-tight mb-4 hover:cursor-pointer"
       >
         View Details
       </button>
@@ -52,11 +52,11 @@ export const EventCard: React.FC<EventCardProps> = ({ event }) => {
           {/* Event Type Tag - Top Right */}
           <div
             className={`absolute  top-4 left-4 px-3 py-1.5 rounded-xl inline-flex items-center gap-1 ${
-              isPublic ? "bg-green-500" : "bg-red-500"
+              isPublic ? 'bg-green-500' : 'bg-red-500'
             }`}
           >
             <span className="text-white text-sm font-bold leading-snug">
-              {isPublic ? "Public" : "Private"}
+              {isPublic ? 'Public' : 'Private'}
             </span>
           </div>
 

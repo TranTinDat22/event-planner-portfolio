@@ -1,9 +1,9 @@
 import { useState } from 'react';
-import { isAxiosError } from 'axios';
 import { loginFailure, loginStart, loginSuccess } from '../../store/authSlice';
 import { useAppDispatch } from '../../hooks/useAuth';
 import { authApi } from '../../constants/api';
 import { navigate } from '../../constants/navigate';
+import handleAxiosError from '../../errors/axiosErrors';
 
 export default function FormRegister() {
   const [username, setUsername] = useState('');
@@ -89,14 +89,10 @@ export default function FormRegister() {
       setBirthDate('');
       setAvatar(null);
 
-    } catch (err) {
-      if (isAxiosError(err)) {
-        const backendMessage =
-          err.response?.data?.message ||
-          'Registration failed. Please try again.';
-        setError(backendMessage);
-        dispatch(loginFailure(backendMessage));
-      }
+    } catch (err: any) {
+      const { message } = handleAxiosError(err);
+      setError(message);
+      dispatch(loginFailure(message));
     } finally {
       setIsLoading(false);
     }

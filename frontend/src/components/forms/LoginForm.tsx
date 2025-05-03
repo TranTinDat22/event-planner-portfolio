@@ -1,9 +1,9 @@
 import { useState } from 'react';
-import { isAxiosError } from 'axios';
 import { useAppDispatch } from '../../hooks/useAuth';
 import { loginStart, loginSuccess, loginFailure } from '../../store/authSlice';
 import { authApi } from '../../constants/api';
 import { navigate } from '../../constants/navigate';
+import handleAxiosError from '../../errors/axiosErrors';
 
 export default function FormLogin() {
   // State management for form fields and UI
@@ -51,28 +51,15 @@ export default function FormLogin() {
 
       // Redirect to homepage after successful login
       navigate('/');
-    } catch (err) {
-      if (isAxiosError(err)) {
-        const data = err.response?.data;
 
-        // Zod-style error array
-        if (Array.isArray(data?.errors)) {
-          const formattedErrors = data.errors.map((e: any) => e.message);
-          setError(formattedErrors.join('\n'));
-          dispatch(loginFailure(formattedErrors.join('\n')));
-        } else {
-          // Fallback to plain message
-          const message = data?.message || 'Login failed. Please try again.';
-          setError(message);
-          dispatch(loginFailure(message));
-        }
-      } else {
-        // Handle unexpected non-Axios errors safely
-        setError('An unknown error occurred. Please try again.');
-        dispatch(loginFailure('Unknown error'));
-      }
+    } catch (err: any) {
+      const { message } = handleAxiosError(err);
+      setError(message);
+      dispatch(loginFailure(message));
+
     } finally {
       setIsLoading(false); // Stop loading indicator regardless of outcome
+      
     }
   };
 
