@@ -1,9 +1,23 @@
 import axios from "axios";
 import React, { useState, ChangeEvent, FormEvent, useEffect } from "react";
 import { useNavigate } from "react-router-dom"; // Import navigate hook
-import { useAppSelector } from "@/hooks/useAuth";
-import { useEventForm, EventTheme } from "@/hooks/useEventFormData"; 
+import { useAppSelector } from '../../../hooks/useAuth';
 
+export interface EventData {
+  title: string;
+  location: string;
+  description: string;
+  startTime: string;
+  endTime: string;
+  date: string;
+  theme?: string;
+  type: "Public" | "Private";
+  status?: string;
+  image_url?: string;
+  imageFile?: File;
+  attendees?: string[];
+  organizerId: string;
+}
 
 const EventForm: React.FC = () => {
   const { user } = useAppSelector((s) => s.auth);
