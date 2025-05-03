@@ -1,7 +1,7 @@
 import axios from "axios";
-import React, { useState, ChangeEvent, FormEvent, useEffect } from "react";
-import { useNavigate } from "react-router-dom"; // Import navigate hook
+import React, { useState, ChangeEvent, FormEvent } from "react";
 import { useAppSelector } from "../../../hooks/useAuth";
+import { navigate } from "../../../constants/navigate";
 
 export interface EventData {
   title: string;
@@ -24,7 +24,6 @@ const EventForm: React.FC = () => {
 
   const { user } = useAppSelector((state) => state.auth);
 
-  const navigate = useNavigate();
   //localStorage.setItem("userId", "661e1c879b8e5a00123abcd4");
 
   const [currentUser, setCurrentUser] = useState({});
