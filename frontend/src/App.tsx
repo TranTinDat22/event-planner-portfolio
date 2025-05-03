@@ -1,7 +1,7 @@
 import { Route, Routes, useNavigate } from 'react-router-dom';
 import Login from './pages/auth/login';
 import Register from './pages/auth/register';
-import WelcomeBanner from './components/layout/Banner_Welcome';
+import WelcomeBanner from './components/layout/Banner'; 
 import { Provider } from 'react-redux';
 import { store } from './store'; 
 import EventForm from './components/event/CreateEvent/EventForm';
