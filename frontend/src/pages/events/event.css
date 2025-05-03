@@ -13,17 +13,17 @@ body {
 }
 
 .event-title-container {
-  @apply flex items-center justify-center gap-3;
+  @apply flex flex-col lg:flex-row items-center justify-center gap-2 w-full text-center;
 }
 
 .event-title {
-  @apply text-cyan-500 lg:text-4xl text-2xl font-bold;
+  @apply text-cyan-500 lg:text-4xl text-2xl font-bold text-center;
 }
 
 .event-status-tag {
-  @apply px-1.5 lg:px-2.5 lg:py-1 bg-white rounded-[10px] outline-1 outline-black/10 inline-flex justify-center items-center text-cyan-500 text-base font-normal;
+  @apply px-1.5 lg:px-2.5 lg:py-1 bg-white rounded-[10px] outline-1 outline-black/10 inline-flex justify-center items-center text-cyan-500 text-base text-center font-normal;
 }
 
 .user-role {
-  @apply justify-start text-cyan-500/50 text-2xl font-bold;
+  @apply justify-start text-cyan-500/50 text-xl lg:text-2xl font-bold;
 }

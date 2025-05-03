@@ -1,7 +1,7 @@
 import axios from "axios";
 import React, { useState, ChangeEvent, FormEvent, useEffect } from "react";
 import { useNavigate } from "react-router-dom"; // Import navigate hook
-import { useAppSelector } from '../../../hooks/useAuth';
+import { useAppSelector } from "../../../hooks/useAuth";
 
 export interface EventData {
   title: string;
@@ -20,13 +20,13 @@ export interface EventData {
 }
 
 const EventForm: React.FC = () => {
-  //localStorage.clear(); 
+  //localStorage.clear();
 
   const { user } = useAppSelector((state) => state.auth);
 
   const navigate = useNavigate();
-  //localStorage.setItem("userId", "661e1c879b8e5a00123abcd4"); 
-  
+  //localStorage.setItem("userId", "661e1c879b8e5a00123abcd4");
+
   const [currentUser, setCurrentUser] = useState({});
 
   // state for step 1 and 2 in the event form process
@@ -44,7 +44,7 @@ const EventForm: React.FC = () => {
     type: "Public",
     status: "Coming Soon",
     image_url: "",
-    imageFile: undefined, 
+    imageFile: undefined,
     attendees: [],
     organizerId: "",
   });
@@ -131,9 +131,12 @@ const EventForm: React.FC = () => {
 
     try {
       const res = await axios.post(
-        "http://localhost:4000/api/events/",
+        "http://localhost:5000/api/events/",
         formData,
-        { headers: { "Content-Type": "multipart/form-data" }, withCredentials: true, } // <-- this is required }
+        {
+          headers: { "Content-Type": "multipart/form-data" },
+          withCredentials: true,
+        } // <-- this is required }
       );
 
       // The server responds with the created event, including a string image_url
@@ -505,4 +508,3 @@ const EventForm: React.FC = () => {
 };
 
 export default EventForm;
-

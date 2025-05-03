@@ -2,12 +2,15 @@ import "./event.css";
 import { useNavigate } from "react-router-dom";
 import { useEffect, useState } from "react";
 import { useParams } from "react-router-dom";
+import { useAppSelector } from "../../hooks/useAuth";
 import axios from "axios";
 
 const EventDetails = () => {
   const navigate = useNavigate();
 
   const { id } = useParams(); // Grab the event ID from URL
+  const { user } = useAppSelector((state) => state.auth);
+
   const [event, setEvent] = useState<any>(null);
   const [organizer, setOrganizer] = useState<any>(null);
 
@@ -17,7 +20,7 @@ const EventDetails = () => {
     console.log("fetch event reached");
     try {
       const response = await axios.get(
-        `http://localhost:4000/api/events/${id}`,
+        `http://localhost:5000/api/events/${id}`,
         { withCredentials: true }
       );
       console.log(response);
@@ -31,7 +34,7 @@ const EventDetails = () => {
     console.log("fetch organizer reached");
     try {
       const response = await axios.get(
-        `http://localhost:4000/api/users/id/${event.organizer_id}`,
+        `http://localhost:5000/api/users/id/${event.organizer_id}`,
         { withCredentials: true }
       );
       console.log(response);
@@ -58,7 +61,11 @@ const EventDetails = () => {
     return <div className="text-center mt-8">Loading organizer...</div>;
 
   console.log(event.organizer_id);
+
+  // Check the Event Type is Public/Private
   const isPublic = event.type === "Public";
+  // Check the current user is organizer or not
+  const isOrganizer = user?._id === organizer._id;
 
   const handleReturn = () => {
     // Navigate to My Events Page
@@ -71,7 +78,7 @@ const EventDetails = () => {
         {/* Back Button */}
         <button
           onClick={handleReturn}
-          className="ml-2 py-1 hover:bg-black/5 rounded-[100px]"
+          className="lg:ml-10 py-1 hover:bg-black/5 rounded-[100px]"
         >
           <svg
             xmlns="http://www.w3.org/2000/svg"
@@ -92,12 +99,14 @@ const EventDetails = () => {
         <div className="flex flex-col items-center space-y-1">
           {/* Title and Tag Grouped */}
           <div className="event-title-container">
-            <div className="event-title">Event Title: {event.title}</div>
+            <div className="event-title">{event.title}</div>
             <span className="event-status-tag">{event.status}</span>
           </div>
 
           {/* User Role */}
-          <div className="user-role text-center">(Attendee)</div>
+          <div className="user-role text-center">
+            {isOrganizer ? "(Organizer)" : "Attendee"}
+          </div>
 
           {/* Date & Time */}
           <div className="w-full flex justify-center">
@@ -161,7 +170,7 @@ const EventDetails = () => {
             {/* Event Image */}
             {event.image_url && (
               <img
-                src={`http://localhost:4000/uploads/events/${event.image_url}`}
+                src={`http://localhost:5000/uploads/events/${event.image_url}`}
                 alt={event.title}
                 className="w-full aspect-[2.2] object-cover rounded-[20px]"
               />
@@ -197,21 +206,16 @@ const EventDetails = () => {
             <div className="flex items-center gap-2">
               {organizer.avatar && (
                 <img
-                  src={`http://localhost:4000/uploads/avatars/${organizer.avatar}`}
+                  src={`http://localhost:5000/uploads/avatars/${organizer.avatar}`}
                   alt="Organizer's Avatar"
-                  className="w-full h-40 object-cover"
+                  className="w-6 h-6 rounded-full object-cover"
                 />
               )}
 
-              {/* Test Organizer's Avatar */}
-              <img
-                src={`http://localhost:4000/uploads/avatars/1745905661817-avatar.jpg`}
-                alt="Organizer's Avatar"
-                className="w-6 h-6 rounded-full object-cover"
-              />
-
               <div className="text-black lg:text-xl leading-tight">
-                {organizer.username}
+                {isOrganizer
+                  ? organizer.username + " (Me)"
+                  : organizer.username}
               </div>
             </div>
           </div>

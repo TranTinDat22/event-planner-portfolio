@@ -10,8 +10,8 @@ export const FiltersPanel: React.FC<{ filters: Record<string, string>; onChange:
   }; 
 
   return (
-    <div className="w-64 p-4 bg-white rounded-2xl shadow">
-      <h2 className="text-lg font-semibold text-sky-600 mb-4">Filters</h2>
+    <div className="w-64 p-4 bg-cyan-500/5 rounded-2xl shadow">
+      <h2 className="text-lg font-semibold text-cyan-500 mb-4">Filters</h2>
       {Object.entries(sections).map(([section, options]) => (
         <div key={section} className="mb-4">
           <h3 className="text-sm font-semibold mb-2">{section}</h3>
