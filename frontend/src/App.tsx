@@ -12,6 +12,8 @@ import Layout from './pages/layout';
 import MockDiscussion from './pages/discussions/mockDiscussion';
 import Discussion from './pages/discussions/discussion';
 import EventDetails from './pages/events/EventDetails';
+import InvitationTestPage from "./components/invitation/testInvitationPage"
+
 import { setNavigate } from './constants/navigate';
 
 function App() {
@@ -34,6 +36,7 @@ function App() {
         </Route>
         <Route path="/register" element={<Register />} /> 
         <Route path="/event/:id/details" element={<EventDetails />} />
+        <Route path="/admin/invitations" element={<InvitationTestPage />} />
       </Routes>
     </Provider>
   );
