@@ -1,4 +1,5 @@
-import express from 'express';
+import express from 'express'; 
+
 import {
   getCurrentUser,
   getUserById,
@@ -7,7 +8,8 @@ import {
   deleteUser,
   updateUser,
   joinEvent,
-  leaveEvent,
+  leaveEvent, 
+  changeUserPassword
 } from '../controllers/users.controller';
 
 const router = express.Router();
