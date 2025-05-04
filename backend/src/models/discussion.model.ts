@@ -1,10 +1,10 @@
-import mongoose, { Document, Schema } from "mongoose";
+import mongoose, { Document, Schema } from 'mongoose';
 
 export interface Discussion extends Document {
   title: string; // Title of the discussion
   content?: string; // Optional: brief description of the topic
-  event_id:  mongoose.Schema.Types.ObjectId; // Associated event (if this is tied to a specific event)
-  organizer_id:  mongoose.Schema.Types.ObjectId; // ID of the user who started the discussion
+  event_id: mongoose.Schema.Types.ObjectId; // Associated event (if this is tied to a specific event)
+  organizer_id: mongoose.Schema.Types.ObjectId; // ID of the user who started the discussion
   attendees?: mongoose.Schema.Types.ObjectId[];
   created_at?: Date; // Timestamp of when the discussion was created
   updated_at?: Date; // Timestamp for last activity
@@ -15,12 +15,12 @@ const discussionSchema: Schema = new Schema<Discussion>(
   {
     organizer_id: {
       type: mongoose.Schema.Types.ObjectId,
-      ref:'User',
+      ref: 'User',
       required: true,
     },
     event_id: {
       type: mongoose.Schema.Types.ObjectId,
-      ref:'Event',
+      ref: 'Event',
       required: true,
     },
     title: {
@@ -32,9 +32,10 @@ const discussionSchema: Schema = new Schema<Discussion>(
     },
     attendees: [
       {
-        type: mongoose.Schema.Types.ObjectId, ref: 'User' // Users collection
-      }
-    ]
+        type: mongoose.Schema.Types.ObjectId,
+        ref: 'User', // Users collection
+      },
+    ],
   },
   {
     timestamps: true,
@@ -42,5 +43,8 @@ const discussionSchema: Schema = new Schema<Discussion>(
 );
 
 // 3. Model export
-const DiscussionModel = mongoose.model<Discussion>('Discussion', discussionSchema);
+const DiscussionModel = mongoose.model<Discussion>(
+  'Discussion',
+  discussionSchema
+);
 export default DiscussionModel;

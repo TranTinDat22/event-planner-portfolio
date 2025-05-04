@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react';
 import { isAxiosError } from 'axios';
-import { discussionApi, messageApi } from '@/constants/api';
+import { discussionApi, messageApi } from '../constants/api';
+import handleAxiosError from '../errors/axiosErrors';
 
 interface Discussion {
   _id: string;
@@ -20,8 +21,6 @@ interface Message {
   content: string;
   createdAt: Date;
 }
-
-// Create/Add new messages to the discussion
 
 export function useDiscussionData(userId: string) {
   const [discussions, setDiscussions] = useState<Discussion[]>([]);
@@ -80,14 +79,15 @@ export function useDiscussionData(userId: string) {
 
       setRootMessages(roots);
       setRepliesMap(replies);
-    } catch (err) {
-      if (isAxiosError(err)) {
-        setError(err.response?.data?.message || 'Failed to fetch messages.');
-      }
+    } catch (err: any) {
+      handleAxiosError(err);
     }
   };
 
-  const createNewMessage = async (content: string, parentMessageId?: string) => {
+  const createNewMessage = async (
+    content: string,
+    parentMessageId?: string
+  ) => {
     setLoading(true); // Set loading to true
     console.log(content);
     try {
@@ -97,7 +97,7 @@ export function useDiscussionData(userId: string) {
           discussionId: selectedDiscussionId,
           authorId: userId,
           content: content,
-          ...(parentMessageId && { parentMessageId }) // include only if it exists
+          ...(parentMessageId && { parentMessageId }), // include only if it exists
         },
         { withCredentials: true }
       );
@@ -106,11 +106,9 @@ export function useDiscussionData(userId: string) {
       console.log(newMessage);
 
       await fetchMessages(selectedDiscussionId);
-    } catch (err) {
-      if (isAxiosError(err)) {
-        setError(err.response?.data?.message || 'Failed to fetch discussions.');
-      }
-    } finally{
+    } catch (err: any) {
+      handleAxiosError(err);
+    } finally {
       setLoading(false);
     }
     console.log(content);

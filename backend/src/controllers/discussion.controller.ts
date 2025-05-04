@@ -49,7 +49,7 @@ export const getDiscussionsByEventId = catchError(
 // Create new discussion
 export const createDiscussion = catchError(
   async (req: Request, res: Response) => {
-    const { title, content, event_id } = req.body;
+    const { title, event_id, content } = req.body;
     const organizer_id = req.userId; // comes from global Express type (thanks to express.d.ts)
 
     // const event = await EventModel.findOne({ organizer_id });
