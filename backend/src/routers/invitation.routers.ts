@@ -25,7 +25,7 @@ router.post("/",authenticate, createInvitation);
 router.get("/sender/:senderID1", getInvitationBySender)
 
 // Get an Invitation by the recieverID
-router.get("/reciever/:receiverId1", getInvitationByReciever)
+router.get("/reciever/:receiverId1", getInvitationByReceiver)
 
 // Response to an Invitaion (Update the RSVP status)
 router.patch("/:invitationId/:decision",authenticate, responseToInvitation)
