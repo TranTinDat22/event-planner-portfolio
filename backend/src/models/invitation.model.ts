@@ -41,12 +41,12 @@ const invitationSchema: Schema<IInvitation> = new Schema({
   },
   rsvpStatus: {
     type: Boolean,
-    require: false,
+    required: false,
   },
   event: {
     type: Schema.Types.ObjectId,
     ref: "Event",
-    require: true,
+    required: false,
   },
 });
 

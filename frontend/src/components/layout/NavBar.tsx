@@ -11,7 +11,7 @@ const NavBar: React.FC<NavBarProps> = ({ children }) => {
 
   return (
     <header className="bg-white border-b border-gray-200 py-5 px-8 flex justify-between items-center">
-      <h1 className="text-2xl font-bold text-sky-600">PlanBro?</h1>
+      <h1 className="text-2xl font-bold text-sky-600 pl-25">PlanBro?</h1>
       <nav className="flex space-x-6">
         <NavLink
           to="/"
