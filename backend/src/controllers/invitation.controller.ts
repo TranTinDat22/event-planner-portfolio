@@ -22,22 +22,15 @@ export const getAllInvitation = catchError(
   }
 );
 
-//GET a Invitation by receiver ID
-export const getInvitationByReceiver = catchError(
-  async (req: Request, res: Response): Promise<void> => {
-    const { receiverId1 } = req.params;
-    if (!mongoose.Types.ObjectId.isValid(receiverId1)) {
-      res.status(400).json({ error: 'id is invalid' });
-    }
-    try {
-      const notificationsReceivers = await Invitation.findOne({
-        receiverId: receiverId1,
-      });
-      res.status(200).json(notificationsReceivers);
-      return;
-    } catch (error: any) {
-      res.status(500).json({ error: error.error.message });
-    }
+//GET a Invitation by reciever ID
+export const getInvitationByReciever = async (
+  req: Request,
+  res: Response,
+): Promise<void> => {
+  const {receiverId1} = req.params;
+  if (!mongoose.Types.ObjectId.isValid(receiverId1)){
+    res.status(400).json({error: "id is invalid"})
+    return;
   }
    try {
     const notificationsRecievers = await Invitation.find({recieverId: receiverId1});
