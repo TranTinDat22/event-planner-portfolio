@@ -1,0 +1,152 @@
+import { Types } from 'mongoose';
+import EventModel from '../models/events.model';
+import appAssert from '../utils/appAssert';
+import { NOT_FOUND, BAD_REQUEST } from '../constants/http';
+
+interface CreateEventData {
+  title: string;
+  start_time: Date;
+  end_time: Date;
+  type: string; 
+  theme: string;
+  location: string;
+  description: string;
+  image_url?: string;
+  organizer_id: Types.ObjectId; 
+  date: Date;
+  status?: string; 
+  createdAt: Date;
+  updatedAt: Date;   
+  attendees?: Types.ObjectId[];   
+}
+
+interface UpdateEventData {
+  title?: string;
+  start_time?: Date;
+  end_time?: Date;
+  type?: boolean;
+  theme?: string;
+  location?: string;
+  description?: string; 
+  date: Date;
+  image_url?: string;
+  status?: string; 
+  createdAt: Date;
+  updatedAt: Date;  
+  attendees?: Types.ObjectId[];  
+}
+
+export default class EventService {
+  // Get all events
+  static async getAllEvents() {
+    return await EventModel.find({}).sort({ createdAt: -1 });
+  };
+
+  // Get event by ID
+  static async getEventById(id: string) {
+    appAssert(Types.ObjectId.isValid(id), BAD_REQUEST, "Invalid event ID");
+    const event = await EventModel.findById(id);
+    appAssert(event, NOT_FOUND, "Event not found");
+    return event;
+  };
+
+  // Get events by organizer ID
+  static async getEventsByOrganizer(organizerId: string) {
+    appAssert(
+      Types.ObjectId.isValid(organizerId),
+      BAD_REQUEST,
+      "Invalid organizer ID"
+    );
+    const events = await EventModel.find({ organizer_id: organizerId });
+    appAssert(events.length > 0, NOT_FOUND, "No events found for this organizer");
+    return events;
+  };
+
+  // Get events by attendee ID
+  static async getEventsByAttendee(attendeeId: string) {
+    appAssert(
+      Types.ObjectId.isValid(attendeeId),
+      BAD_REQUEST,
+      "Invalid attendee ID"
+    );
+    const events = await EventModel.find({ attendees: new Types.ObjectId(attendeeId) });
+    appAssert(events.length > 0, NOT_FOUND, "No events found for this attendee");
+    return events;
+  };
+
+  // Create new event
+  static async createEvent(eventData: CreateEventData) {
+    appAssert(
+      Types.ObjectId.isValid(eventData.organizer_id),
+      BAD_REQUEST,
+      "Invalid organizer ID"
+    ); 
+
+    return await EventModel.create(eventData);
+  };
+
+  // Add attendee to event
+  static async addAttendee(eventId: string, userId: string) {
+    appAssert(Types.ObjectId.isValid(eventId), NOT_FOUND, "Event not found");
+    appAssert(Types.ObjectId.isValid(userId), NOT_FOUND, "User not found");
+
+    const updatedEvent = await EventModel.findByIdAndUpdate(
+      eventId,
+      { $addToSet: { attendees: userId } },
+      { new: true }
+    );
+    appAssert(updatedEvent, NOT_FOUND, "Event not found");
+    return updatedEvent;
+  };
+
+  // Delete event
+  static async deleteEvent(eventId: string) {
+    appAssert(Types.ObjectId.isValid(eventId), NOT_FOUND, "Event not found");
+    const deletedEvent = await EventModel.findByIdAndDelete(eventId);
+    appAssert(deletedEvent, NOT_FOUND, "Event not found");
+    return deletedEvent;
+  };
+
+  // Delete event by organizer
+  static async deleteEventByOrganizer(eventId: string, organizerId: string) {
+    appAssert(Types.ObjectId.isValid(eventId), NOT_FOUND, "Event not found");
+    appAssert(
+      Types.ObjectId.isValid(organizerId),
+      NOT_FOUND,
+      "Organizer not found"
+    );
+
+    const deletedEvent = await EventModel.findOneAndDelete({
+      _id: eventId,
+      organizer_id: organizerId,
+    });
+    appAssert(
+      deletedEvent,
+      NOT_FOUND,
+      "Event not found or not owned by this organizer"
+    );
+    return deletedEvent;
+  };
+
+  // Remove attendee from event
+  static async removeAttendee(eventId: string, userId: string) {
+    appAssert(Types.ObjectId.isValid(eventId), NOT_FOUND, "Event not found");
+    const updatedEvent = await EventModel.findByIdAndUpdate(
+      eventId,
+      { $pull: { attendees: userId } },
+      { new: true }
+    );
+    appAssert(updatedEvent, NOT_FOUND, "Event not found");
+    return updatedEvent;
+  };
+
+  // Update event
+  static async updateEvent(eventId: string, updateData: UpdateEventData) {
+    appAssert(Types.ObjectId.isValid(eventId), NOT_FOUND, "Event not found");
+    const event = await EventModel.findOneAndUpdate({ _id: eventId }, updateData, {
+      new: true,
+    });
+    appAssert(event, NOT_FOUND, "Event not found");
+    return event;
+  };
+};
