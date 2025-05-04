@@ -1,15 +1,15 @@
-import { useState, ChangeEvent } from "react";
-import axios from "axios";
-import { discussionApi } from "@/constants/api";
-import handleAxiosError from "@/errors/axiosErrors";
+import { useState, ChangeEvent } from 'react';
+import axios from 'axios';
+import { discussionApi } from '../constants/api';
+import handleAxiosError from '../errors/axiosErrors';
 
 // Define a Theme enum
 export enum EventTheme {
-  Party = "Party",
-  Meeting = "Meeting",
-  Conference = "Conference",
-  Webinar = "Webinar",
-  Other = "Other",
+  Party = 'Party',
+  Meeting = 'Meeting',
+  Conference = 'Conference',
+  Webinar = 'Webinar',
+  Other = 'Other',
 }
 
 // Type definitions included here
@@ -71,11 +71,11 @@ export function useEventForm({ organizerId, onSuccess }: UseEventFormOptions) {
 
   const validateStep1 = () => {
     const newErrors: ValidationErrors = {};
-    if (!data.title.trim()) newErrors.title = "Event name is required";
-    if (!data.location.trim()) newErrors.location = "Location is required";
-    if (!data.date.trim()) newErrors.date = "Date is required";
+    if (!data.title.trim()) newErrors.title = 'Event name is required';
+    if (!data.location.trim()) newErrors.location = 'Location is required';
+    if (!data.date.trim()) newErrors.date = 'Date is required';
     if (!data.description.trim())
-      newErrors.description = "Description is required";
+      newErrors.description = 'Description is required';
 
     setErrors(newErrors);
     return Object.keys(newErrors).length === 0;
