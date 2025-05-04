@@ -33,7 +33,6 @@ const invitationSchema: Schema<IInvitation> = new Schema({
   senderId: {
     type: Schema.Types.ObjectId,
     ref: "User",
-    required: false,
   },
   receiverId: {
     type: Schema.Types.ObjectId,
