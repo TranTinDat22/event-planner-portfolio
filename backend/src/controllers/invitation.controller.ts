@@ -5,6 +5,7 @@ import UserModel from '../models/users.model'
 import { BAD_REQUEST, CONFLICT, CREATED } from "../constants/http";
 import appAssert from "../utils/appAssert";
 import { request } from "http";
+import EventModel from "../models/events.model";
 
 
 // GET all Invitations
@@ -28,9 +29,10 @@ export const getInvitationByReceiver = async (
   const {receiverId1} = req.params;
   if (!mongoose.Types.ObjectId.isValid(receiverId1)){
     res.status(400).json({error: "id is invalid"})
+    return
   }
    try {
-    const notificationsReceivers = await Invitation.findOne({receiverId: receiverId1});
+    const notificationsReceivers = await Invitation.find({receiverId: new mongoose.Types.ObjectId(receiverId1)});
     res.status(200).json(notificationsReceivers);
     return;
    }catch(error: any){
@@ -47,7 +49,7 @@ export const getInvitationBySender = async (
     res.status(400).json({error: "id is invalid"})
   }
    try {
-    const notificationsSenders = await Invitation.findOne({senderId: SenderID1});
+    const notificationsSenders = await Invitation.find({senderId: SenderID1});
     res.status(200).json(notificationsSenders);
     return;
    }catch(error: any){
@@ -68,7 +70,7 @@ export const getInvitationByID = async (
   }
 
   try {
-    const invitation = await Invitation.findById(id);
+    const invitation = await Invitation.findById(id).populate('event');
     if (!invitation) {
       res.status(404).json({ error: "Invitation not found" });
       return;
@@ -84,7 +86,7 @@ export const createInvitation = async (
   req: Request,
   res: Response
 ): Promise<void> => {
-  const { title, description, receiverId, eventID } = req.body;
+  const { title, description, receiverId, event } = req.body;
   if (!title || !description || !receiverId) {
     res
       .status(400)
@@ -103,7 +105,7 @@ export const createInvitation = async (
       senderId: sender._id,
       receiverId,
       rsvpStatus: false,
-      event: eventID
+      event: event
     });
     res.status(CREATED).json(invitation);
   } catch (error: any) {
@@ -117,17 +119,18 @@ export const responseToInvitation = async (
   req: Request,
   res: Response,
 ): Promise<void> => {
-  const { receiverId, eventID, decision } = req.params;
+  const {invitationId, decision } = req.params;
+
 
   // Validate input
-  if (!mongoose.Types.ObjectId.isValid(receiverId) || !mongoose.Types.ObjectId.isValid(eventID)) {
-    res.status(BAD_REQUEST).json({ error: "Invalid receiver or event ID" });
+  if (!mongoose.Types.ObjectId.isValid(invitationId) ) {
+    res.status(BAD_REQUEST).json({ error: "Invalid invitaiton ID" });
     return;
   }
 
   // Confirm user making the request is the actual receiver
-  const receiverObj = await UserModel.findById(receiverId);
-  appAssert(receiverObj, BAD_REQUEST, "Receiver not found");
+  const invitationObj = await Invitation.findById(invitationId);
+  appAssert(invitationObj, BAD_REQUEST, "Receiver not found");
 
   if (String(req.userId) !== String(invitationObj.receiverId)) {
 
@@ -146,7 +149,9 @@ export const responseToInvitation = async (
 
   try {
     const updatedInvitation = await Invitation.findOneAndUpdate(
-      { receiverId, event: eventID },
+      {
+        _id: invitationId
+      },     
       { rsvpStatus: decision === "accept" },
       { new: true }
     );

@@ -13,7 +13,7 @@ type Invitation = {
     isPublic: boolean;
     attendeesCount: number;
   };
-  recieverId: string;
+  receiverId: string;
 };
 
 type Props = {
@@ -32,7 +32,7 @@ const EventInvitationCard: React.FC<Props> = ({ invitationId }) => {
   useEffect(() => {
     const fetchInvitation = async () => {
       try {
-        const res = await axios.get(`http://localhost:4000/api/invitation/${invitationId}`);
+        const res = await axios.get(`http://localhost:5000/api/invitation/${invitationId}`);
         setInvitation(res.data);
       } catch (err) {
         console.error('Failed to fetch invitation:', err);
@@ -49,7 +49,7 @@ const EventInvitationCard: React.FC<Props> = ({ invitationId }) => {
       if (!invitation?.senderId) return;
 
       try {
-        const res = await axios.get(`http://localhost:4000/api/users/id/${invitation.senderId}`);
+        const res = await axios.get(`http://localhost:5000/api/users/id/${invitation.senderId}`);
         setSender(res.data);
       } catch (err) {
         console.error('Failed to fetch sender info:', err);
@@ -63,7 +63,7 @@ const EventInvitationCard: React.FC<Props> = ({ invitationId }) => {
       if (!invitation?.senderId) return;
 
       try {
-        const res = await axios.get(`http://localhost:4000/api/users/id/${invitation.recieverId}`);
+        const res = await axios.get(`http://localhost:5000/api/users/id/${invitation.receiverId}`);
         setReciever(res.data);
       } catch (err) {
         console.error('Failed to fetch reciever info:', err);
@@ -71,14 +71,14 @@ const EventInvitationCard: React.FC<Props> = ({ invitationId }) => {
     };
 
     fetchReciever();
-  }, [invitation?.recieverId]);
+  }, [invitation?.receiverId]);
 
   const handleRSVP = async (decision: 'accept' | 'deny') => {
     if (!invitation) return;
 
     try {
       await axios.patch(
-        `http://localhost:4000/api/invitation/${invitation.recieverId}/${invitation.event.id}/${decision}`,
+        `http://localhost:5000/api/invitation/${invitation.receiverId}/${invitation.event.id}/${decision}`,
         {},
         { withCredentials: true }
       );
@@ -113,7 +113,7 @@ const EventInvitationCard: React.FC<Props> = ({ invitationId }) => {
       {/* Sender, Title, Description */}
       <div className="mb-2">
         <p className="text-sm text-gray-600">
-          <span className="font-semibold">From:</span> {sender?.name ?? invitation.senderId} to {reciever?.name ?? invitation.recieverId}
+          <span className="font-semibold">From:</span> {sender?.name ?? invitation.senderId} to {reciever?.name ?? invitation.receiverId}
         </p>
         <p className="text-base font-bold text-gray-900">{invitation.title}</p>
         <p className="text-gray-700">{invitation.description}</p>

@@ -64,7 +64,6 @@ app.use('/api/discussions', authenticate, discussionRoutes);
 
 app.use('/api/messages', authenticate, messagesRoutes);
 
-app.use('/api/invitations', invitationRoutes);
 
 // This serves everything under /uploads
 app.use('/uploads/events', express.static(path.join(__dirname, '../uploads/events'))); 

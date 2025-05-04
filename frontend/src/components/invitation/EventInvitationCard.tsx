@@ -13,7 +13,7 @@ type Invitation = {
     isPublic: boolean;
     attendeesCount: number;
   };
-  recieverId: string;
+  receiverId: string;
 };
 
 type Props = {
@@ -30,7 +30,8 @@ const EventInvitationCard: React.FC<Props> = ({ invitationId }) => {
   useEffect(() => {
     const fetchInvitation = async () => {
       try {
-        const res = await axios.get(`http://localhost:4000/api/invitation/${invitationId}`);
+        const res = await axios.get(`http://localhost:5000/api/invitation/${invitationId}`);
+        console.log('Fetched invitation:', res.data); // Add this
         setInvitation(res.data);
       } catch (err) {
         console.error('Failed to fetch invitation:', err);
@@ -47,7 +48,7 @@ const EventInvitationCard: React.FC<Props> = ({ invitationId }) => {
       if (!invitation?.senderId) return;
 
       try {
-        const res = await axios.get(`http://localhost:4000/api/users/id/${invitation.senderId}`);
+        const res = await axios.get(`http://localhost:5000/api/users/id/${invitation.senderId}`);
         setSender(res.data);
       } catch (err) {
         console.error('Failed to fetch sender info:', err);
@@ -62,7 +63,7 @@ const EventInvitationCard: React.FC<Props> = ({ invitationId }) => {
 
     try {
       await axios.patch(
-        `http://localhost:4000/api/invitation/${invitation.recieverId}/${invitation.event.id}/${decision}`,
+        `http://localhost:5000/api/invitation/${invitationId}/${decision}`,
         {},
         { withCredentials: true }
       );
@@ -74,9 +75,11 @@ const EventInvitationCard: React.FC<Props> = ({ invitationId }) => {
 
   // UI early returns must be after all hook calls
   if (error) return <div>{error}</div>;
+
   if (!invitation) return <div>Loading invitation...</div>;
 
   const { event } = invitation;
+
 
   return (
     <div className="bg-white border border-gray-300 rounded-xl p-4 shadow-sm max-w-3xl w-full relative text-sm">
@@ -109,11 +112,12 @@ const EventInvitationCard: React.FC<Props> = ({ invitationId }) => {
       <div className="flex justify-between items-center">
         {/* <span className="text-gray-600">{event.attendeesCount}+ attendees</span> */}
 
-        <div className="flex items-center gap-2">
-          {/* <button className="text-blue-500 hover:underline">View detail &gt;</button> */}
-
+        <div className="flex items-center justify-between mt-4 w-full">
+        <button className="text-blue-500 hover:underline">
+        View detail &gt;
+        </button>
           {!responded ? (
-            <div className="flex gap-2 ml-2">
+            <div className="flex gap-1.5 ">
               <button
                 onClick={() => handleRSVP('accept')}
                 className="w-8 h-8 flex items-center justify-center bg-green-100 text-green-600 rounded-full hover:bg-green-200"
@@ -130,7 +134,7 @@ const EventInvitationCard: React.FC<Props> = ({ invitationId }) => {
               </button>
             </div>
           ) : (
-            <span className="text-green-600 font-medium ml-2">RSVP recorded</span>
+            <span className="text-green-600 font-medium">RSVP recorded</span>
           )}
         </div>
       </div>

@@ -40,7 +40,6 @@ function App() {
         </Route>
         <Route path="/register" element={<Register />} /> 
         <Route path="/event/:id/details" element={<EventDetails />} />
-        <Route path="/admin/invitations" element={<InvitationTestPage />} />
       </Routes>
     </Provider>
   );
