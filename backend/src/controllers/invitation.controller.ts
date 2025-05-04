@@ -121,19 +121,19 @@ export const responseToInvitation = async (
   req: Request,
   res: Response,
 ): Promise<void> => {
-  const { recieverId,eventId, decision } = req.params;
+  const {invitationId, decision } = req.params;
 
   // Validate input
-  if (!mongoose.Types.ObjectId.isValid(recieverId)) {
-    res.status(BAD_REQUEST).json({ error: "Invalid receiver or event ID" });
+  if (!mongoose.Types.ObjectId.isValid(invitationId)) {
+    res.status(BAD_REQUEST).json({ error: "Invalid invitationId" });
     return;
   }
 
   // Confirm user making the request is the actual receiver
-  const receiverObj = await UserModel.findById(recieverId);
-  appAssert(receiverObj, BAD_REQUEST, "Receiver not found");
+  const invitationObj = await Invitation.findById(invitationId);
+  appAssert(invitationObj, BAD_REQUEST, "Receiver not found");
 
-  if (String(req.userId) !== String(receiverObj._id)) {
+  if (String(req.userId) !== String(invitationObj.recieverId)) {
 
     res.status(CONFLICT).json({
       error: "You must be the receiver of the invitation to respond to it.",
@@ -147,13 +147,14 @@ export const responseToInvitation = async (
     res.status(BAD_REQUEST).json({ error: "Decision must be 'accept' or 'deny'" });
     return;
   }
-
   try {
     const updatedInvitation = await Invitation.findOneAndUpdate(
-      { recieverId, event: eventId },
+      {
+        _id: invitationId
+      },
       { rsvpStatus: decision === "accept" },
       { new: true }
-    );
+    );    
 
     if (!updatedInvitation) {
       res.status(404).json({ error: "Invitation not found" });

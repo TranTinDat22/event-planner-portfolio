@@ -8,6 +8,7 @@ import {
   getInvitationByReciever
 } from "../controllers/invitation.controller";
 import model from "../models/invitation.model"; // Optional if used elsewhere
+import authenticate from "../middleware/authenticate";
 
 const router = express.Router();
 
@@ -18,7 +19,7 @@ router.get("/", getAllInvitation);
 router.get("/:id", getInvitationByID);
 
 // Create an invitation
-router.post("/", createInvitation);
+router.post("/",authenticate, createInvitation);
 
 // Get an invitation by the senderID
 router.get("/sender/:senderID1", getInvitationBySender)
@@ -27,6 +28,6 @@ router.get("/sender/:senderID1", getInvitationBySender)
 router.get("/reciever/:receiverId1", getInvitationByReciever)
 
 // Response to an Invitaion (Update the RSVP status)
-router.patch("/:recieverId/:eventId/:decision", responseToInvitation)
+router.patch("/:invitationId/:decision",authenticate, responseToInvitation)
 
 export default router;
