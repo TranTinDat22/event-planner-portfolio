@@ -131,8 +131,8 @@ export const responseToInvitation = async (
   }
 
   // Confirm user making the request is the actual receiver
-  const invitationObj = await Invitation.findById(invitationId);
-  appAssert(invitationObj, BAD_REQUEST, "Receiver not found");
+  const receiverObj = await UserModel.findById(receiverId);
+  appAssert(receiverObj, BAD_REQUEST, "Receiver not found");
 
   if (String(req.userId) !== String(invitationObj.recieverId)) {
 
