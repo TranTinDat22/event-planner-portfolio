@@ -40,7 +40,7 @@ const attachResponseInterceptor = (
       ) {
         try {
           // Attempt token refresh
-          await refreshClient.post('/auth/refresh');
+          await refreshClient.get('/auth/refresh');
 
           const newAccessToken = localStorage.getItem("accessToken");
           if (newAccessToken) {
