@@ -29,6 +29,7 @@ export const getInvitationByReciever = async (
   const {receiverId1} = req.params;
   if (!mongoose.Types.ObjectId.isValid(receiverId1)){
     res.status(400).json({error: "id is invalid"})
+    return;
   }
    try {
     const notificationsRecievers = await Invitation.find({recieverId: receiverId1});
