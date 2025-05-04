@@ -138,19 +138,19 @@ export const responseToInvitation = async (
   req: Request,
   res: Response,
 ): Promise<void> => {
-  const { receiverId, eventID, decision } = req.params;
+  const {invitationId, decision } = req.params;
 
   // Validate input
-  if (!mongoose.Types.ObjectId.isValid(receiverId) || !mongoose.Types.ObjectId.isValid(eventID)) {
-    res.status(BAD_REQUEST).json({ error: "Invalid receiver or event ID" });
+  if (!mongoose.Types.ObjectId.isValid(invitationId)) {
+    res.status(BAD_REQUEST).json({ error: "Invalid invitationId" });
     return;
   }
 
   // Confirm user making the request is the actual receiver
-  const receiverObj = await UserModel.findById(recieverId);
-  appAssert(receiverObj, BAD_REQUEST, "Receiver not found");
+  const invitationObj = await Invitation.findById(invitationId);
+  appAssert(invitationObj, BAD_REQUEST, "Receiver not found");
 
-  if (String(req.userId) !== String(receiverObj._id)) {
+  if (String(req.userId) !== String(invitationObj.receiverId)) {
 
     res.status(CONFLICT).json({
       error: "You must be the receiver of the invitation to respond to it.",
