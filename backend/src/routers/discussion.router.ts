@@ -32,6 +32,6 @@ router.get("/event/:eventId", authenticate, getDiscussionsByEventId);
 router.post("/", createDiscussion);
 
 // Update discussion
-router.patch('/:id', updateDiscussion);
+router.patch("/:id", updateDiscussion);
 
 export default router;
