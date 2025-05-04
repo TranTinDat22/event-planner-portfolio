@@ -1,7 +1,7 @@
-import { useState, ChangeEvent } from "react";
-import axios from "axios";
-import { discussionApi } from "@/constants/api";
-import handleAxiosError from "@/errors/axiosErrors";
+import { useState, ChangeEvent } from 'react';
+import axios from 'axios';
+import { discussionApi } from '../constants/api';
+import handleAxiosError from '../errors/axiosErrors';
 
 // Define a Theme enum
 export enum EventTheme {
