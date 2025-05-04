@@ -1,4 +1,5 @@
 import { createSlice, PayloadAction } from '@reduxjs/toolkit';
+import { RootState } from '.';
 
 interface User {
   _id: string;
@@ -76,3 +77,4 @@ const authSlice = createSlice({
 export const { loginStart, loginSuccess, loginFailure, logout } =
   authSlice.actions;
 export default authSlice.reducer;
+export const getUserId = (state: RootState) => state.auth.user?._id;

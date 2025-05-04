@@ -6,20 +6,22 @@ export const REFRESH_PATH = '/auth/refresh';
 const secure = process.env.NODE_ENV !== 'development';
 
 const defaults: CookieOptions = {
-  sameSite: 'strict',
+  sameSite: 'none',
   httpOnly: true,
-  secure,
+  secure: true,
 };
 
 export const getAccessTokenCookieOptions = (): CookieOptions => ({
   ...defaults,
   expires: fifteenMinutesFromNow(),
+  sameSite: 'none',
 });
 
 export const getRefreshTokenCookieOptions = (): CookieOptions => ({
   ...defaults,
   expires: thirtyDaysFromNow(),
   path: REFRESH_PATH,
+  sameSite: 'none',
 });
 
 type setCookiesParams = {

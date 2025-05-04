@@ -1,9 +1,9 @@
 import { useState } from 'react';
-import { useNavigate } from 'react-router-dom';
-import { authApi } from '../../constants/api';
-import { isAxiosError } from 'axios';
 import { useAppDispatch } from '../../hooks/useAuth';
 import { loginStart, loginSuccess, loginFailure } from '../../store/authSlice';
+import { authApi } from '../../constants/api';
+import { navigate } from '../../constants/navigate';
+import handleAxiosError from '../../errors/axiosErrors';
 
 export default function FormLogin() {
   // State management for form fields and UI
@@ -11,7 +11,6 @@ export default function FormLogin() {
   const [password, setPassword] = useState(''); // Stores password input value
   const [error, setError] = useState('');
   const [isLoading, setIsLoading] = useState(false); // Tracks loading state
-  const navigate = useNavigate(); // Hook for programmatic navigation
   const dispatch = useAppDispatch(); // Hook to access Redux dispatch function
 
   // Form submission handler
@@ -52,15 +51,15 @@ export default function FormLogin() {
 
       // Redirect to homepage after successful login
       navigate('/');
-    } catch (err) {
-      // Error handling
-      if (isAxiosError(err)) {
-        const backendMessage = err.response?.data?.message; // Retrieve backend error message
-        setError(backendMessage || 'Login failed. Please try again.'); // Display the message
-        dispatch(loginFailure(backendMessage));
-      }
+
+    } catch (err: any) {
+      const { message } = handleAxiosError(err);
+      setError(message);
+      dispatch(loginFailure(message));
+
     } finally {
       setIsLoading(false); // Stop loading indicator regardless of outcome
+      
     }
   };
 
@@ -140,7 +139,4 @@ export default function FormLogin() {
       </p>
     </div>
   );
-}
-function dispatch(arg0: any) {
-  throw new Error('Function not implemented.');
 }
