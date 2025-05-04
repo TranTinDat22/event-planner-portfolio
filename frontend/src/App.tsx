@@ -15,6 +15,8 @@ import EventDetails from './pages/events/EventDetails';
 import { setNavigate } from './constants/navigate';
 import InvitationTestPage from "./components/invitation/testInvitationPage"
 
+import { setNavigate } from './constants/navigate';
+
 function App() {
   // A global navigate access point
   const navigate = useNavigate();

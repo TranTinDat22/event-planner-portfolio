@@ -22,8 +22,8 @@ export const getAllInvitation = catchError(
   }
 );
 
-//GET a Invitation by reciever ID
-export const getInvitationByReciever = async (
+//GET a Invitation by receiver ID
+export const getInvitationByReceiver = async (
   req: Request,
   res: Response,
 ): Promise<void> => {
@@ -33,8 +33,8 @@ export const getInvitationByReciever = async (
     return;
   }
    try {
-    const notificationsRecievers = await Invitation.find({recieverId: receiverId1});
-    res.status(200).json(notificationsRecievers);
+    const notificationsReceivers = await Invitation.findOne({receiverId: receiverId1});
+    res.status(200).json(notificationsReceivers);
     return;
    }catch(error: any){
       res.status(500).json({error: error.error.message})
@@ -57,7 +57,7 @@ export const getInvitationBySender = async (
       res.status(500).json({error: error.error.message})
    }
 }
-//Get a Invitation by both the sender and the reciever (to be added)
+//Get a Invitation by both the sender and the receiver (to be added)
 // GET a single Invitation by ID
 export const getInvitationByID = catchError(
   async (req: Request, res: Response): Promise<void> => {
@@ -86,12 +86,12 @@ export const createInvitation = async (
   req: Request,
   res: Response
 ): Promise<void> => {
-  const { title, description, recieverId, event } = req.body;
-  if (!title || !description || !recieverId) {
+  const { title, description, receiverId, eventID } = req.body;
+  if (!title || !description || !receiverId) {
     res
       .status(400)
       .json({
-        error: "Title and description and the reciever id are required",
+        error: "Title and description and the receiver id are required",
       });
       return;
     }
@@ -122,7 +122,7 @@ export const createInvitation = async (
       title,
       description,
       senderId: sender._id,
-      recieverId,
+      receiverId,
       rsvpStatus: false,
       event: findevent._id,
     });
@@ -138,11 +138,11 @@ export const responseToInvitation = async (
   req: Request,
   res: Response,
 ): Promise<void> => {
-  const {invitationId, decision } = req.params;
+  const { receiverId, eventID, decision } = req.params;
 
   // Validate input
-  if (!mongoose.Types.ObjectId.isValid(invitationId)) {
-    res.status(BAD_REQUEST).json({ error: "Invalid invitationId" });
+  if (!mongoose.Types.ObjectId.isValid(receiverId) || !mongoose.Types.ObjectId.isValid(eventID)) {
+    res.status(BAD_REQUEST).json({ error: "Invalid receiver or event ID" });
     return;
   }
 
