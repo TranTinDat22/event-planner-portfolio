@@ -4,7 +4,6 @@ import { useNavigate } from "react-router-dom"; // Import navigate hook
 import { useAppSelector } from "../../../hooks/useAuth";
 import { useEventForm, EventTheme } from "../../../hooks/useEventFormData"; 
 
-
 const EventForm: React.FC = () => {
   const { user } = useAppSelector((s) => s.auth);
   const navigate = useNavigate();
@@ -301,73 +300,6 @@ const EventForm: React.FC = () => {
           </div>
         </div>
       </main>
-
-      {/* Footer */}
-      <footer className="bg-teal-300 py-6 mt-auto">
-        <div className="max-w-7xl mx-auto text-gray-800 grid grid-cols-2 md:grid-cols-6 gap-4 px-6">
-          <div className="col-span-2">
-            <h3 className="font-bold text-xl text-white">PlanBro?</h3>
-            <p className="text-white text-sm">
-              Event Planning & Management System
-            </p>
-          </div>
-          <div>
-            <h4 className="font-semibold text-white">Main</h4>
-            <ul className="space-y-1 text-white text-sm">
-              <li>
-                <a href="#">Home</a>
-              </li>
-              <li>
-                <a href="#">Manage Events</a>
-              </li>
-              <li>
-                <a href="#">Invitations</a>
-              </li>
-              <li>
-                <a href="#">Discussion Board</a>
-              </li>
-              <li>
-                <a href="#">Notifications</a>
-              </li>
-            </ul>
-          </div>
-          <div>
-            <h4 className="font-semibold text-white">Pages</h4>
-            <ul className="space-y-1 text-white text-sm">
-              <li>
-                <a href="#">Contact</a>
-              </li>
-              <li>
-                <a href="#">Terms & Conditions</a>
-              </li>
-              <li>
-                <a href="#">Privacy Policy</a>
-              </li>
-            </ul>
-          </div>
-          <div>
-            <h4 className="font-semibold text-white">Utilities</h4>
-            <ul className="space-y-1 text-white text-sm">
-              <li>
-                <a href="#">Style Guide</a>
-              </li>
-              <li>
-                <a href="#">Instructions</a>
-              </li>
-              <li>
-                <a href="#">Licenses</a>
-              </li>
-              <li>
-                <a href="#">Changelog</a>
-              </li>
-            </ul>
-          </div>
-        </div>
-        <div className="mt-4 text-center text-white text-xs">
-          © 2024 Cleaners, All Rights Reserved. Powered By Webflow Built By Rick
-          Mummery
-        </div>
-      </footer>
     </div>
   );
 };
