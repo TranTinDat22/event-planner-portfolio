@@ -77,26 +77,21 @@ export const logoutHandler = catchErrors(async (req, res) => {
 
 // Refresh Token
 export const refreshHandler = catchErrors(async (req, res) => {
-  console.log(req.cookies.refreshToken);
   const refreshToken = req.cookies.refreshToken as string | undefined;
-  // Check for the refresh token availability
-  appAssert(refreshToken, UNAUTHORIZED, 'Missing refresh token!');
+  appAssert(refreshToken, UNAUTHORIZED, "Missing refresh token");
 
-  // Get the next access token and refresh token (if needed)
   const { accessToken, newRefreshToken } = await refreshUserAccessToken(
     refreshToken
   );
 
   if (newRefreshToken) {
-    // Only get the new refresh cookie token when the newRefreshToken variable is defined
     res.cookie('refreshToken', newRefreshToken, getRefreshTokenCookieOptions());
   }
 
-  // Return the new tokens and status code
   return res
-    .cookie('accessToken', accessToken, getAccessTokenCookieOptions())
     .status(OK)
-    .json({ message: 'Refresh token successful' });
+    .cookie('accessToken', accessToken, getAccessTokenCookieOptions())
+    .json({ message: 'Access token refreshed' });
 });
 
 // Get a verify email
