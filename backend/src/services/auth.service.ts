@@ -66,11 +66,11 @@ export const createAccount = async (data: CreateAccountParams) => {
         userAgent: data.userAgent,
     });
 
-    //sign tokens
-    const refreshToken = signToken(
-        { sessionId: session._id as string },
-        refreshTokenSignOptions
-    );
+  //sign tokens
+  const refreshToken =  signToken(
+    { sessionId: session._id as string},
+    refreshTokenSignOptions
+  );
 
     const accessToken = signToken({
         userId: user._id as string,
