@@ -141,6 +141,9 @@ export function useEventForm({ organizerId, onSuccess }: UseEventFormOptions) {
 
       const created = res.data as CreatedEventResponse;
 
+      console.log('title: ', title);
+      console.log('eventId: ', created._id);
+
       await discussionApi.post(
         '/',
         {
