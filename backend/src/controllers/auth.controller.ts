@@ -75,9 +75,6 @@ export const logoutHandler = catchErrors(async (req, res) => {
 
 // Refresh Tokens
 export const refreshHandler = catchErrors(async (req, res) => {
-  console.log('Access token: ', req.cookies.accessToken, '\n');
-  console.log('Refresh token: ', req.cookies.refreshToken, '\n');
-
   const refreshToken = req.cookies.refreshToken as string | undefined;
   appAssert(refreshToken, UNAUTHORIZED, "Missing refresh token");
 
