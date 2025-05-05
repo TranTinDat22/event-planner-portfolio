@@ -42,7 +42,7 @@ export const registerHandler = catchErrors(async (req, res) => {
   });
 
   return setAuthCookies({ res, accessToken, refreshToken })
-    .status(CREATED)  
+    .status(CREATED)
     .json(user);
 });
 

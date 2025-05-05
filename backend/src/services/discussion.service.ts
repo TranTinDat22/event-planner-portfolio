@@ -13,6 +13,11 @@ interface CreateDiscussionData {
 }
 
 interface UpdateDiscussionData {
+  title?: string;
+  content?: string;
+}
+
+interface UpdateDiscussionData {
     title?: string;
     content?: string;
 }
