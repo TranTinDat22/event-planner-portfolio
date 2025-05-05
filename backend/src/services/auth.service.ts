@@ -20,37 +20,37 @@ import VerificationCodeModel from '../models/verificationCode.model';
 import VerificationCodeType from '../constants/verificationCodeTypes';
 import { sendResetPasswordEmail } from '../utils/nodemailer';
 
-// LOGIN & REGISTER USER SERVICE 
+// LOGIN & REGISTER USER SERVICE
 export type CreateAccountParams = {
   username: string;
   name: string;
   email: string;
-  password: string; 
+  password: string;
   dateOfBirth: Date;
   avatar?: string;
   userAgent?: string;
 };
 
 export const createAccount = async (data: CreateAccountParams) => {
-  // verify existing user 
-  const existingUsername = await UserModel.exists({name: data.name})
-  if(existingUsername){
-    throw new Error("Username already exists");
+  // verify existing user
+  const existingUsername = await UserModel.exists({ name: data.name });
+  if (existingUsername) {
+    throw new Error('Username already exists');
   }
 
   const existingUSer = await UserModel.exists({ email: data.email });
   if (existingUSer) {
-    throw new Error("This email already exists");
+    throw new Error('This email already exists');
   }
 
   // create new user
   const user = await UserModel.create({
-    username: data.username, 
+    username: data.username,
     name: data.name,
     email: data.email,
-    password: data.password, 
+    password: data.password,
     dateOfBirth: data.dateOfBirth,
-    avatar: data.avatar
+    avatar: data.avatar,
   });
 
   //create verification code
@@ -68,13 +68,13 @@ export const createAccount = async (data: CreateAccountParams) => {
 
   //sign tokens
   const refreshToken = signToken(
-    { sessionId: session._id },
+    { sessionId: session._id as string },
     refreshTokenSignOptions
   );
 
   const accessToken = signToken({
-    userId: user._id,
-    sessionId: session._id,
+    userId: user._id as string,
+    sessionId: session._id as string,
   });
 
   return {
@@ -119,8 +119,8 @@ export const loginUser = async ({
     userAgent,
   });
 
-  const sessionInfo = {
-    sessionId: session._id,
+  const sessionInfo: { sessionId: string } = {
+    sessionId: session._id as string,
   };
 
   // Sign access and refresh tokens
@@ -128,7 +128,7 @@ export const loginUser = async ({
 
   const accessToken = signToken({
     ...sessionInfo,
-    userId: user._id,
+    userId: user._id as string,
   });
 
   // Return the user and tokens
@@ -157,21 +157,21 @@ export const refreshUserAccessToken = async (refreshToken: string) => {
   );
 
   // Refresh session for another 30 days before their session expires
-  const sessionNeedsRefresh = session.expiresAt.getTime() - now;
-  if (sessionNeedsRefresh < ONE_DAY_MS) {
+  const sessionNeedsRefresh = session.expiresAt.getTime() - now <= ONE_DAY_MS;
+  if (sessionNeedsRefresh) {
     session.expiresAt = thirtyDaysFromNow();
     await session.save();
   }
 
+  const newRefreshToken = sessionNeedsRefresh
+    ? signToken({ sessionId: session._id as string }, refreshTokenSignOptions)
+    : undefined;
+
   // Create a new access token
   const accessToken = signToken({
-    userId: session.userId,
-    sessionId: session._id,
+    userId: session.userId.toString(),
+    sessionId: session._id as string,
   });
-
-  const newRefreshToken = sessionNeedsRefresh
-    ? signToken({ sessionId: session._id }, refreshTokenSignOptions)
-    : undefined;
 
   return {
     accessToken,
@@ -206,7 +206,10 @@ export const verifyEmail = async (code: string) => {
 };
 
 // UPDATE USER SERVICES
-export const updateUserPassword = async (userId: string, newPassword: string) => {
+export const updateUserPassword = async (
+  userId: string,
+  newPassword: string
+) => {
   const user = await UserModel.findById(userId);
   appAssert(user, NOT_FOUND, 'User not found');
 
