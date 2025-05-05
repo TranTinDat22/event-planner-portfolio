@@ -10,7 +10,6 @@ type ModalProps = {
       title: string;
       date: string;
       isPublic: boolean;
-      attendeesCount: number;
     };
     sender?: {
       name: string;
@@ -23,13 +22,13 @@ const InvitationModal: React.FC<ModalProps> = ({ isOpen, onClose, invitation }) 
   if (!isOpen) return null;
 
   return (
-    <div className="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50 p-4">
-      <div className="bg-white rounded-xl p-6 max-w-2xl w-full max-h-[90vh] overflow-y-auto">
+  <div className="fixed inset-0 bg-black/30 backdrop-blur-sm flex items-center justify-center z-50 p-4">
+    <div className="bg-white rounded-xl p-6 max-w-2xl w-full max-h-[90vh] overflow-y-auto">
         <div className="flex justify-between items-start mb-4">
           <h3 className="text-xl font-bold">{invitation.title}</h3>
           <button 
             onClick={onClose}
-            className="text-gray-500 hover:text-gray-700"
+            className="w-8 h-8 flex items-center justify-center bg-red-100 text-red-600 rounded-full hover:bg-red-200"
           >
             ✕
           </button>
@@ -41,7 +40,7 @@ const InvitationModal: React.FC<ModalProps> = ({ isOpen, onClose, invitation }) 
             <p>Event: {invitation.event.title}</p>
             <p>Date: {new Date(invitation.event.date).toLocaleString()}</p>
             <p>Status: {invitation.event.isPublic ? 'Public' : 'Private'}</p>
-            <p>Attendees: {invitation.event.attendeesCount}</p>
+            {/* <p>Attendees: {invitation.event.attendeesCount}</p> */}
           </div>
           
           <div>

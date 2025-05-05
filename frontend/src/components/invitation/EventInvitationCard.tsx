@@ -1,4 +1,5 @@
 import React, { useEffect, useState } from 'react';
+import InvitationModal from './invitationDetailModal';
 import axios from 'axios';
 
 type Invitation = {
@@ -25,6 +26,8 @@ const EventInvitationCard: React.FC<Props> = ({ invitationId }) => {
   const [sender, setSender] = useState<{ name: string } | null>(null);
   const [responded, setResponded] = useState(false);
   const [error, setError] = useState<string | null>(null);
+  const [isModalOpen, setIsModalOpen] = useState(false);
+
 
   // Fetch invitation
   useEffect(() => {
@@ -58,6 +61,11 @@ const EventInvitationCard: React.FC<Props> = ({ invitationId }) => {
     fetchSender();
   }, [invitation?.senderId]);
 
+  const viewDetail = () => {
+    setIsModalOpen(true);
+  };
+  
+
   const handleRSVP = async (decision: 'accept' | 'deny') => {
     if (!invitation) return;
 
@@ -68,8 +76,10 @@ const EventInvitationCard: React.FC<Props> = ({ invitationId }) => {
         { withCredentials: true }
       );
       setResponded(true);
+      alert(`You have ${decision === 'accept' ? 'accepted' : 'declined'} the invitation.`);
     } catch (error) {
       console.error('RSVP failed:', error);
+      alert('Something went wrong while submitting your RSVP.');
     }
   };
 
@@ -113,7 +123,7 @@ const EventInvitationCard: React.FC<Props> = ({ invitationId }) => {
         {/* <span className="text-gray-600">{event.attendeesCount}+ attendees</span> */}
 
         <div className="flex items-center justify-between mt-4 w-full">
-        <button className="text-blue-500 hover:underline">
+        <button className="text-blue-500 hover:underline" onClick={viewDetail}>
         View detail &gt;
         </button>
           {!responded ? (
@@ -138,7 +148,19 @@ const EventInvitationCard: React.FC<Props> = ({ invitationId }) => {
           )}
         </div>
       </div>
+      {invitation && (
+  <InvitationModal
+    isOpen={isModalOpen}
+    onClose={() => setIsModalOpen(false)}
+    invitation={{
+      ...invitation,
+      sender: sender,
+    }}
+  />
+)}
+
     </div>
+    
   );
 };
 

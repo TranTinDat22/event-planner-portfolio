@@ -104,7 +104,7 @@ export const createInvitation = async (
       description,
       senderId: sender._id,
       receiverId,
-      rsvpStatus: false,
+      rsvpStatus: "pending",
       event: event
     });
     res.status(CREATED).json(invitation);
@@ -152,9 +152,10 @@ export const responseToInvitation = async (
       {
         _id: invitationId
       },     
-      { rsvpStatus: decision === "accept" },
+      { rsvpStatus: decision },
       { new: true }
     );
+  
 
     if (!updatedInvitation) {
       res.status(404).json({ error: "Invitation not found" });
