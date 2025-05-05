@@ -13,8 +13,10 @@ type Invitation = {
     date: string;
     isPublic: boolean;
     attendeesCount: number;
+    image_url: "string";
   };
   receiverId: string;
+  rsvpStatus: String; 
 };
 
 type Props = {
@@ -24,7 +26,6 @@ type Props = {
 const EventInvitationCard: React.FC<Props> = ({ invitationId }) => {
   const [invitation, setInvitation] = useState<Invitation | null>(null);
   const [sender, setSender] = useState<{ name: string } | null>(null);
-  const [responded, setResponded] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [isModalOpen, setIsModalOpen] = useState(false);
 
@@ -68,20 +69,21 @@ const EventInvitationCard: React.FC<Props> = ({ invitationId }) => {
 
   const handleRSVP = async (decision: 'accept' | 'deny') => {
     if (!invitation) return;
-
+  
     try {
       await axios.patch(
         `http://localhost:5000/api/invitation/${invitationId}/${decision}`,
         {},
         { withCredentials: true }
       );
-      setResponded(true);
+      setInvitation({ ...invitation, rsvpStatus: decision === 'accept' ? 'accepted' : 'declined' });
       alert(`You have ${decision === 'accept' ? 'accepted' : 'declined'} the invitation.`);
     } catch (error) {
       console.error('RSVP failed:', error);
       alert('Something went wrong while submitting your RSVP.');
     }
   };
+  
 
   // UI early returns must be after all hook calls
   if (error) return <div>{error}</div>;
@@ -126,7 +128,7 @@ const EventInvitationCard: React.FC<Props> = ({ invitationId }) => {
         <button className="text-blue-500 hover:underline" onClick={viewDetail}>
         View detail &gt;
         </button>
-          {!responded ? (
+        {invitation.rsvpStatus === 'pending' ? (
             <div className="flex gap-1.5 ">
               <button
                 onClick={() => handleRSVP('accept')}
@@ -144,24 +146,26 @@ const EventInvitationCard: React.FC<Props> = ({ invitationId }) => {
               </button>
             </div>
           ) : (
-            <span className="text-green-600 font-medium">RSVP recorded</span>
+            <span className="text-green-600 font-medium">Responsed</span>
           )}
+          
         </div>
+        
       </div>
-      {invitation && (
-  <InvitationModal
-    isOpen={isModalOpen}
-    onClose={() => setIsModalOpen(false)}
-    invitation={{
-      ...invitation,
-      sender: sender,
-    }}
-  />
-)}
+            {invitation && (
+        <InvitationModal
+          isOpen={isModalOpen}
+          onClose={() => setIsModalOpen(false)}
+          invitation ={{
+            ...invitation,
+            sender: sender,
+          }}
+        />
+      )}
 
-    </div>
-    
-  );
-};
+          </div>
+          
+        );
+      };
 
 export default EventInvitationCard;
