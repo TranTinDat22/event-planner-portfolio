@@ -1,37 +1,84 @@
-import React from "react";
-import NavItem from "./NavItem";
-import UserMenu from "./UserMenu";
-import { AdminNavigation } from "../../../enums/admin.enums";
-import { UserNavigation } from "../../../enums/user.enums";
+import React, { useState, useEffect } from "react";
+import axios from "axios";
+import { FiMenu, FiX } from "react-icons/fi";
+import Logo from "./Logo";
+import PageNavigation from "./PageNavigation";
+import UserSection from "./UserSection";
+import LogoutButton from "./LogoutButton";
 
-interface NavbarProps {
-    role: string;
-}
+const Navbar = () => {
+    const [user, setUser] = useState<{
+        id: string;
+        role: string;
+        avatar: string;
+    } | null>(null);
 
-const NavBar: React.FC<NavbarProps> = ({ role }) => {
-    const getNavigationItems = (role: string) => {
-        return role === "admin"
-            ? Object.values(AdminNavigation)
-            : Object.values(UserNavigation);
-    };
+    const [isOpen, setIsOpen] = useState(false);
+
+    useEffect(() => {
+        const fetchUser = async () => {
+            try {
+                // DEBUG: fake user nếu không có API thật
+                const fakeUser = {
+                    id: "1",
+                    role: "admin",
+                    avatar: "https://i.pravatar.cc/150?img=3", // ảnh avatar giả
+                };
+                setUser(fakeUser);
+
+                // Nếu có API thật thì uncomment dòng này
+                // const response = await axios.get("/api/users/me");
+                // setUser(response.data);
+            } catch (error) {
+                console.error("Failed to fetch user:", error);
+            }
+        };
+
+        fetchUser();
+    }, []);
 
     return (
-        <nav className="bg-white p-4">
-            <ul className="flex list-none gap-6">
-                {getNavigationItems(role).map((item) => (
-                    <li key={item} className="relative group cursor-pointer">
-                        <a
-                            href={`/${item.toLowerCase().replace(/\s+/g, "-")}`}
-                            className="text-[18px] text-[#333] no-underline py-1 inline-block"
-                        >
-                            {item}
-                        </a>
-                        <span className="absolute left-0 bottom-0 w-0 h-1 bg-blue-500 transition-all duration-300 ease-in-out group-hover:w-full"></span>
-                    </li>
-                ))}
-            </ul>
+        <nav className="relative bg-[#F4F4F4] px-3 md:px-20">
+            <div className="h-[70px] sm:h-[80px] md:h-[100px] flex items-center justify-between gap-4">
+                {/* Logo (left) */}
+                <div className="flex-shrink-0">
+                    <Logo />
+                </div>
+
+                {/* Page navigation (center, grows to take space) */}
+                <div className="hidden md:flex flex-grow justify-center overflow-x-auto">
+                    <PageNavigation role={user?.role ?? null} />
+                </div>
+
+                {/* Avatar + Logout (right) */}
+                <div className="hidden md:flex items-center gap-3 flex-shrink-0">
+                    {user && <UserSection src={user.avatar} userId={user.id} />}
+                    <LogoutButton />
+                </div>
+
+                {/* Mobile menu toggle button */}
+                <button
+                    className="md:hidden text-3xl ml-2"
+                    onClick={() => setIsOpen(!isOpen)}
+                >
+                    {isOpen ? <FiX /> : <FiMenu />}
+                </button>
+            </div>
+
+            {/* Mobile navigation */}
+            {isOpen && (
+                <div className="absolute z-20 top-[70px] left-0 w-full bg-[#F4F4F4] py-4 px-4 flex flex-col gap-4 md:hidden shadow-md mb-10">
+                    <PageNavigation role={user?.role ?? null} />
+                    {user && (
+                        <UserSection src={user.avatar} userId={user.id} />
+                    )}{" "}
+                    <span className="cursor-pointer ml-5">
+                        <LogoutButton />{" "}
+                    </span>
+                </div>
+            )}
         </nav>
     );
 };
 
-export default NavBar;
+export default Navbar;

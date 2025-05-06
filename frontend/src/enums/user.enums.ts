@@ -8,10 +8,10 @@ export enum UserStatus {
     BANNED = "banned",
 }
 
-export enum UserNavigation {
-    HOME = "Home",
-    EVENT = "Events",
-    INVITATION = "Invitations",
-    DISCUSSION_BOARD = "Discussion Boards",
-    NOTIFICATION = "Notifications",
-}
+export const UserNavigation = {
+    HOME: { label: "Home", path: "/dashboard" },
+    EVENT: { label: "Events", path: "/events" },
+    INVITATION: { label: "Invitations", path: "/invitations" },
+    DISCUSSION_BOARD: { label: "Discussion Boards", path: "/discussions" },
+    NOTIFICATION: { label: "Notifications", path: "/notifications" },
+};
