@@ -3,6 +3,7 @@ import { useNavigate } from "react-router-dom";
 import { useEffect, useState } from "react";
 import { useParams } from "react-router-dom";
 import { useAppSelector } from "../../hooks/useAuth";
+import Banner from "../../components/layout/Banner";
 import axios from "axios";
 
 const EventDetails = () => {
@@ -74,6 +75,7 @@ const EventDetails = () => {
 
   return (
     <section className="event-details-container">
+      <Banner title="View Event Details"/>
       <div className="event-detail-header">
         {/* Back Button */}
         <button

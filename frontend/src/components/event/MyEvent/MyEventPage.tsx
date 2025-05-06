@@ -3,6 +3,7 @@ import { EventCard } from '../MyEvent/EventCard';
 import { FiltersPanel } from '../MyEvent/FilterPanel';
 import { SearchBar } from '../MyEvent/SearchBar';
 import { Event } from '../../../types/eventTypes';
+import Banner from '../../layout/Banner';
 import axios from 'axios';
 import { useAppSelector } from '../../../hooks/useAuth';
 import { eventsApi } from '../../../constants/api';
@@ -59,7 +60,7 @@ const MyEventsPage: React.FC = () => {
 
   return (
     <div className="flex flex-col items-center bg-white min-h-screen">
-      <h1 className="text-3xl font-semibold mt-6">My Events</h1>
+      <Banner title="My Events"/>
       <div className="flex w-full max-w-7xl mt-8 px-4 gap-6">
         <FiltersPanel filters={filters} onChange={handleFilterChange} />
         <div className="flex-1">

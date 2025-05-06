@@ -25,7 +25,7 @@ const HomepageButtons: React.FC<HomepageButtonsProps> = ({ label }) => {
       {/* Button Create New Event */}
       <button
         onClick={handleClick}
-        className="cursor-pointer h-14 bg-cyan-500 rounded-xl active:bg-cyan-600 active:scale-95 transition-all duration-10 px-4 py-3 text-white text-xl lg:text-2xl"
+        className="cursor-pointer lg:h-14 bg-cyan-500 rounded-xl active:bg-cyan-600 active:scale-95 transition-all duration-10 px-4 py-2 lg:py-3 text-white text-lg lg:text-2xl"
       >
         {label}
       </button>

@@ -14,6 +14,8 @@ import EventDetails from './pages/events/EventDetails';
 import Homepage from './pages/dashboard/Homepage';
 import { setNavigate } from './constants/navigate';
 
+import InvitationCard from './pages/dashboard/InvitationCard';
+
 function App() {
   // A global navigate access point
   const navigate = useNavigate();
@@ -34,6 +36,7 @@ function App() {
         </Route>
         <Route path="/register" element={<Register />} /> 
         <Route path="/event/:id/details" element={<EventDetails />} />
+        <Route path="/invitations" element={<InvitationCard />} />
       </Routes>
     </Provider>
   );
