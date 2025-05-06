@@ -32,7 +32,7 @@ const InvitationTestPage: React.FC = () => {
 
     const fetchNotifications = async () => {
       try {
-        const res = await axios.get(`http://localhost:5000/api/invitation/receiver/${receiverId1}`, {
+        const res = await axios.get(`http://localhost:5000/api/invitation/userId/${receiverId1}`, {
           withCredentials: true
         }); 
         console.log('Fetched data:', res.data, Array.isArray(res.data)); 
@@ -60,7 +60,8 @@ const InvitationTestPage: React.FC = () => {
       <div className="max-w-4xl mx-auto flex flex-col gap-6">
       {Array.isArray(notifications) ? (
   notifications.map((invitation) => (
-    <EventInvitationCard key={invitation._id} invitationId={invitation._id} />
+    <EventInvitationCard key={invitation._id} invitationId={invitation._id}   currentUserId={receiverId1}
+/>
   ))
 ) : (
   <p className="text-red-500">Invalid notification data.</p>

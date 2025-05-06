@@ -21,9 +21,10 @@ type Invitation = {
 
 type Props = {
   invitationId: string;
+  currentUserId: string;
 };
 
-const EventInvitationCard: React.FC<Props> = ({ invitationId }) => {
+const EventInvitationCard: React.FC<Props> = ({ invitationId, currentUserId  }) => {
   const [invitation, setInvitation] = useState<Invitation | null>(null);
   const [sender, setSender] = useState<{ name: string } | null>(null);
   const [error, setError] = useState<string | null>(null);
@@ -69,6 +70,7 @@ const EventInvitationCard: React.FC<Props> = ({ invitationId }) => {
 
   const handleRSVP = async (decision: 'accept' | 'deny') => {
     if (!invitation) return;
+    
   
     try {
       await axios.patch(
@@ -89,8 +91,11 @@ const EventInvitationCard: React.FC<Props> = ({ invitationId }) => {
   if (error) return <div>{error}</div>;
 
   if (!invitation) return <div>Loading invitation...</div>;
+  const isSender = invitation.senderId === currentUserId;
+
 
   const { event } = invitation;
+
 
 
   return (
@@ -128,26 +133,27 @@ const EventInvitationCard: React.FC<Props> = ({ invitationId }) => {
         <button className="text-blue-500 hover:underline" onClick={viewDetail}>
         View detail &gt;
         </button>
-        {invitation.rsvpStatus === 'pending' ? (
-            <div className="flex gap-1.5 ">
-              <button
-                onClick={() => handleRSVP('accept')}
-                className="w-8 h-8 flex items-center justify-center bg-green-100 text-green-600 rounded-full hover:bg-green-200"
-                title="Accept"
-              >
-                ✓
-              </button>
-              <button
-                onClick={() => handleRSVP('deny')}
-                className="w-8 h-8 flex items-center justify-center bg-red-100 text-red-600 rounded-full hover:bg-red-200"
-                title="Deny"
-              >
-                ✕
-              </button>
-            </div>
-          ) : (
-            <span className="text-green-600 font-medium">Responsed</span>
-          )}
+        {!isSender && invitation.rsvpStatus === 'pending' ? (
+          <div className="flex gap-1.5">
+            <button
+              onClick={() => handleRSVP('accept')}
+              className="w-8 h-8 flex items-center justify-center bg-green-100 text-green-600 rounded-full hover:bg-green-200"
+              title="Accept"
+            >
+              ✓
+            </button>
+            <button
+              onClick={() => handleRSVP('deny')}
+              className="w-8 h-8 flex items-center justify-center bg-red-100 text-red-600 rounded-full hover:bg-red-200"
+              title="Deny"
+            >
+              ✕
+            </button>
+          </div>
+        ) : (
+          !isSender && <span className="text-green-600 font-medium">Responsed</span>
+        )}
+
           
         </div>
         

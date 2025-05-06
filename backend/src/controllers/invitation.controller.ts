@@ -57,6 +57,27 @@ export const getInvitationBySender = async (
    }
 }
 //Get a Invitation by both the sender and the receiver (to be added)
+export const getInvitationByUser = async (
+  req: Request,
+  res: Response,
+): Promise<void> => {
+  const {userId} = req.params;
+  if (!mongoose.Types.ObjectId.isValid(userId)){
+    res.status(400).json({error: "id is invalid"})
+  }
+   try {
+    const notificationsSenders = await Invitation.find({$or: 
+      [
+      { senderId: new mongoose.Types.ObjectId(userId) },
+      { receiverId: new mongoose.Types.ObjectId(userId) }
+    ]
+  });
+    res.status(200).json(notificationsSenders);
+    return;
+   }catch(error: any){
+      res.status(500).json({error: error.error.message})
+   }
+}
 // GET a single Invitation by ID
 export const getInvitationByID = async (
   req: Request,
