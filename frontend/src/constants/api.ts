@@ -22,6 +22,7 @@ const refreshClient = axios.create({
   baseURL,
   withCredentials: true,
 });
+refreshClient.interceptors.response.use((response) => response.data); // Prevents infinite loop and return response only from the refreshClient instance
 
 // Interceptor logic
 const attachResponseInterceptor = (
@@ -40,7 +41,7 @@ const attachResponseInterceptor = (
       ) {
         try {
           // Attempt token refresh
-          await refreshClient.post('/auth/refresh');
+          await refreshClient.get('/auth/refresh');
 
           const newAccessToken = localStorage.getItem('accessToken');
           if (newAccessToken) {
@@ -48,7 +49,7 @@ const attachResponseInterceptor = (
           }
 
           // Retry the original request
-          return apiInstance(originalRequest);
+          return refreshClient(originalRequest);
         } catch (refreshError) {
           // Clean up and redirect if refresh fails
           localStorage.removeItem('accessToken');
