@@ -4,17 +4,25 @@ import http from 'http';
 import cors from 'cors';
 import path from 'path';
 import connectDB from './config/db'; // Import the database connection function
+import cookieParser from 'cookie-parser';
+import dotenv from 'dotenv';
+
+// Import middleware, constants, utils
+import authenticate from './middleware/authenticate';
+import errorHandler from './middleware/errorHandler';
+import * as httpStatus from './constants/http';
+import { NODE_ENV, PORT } from './constants/env';
+import catchErrors from './utils/catchErrors';
+
+
+// Import Routes
 import userRoutes from './routers/users.router'; // Import user routes
 import authRoutes from './routers/auth.router'; // Import authentication routes
 import eventRoutes from "./routers/events.router";
-import cookieParser from 'cookie-parser';
-import errorHandler from './middleware/errorHandler';
-import dotenv from 'dotenv';
-import catchErrors from './utils/catchErrors';
-import * as httpStatus from './constants/http';
-import { NODE_ENV, PORT } from './constants/env';
-import authenticate from './middleware/authenticate';
 import sessionRoutes from './routers/sessions.router';
+import discussionRoutes from './routers/discussion.router';
+import messagesRoutes from './routers/messages.router';
+import invitationRoutes from './routers/invitation.routers';
 
 dotenv.config(); // Load environment variables from .env file
 const app: Application = express();
@@ -39,7 +47,7 @@ app.get(
     });
   })
 );
-//http://localhost:5173/uploads/avatars
+
 // Authenticate user login
 app.use('/api/auth', authRoutes); 
 
@@ -48,11 +56,17 @@ app.use('/api/users', authenticate, userRoutes);
 
 app.use("/api/events", authenticate, eventRoutes);
 
-app.use('/api/sessions', authenticate, sessionRoutes)
+app.use('/api/sessions', authenticate, sessionRoutes);
 
-// Serve static files from uploads directory
-app.use('/uploads', cors(),express.static(path.join(__dirname, 'uploads')));
-app.use('/uploads/avatars', cors(),  express.static(path.join(__dirname, '../uploads/avatars')));
+app.use('/api/discussions', authenticate, discussionRoutes);
+
+app.use('/api/messages', authenticate, messagesRoutes);
+
+app.use('/api/invitations', invitationRoutes);
+
+// This serves everything under /uploads
+app.use('/uploads/events', express.static(path.join(__dirname, '../uploads/events'))); 
+app.use('/uploads/avatars', express.static(path.join(__dirname, '../uploads/avatars')));
 
 // Middleware to handle errors
 app.use(errorHandler);

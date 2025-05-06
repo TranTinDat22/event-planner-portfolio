@@ -114,4 +114,19 @@ export const leaveEvent = catchError(
     appAssert(updatedUser, NOT_FOUND, 'User not found');
     res.status(OK).json(updatedUser);
   }
+) 
+
+export const changeUserPassword = catchError(
+  async (req: Request, res: Response): Promise<void> => {
+    const { id } = req.params;
+  const { currentPassword, newPassword } = req.body;
+
+  try {
+    const result = await UserService.changePassword(id, currentPassword, newPassword);
+    res.status(200).json(result);
+  } catch (error: any) {
+    console.error("Password update error:", error);
+    res.status(400).json({ error: error.message });
+  }
+  }
 )

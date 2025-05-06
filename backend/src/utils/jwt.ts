@@ -3,20 +3,17 @@ import { userModel } from '../models/users.model';
 import jwt, { JwtPayload, SignOptions, VerifyOptions } from 'jsonwebtoken';
 import { JWT_REFRESH_SECRET, JWT_SECRET } from '../constants/env';
 
-// Refresh token payload that is needed to create a refresh token for the user
-export type RefreshTokenPayload = {
-  sessionId: sessionModel['_id'];
-};
-
-// Access token payload that is needed to create an access token for the user
 export type AccessTokenPayload = {
-  userId: userModel['_id'];
-  sessionId: sessionModel['_id'];
+  userId: string;
+  sessionId: string;
 };
 
-// Reset Token payload is needed to check the reset token validity when it is sent to the user
+export type RefreshTokenPayload = {
+  sessionId: string;
+};
+
 export type ResetTokenPayload = {
-  userId: userModel['_id'];
+  userId: string;
 };
 
 // Default sign options for JWT tokens
@@ -69,7 +66,7 @@ export const verifyToken = <TPayload extends object = AccessTokenPayload>(
     };
   } catch (error: any) {
     return {
-      error: error.message
+      error: error.message,
     };
   }
 };
@@ -86,24 +83,22 @@ export const generateResetToken = (userId: string): string => {
 
 // Verify the reset password token
 export const verifyResetToken = (token: string) => {
-  try{
+  try {
     const payload = jwt.verify(token, JWT_SECRET, {
       audience: ['password-reset'],
     }) as ResetTokenPayload;
 
     // Type narrowing - check if the payload is valid with a user ID
-    if(!payload.userId || typeof payload.userId !== 'string'){
+    if (!payload.userId || typeof payload.userId !== 'string') {
       throw new Error('Invalid token payload');
     }
 
-    return{
-      userId: payload.userId
-    }
-
-  } catch (error: any){
     return {
-      error: error.message
+      userId: payload.userId,
+    };
+  } catch (error: any) {
+    return {
+      error: error.message,
     };
   }
-  
-}
+};

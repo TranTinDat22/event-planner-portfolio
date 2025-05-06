@@ -1,14 +1,15 @@
 import { CookieOptions, Response } from 'express';
 import { fifteenMinutesFromNow, thirtyDaysFromNow } from './date';
 import { OK } from '../constants/http';
+import { NODE_ENV } from '../constants/env';
 
-export const REFRESH_PATH = '/auth/refresh';
-const secure = process.env.NODE_ENV !== 'development';
+export const REFRESH_PATH = '/api/auth/refresh';
+const secure = NODE_ENV !== "development";
 
 const defaults: CookieOptions = {
-  sameSite: 'strict',
   httpOnly: true,
   secure,
+  sameSite: 'strict', // or 'strict' if frontend/backend are same origin
 };
 
 export const getAccessTokenCookieOptions = (): CookieOptions => ({

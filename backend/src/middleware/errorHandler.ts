@@ -18,10 +18,10 @@ const handleZodError = (res: Response, error: z.ZodError) => {
   });
 };
 
-
 // Handles application-specific errors
 const handleAppError = (res: Response, err: AppError) => {
   return res.status(err.statusCode).json({ 
+    success: false,
     message: err.message, 
     errorCode: err.errorCode,
   });

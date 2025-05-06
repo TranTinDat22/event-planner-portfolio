@@ -1,9 +1,11 @@
-import { Request, Response } from "express";
-import catchError from "../utils/catchErrors";
-import DiscussionService from "../services/discussion.service";
-// import EventModel from '../models/event.model';
-import { OK, CREATED } from "../constants/http";
+import { Request, Response } from 'express';
+import catchError from '../utils/catchErrors';
+import DiscussionService from '../services/discussion.service';
+import EventModel from '../models/events.model';
+import { OK, CREATED, NOT_FOUND } from '../constants/http';
+import { Types } from 'mongoose';
 
+// Get all discussions
 export const getAllDiscussions = catchError(
   async (req: Request, res: Response) => {
     const discussions = await DiscussionService.getAllDiscussions();
@@ -11,6 +13,7 @@ export const getAllDiscussions = catchError(
   }
 );
 
+// Get discussion by id
 export const getDiscussionById = catchError(
   async (req: Request, res: Response) => {
     const { id } = req.params;
@@ -20,6 +23,7 @@ export const getDiscussionById = catchError(
   }
 );
 
+// Get discussions by organizerId
 export const getDiscussionsByOrganizerId = catchError(
   async (req: Request, res: Response) => {
     const { organizerId } = req.params;
@@ -31,6 +35,7 @@ export const getDiscussionsByOrganizerId = catchError(
   }
 );
 
+// Get discussions by eventId
 export const getDiscussionsByEventId = catchError(
   async (req: Request, res: Response) => {
     const { eventId } = req.params;
@@ -41,12 +46,17 @@ export const getDiscussionsByEventId = catchError(
   }
 );
 
+// Create new discussion
 export const createDiscussion = catchError(
   async (req: Request, res: Response) => {
-    const { title, content } = req.body;
-    const event_id = req.body; // bo
-    // const event_id = await EventModel.findOne({ organizer_id: req.userId });
+    const { title, content, event_id } = req.body;
     const organizer_id = req.userId; // comes from global Express type (thanks to express.d.ts)
+
+    // const event = await EventModel.findOne({ organizer_id });
+    // if (!event) {
+    //   return res.status(NOT_FOUND).json({ error: "Event not found" });
+    // }
+    // const event_id = event._id as Types.ObjectId;
 
     const newDiscussion = await DiscussionService.createDiscussion({
       organizer_id,
@@ -56,5 +66,16 @@ export const createDiscussion = catchError(
     });
 
     res.status(CREATED).json(newDiscussion);
+  }
+);
+
+// Update discussion
+export const updateDiscussion = catchError(
+  async (req: Request, res: Response) => {
+    const newDiscussion = await DiscussionService.updateDiscussion(
+      req.params.id,
+      req.body
+    );
+    res.status(OK).json(newDiscussion);
   }
 );

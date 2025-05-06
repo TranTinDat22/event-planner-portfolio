@@ -7,23 +7,33 @@ interface CreateEventData {
   title: string;
   start_time: Date;
   end_time: Date;
-  is_public: boolean;
+  type: string; 
+  theme: string;
   location: string;
   description: string;
   image_url?: string;
-  organizer_id: Types.ObjectId;
-  status?: string;
+  organizer_id: Types.ObjectId; 
+  date: Date;
+  status?: string; 
+  createdAt: Date;
+  updatedAt: Date;   
+  attendees?: Types.ObjectId[];   
 }
 
 interface UpdateEventData {
   title?: string;
   start_time?: Date;
   end_time?: Date;
-  is_public?: boolean;
+  type?: boolean;
+  theme?: string;
   location?: string;
-  description?: string;
+  description?: string; 
+  date: Date;
   image_url?: string;
-  status?: string;
+  status?: string; 
+  createdAt: Date;
+  updatedAt: Date;  
+  attendees?: Types.ObjectId[];  
 }
 
 export default class EventService {
@@ -70,7 +80,8 @@ export default class EventService {
       Types.ObjectId.isValid(eventData.organizer_id),
       BAD_REQUEST,
       "Invalid organizer ID"
-    );
+    ); 
+
     return await EventModel.create(eventData);
   };
 

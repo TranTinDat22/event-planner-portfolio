@@ -3,6 +3,8 @@ import catchError from '../utils/catchErrors';
 import EventService from '../services/events.service';
 import { OK, CREATED } from '../constants/http';
 
+import { eventSchema } from '../models/events.model';
+
 // Get all events
 export const getAllEvents = catchError(async (req: Request, res: Response) => {
   const events = await EventService.getAllEvents();
@@ -37,7 +39,12 @@ export const getEventsByAttendeesId = catchError(
 
 // Create new event
 export const createEvent = catchError(async (req: Request, res: Response) => {
-  const newEvent = await EventService.createEvent(req.body);
+  const eventData = {
+    ...req.body,
+    image_url: req.file?.filename || undefined, // Add this line
+  };
+
+  const newEvent = await EventService.createEvent(eventData);
   res.status(CREATED).json(newEvent);
 });
 

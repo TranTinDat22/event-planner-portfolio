@@ -1,18 +1,19 @@
 // src/components/common/WelcomeBanner.tsx
-import React from 'react';
-import { useAppSelector } from '../../hooks/useAuth';
-import fullBlueLine from '../../assets/Full_blueLine.png';
-import fullRibbon from '../../assets/Full_ribbon.png';
+import React from "react";
+import { useAppSelector } from "../../hooks/useAuth";
+import fullBlueLine from "../../assets/Full_blueLine.png";
+import fullRibbon from "../../assets/Full_ribbon.png";
+import defaultAvatar from "../../assets/default-avatar.jpg";
 
 const WelcomeBanner: React.FC = () => {
   const { user } = useAppSelector((state) => state.auth);
-  const displayName = user?.name || user?.username || 'User Name';
+  const displayName = user?.name || user?.username || "User Name";
 
   const avatarFilename = user?.avatar; // e.g., "yy898357-avatar.jpg"
   console.log(avatarFilename);
   const avatarURL = avatarFilename
     ? `http://localhost:5000/uploads/avatars/${avatarFilename}`
-    : 'http://www.w3.org/2000/svg'; // fallback image
+    : defaultAvatar; // fallback image
 
   return (
     <div className="relative bg-[#E5F6FB] rounded-md p-6 sm:p-10 overflow-hidden">
