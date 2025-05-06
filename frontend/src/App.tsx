@@ -1,42 +1,79 @@
-import { Route, Routes, useNavigate } from 'react-router-dom';
-import Login from './pages/auth/login';
-import Register from './pages/auth/register';
-import WelcomeBanner from './components/layout/Banner'; 
-import { Provider } from 'react-redux';
-import { store } from './store'; 
-import EventForm from './components/event/CreateEvent/EventForm';
-import MyEventsPage from './components/event/MyEvent/MyEventPage';
-import EventView from './components/event/CreateEvent/EventView';
-import ProfilePage from './components/user/ProfilePage';
-import Layout from './pages/layout';
-import MockDiscussion from './pages/discussions/mockDiscussion';
-import Discussion from './pages/discussions/discussion';
-import EventDetails from './pages/events/EventDetails';
-import { setNavigate } from './constants/navigate';
+import { Route, Routes, useNavigate } from "react-router-dom";
+import Login from "./pages/auth/login";
+import Register from "./pages/auth/register";
+import WelcomeBanner from "./components/layout/Banner";
+import { Provider } from "react-redux";
+import { store } from "./store";
+import EventForm from "./components/event/CreateEvent/EventForm";
+import MyEventsPage from "./components/event/MyEvent/MyEventPage";
+import EventView from "./components/event/CreateEvent/EventView";
+import ProfilePage from "./components/user/ProfilePage";
+import Layout from "./pages/layout";
+import MockDiscussion from "./pages/discussions/mockDiscussion";
+import Discussion from "./pages/discussions/discussion";
+import EventDetails from "./pages/events/EventDetails";
+import { setNavigate } from "./helpers/navigate";
+
+// Dummy admin components (Lucie có thể thay bằng component thật sau)
+const AdminDashboard = () => <div>Admin Dashboard</div>;
+const UserManagement = () => <div>User Management</div>;
+const EventManagement = () => <div>Event Management</div>;
+const InvitationManagement = () => <div>Invitation Management</div>;
+const NotificationManagement = () => <div>Notification Management</div>;
+const SettingManagement = () => <div>Settings</div>;
 
 function App() {
-  // A global navigate access point
-  const navigate = useNavigate();
-  setNavigate(navigate);
+    const navigate = useNavigate();
+    setNavigate(navigate);
 
-  return (
-    <Provider store={store}> 
-      <Routes>
-        <Route path="/login" element={<Login />} />
-        <Route path="/" element={<Layout />}>
-          <Route path="/" element={<WelcomeBanner />} />
-          <Route path="/mockdiscussion" element={<MockDiscussion />} />
-          <Route path="/discussions" element={<Discussion />} />
-          <Route path="/Profile" element={<ProfilePage />} />
-          <Route path="/EventForm" element={<EventForm />} />
-          <Route path="/MyEvent" element={<MyEventsPage />}/> 
-          <Route path="/EventForm/EventView/:id" element={<EventView />} />
-        </Route>
-        <Route path="/register" element={<Register />} /> 
-        <Route path="/event/:id/details" element={<EventDetails />} />
-      </Routes>
-    </Provider>
-  );
+    return (
+        <Provider store={store}>
+            <Routes>
+                <Route path="/login" element={<Login />} />
+                <Route path="/register" element={<Register />} />
+                <Route path="/event/:id/details" element={<EventDetails />} />
+
+                {/* USER layout and routes */}
+                <Route path="/" element={<Layout />}>
+                    <Route path="/dashboard" element={<WelcomeBanner />} />
+                    <Route path="/events" element={<MyEventsPage />} />
+                    <Route
+                        path="/invitations"
+                        element={<div>Invitations Page</div>}
+                    />
+                    <Route path="/discussions" element={<Discussion />} />
+                    <Route
+                        path="/notifications"
+                        element={<div>Notifications Page</div>}
+                    />
+                    <Route
+                        path="/mockdiscussion"
+                        element={<MockDiscussion />}
+                    />
+                    <Route path="/profile" element={<ProfilePage />} />
+                    <Route path="/eventform" element={<EventForm />} />
+                    <Route
+                        path="/eventform/eventview/:id"
+                        element={<EventView />}
+                    />
+                </Route>
+
+                {/* ADMIN layout and routes */}
+                <Route path="/admin/dashboard" element={<AdminDashboard />} />
+                <Route path="/admin/users" element={<UserManagement />} />
+                <Route path="/admin/events" element={<EventManagement />} />
+                <Route
+                    path="/admin/invitations"
+                    element={<InvitationManagement />}
+                />
+                <Route
+                    path="/admin/notifications"
+                    element={<NotificationManagement />}
+                />
+                <Route path="/admin/settings" element={<SettingManagement />} />
+            </Routes>
+        </Provider>
+    );
 }
 
 export default App;
