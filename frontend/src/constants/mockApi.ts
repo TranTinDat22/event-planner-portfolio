@@ -1,8 +1,8 @@
-import axios from 'axios';
-import { navigate } from './navigate';
+import axios from "axios";
+import { navigate } from "./navigate";
 
 const options = {
-  baseURL: 'http://localhost:5000/api', // API access point
+  baseURL: "http://localhost:4000/api", // API access point
   withCredentials: true,
 };
 
@@ -19,22 +19,22 @@ API.interceptors.response.use(
     const { status, data } = response || {};
 
     // Handle token expiration
-    if (status === 401 && data?.errorCode === 'InvalidAccessToken') {
+    if (status === 401 && data?.errorCode === "InvalidAccessToken") {
       try {
         // Attempt to refresh token
-        await TokenRefreshClient.post('/auth/refresh');
+        await TokenRefreshClient.post("/auth/refresh");
 
         // Retry the original request with new token
         return API(originalRequest);
       } catch (refreshError) {
         // Clear tokens and redirect to login with current path
-        localStorage.removeItem('accessToken');
-        navigate('/login', {
+        localStorage.removeItem("accessToken");
+        navigate("/login", {
           replace: true, // Prevent going back to expired session
         });
         return Promise.reject({
-          message: 'Session expired. Please login again.',
-          code: 'SESSION_EXPIRED',
+          message: "Session expired. Please login again.",
+          code: "SESSION_EXPIRED",
         });
       }
     }
@@ -42,8 +42,8 @@ API.interceptors.response.use(
     // Handle other errors
     return Promise.reject(
       data || {
-        message: 'An unexpected error occurred',
-        code: 'UNKNOWN_ERROR',
+        message: "An unexpected error occurred",
+        code: "UNKNOWN_ERROR",
       }
     );
   }

@@ -1,7 +1,7 @@
-import axios from 'axios';
-import { navigate } from './navigate'; // adjust path as needed
+import axios from "axios";
+import { navigate } from "./navigate"; // adjust path as needed
 
-const baseURL = 'http://localhost:5000/api';
+const baseURL = "http://localhost:4000/api" || "http://localhost:4000/api";
 
 // Factory to create API clients with credentials
 const createApiClient = (path: string) =>
@@ -11,11 +11,11 @@ const createApiClient = (path: string) =>
   });
 
 // API instances
-export const authApi = createApiClient('/auth');
-export const userApi = createApiClient('/users');
-export const discussionApi = createApiClient('/discussions');
-export const messageApi = createApiClient('/messages');
-export const eventsApi = createApiClient('/events');
+export const authApi = createApiClient("/auth");
+export const userApi = createApiClient("/users");
+export const discussionApi = createApiClient("/discussions");
+export const messageApi = createApiClient("/messages");
+export const eventsApi = createApiClient("/events");
 
 // Client used for refreshing tokens
 const refreshClient = axios.create({
@@ -37,13 +37,13 @@ const attachResponseInterceptor = (
       // Check for token expiration (401 + InvalidAccessToken)
       if (
         response?.status === 401 &&
-        response.data?.errorCode === 'InvalidAccessToken'
+        response.data?.errorCode === "InvalidAccessToken"
       ) {
         try {
           // Attempt token refresh
-          await refreshClient.get('/auth/refresh');
+          await refreshClient.get("/auth/refresh");
 
-          const newAccessToken = localStorage.getItem('accessToken');
+          const newAccessToken = localStorage.getItem("accessToken");
           if (newAccessToken) {
             originalRequest.headers.Authorization = `Bearer ${newAccessToken}`;
           }
@@ -52,12 +52,12 @@ const attachResponseInterceptor = (
           return refreshClient(originalRequest);
         } catch (refreshError) {
           // Clean up and redirect if refresh fails
-          localStorage.removeItem('accessToken');
-          navigate('/login', { replace: true });
+          localStorage.removeItem("accessToken");
+          navigate("/login", { replace: true });
 
           return Promise.reject({
-            message: 'Session expired. Please login again.',
-            code: 'SESSION_EXPIRED',
+            message: "Session expired. Please login again.",
+            code: "SESSION_EXPIRED",
           });
         }
       }

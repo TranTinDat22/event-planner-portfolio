@@ -20,7 +20,7 @@ const EventDetails = () => {
     console.log("fetch event reached");
     try {
       const response = await axios.get(
-        `http://localhost:5000/api/events/${id}`,
+        `http://localhost:4000/api/events/${id}`,
         { withCredentials: true }
       );
       console.log(response);
@@ -34,7 +34,7 @@ const EventDetails = () => {
     console.log("fetch organizer reached");
     try {
       const response = await axios.get(
-        `http://localhost:5000/api/users/id/${event.organizer_id}`,
+        `http://localhost:4000/api/users/id/${event.organizer_id}`,
         { withCredentials: true }
       );
       console.log(response);
@@ -153,7 +153,7 @@ const EventDetails = () => {
 
       {/* Image with Tag */}
       <div className="w-full flex justify-center">
-        <div className="relative w-[80vw] max-w-[1100px]">
+        <div className="relative w-[80vw]">
           {/* Tag on top-left */}
           <div
             className={`absolute lg:top-7 lg:left-7 lg:px-5 lg:py-2.5 top-4 left-4 px-3 py-1.5 rounded-xl inline-flex items-center gap-1 ${
@@ -170,7 +170,7 @@ const EventDetails = () => {
             {/* Event Image */}
             {event.image_url && (
               <img
-                src={`http://localhost:5000/uploads/events/${event.image_url}`}
+                src={`http://localhost:4000/uploads/events/${event.image_url}`}
                 alt={event.title}
                 className="w-full aspect-[2.2] object-cover rounded-[20px]"
               />
@@ -194,7 +194,7 @@ const EventDetails = () => {
 
       {/* Organizer info */}
       <div className="w-full flex justify-center bg-white py-5">
-        <div className="w-[80vw] max-w-[1100px] bg-cyan-500/5 rounded-[10px] flex flex-col items-center gap-3 px-6 py-4">
+        <div className="w-[80vw] bg-cyan-500/5 rounded-[10px] flex flex-col items-center gap-3 px-6 py-4">
           <div className="text-cyan-500 lg:text-xl font-bold">Organizer</div>
 
           <div
@@ -206,7 +206,7 @@ const EventDetails = () => {
             <div className="flex items-center gap-2">
               {organizer.avatar && (
                 <img
-                  src={`http://localhost:5000/uploads/avatars/${organizer.avatar}`}
+                  src={`http://localhost:4000/uploads/avatars/${organizer.avatar}`}
                   alt="Organizer's Avatar"
                   className="w-6 h-6 rounded-full object-cover"
                 />

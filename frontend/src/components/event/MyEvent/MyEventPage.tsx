@@ -64,7 +64,7 @@ const MyEventsPage: React.FC = () => {
         <FiltersPanel filters={filters} onChange={handleFilterChange} />
         <div className="flex-1">
           <SearchBar value={searchTerm} onChange={setSearchTerm} />
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 mt-4">
+          <div className="mt-6 flex flex-wrap gap-6 justify-start">
             {filteredEvents.map((event) => (
               <EventCard key={event._id} event={event} />
             ))}
