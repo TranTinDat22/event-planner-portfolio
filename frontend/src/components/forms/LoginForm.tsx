@@ -4,6 +4,8 @@ import { loginStart, loginSuccess, loginFailure } from "../../store/authSlice";
 import { authApi } from "../../constants/api";
 import { navigate } from "../../helpers/navigate";
 import handleAxiosError from "../../errors/axiosErrors";
+import { AdminNavigation } from "../../enums/admin.enums";
+import { UserNavigation } from "../../enums/user.enums";
 
 export default function FormLogin() {
     // State management for form fields and UI
@@ -49,8 +51,12 @@ export default function FormLogin() {
 
             dispatch(loginSuccess(user)); // Pass user data into redux auth slice for processing and usage throughout the app
 
-            // Redirect to homepage after successful login
-            navigate("/");
+            // Check the user's role and redirect accordingly
+            if (user.role === "admin") {
+                navigate(AdminNavigation.HOME.path); // Redirect to admin homepage
+            } else {
+                navigate(UserNavigation.HOME.path); // Redirect to default homepage for non-admin users
+            }
         } catch (err: any) {
             const { message } = handleAxiosError(err);
             setError(message);
