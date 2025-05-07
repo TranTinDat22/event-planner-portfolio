@@ -1,7 +1,7 @@
 import axios from "axios";
 import { navigate } from "@/helpers/navigate"; // adjust path as needed
 
-const baseURL = "http://localhost:4000/api" || "http://localhost:4000/api";
+const baseURL = "http://localhost:4000/api";
 
 // Factory to create API clients with credentials
 const createApiClient = (path: string) =>
