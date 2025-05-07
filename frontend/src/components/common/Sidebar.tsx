@@ -6,11 +6,11 @@ const Sidebar: React.FC = () => {
   const [isOpen, setIsOpen] = useState(false);
 
   const mockMenuItems = [
-    { label: "Dashboard", href: "/dashboard" },
-    { label: "Manage Users", href: "/admin/users" },
-    { label: "Invitations", href: "/admin/invitations" },
-    { label: "Events", href: "/admin/events" },
-    { label: "Notifications", href: "/admin/notifications" },
+    { label: "Dashboard", href: "/" },
+    { label: "Manage Users", href: "/users" },
+    { label: "Invitations", href: "/invitations" },
+    { label: "Events", href: "/EventForm" },
+    { label: "Notifications", href: "/notifications" },
   ];
 
   return (
