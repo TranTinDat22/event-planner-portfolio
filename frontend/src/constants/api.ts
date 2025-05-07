@@ -1,5 +1,5 @@
 import axios from "axios";
-import { navigate } from "./navigate"; // adjust path as needed
+import { navigate } from "@/helpers/navigate"; // adjust path as needed
 
 const baseURL = "http://localhost:4000/api" || "http://localhost:4000/api";
 
@@ -31,7 +31,7 @@ const attachResponseInterceptor = (
         (response) => response,
         async (error) => {
             const originalRequest = error.config;
-            const { response } = error;
+            const { response } = error; 
 
       // Check for token expiration (401 + InvalidAccessToken)
       if (
@@ -58,7 +58,7 @@ const attachResponseInterceptor = (
             message: "Session expired. Please login again.",
             code: "SESSION_EXPIRED",
           });
-        }}
+        }}}
     );
 };
 

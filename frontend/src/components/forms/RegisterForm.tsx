@@ -2,7 +2,7 @@ import { useState } from 'react';
 import { loginFailure, loginStart, loginSuccess } from '@/store/authSlice';
 import { useAppDispatch } from '@/hooks/useAuth';
 import { authApi } from '@/constants/api';
-import { navigate } from '@/constants/navigate';
+import { navigate } from '@/helpers/navigate';
 import handleAxiosError from '@/errors/axiosErrors';
 
 export default function FormRegister() {

@@ -1,6 +1,5 @@
 import { Outlet } from 'react-router-dom';
-import LogoutButton from '@/components/Navbar/LogoutButton';
-import NavBar from '@/components/layout/NavBar';
+import Navbar from '@/components/layout/Navbar/Navbar';
 import Footer from '@/components/layout/Footer';
 
 const Layout: React.FC = () => {

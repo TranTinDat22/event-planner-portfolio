@@ -13,7 +13,7 @@ import Discussion from '@/pages/discussions/discussion';
 import EventDetails from '@/pages/events/EventDetails';
 import InvitationTestPage from "@/components/invitation/testInvitationPage"
 import Homepage from '@/pages/dashboard/Homepage';
-import { setNavigate } from '@/constants/navigate';
+import { setNavigate } from '@/helpers/navigate';
 import InvitationCard from '@/pages/dashboard/InvitationCard';
 import WelcomeBanner from './components/layout/WelcomeBanner';
 

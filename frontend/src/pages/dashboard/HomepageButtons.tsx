@@ -1,5 +1,5 @@
 import React from "react";
-import { navigate } from "@/constants/navigate";
+import { navigate } from "@/helpers/navigate";
 
 type HomepageButtonsProps = {
   label: string;

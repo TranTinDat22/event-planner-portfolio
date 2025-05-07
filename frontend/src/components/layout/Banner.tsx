@@ -1,6 +1,6 @@
 import React from "react";
-import fullBlueLine from "../../assets/Full_blueLine.png";
-import fullRibbon from "../../assets/Full_ribbon.png";
+import fullBlueLine from "@/assets/Full_blueLine.png";
+import fullRibbon from "@/assets/Full_ribbon.png";
 
 type BannerProps = {
   title: string;

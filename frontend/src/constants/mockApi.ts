@@ -1,5 +1,5 @@
 import axios from "axios";
-import { navigate } from "./navigate";
+import { navigate } from "@/helpers/navigate";
 
 const options = {
   baseURL: "http://localhost:4000/api", // API access point

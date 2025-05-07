@@ -3,7 +3,7 @@ import { useAppSelector } from "@/hooks/useAuth";
 import fullBlueLine from "@/assets/Full_blueLine.png";
 import fullRibbon from "@/assets/Full_ribbon.png";
 import defaultAvatar from "@/assets/default-avatar.jpg";
-import { navigate } from "@/constants/navigate";
+import { navigate } from "@/helpers/navigate";
 
 const WelcomeBanner: React.FC = () => {
   const { user } = useAppSelector((state) => state.auth);
