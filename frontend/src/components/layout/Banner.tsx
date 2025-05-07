@@ -1,8 +1,6 @@
-
 import React from "react";
 import fullBlueLine from "../../assets/Full_blueLine.png";
 import fullRibbon from "../../assets/Full_ribbon.png";
-import Sidebar from "../common/Sidebar";
 
 type BannerProps = {
   title: string;
@@ -10,11 +8,7 @@ type BannerProps = {
 
 const Banner: React.FC<BannerProps> = ({ title }) => {
   return (
-    <div className="relative">
-    {/* Sidebar always on top */}
-    <div className="z-50 fixed top-4 left-4">
-      <Sidebar />
-    </div>
+    <div className="w-full relative">
     
     <div className="relative bg-[#E5F6FB] w-full rounded-md p-6 sm:p-10">
       {/* Ribbon - appears on top, spills below the banner */}
