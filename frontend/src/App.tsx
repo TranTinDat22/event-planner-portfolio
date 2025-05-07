@@ -1,7 +1,6 @@
 import { Route, Routes, useNavigate } from 'react-router-dom';
 import Login from './pages/auth/login';
 import Register from './pages/auth/register';
-import WelcomeBanner from './components/layout/Banner'; 
 import { Provider } from 'react-redux';
 import { store } from './store'; 
 import EventForm from './components/event/CreateEvent/EventForm';
@@ -13,8 +12,10 @@ import MockDiscussion from './pages/discussions/mockDiscussion';
 import Discussion from './pages/discussions/discussion';
 import EventDetails from './pages/events/EventDetails';
 import InvitationTestPage from "./components/invitation/testInvitationPage"
-
+import Homepage from './pages/dashboard/Homepage';
 import { setNavigate } from './constants/navigate';
+
+import InvitationCard from './pages/dashboard/InvitationCard';
 
 function App() {
   // A global navigate access point
@@ -26,7 +27,7 @@ function App() {
       <Routes>
         <Route path="/login" element={<Login />} />
         <Route path="/" element={<Layout />}>
-          <Route path="/" element={<WelcomeBanner />} />
+          <Route path="/" element={<Homepage />} />
           <Route path="/mockdiscussion" element={<MockDiscussion />} />
           <Route path="/discussions" element={<Discussion />} />
           <Route path="/Profile" element={<ProfilePage />} />
@@ -37,6 +38,7 @@ function App() {
         </Route>
         <Route path="/register" element={<Register />} /> 
         <Route path="/event/:id/details" element={<EventDetails />} />
+        <Route path="/invitations" element={<InvitationCard />} />
       </Routes>
     </Provider>
   );

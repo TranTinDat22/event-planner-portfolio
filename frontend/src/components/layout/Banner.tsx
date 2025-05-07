@@ -1,22 +1,13 @@
-// src/components/common/WelcomeBanner.tsx
-import React from 'react';
-import { useAppSelector } from '../../hooks/useAuth';
-import fullBlueLine from '../../assets/Full_blueLine.png';
-import fullRibbon from '../../assets/Full_ribbon.png';
-import SideBar from '../common/Sidebar';
-import defaultAvatar from "../../assets/default-avatar.jpg";
 
+import React from "react";
+import fullBlueLine from "../../assets/Full_blueLine.png";
+import fullRibbon from "../../assets/Full_ribbon.png";
 
-const WelcomeBanner: React.FC = () => {
-  const { user } = useAppSelector((state) => state.auth);
-  const displayName = user?.name || user?.username || "User Name";
+type BannerProps = {
+  title: string;
+};
 
-  const avatarFilename = user?.avatar; // e.g., "yy898357-avatar.jpg"
-  console.log(avatarFilename);
-  const avatarURL = avatarFilename
-    ? `http://localhost:5000/uploads/avatars/${avatarFilename}`
-    : defaultAvatar; // fallback image
-
+const Banner: React.FC<BannerProps> = ({ title }) => {
   return (
     <div className="relative">
     {/* Sidebar always on top */}
@@ -24,37 +15,28 @@ const WelcomeBanner: React.FC = () => {
       <SideBar />
     </div>
     
-    <div className="relative bg-[#E5F6FB] rounded-md p-6 sm:p-10 overflow-hidden">
-      {/* Decorative backgrounds */}
+    <div className="relative bg-[#E5F6FB] w-full rounded-md p-6 sm:p-10">
+      {/* Ribbon - appears on top, spills below the banner */}
       <img
         src={fullRibbon}
-        alt="Decorative blue line"
-        className="absolute top-20 left-5 -translate-x-1/2 -translate-y-1/2 w-56 pointer-events-none select-none"
+        alt="Decorative ribbon"
+        className="absolute z-30 -bottom-8 -left-5 h-25 rotate-10 lg:-bottom-15 lg:-left-10 lg:h-40 lg:rotate-10 pointer-events-none select-none"
       />
+
+      {/* Blue line - top-right, mirrored horizontally */}
       <img
         src={fullBlueLine}
-        alt="Decorative ribbon"
-        className="absolute top--15 right-5 translate-x-1/2 -translate-y-1/2 w-56 pointer-events-none select-none"
+        alt="Decorative blue line"
+        className="absolute z-20 -top-10 -right-5 w-30 lg:w-40 lg:-top-10 lg:right-5 -rotate-10 transform -scale-x-100 pointer-events-none select-none"
       />
 
-      <div className="relative z-10 flex flex-col items-center space-y-4">
-        {/* Avatar Container */}
-        <div className="w-20 h-20 sm:w-24 sm:h-24 rounded-full overflow-hidden border-2 border-sky-600 shadow-md">
-          <img
-            src={avatarURL}
-            alt="User Avatar"
-            className="w-full h-full object-cover"
-          />
-        </div>
-
-        {/* Text content */}
-        <div className="relative z-10 flex flex-col space-y-2 text-center">
-          <h1 className="text-3xl sm:text-4xl font-bold text-black">
-            Welcome back, <span className="text-sky-600">{displayName}!</span>
-          </h1>
-          <p className="text-xl sm:text-2xl font-semibold text-black">
-            Let’s take a look at what’s happening today?
-          </p>
+      {/* Content */}
+      <div className="relative z-40 flex flex-col items-center space-y-5">
+        {/* Text */}
+        <div className="text-center space-y-3">
+          <div className="text-xl lg:text-4xl font-bold text-black">
+            {title}
+          </div>
         </div>
       </div>
     </div>
@@ -62,6 +44,4 @@ const WelcomeBanner: React.FC = () => {
   );
 };
 
-//image && src =="/upload/yy898357-avatar.jpg"
-
-export default WelcomeBanner;
+export default Banner;
