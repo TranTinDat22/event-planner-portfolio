@@ -1,9 +1,9 @@
 import React, { useEffect, useState } from 'react';
 import { useSelector } from 'react-redux';
-import { RootState } from '../../store'; 
-import EventInvitationCard from './EventInvitationCard'; 
+import { RootState } from '@/redux/store'; 
+import EventInvitationCard from '@/components/invitation/EventInvitationCard'; 
 import axios from 'axios';
-import  SideBar  from '../common/Sidebar';
+import SideBar from '@/components/common/Sidebar';
 
 interface Invitation {
   _id: string;

@@ -1,12 +1,12 @@
 import React, { useEffect, useState } from 'react';
-import { EventCard } from '../MyEvent/EventCard';
-import { FiltersPanel } from '../MyEvent/FilterPanel';
-import { SearchBar } from '../MyEvent/SearchBar';
-import { Event } from '../../../types/eventTypes';
-import Banner from '../../layout/Banner';
+import { EventCard } from '@/components/event/MyEvent/EventCard';
+import { FiltersPanel } from '@/components/event/MyEvent/FilterPanel';
+import { SearchBar } from '@/components/event/MyEvent/SearchBar';
+import { Event } from '@/types/eventTypes';
+import Banner from '@/components/layout/Banner';
 import axios from 'axios';
-import { useAppSelector } from '../../../hooks/useAuth';
-import { eventsApi } from '../../../constants/api';
+import { useAppSelector } from '@/hooks/useAuth';
+import { eventsApi } from '@/constants/api';
 
 const MyEventsPage: React.FC = () => {
   const [events, setEvents] = useState<Event[]>([]);

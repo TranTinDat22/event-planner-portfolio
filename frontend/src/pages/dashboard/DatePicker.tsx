@@ -2,8 +2,8 @@ import React from "react";
 import "react-date-range/dist/styles.css";
 import "react-date-range/dist/theme/default.css";
 import { Calendar } from "react-date-range";
-import { EventCalendarCard } from "./EventCalendarCard";
-import { Event } from "../../types/eventTypes";
+import { EventCalendarCard } from "@/pages/dashboard/EventCalendarCard";
+import { Event } from "@/types/eventTypes";
 
 type DatePickerProps = {
   selectedDate: Date;

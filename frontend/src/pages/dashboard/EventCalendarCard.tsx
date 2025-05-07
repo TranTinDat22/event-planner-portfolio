@@ -1,6 +1,6 @@
 import React from "react";
 import { useNavigate } from "react-router-dom";
-import { Event } from "../../types/eventTypes";
+import { Event } from "@/types/eventTypes";
 
 interface EventCalendarCardProps {
   event: Event;

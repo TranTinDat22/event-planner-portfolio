@@ -1,9 +1,9 @@
-import "./event.css";
+import "@/pages/events/event.css";
 import { useNavigate } from "react-router-dom";
 import { useEffect, useState } from "react";
 import { useParams } from "react-router-dom";
-import { useAppSelector } from "../../hooks/useAuth";
-import Banner from "../../components/layout/Banner";
+import { useAppSelector } from "@/hooks/useAuth";
+import Banner from "@/components/layout/Banner";
 import axios from "axios";
 
 const EventDetails = () => {

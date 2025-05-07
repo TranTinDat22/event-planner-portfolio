@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import axios from "axios";
-import { useAppSelector } from "../../hooks/useAuth";
+import { useAppSelector } from "@/hooks/useAuth";
 
 const ProfilePage = () => {
   const { user } = useAppSelector((state) => state.auth);

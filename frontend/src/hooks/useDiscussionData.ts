@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import { isAxiosError } from 'axios';
-import { discussionApi, messageApi } from '../constants/api';
+import { discussionApi, messageApi } from '@/constants/api';
 
 interface Discussion {
   _id: string;
