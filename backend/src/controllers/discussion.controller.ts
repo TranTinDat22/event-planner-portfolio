@@ -1,8 +1,8 @@
 import { Request, Response } from 'express';
-import catchError from '../utils/catchErrors';
-import DiscussionService from '../services/discussion.service';
-import EventModel from '../models/events.model';
-import { OK, CREATED, NOT_FOUND } from '../constants/http';
+import catchError from '@/utils/catchErrors';
+import DiscussionService from '@/services/discussion.service';
+import EventModel from '@/models/events.model';
+import { OK, CREATED, NOT_FOUND } from '@/constants/http';
 import { Types } from 'mongoose';
 
 // Get all discussions
