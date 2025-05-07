@@ -1,8 +1,8 @@
 import axios from "axios";
 import React, { useState, ChangeEvent, FormEvent, useEffect } from "react";
 import { useNavigate } from "react-router-dom"; // Import navigate hook
-import { useAppSelector } from "../../../hooks/useAuth";
-import { useEventForm, EventTheme } from "../../../hooks/useEventFormData"; 
+import { useAppSelector } from "@/hooks/useAuth";
+import { useEventForm, EventTheme } from "@/hooks/useEventFormData"; 
 
 
 const EventForm: React.FC = () => {

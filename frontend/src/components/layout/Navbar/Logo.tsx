@@ -1,6 +1,6 @@
 import React from "react";
 import { useNavigate } from "react-router-dom";
-import LogoRounded from "../../../assets/logo/Logo_PB_RoundEdges.png";
+import LogoRounded from "@/assets/logo/Logo_PB_RoundEdges.png";
 
 const Logo: React.FC = () => {
     const navigate = useNavigate();

@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import axios from "axios";
-import { useAppSelector } from "../../hooks/useAuth";
+import { useAppSelector } from "@/hooks/useAuth";
 
 const ProfilePage = () => {
   const { user } = useAppSelector((state) => state.auth);
@@ -30,7 +30,7 @@ const ProfilePage = () => {
     const fetchData = async () => {
       try {
         const res = await axios.get(
-          `http://localhost:5000/api/users/id/${userId}`,
+          `http://localhost:4000/api/users/id/${userId}`,
           { withCredentials: true }
         );
         const data = res.data;
@@ -84,7 +84,7 @@ const ProfilePage = () => {
     if (isInfoEditable) {
       axios
         .patch(
-          `http://localhost:5000/api/users/update/${userId}`,
+          `http://localhost:4000/api/users/update/${userId}`,
           personalInfo,
           { withCredentials: true }
         )
@@ -102,7 +102,7 @@ const ProfilePage = () => {
     if (isPasswordEditable && passwordInfo.newPassword) {
       axios
         .patch(
-          `http://localhost:5000/api/users/password/${userId}`,
+          `http://localhost:4000/api/users/password/${userId}`,
           passwordInfo,
           { withCredentials: true }
         )
@@ -131,7 +131,9 @@ const ProfilePage = () => {
         <div className="text-center mb-6">
           <h2 className="text-lg">
             Welcome back,{" "}
-            <span className="text-sky-600 font-semibold">{personalInfo.name}!</span>
+            <span className="text-sky-600 font-semibold">
+              {personalInfo.name}!
+            </span>
           </h2>
           <p className="text-sm">Ready to plan your next event?</p>
         </div>
@@ -150,14 +152,18 @@ const ProfilePage = () => {
               value={personalInfo.name}
               onChange={handlePersonalInfoChange}
               disabled={!isInfoEditable}
-              className={`w-full p-2 border rounded ${!isInfoEditable ? "bg-gray-100" : ""}`}
+              className={`w-full p-2 border rounded ${
+                !isInfoEditable ? "bg-gray-100" : ""
+              }`}
             />
             <input
               name="email"
               value={personalInfo.email}
               onChange={handlePersonalInfoChange}
               disabled={!isInfoEditable}
-              className={`w-full p-2 border rounded ${!isInfoEditable ? "bg-gray-100" : ""}`}
+              className={`w-full p-2 border rounded ${
+                !isInfoEditable ? "bg-gray-100" : ""
+              }`}
             />
             <input
               name="dob"
@@ -165,14 +171,21 @@ const ProfilePage = () => {
               value={personalInfo.dob}
               onChange={handlePersonalInfoChange}
               disabled={!isInfoEditable}
-              className={`w-full p-2 border rounded ${!isInfoEditable ? "bg-gray-100" : ""}`}
+              className={`w-full p-2 border rounded ${
+                !isInfoEditable ? "bg-gray-100" : ""
+              }`}
             />
 
             {(isPasswordEditable || passwordError || passwordSuccess) && (
               <>
                 <div className="mt-6">
-                  <h3 className="text-sky-600 font-semibold">Password and Security</h3>
-                  <p className="text-sm text-gray-500">*Note: Please provide your current password for account safety.</p>
+                  <h3 className="text-sky-600 font-semibold">
+                    Password and Security
+                  </h3>
+                  <p className="text-sm text-gray-500">
+                    *Note: Please provide your current password for account
+                    safety.
+                  </p>
                   <input
                     name="currentPassword"
                     type={showPassword ? "text" : "password"}
@@ -180,7 +193,9 @@ const ProfilePage = () => {
                     value={passwordInfo.currentPassword}
                     onChange={handlePasswordInfoChange}
                     disabled={!isPasswordEditable}
-                    className={`w-full p-2 border rounded ${!isPasswordEditable ? "bg-gray-100" : ""}`}
+                    className={`w-full p-2 border rounded ${
+                      !isPasswordEditable ? "bg-gray-100" : ""
+                    }`}
                   />
 
                   {passwordError && (
@@ -205,7 +220,9 @@ const ProfilePage = () => {
                     value={passwordInfo.newPassword}
                     onChange={handlePasswordInfoChange}
                     disabled={!isPasswordEditable}
-                    className={`w-full p-2 border rounded ${!isPasswordEditable ? "bg-gray-100" : ""}`}
+                    className={`w-full p-2 border rounded ${
+                      !isPasswordEditable ? "bg-gray-100" : ""
+                    }`}
                   />
                 </div>
               </>
@@ -213,7 +230,9 @@ const ProfilePage = () => {
 
             {/* Success message for personal info */}
             {personalInfoSuccess && (
-              <p className="text-green-500 text-sm mt-4">{personalInfoSuccess}</p>
+              <p className="text-green-500 text-sm mt-4">
+                {personalInfoSuccess}
+              </p>
             )}
 
             {(isInfoEditable || isPasswordEditable) && (

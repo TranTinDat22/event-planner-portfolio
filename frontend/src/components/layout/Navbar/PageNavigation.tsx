@@ -1,6 +1,6 @@
 import { Link, useLocation } from "react-router-dom";
-import { AdminNavigation } from "../../../enums/admin.enums";
-import { UserNavigation } from "../../../enums/user.enums";
+import { AdminNavigation } from "@/enums/admin.enums";
+import { UserNavigation } from "@/enums/user.enums";
 
 type PageNavigationProps = {
     className?: string;

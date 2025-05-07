@@ -1,6 +1,6 @@
-import { useEffect, useState } from 'react';
-import { useParams } from 'react-router-dom';
-import { eventsApi } from '../../../constants/api';
+import { useEffect, useState } from "react";
+import { useParams } from "react-router-dom";
+import { eventsApi } from "@/constants/api";
 
 const EventView = () => {
   const { id } = useParams(); // Grab the event ID from URL
@@ -42,7 +42,7 @@ const EventView = () => {
       <p className="text-gray-700 mt-4">{event.description}</p>
       {event.image_url && (
         <img
-          src={`http://localhost:5000/uploads/events/${event.image_url}`}
+          src={`http://localhost:4000/uploads/events/${event.image_url}`}
           alt="Event"
           className="mt-6 rounded-lg"
         />

@@ -1,27 +1,28 @@
-import { Route, Routes, useNavigate } from "react-router-dom";
-import Login from "./pages/auth/login";
-import Register from "./pages/auth/register";
-import WelcomeBanner from "./components/layout/Banner";
-import { Provider } from "react-redux";
-import { store } from "./store";
-import EventForm from "./components/event/CreateEvent/EventForm";
-import MyEventsPage from "./components/event/MyEvent/MyEventPage";
-import EventView from "./components/event/CreateEvent/EventView";
-import ProfilePage from "./components/user/ProfilePage";
-import Layout from "./pages/layout";
-import MockDiscussion from "./pages/discussions/mockDiscussion";
-import Discussion from "./pages/discussions/discussion";
-import EventDetails from "./pages/events/EventDetails";
-import { setNavigate } from "./helpers/navigate";
+import { Route, Routes, useNavigate } from 'react-router-dom';
+import Login from '@/pages/auth/login';
+import Register from '@/pages/auth/register';
+import { Provider } from 'react-redux';
+import { store } from '@/redux/store'; 
+import EventForm from '@/components/event/CreateEvent/EventForm';
+import MyEventsPage from '@/components/event/MyEvent/MyEventPage';
+import EventView from '@/components/event/CreateEvent/EventView';
+import ProfilePage from '@/components/user/ProfilePage';
+import Layout from '@/pages/layout';
+import MockDiscussion from '@/pages/discussions/mockDiscussion';
+import Discussion from '@/pages/discussions/discussion';
+import EventDetails from '@/pages/events/EventDetails';
+import InvitationTestPage from "@/components/invitation/testInvitationPage"
+import Homepage from '@/pages/dashboard/Homepage';
+import { setNavigate } from '@/helpers/navigate';
+import InvitationCard from '@/pages/dashboard/InvitationCard';
+import WelcomeBanner from './components/layout/WelcomeBanner';
 
-// Dummy admin components (Lucie có thể thay bằng component thật sau)
 const AdminDashboard = () => <div>Admin Dashboard</div>;
 const UserManagement = () => <div>User Management</div>;
 const EventManagement = () => <div>Event Management</div>;
 const InvitationManagement = () => <div>Invitation Management</div>;
 const NotificationManagement = () => <div>Notification Management</div>;
 const SettingManagement = () => <div>Settings</div>;
-
 function App() {
     const navigate = useNavigate();
     setNavigate(navigate);

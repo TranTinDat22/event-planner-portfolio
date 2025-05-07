@@ -39,7 +39,7 @@ export const registerHandler = catchErrors(async (req, res) => {
 
   const { user, accessToken, refreshToken } = await createAccount({
     ...request,
-    avatar: req.file?.filename || undefined,
+    avatar: req.body.file?.filename || undefined,
   });
 
   return setAuthCookies({ res, accessToken, refreshToken })
@@ -77,6 +77,7 @@ export const logoutHandler = catchErrors(async (req, res) => {
 
 // Refresh Token
 export const refreshHandler = catchErrors(async (req, res) => {
+  console.log(req.cookies.refreshToken);
   const refreshToken = req.cookies.refreshToken as string | undefined;
   appAssert(refreshToken, UNAUTHORIZED, "Missing refresh token");
 

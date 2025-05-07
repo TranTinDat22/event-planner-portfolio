@@ -1,10 +1,10 @@
 import React, { useState, useEffect } from "react";
 import axios from "axios";
 import { FiMenu, FiX } from "react-icons/fi";
-import Logo from "./Logo";
-import PageNavigation from "./PageNavigation";
-import UserSection from "./UserSection";
-import LogoutButton from "./LogoutButton";
+import Logo from "@/components/layout/Navbar/Logo";
+import PageNavigation from "@/components/layout/Navbar/PageNavigation";
+import UserSection from "@/components/layout/Navbar/UserSection";
+import LogoutButton from "@/components/layout/Navbar/LogoutButton";
 
 const Navbar = () => {
     const [user, setUser] = useState<{

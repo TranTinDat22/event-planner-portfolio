@@ -1,5 +1,5 @@
 import React from "react";
-import { navigate } from "../../../helpers/navigate";
+import { navigate } from "@/helpers/navigate";
 
 type Props = {
     src: string;

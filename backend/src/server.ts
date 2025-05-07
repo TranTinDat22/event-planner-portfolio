@@ -32,7 +32,7 @@ app.use(express.json());
 app.use(express.urlencoded({ extended: true }));
 app.use(
   cors({
-    origin: 'http://localhost:5173', // Allow all origins for development purposes
+    origin: ['http://localhost:5173','http://localhost:5174'], // Allow all origins for development purposes
     credentials: true, // Allow credentials (cookies, authorization headers, etc.)
   })
 );
@@ -52,17 +52,18 @@ app.get(
 app.use('/api/auth', authRoutes); 
 
 // Protected routes (Each route requires authentication)
-app.use('/api/users', authenticate, userRoutes); 
+app.use('/api/users', userRoutes); 
 
 app.use("/api/events", authenticate, eventRoutes);
 
 app.use('/api/sessions', authenticate, sessionRoutes);
 
+app.use('/api/invitation', invitationRoutes)
+
 app.use('/api/discussions', authenticate, discussionRoutes);
 
 app.use('/api/messages', authenticate, messagesRoutes);
 
-app.use('/api/invitations', invitationRoutes);
 
 // This serves everything under /uploads
 app.use('/uploads/events', express.static(path.join(__dirname, '../uploads/events'))); 
