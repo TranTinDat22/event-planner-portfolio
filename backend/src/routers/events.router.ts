@@ -11,6 +11,7 @@ import {
   addAttendee,
   deleteEventByOrganizerId,
 } from "../controllers/events.controller"; // Make sure this path and file exist
+import upload from "../utils/multer";
 
 const router: Router = express.Router();
 
@@ -20,7 +21,7 @@ router.get("/:id", getEventById); // Get event by ID
 router.get("/organizer/:organizer_id", getEventsByOrganizerId); // Get events by organizer ID
 router.get("/attendees/:attendee_id", getEventsByAttendeesId); // Get events by attendee ID
 
-router.post("/", createEvent); // create an event
+router.post("/", upload.single("events") ,createEvent); // create an event
 router.post("/:event_id/attendees/:user_id", addAttendee); // Add attendee to event
 
 router.delete("/:id", deleteEvent); // delete event by ID

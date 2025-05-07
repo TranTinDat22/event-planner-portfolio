@@ -2,7 +2,8 @@ import mongoose, { Types } from 'mongoose';
 import UserModel from '../models/users.model';
 import EventModel from '../models/events.model';
 import appAssert from '../utils/appAssert';
-import { NOT_FOUND } from '../constants/http';
+import { NOT_FOUND } from '../constants/http'; 
+import bcrypt from "bcrypt"
 
 interface UpdateUserData {
   username?: string;
@@ -94,5 +95,25 @@ export default class UserService {
         { $pull: { attendees: userId } },
         { new: true },
     );
-  }
+  } 
+
+  // change password from user profile page
+  static async changePassword(
+    userId: string,
+    currentPassword: string,
+    newPassword: string
+  ) {
+    const user = await UserModel.findById(userId);
+    if (!user) throw new Error("User not found");
+
+    const isMatch = await bcrypt.compare(currentPassword, user.password);
+    if (!isMatch) throw new Error("Current password is incorrect");
+
+   
+    user.password = newPassword;
+
+    await user.save();
+
+    return { message: "Password updated successfully" };
+  } 
 }

@@ -6,5 +6,6 @@
   "dependencies": {
     "express": "^5.1.0",
     "react-redux": "^9.2.0"
+    "axios": "^1.9.0"
   }
 }
