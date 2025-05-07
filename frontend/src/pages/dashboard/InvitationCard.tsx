@@ -1,6 +1,6 @@
 import React, { useState } from "react";
 import { useNavigate } from "react-router-dom";
-import { Invitation } from "../../types/invitationTypes";
+import { Invitation } from "@/types/invitationTypes";
 
 interface InvitationCardProps {
   invitation: Invitation;

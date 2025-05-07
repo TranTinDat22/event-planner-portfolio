@@ -1,5 +1,5 @@
 import { NavLink } from "react-router-dom";
-import Sidebar from "../common/Sidebar";
+import Sidebar from "@/components/common/Sidebar";
 
 type NavBarProps = {
   children?: React.ReactNode;

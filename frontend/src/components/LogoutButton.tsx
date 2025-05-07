@@ -1,8 +1,8 @@
 import { useDispatch } from 'react-redux';
-import { logout as logoutAction } from '../store/authSlice'; // adjust path to your slice
+import { logout as logoutAction } from '@/store/authSlice'; // adjust path to your slice
 import Cookies from 'js-cookie'; // only if you're using cookies
-import { authApi } from '../constants/api';
-import { navigate } from '../constants/navigate';
+import { authApi } from '@/constants/api';
+import { navigate } from '@/constants/navigate';
 
 export default function LogoutButton() {
   const dispatch = useDispatch();

@@ -1,12 +1,12 @@
 import React, { useEffect, useState } from "react";
-import { EventCard } from "../../components/event/MyEvent/EventCard";
-import WelcomeBanner from "../../components/layout/WelcomeBanner";
-import { Event } from "../../types/eventTypes";
-import { eventsApi } from "../../constants/api";
-import { useAppSelector } from "../../hooks/useAuth";
-import pageRibbon from "../../assets/Page_Ribbon.png";
-import HomepageButtons from "./HomepageButtons";
-import DatePicker from "./DatePicker";
+import { EventCard } from "@/components/event/MyEvent/EventCard";
+import WelcomeBanner from "@/components/layout/WelcomeBanner";
+import { Event } from "@/types/eventTypes";
+import { eventsApi } from "@/constants/api";
+import { useAppSelector } from "@/hooks/useAuth";
+import pageRibbon from "@/assets/Page_Ribbon.png";
+import HomepageButtons from "@/pages/dashboard/HomepageButtons";
+import DatePicker from "@/pages/dashboard/DatePicker";
 import { parseISO, isSameDay } from 'date-fns';
 
 const CARD_WIDTH = 320; // Adjust this based on your card's actual width (including margin/padding)

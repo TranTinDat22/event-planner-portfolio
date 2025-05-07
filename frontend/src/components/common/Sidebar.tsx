@@ -1,7 +1,6 @@
 import React, { useState } from 'react';
 import {Menu,X} from 'lucide-react';
 
-
 const Sidebar: React.FC = () => {
   const [isOpen, setIsOpen] = useState(false);
 
