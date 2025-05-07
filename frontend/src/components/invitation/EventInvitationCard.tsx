@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from 'react';
-import InvitationModal from './invitationDetailModal';
+import InvitationModal from '@/components/invitation/invitationDetailModal';
 import axios from 'axios';
 
 type Invitation = {

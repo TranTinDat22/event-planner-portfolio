@@ -1,9 +1,9 @@
 import { useState } from 'react';
-import { useAppDispatch } from '../../hooks/useAuth';
-import { loginStart, loginSuccess, loginFailure } from '../../store/authSlice';
-import { authApi } from '../../constants/api';
-import { navigate } from '../../constants/navigate';
-import handleAxiosError from '../../errors/axiosErrors';
+import { useAppDispatch } from '@/hooks/useAuth';
+import { loginStart, loginSuccess, loginFailure } from '@/store/authSlice';
+import { authApi } from '@/constants/api';
+import { navigate } from '@/constants/navigate';
+import handleAxiosError from '@/errors/axiosErrors';
 
 export default function FormLogin() {
   // State management for form fields and UI

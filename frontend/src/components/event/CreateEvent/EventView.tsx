@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import { useParams } from "react-router-dom";
-import { eventsApi } from "../../../constants/api";
+import { eventsApi } from "@/constants/api";
 
 const EventView = () => {
   const { id } = useParams(); // Grab the event ID from URL

@@ -1,6 +1,6 @@
 import React from "react";
-import Logo from "./Logo.tsx";
-import UserSection from "./UserSection.tsx";
+import Logo from "@/components/layout/navigation/Logo";
+import Us from "@/components/layout/navigation/UserSection";
 import { useUserContext } from "../../../contexts/UserContext.tsx";
 
 const Navbar: React.FC = () => {
