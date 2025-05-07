@@ -41,7 +41,7 @@ app.use(cookieParser()); // Middleware to parse cookies
 // Verify website status
 app.get(
     "/",
-    catchErrors(async (req, res, next) => {
+    catchErrors(async (_req, res, _next) => {
         return res.status(httpStatus.OK).json({
             message: "Website is up and running!",
         });
