@@ -13,35 +13,69 @@ import Discussion from './pages/discussions/discussion';
 import EventDetails from './pages/events/EventDetails';
 import InvitationTestPage from "./components/invitation/testInvitationPage"
 import Homepage from './pages/dashboard/Homepage';
-import { setNavigate } from './constants/navigate';
-
+import { setNavigate } from './helpers/navigate';
 import InvitationCard from './pages/dashboard/InvitationCard';
+import WelcomeBanner from './components/layout/WelcomeBanner';
+
+const AdminDashboard = () => <div>Admin Dashboard</div>;
+const UserManagement = () => <div>User Management</div>;
+const EventManagement = () => <div>Event Management</div>;
+const InvitationManagement = () => <div>Invitation Management</div>;
+const NotificationManagement = () => <div>Notification Management</div>;
+const SettingManagement = () => <div>Settings</div>;
 
 function App() {
-  // A global navigate access point
-  const navigate = useNavigate();
-  setNavigate(navigate);
+    const navigate = useNavigate();
+    setNavigate(navigate);
 
-  return (
-    <Provider store={store}> 
-      <Routes>
-        <Route path="/login" element={<Login />} />
-        <Route path="/" element={<Layout />}>
-          <Route path="/" element={<Homepage />} />
-          <Route path="/mockdiscussion" element={<MockDiscussion />} />
-          <Route path="/discussions" element={<Discussion />} />
-          <Route path="/Profile" element={<ProfilePage />} />
-          <Route path="/EventForm" element={<EventForm />} />
-          <Route path="/MyEvent" element={<MyEventsPage />}/> 
-          <Route path="/EventForm/EventView/:id" element={<EventView />} />
-          <Route path="/invitations" element={<InvitationTestPage />} />
-        </Route>
-        <Route path="/register" element={<Register />} /> 
-        <Route path="/event/:id/details" element={<EventDetails />} />
-        <Route path="/invitations" element={<InvitationCard />} />
-      </Routes>
-    </Provider>
-  );
+    return (
+        <Provider store={store}>
+            <Routes>
+                <Route path="/login" element={<Login />} />
+                <Route path="/register" element={<Register />} />
+                <Route path="/event/:id/details" element={<EventDetails />} />
+
+                {/* USER layout and routes */}
+                <Route path="/" element={<Layout />}>
+                    <Route path="/dashboard" element={<WelcomeBanner />} />
+                    <Route path="/events" element={<MyEventsPage />} />
+                    <Route
+                        path="/invitations"
+                        element={<div>Invitations Page</div>}
+                    />
+                    <Route path="/discussions" element={<Discussion />} />
+                    <Route
+                        path="/notifications"
+                        element={<div>Notifications Page</div>}
+                    />
+                    <Route
+                        path="/mockdiscussion"
+                        element={<MockDiscussion />}
+                    />
+                    <Route path="/profile" element={<ProfilePage />} />
+                    <Route path="/eventform" element={<EventForm />} />
+                    <Route
+                        path="/eventform/eventview/:id"
+                        element={<EventView />}
+                    />
+                </Route>
+
+                {/* ADMIN layout and routes */}
+                <Route path="/admin/dashboard" element={<AdminDashboard />} />
+                <Route path="/admin/users" element={<UserManagement />} />
+                <Route path="/admin/events" element={<EventManagement />} />
+                <Route
+                    path="/admin/invitations"
+                    element={<InvitationManagement />}
+                />
+                <Route
+                    path="/admin/notifications"
+                    element={<NotificationManagement />}
+                />
+                <Route path="/admin/settings" element={<SettingManagement />} />
+            </Routes>
+        </Provider>
+    );
 }
 
 export default App;
