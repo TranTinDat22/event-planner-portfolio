@@ -4,8 +4,8 @@ export interface Event {
   location: string;
   description: string;
   date: string;
-  startTime: string;
-  endTime: string;
+  start_time: string;
+  end_time: string;
   theme: string;
   type: 'Public' | 'Private';
   status: string;
