@@ -2,9 +2,9 @@
 
 import { NavigateFunction } from "react-router-dom";
 
-// ./constants/navigate.ts
+// @/constants/navigate.ts
 export let navigate: NavigateFunction;
 
 export const setNavigate = (fn: NavigateFunction) => {
-  navigate = fn;
-}
+    navigate = fn;
+};
