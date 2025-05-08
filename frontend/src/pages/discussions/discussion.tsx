@@ -1,5 +1,5 @@
 import { useAppSelector } from '@/hooks/useAuth';
-import { getUserId } from '@/store/authSlice';
+import { getUserId } from '@/redux/slices/authSlice';
 import { formatDistanceToNow } from 'date-fns';
 import { useDiscussionData } from '@/hooks/useDiscussionData';
 import { useState } from 'react';

@@ -1,5 +1,5 @@
 import { useDispatch } from "react-redux";
-import { logout as logoutAction } from "@/store/authSlice"; // adjust path to your slice
+import { logout } from "@/redux/slices/authSlice"; // adjust path to your slice
 import Cookies from "js-cookie"; // only if you're using cookies
 import { authApi } from "@/constants/api";
 import { navigate } from "@/helpers/navigate";
@@ -8,23 +8,22 @@ import { FiLogOut } from "react-icons/fi";
 export default function LogoutButton() {
     const dispatch = useDispatch();
 
-    const handleLogout = () => {
-        // Clear auth state
-        dispatch(logoutAction());
-
-        // Optional: clear cookies or localStorage
-        Cookies.remove("accessToken"); // If stored in cookies
-        localStorage.removeItem("accessToken"); // If using localStorage
+    const handleLogout = async () => {
         try {
-            // Delete cookies from backend using logout api
-            const response = authApi.get("/logout", { withCredentials: true });
-            console.log(response); // Console log user's details to check
-        } catch (err) {
-            console.log(err);
+            await authApi.post("/logout", {}, { withCredentials: true });
+            dispatch(logout());
+            Cookies.remove("accessToken"); // If stored in cookies
+            localStorage.removeItem("accessToken"); // If using localStorage
+            // Redirect to login page
+            navigate("/login");
+        } catch (error) {
+            console.error("Logout error:", error);
+            // Even if API fails, still clear client-side state
+            dispatch(logout());
+            Cookies.remove("accessToken");
+            localStorage.removeItem("accessToken");
+            navigate("/login");
         }
-
-        // Redirect to login page
-        navigate("/login");
     };
 
     return (
