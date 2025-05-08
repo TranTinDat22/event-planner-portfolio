@@ -10,5 +10,5 @@ export interface Event {
   type: 'Public' | 'Private';
   status: string;
   image_url?: string;
-  organizerId: string;
+  organizer_id: string;
 }

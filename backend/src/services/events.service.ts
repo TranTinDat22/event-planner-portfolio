@@ -48,6 +48,21 @@ export default class EventService {
         const event = await EventModel.findById(id);
         appAssert(event, NOT_FOUND, "Event not found");
         return event;
+    }  
+
+    static async getEventsByIds(ids: string[]) {
+        // Validate all IDs
+        appAssert(
+            ids.every(id => Types.ObjectId.isValid(id)),
+            BAD_REQUEST,
+            "One or more invalid event IDs"
+        );
+    
+        const events = await EventModel.find({ _id: { $in: ids } });
+    
+        appAssert(events.length > 0, NOT_FOUND, "No events found for the given IDs");
+    
+        return events;
     }
 
     // Get events by organizer ID

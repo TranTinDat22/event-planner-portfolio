@@ -1,14 +1,14 @@
 import { useState, ChangeEvent } from "react";
-import axios from "axios"; 
+import axios from "axios";
 
 // Define a Theme enum
 export enum EventTheme {
-    Party = "Party",
-    Meeting = "Meeting",
-    Conference = "Conference",
-    Webinar = "Webinar",
-    Other = "Other",
-  }
+  Party = "Party",
+  Meeting = "Meeting",
+  Conference = "Conference",
+  Webinar = "Webinar",
+  Other = "Other",
+}
 
 // Type definitions included here
 export interface EventData {
@@ -72,7 +72,8 @@ export function useEventForm({ organizerId, onSuccess }: UseEventFormOptions) {
     if (!data.title.trim()) newErrors.title = "Event name is required";
     if (!data.location.trim()) newErrors.location = "Location is required";
     if (!data.date.trim()) newErrors.date = "Date is required";
-    if (!data.description.trim()) newErrors.description = "Description is required";
+    if (!data.description.trim())
+      newErrors.description = "Description is required";
 
     setErrors(newErrors);
     return Object.keys(newErrors).length === 0;
@@ -126,14 +127,10 @@ export function useEventForm({ organizerId, onSuccess }: UseEventFormOptions) {
     if (imageFile) form.append("events", imageFile);
 
     try {
-      const res = await axios.post(
-        "http://localhost:5000/api/events/",
-        form,
-        {
-          headers: { "Content-Type": "multipart/form-data" },
-          withCredentials: true,
-        }
-      );
+      const res = await axios.post("http://localhost:4000/api/events/", form, {
+        headers: { "Content-Type": "multipart/form-data" },
+        withCredentials: true,
+      });
       interface CreatedEventResponse {
         _id: string;
         image_url: string;
@@ -145,6 +142,16 @@ export function useEventForm({ organizerId, onSuccess }: UseEventFormOptions) {
         image_url: created.image_url,
         imageFile: undefined,
       }));
+
+      await axios.post(
+        "http://localhost:4000/api/groups/",
+        {
+          event_id: created._id, // Event ID
+          user_ids: [organizerId], // Include organizer and attendees
+        },
+        { withCredentials: true }
+      );
+
       onSuccess?.(created._id);
     } catch (err: any) {
       setError(err.response?.data?.message || err.message);

@@ -1,5 +1,4 @@
 import mongoose, { Document, Schema, model } from "mongoose";
-import { userModel } from "@/users.model"; // Adjust the path as necessary
 
 // 1. Define the TypeScript interface for the event document
 export interface EventDocument extends mongoose.Document {

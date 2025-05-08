@@ -1,7 +1,7 @@
 import axios from "axios";
 import { navigate } from "@/helpers/navigate"; // adjust path as needed
 
-const baseURL = "http://localhost:4000/api" || "http://localhost:4000/api";
+const baseURL = "http://localhost:4000/api";
 
 // Factory to create API clients with credentials
 const createApiClient = (path: string) =>
@@ -15,7 +15,8 @@ export const authApi = createApiClient("/auth");
 export const userApi = createApiClient("/users");
 export const discussionApi = createApiClient("/discussions");
 export const messageApi = createApiClient("/messages");
-export const eventsApi = createApiClient("/events");
+export const eventsApi = createApiClient("/events"); 
+export const groupsApi = createApiClient("/groups")
 
 // Client used for refreshing tokens
 const refreshClient = axios.create({

@@ -6,7 +6,7 @@ import { Event } from '@/types/eventTypes';
 import Banner from '@/components/layout/Banner';
 import axios from 'axios';
 import { useAppSelector } from '@/hooks/useAuth';
-import { eventsApi } from '@/constants/api';
+import { eventsApi, groupsApi } from '@/constants/api';
 
 const MyEventsPage: React.FC = () => {
   const [events, setEvents] = useState<Event[]>([]);
@@ -16,16 +16,12 @@ const MyEventsPage: React.FC = () => {
   const [error, setError] = useState<string | null>(null);
   const { user } = useAppSelector((state) => state.auth);
 
-  //localStorage.setItem("userId", "661e1c879b8e5a00123abcd4");
-
-  //const userId = localStorage.getItem('userId');
-
   const userId = user?._id;
 
   useEffect(() => {
     if (!userId) return;
-    eventsApi
-      .get<Event[]>(`/organizer/${userId}`, {
+    groupsApi
+      .get<Event[]>(`/users/${userId}/events-from-groups`, {
         withCredentials: true,
       })
       .then((res) => setEvents(res.data))

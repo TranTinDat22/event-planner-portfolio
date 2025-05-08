@@ -29,7 +29,14 @@ export default class UserService {
         return await UserModel.find({
             name: new RegExp(name, "i"),
         });
-    }
+    } 
+
+    static async findUserByUsername(username: string) {
+        return await UserModel.findOne({
+          username: new RegExp(`^${username}$`, "i"),
+        });
+      }
+
 
     static async createUser(userData: any) {
         const user = new UserModel(userData);
@@ -122,5 +129,3 @@ export default class UserService {
     }
 }
 
-
- 

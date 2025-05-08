@@ -42,7 +42,19 @@ export const getUserByName = catchError(
     appAssert(users, NOT_FOUND, 'User not found');
     res.status(OK).json(users);
   }
-);
+); 
+
+export const getUserByUsername = async (req: Request, res: Response) => {
+  const encodedUsername = req.params.username;
+  const decodedUsername = decodeURIComponent(encodedUsername); // Important
+
+  appAssert(decodedUsername, BAD_REQUEST, "Username parameter is required");
+
+  const user = await UserService.findUserByUsername(decodedUsername);
+  appAssert(user, NOT_FOUND, "User not found");
+
+  res.status(OK).json(user);
+};
 
 // UPDATE: user's account details
 export const updateUser = catchError(

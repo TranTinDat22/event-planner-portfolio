@@ -4,7 +4,7 @@ export const FiltersPanel: React.FC<{ filters: Record<string, string>; onChange:
   const sections: Record<string, string[]> = {
     Theme: ['Party', 'Competition', 'Anniversary', 'Wedding'],
     Type: ['Public', 'Private'],
-    Location: ['Ho Chi Minh', 'Melbourne Hub'],
+    Location: ['Ho Chi Minh', 'Ha Noi'],
     Role: ['Organizer', 'Attendee'],
     Status: ['Upcoming', 'Completed'],
   }; 

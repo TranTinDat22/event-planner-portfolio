@@ -1,11 +1,12 @@
 import axios from "axios";
 import React, { useState, ChangeEvent, FormEvent, useEffect } from "react";
 import { useNavigate } from "react-router-dom"; // Import navigate hook
-import { useAppSelector } from '../../../hooks/useAuth';
+import { useAppSelector } from "../../../hooks/useAuth";
+import { EventTheme, useEventForm } from "@/hooks/useEventFormData";
 
 export interface EventData {
   title: string;
-  location: string;
+  location: "Ho Chi Minh" | "Ha Noi";
   description: string;
   startTime: string;
   endTime: string;
@@ -23,8 +24,8 @@ const EventForm: React.FC = () => {
   const { user } = useAppSelector((s) => s.auth);
   const navigate = useNavigate();
 
-  const today = new Date().toISOString().split("T")[0]; 
-  const nowTime = new Date().toTimeString().slice(0,5); 
+  const today = new Date().toISOString().split("T")[0];
+  const nowTime = new Date().toTimeString().slice(0, 5);
 
   const {
     step,
@@ -55,27 +56,27 @@ const EventForm: React.FC = () => {
           {/* Sidebar */}
           <div className="bg-teal-400 dark:bg-teal-700 p-8 rounded-l-2xl text-white flex flex-col space-y-8">
             <div>
-            <span
-              className={`w-8 h-8 flex items-center justify-center rounded-full border-2 ${
-                step === 1
-                  ? "border-white bg-white text-teal-400"
-                  : "border-white"
-              } font-bold`}
-            >
-              1
-            </span>
+              <span
+                className={`w-8 h-8 flex items-center justify-center rounded-full border-2 ${
+                  step === 1
+                    ? "border-white bg-white text-teal-400"
+                    : "border-white"
+                } font-bold`}
+              >
+                1
+              </span>
               <p className="mt-2 uppercase tracking-wide">Basic Event Info</p>
             </div>
             <div>
-            <span
-              className={`w-8 h-8 flex items-center justify-center rounded-full border-2 ${
-                step === 2
-                  ? "border-white bg-white text-teal-400"
-                  : "border-white"
-              } font-bold`}
-            >
-              2
-            </span>
+              <span
+                className={`w-8 h-8 flex items-center justify-center rounded-full border-2 ${
+                  step === 2
+                    ? "border-white bg-white text-teal-400"
+                    : "border-white"
+                } font-bold`}
+              >
+                2
+              </span>
               <p className="mt-2 uppercase tracking-wide">Finish Your Form</p>
             </div>
           </div>
@@ -108,23 +109,20 @@ const EventForm: React.FC = () => {
                     <label className="block text-gray-700">
                       Event Location
                     </label>
-                    <input
-                      type="text"
+                    <select
                       name="location"
                       value={data.location}
                       onChange={handleChange}
-                      placeholder="Enter event location"
                       className={`mt-1 w-full border rounded-md px-3 py-2 focus:outline-none ${
                         errors.location
                           ? "border-red-500"
                           : "focus:ring-2 focus:ring-teal-400"
                       }`}
-                    />
-                    {errors.location && (
-                      <p className="text-red-500 text-sm mt-1">
-                        {errors.location}
-                      </p>
-                    )}
+                    >
+                      <option value="">Select a location</option>
+                      <option value="Ho Chi Minh">Ho Chi Minh</option>
+                      <option value="Ha Noi">Ha Noi</option>
+                    </select>
                   </div>
 
                   <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
@@ -218,7 +216,6 @@ const EventForm: React.FC = () => {
                         name="startTime"
                         value={data.startTime}
                         onChange={handleChange}
-                        
                         min={data.date === today ? nowTime : undefined}
                         className="mt-1 w-full border rounded-md px-3 py-2 focus:outline-none focus:ring-2 focus:ring-teal-400"
                         required

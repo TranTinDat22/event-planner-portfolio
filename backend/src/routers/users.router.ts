@@ -9,7 +9,8 @@ import {
   updateUser,
   joinEvent,
   leaveEvent, 
-  changeUserPassword
+  changeUserPassword,
+  getUserByUsername
 } from '../controllers/users.controller';
 
 const router = express.Router();
@@ -17,7 +18,8 @@ const router = express.Router();
 // Let the controller handle the response
 router.get("/me", getCurrentUser);
 router.get("/id/:id", getUserById);
-router.get("/name/:name", getUserByName);
+router.get("/name/:name", getUserByName); 
+router.get("/username/:username", getUserByUsername);
 router.post("/create", createUser);
 router.delete("/delete/:id", deleteUser);
 router.patch("/update/:id", updateUser);

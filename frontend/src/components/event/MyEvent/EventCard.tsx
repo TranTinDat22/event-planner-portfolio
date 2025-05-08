@@ -1,6 +1,7 @@
 import React, { useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { Event } from "@/types/eventTypes";
+import { useAppSelector } from "@/hooks/useAuth";
 
 interface EventCardProps {
   event: Event;
@@ -10,23 +11,43 @@ export const EventCard: React.FC<EventCardProps> = ({ event }) => {
   const navigate = useNavigate();
   const [hovered, setHovered] = useState(false);
   const isPublic = event.type === "Public";
+  const { user } = useAppSelector((state) => state.auth);
+
+  const userId = user?._id;
+  const isOrganizer = userId === event.organizer_id; 
+
+  console.log("User ID:", userId);
+  console.log("Organizer ID:", event.organizer_id);
+  console.log("isOrganizer:", isOrganizer);
+
 
   const handleViewEventDetails = () => {
-    navigate(`/event/${event._id}/details`);
+    navigate(`/event/${event._id}/details` );
   };
 
   const HoverOverlay = ({ visible }: { visible: boolean }) => (
     <div
-      className={`absolute left-0 top-0 w-full h-full bg-black/25 flex justify-center items-end transition-opacity duration-300 ${
+      className={`absolute left-0 top-0 w-full h-full bg-black/25 flex flex-col justify-end items-center gap-2 transition-opacity duration-300 ${
         visible ? "opacity-100" : "opacity-0"
       }`}
     >
       <button
         onClick={handleViewEventDetails}
-        className="w-24 h-6 lg:w-60 lg:h-7 px-2.5 py-1 bg-white rounded-[10px] inline-flex justify-center items-center gap-1 text-neutral-950 text-xs lg:text-base font-sans leading-tight mb-2 lg:mb-4"
+        className="w-24 h-6 lg:w-60 lg:h-7 px-2.5 py-1 bg-white rounded-[10px] text-neutral-950 text-xs lg:text-base font-sans leading-tight"
       >
         View Details
       </button>
+      {isOrganizer && (
+        <button
+          onClick={(e) => {
+            e.stopPropagation();
+            navigate(`/event/${event._id}/invite`);
+          }}
+          className="w-24 h-6 lg:w-60 lg:h-7 px-2.5 py-1 bg-cyan-500 rounded-[10px] text-white text-xs lg:text-base font-sans leading-tight mb-4"
+        >
+          Invite Users
+        </button>
+      )}
     </div>
   );
 
