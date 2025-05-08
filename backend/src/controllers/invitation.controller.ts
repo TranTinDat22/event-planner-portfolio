@@ -1,11 +1,11 @@
 import { Request, Response } from "express";
 import mongoose, { Types } from "mongoose";
-import Invitation, { IInvitation } from "@/models/invitation.model";
-import UserModel from '@/models/users.model'
-import { BAD_REQUEST, CONFLICT, CREATED } from "@/constants/http";
-import appAssert from "@/utils/appAssert";
+import Invitation, { IInvitation } from "../models/invitation.model";
+import UserModel from '../models/users.model'
+import { BAD_REQUEST, CONFLICT, CREATED } from "../constants/http";
+import appAssert from "../utils/appAssert";
 import { request } from "http";
-import EventModel from "@/models/events.model";
+import EventModel from "../models/events.model";
 
 
 // GET all Invitations

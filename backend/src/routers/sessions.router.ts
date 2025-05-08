@@ -1,5 +1,5 @@
 import { Router } from "express";
-import { getSessionsHandler } from "@/controllers/sessions.controller";
+import { getSessionsHandler } from "../controllers/sessions.controller";
 
 const sessionRouter = Router();
 

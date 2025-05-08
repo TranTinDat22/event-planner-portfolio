@@ -1,10 +1,10 @@
 
 import { Request, Response } from 'express';
-import catchError from '@/utils/catchErrors';
-import { BAD_REQUEST, NOT_FOUND, OK } from '@/constants/http';
+import catchError from '../utils/catchErrors';
+import { BAD_REQUEST, NOT_FOUND, OK } from '../constants/http';
 import mongoose from 'mongoose';
-import appAssert from '@/utils/appAssert';
-import UserService from '@/services/user.service';
+import appAssert from '../utils/appAssert';
+import UserService from '../services/user.service';
 
 // GET: logged in user
 export const getCurrentUser = catchError(

@@ -1,9 +1,9 @@
 import { Request, Response } from 'express';
-import catchError from '@/utils/catchErrors';
-import MessageModel, { Message } from '@/models/messages.model';
-import { NOT_FOUND, OK } from '@/constants/http';
-import appAssert from '@/utils/appAssert';
-import messagesService from '@/services/messages.service';
+import catchError from '../utils/catchErrors';
+import MessageModel, { Message } from '../models/messages.model';
+import { NOT_FOUND, OK } from '../constants/http';
+import appAssert from '../utils/appAssert';
+import messagesService from '../services/messages.service';
 
 export const createMessage = catchError(async (req: Request, res: Response) => {
   try {

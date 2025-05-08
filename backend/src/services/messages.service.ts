@@ -1,38 +1,38 @@
-import MessageModel from "@/models/messages.model";
-import { v4 as uuidv4 } from "uuid";
+import MessageModel from '../models/messages.model';
+import { v4 as uuidv4 } from 'uuid';
 class MessageService {
-    async createMessage(data: {
-        discussionId: string;
-        parentMessageId?: string;
-        authorId: string;
-        content: string;
-    }) {
-        const message = new MessageModel({
-            ...data,
-            messageId: uuidv4(),
-        });
-        return await message.save();
-    }
+  async createMessage(data: {
+    discussionId: string;
+    parentMessageId?: string;
+    authorId: string;
+    content: string;
+  }) {
+    const message = new MessageModel({
+      ...data,
+      messageId: uuidv4(),
+    });
+    return await message.save();
+  }
 
-    async getMessagesByDiscussion(discussionId: string) {
-        return await MessageModel.find({ discussionId }).sort({ createdAt: 1 });
-    }
+  async getMessagesByDiscussion(discussionId: string) {
+    return await MessageModel.find({ discussionId }).sort({ createdAt: 1 });
+  }
 
-    async getMessageById(messageId: string) {
-        return await MessageModel.findOne({ messageId });
-    }
+  async getMessageById(messageId: string) {
+    return await MessageModel.findOne({ messageId });
+  }
 
-    async updateMessage(messageId: string, content: string) {
-        return await MessageModel.findOneAndUpdate({
-            messageId,
-            content,
-            new: true,
-        });
-    }
+  async updateMessage(messageId: string, content: string) {
+    return await MessageModel.findOneAndUpdate({
+      messageId,
+      content,
+      new: true,
+    });
+  }
 
-    async deleteMessage(messageId: string) {
-        return await MessageModel.findOneAndDelete({ messageId });
-    }
+  async deleteMessage(messageId: string) {
+    return await MessageModel.findOneAndDelete({ messageId });
+  }
 }
 
 export default new MessageService();

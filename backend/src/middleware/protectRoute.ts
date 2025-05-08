@@ -1,10 +1,10 @@
 import { Request, Response, NextFunction } from "express";
 import mongoose from "mongoose";
-import UserModel from "@/models/users.model";
-import { verifyToken, AccessTokenPayload } from "@/utils/jwt";
-import appAssert from "@/utils/appAssert";
-import { UNAUTHORIZED } from "@/constants/http";
-import AppErrorCode from "@/constants/appErrorCode";
+import UserModel from "../models/users.model";
+import { verifyToken, AccessTokenPayload } from "../utils/jwt";
+import appAssert from "../utils/appAssert";
+import { UNAUTHORIZED } from "../constants/http";
+import AppErrorCode from "../constants/appErrorCode";
 
 export const protectRoute = async (
   req: Request,

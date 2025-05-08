@@ -1,8 +1,8 @@
-import AppErrorCode from '@/constants/appErrorCode';
-import { UNAUTHORIZED } from '@/constants/http';
+import AppErrorCode from '../constants/appErrorCode';
+import { UNAUTHORIZED } from '../constants/http';
 import { RequestHandler } from 'express';
-import appAssert from '@/utils/appAssert';
-import { verifyToken, AccessTokenPayload } from '@/utils/jwt';
+import appAssert from '../utils/appAssert';
+import { verifyToken, AccessTokenPayload } from '../utils/jwt';
 import mongoose from 'mongoose';
 
 // Middleware to authenticate the user check the user's access token

@@ -8,23 +8,23 @@
 //     TablePagination,
 //   } from "@mui/material";
 //   import { useState } from "react";
-
+  
 //   import { useTheme, useMediaQuery } from "@mui/material";
-//   import useFollowStore from "@/@/current_following/following";
-
+//   import useFollowStore from "../../current_following/following";
+  
 //   export interface user {
 //     id: number;
 //     name: string;
 //     avatar: string;
 //   }
-
+  
 //   export interface Props {
 //     items: user[];
 //     isFollowing: boolean;
 //     heading: string;
 //     isLoginedPerson: boolean;
 //   }
-
+  
 //   export default function MyGridList({
 //     items,
 //     isFollowing,
@@ -36,28 +36,28 @@
 //     const [rowsPerPage, setRowsPerPage] = useState(10);
 //     const theme = useTheme();
 //     const isSmallScreen = useMediaQuery(theme.breakpoints.down("sm"));
-
+  
 //     const { getAllFollowing, getAllFollowers } = useFollowStore();
 //     let followingList = getAllFollowing();
 //     let followersList = getAllFollowers();
-
+  
 //     const handleChangePage = (event: unknown, newPage: number) => {
 //       setPage(newPage);
 //     };
-
+  
 //     const handleChangeRowsPerPage = (
 //       event: React.ChangeEvent<HTMLInputElement>
 //     ) => {
 //       setRowsPerPage(parseInt(event.target.value, 10));
 //       setPage(0);
 //     };
-
+  
 //     console.log(getAllFollowing());
 //     const paginatedItems = items.slice(
 //       page * rowsPerPage,
 //       page * rowsPerPage + rowsPerPage
 //     );
-
+  
 //     return (
 //       <Box
 //         sx={{
@@ -80,7 +80,7 @@
 //             {isFollowing ? items.length : items.length}
 //           </span>
 //         </div>
-
+  
 //         <Box
 //           sx={{
 //             width: "100%",
@@ -158,7 +158,7 @@
 //                       {item.name}
 //                     </Typography>
 //                   </CardContent>
-
+                 
 //                   {isLoginedPerson &&
 //                     (isFollowing ||
 //                       !getAllFollowing().some((u) => u.id === item.id)) && (
@@ -189,7 +189,7 @@
 //               ))}
 //             </Box>
 //           </Box>
-
+  
 //           <Box
 //             sx={{
 //               display: "flex",

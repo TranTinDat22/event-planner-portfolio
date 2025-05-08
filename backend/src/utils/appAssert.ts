@@ -1,24 +1,24 @@
-import AppError from "@/utils/appError";
-import { HttpStatusCode } from "@/constants/http";
-import AppErrorCode from "@/constants/appErrorCode";
+import AppError from "./appError";
+import { HttpStatusCode } from "../constants/http";
+import AppErrorCode from "../constants/appErrorCode";
 
 type AppAssert = (
-    condition: any,
-    httpStatusCode: HttpStatusCode,
-    message: string,
-    appErrorCode?: AppErrorCode
+  condition: any,
+  httpStatusCode: HttpStatusCode,
+  message: string,
+  appErrorCode?: AppErrorCode
 ) => asserts condition;
 
 /**
  * Asserts a condition and throws an AppError if the condition is falsy.
  */
 const appAssert: AppAssert = (
-    condition,
-    httpStatusCode,
-    message,
-    appErrorCode
+  condition,
+  httpStatusCode,
+  message,
+  appErrorCode
 ) => {
-    if (!condition) throw new AppError(httpStatusCode, message, appErrorCode);
+  if (!condition) throw new AppError(httpStatusCode, message, appErrorCode);
 };
 
 export default appAssert;

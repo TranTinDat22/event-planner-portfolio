@@ -1,6 +1,6 @@
-import { BAD_REQUEST, INTERNAL_SERVER_ERROR } from '@/constants/http';
+import { BAD_REQUEST, INTERNAL_SERVER_ERROR } from '../constants/http';
 import { ErrorRequestHandler, Response, NextFunction } from 'express';
-import AppError from '@/utils/appError';
+import AppError from '../utils/appError';
 import { z, ZodError } from 'zod';
 
 // Error handling middleware for Express.js applications
