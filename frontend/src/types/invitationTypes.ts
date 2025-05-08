@@ -1,8 +1,7 @@
-export interface Invitation extends Document {
+export interface Invitation {
     _id: string;
-    title: string;
-    date?: Date;
-    description: string;
-    createdAt?: Date;
-    rsvpStatus: boolean;
+  title: string;
+  description: string;
+  createdAt: string;
+  receiverId1: string;
 }

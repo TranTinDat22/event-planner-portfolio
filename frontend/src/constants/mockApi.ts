@@ -12,11 +12,11 @@ TokenRefreshClient.interceptors.response.use((response) => response);
 const API = axios.create(options);
 
 API.interceptors.response.use(
-    (response) => response,
-    async (error) => {
-        const originalRequest = error.config;
-        const { response } = error;
-        const { status, data } = response || {};
+  (response) => response,
+  async (error) => {
+    const originalRequest = error.config;
+    const { response } = error;
+    const { status, data } = response || {};
 
     // Handle token expiration
     if (status === 401 && data?.errorCode === "InvalidAccessToken") {

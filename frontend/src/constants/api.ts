@@ -5,10 +5,10 @@ const baseURL = "http://localhost:4000/api" || "http://localhost:4000/api";
 
 // Factory to create API clients with credentials
 const createApiClient = (path: string) =>
-    axios.create({
-        baseURL: `${baseURL}${path}`,
-        withCredentials: true,
-    });
+  axios.create({
+    baseURL: `${baseURL}${path}`,
+    withCredentials: true,
+  });
 
 // API instances
 export const authApi = createApiClient("/auth");
@@ -19,19 +19,19 @@ export const eventsApi = createApiClient("/events");
 
 // Client used for refreshing tokens
 const refreshClient = axios.create({
-    baseURL,
-    withCredentials: true,
+  baseURL,
+  withCredentials: true,
 });
 
 // Interceptor logic
 const attachResponseInterceptor = (
-    apiInstance: ReturnType<typeof createApiClient>
+  apiInstance: ReturnType<typeof createApiClient>
 ) => {
-    apiInstance.interceptors.response.use(
-        (response) => response,
-        async (error) => {
-            const originalRequest = error.config;
-            const { response } = error; 
+  apiInstance.interceptors.response.use(
+    (response) => response,
+    async (error) => {
+      const originalRequest = error.config;
+      const { response } = error;
 
       // Check for token expiration (401 + InvalidAccessToken)
       if (
@@ -40,7 +40,7 @@ const attachResponseInterceptor = (
       ) {
         try {
           // Attempt token refresh
-          await refreshClient.post('/auth/refresh');
+          await refreshClient.post("/auth/refresh");
 
           const newAccessToken = localStorage.getItem("accessToken");
           if (newAccessToken) {
@@ -58,11 +58,13 @@ const attachResponseInterceptor = (
             message: "Session expired. Please login again.",
             code: "SESSION_EXPIRED",
           });
-        }}}
-    );
+        }
+      }
+    }
+  );
 };
 
 // Attach interceptors to all clients
 [authApi, userApi, discussionApi, messageApi, eventsApi].forEach(
-    attachResponseInterceptor
+  attachResponseInterceptor
 );

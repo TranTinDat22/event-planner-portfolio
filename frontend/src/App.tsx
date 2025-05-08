@@ -36,11 +36,11 @@ function App() {
 
                 {/* USER layout and routes */}
                 <Route path="/" element={<Layout />}>
-                    <Route path="/dashboard" element={<WelcomeBanner />} />
+                    <Route path="/dashboard" element={<Homepage />} />
                     <Route path="/events" element={<MyEventsPage />} />
                     <Route
                         path="/invitations"
-                        element={<div>Invitations Page</div>}
+                        element={<InvitationTestPage/>}
                     />
                     <Route path="/discussions" element={<Discussion />} />
                     <Route

@@ -10,9 +10,9 @@ const HomepageButtons: React.FC<HomepageButtonsProps> = ({ label }) => {
     if (label === "Create New Event") {
       navigate("/EventForm");
     } else if (label === "View All Events") {
-      navigate("/MyEvent");
+      navigate("/events");
     } else if (label === "View All Invitations") {
-      navigate("/");
+      navigate("/invitations");
     } else if (label === "View Details") {
       navigate("/event/:id/details");
     } else {

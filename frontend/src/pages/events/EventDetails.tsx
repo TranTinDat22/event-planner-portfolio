@@ -1,4 +1,4 @@
-import "@/pages/events/event.css";
+import "./event.css";
 import { useNavigate } from "react-router-dom";
 import { useEffect, useState } from "react";
 import { useParams } from "react-router-dom";
@@ -70,12 +70,12 @@ const EventDetails = () => {
 
   const handleReturn = () => {
     // Navigate to My Events Page
-    navigate("/MyEvent");
+    navigate("/events");
   };
 
   return (
     <section className="event-details-container">
-      <Banner title="View Event Details"/>
+      <Banner title="View Event Details" />
       <div className="event-detail-header">
         {/* Back Button */}
         <button
@@ -199,11 +199,7 @@ const EventDetails = () => {
         <div className="w-[80vw] bg-cyan-500/5 rounded-[10px] flex flex-col items-center gap-3 px-6 py-4">
           <div className="text-cyan-500 lg:text-xl font-bold">Organizer</div>
 
-          <div
-            data-state="Enabled"
-            data-style="Surface"
-            className="min-h-10 px-4 py-1 rounded-[40px] outline-1 outline-cyan-500/30 flex relative justify-center items-center gap-2"
-          >
+          <div className="min-h-10 px-4 py-1 rounded-[40px] outline-1 outline-cyan-500/30 flex relative justify-center items-center gap-2">
             {/* Organizer avatar + username */}
             <div className="flex items-center gap-2">
               {organizer.avatar && (
