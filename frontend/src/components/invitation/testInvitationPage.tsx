@@ -32,7 +32,7 @@ const InvitationTestPage: React.FC = () => {
 
     const fetchNotifications = async () => {
       try {
-        const res = await axios.get(`http://localhost:5000/api/invitation/userId/${receiverId1}`, {
+        const res = await axios.get(`http://localhost:4000/api/invitation/userId/${receiverId1}`, {
           withCredentials: true
         }); 
         console.log('Fetched data:', res.data, Array.isArray(res.data)); 

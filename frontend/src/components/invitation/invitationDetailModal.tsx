@@ -43,7 +43,7 @@ const InvitationModal: React.FC<ModalProps> = ({ isOpen, onClose, invitation }) 
             <p>Date: {new Date(invitation.event.date).toLocaleString()}</p>
             <p>Status: {invitation.event.isPublic ? 'Public' : 'Private'}</p>
             <img
-                      src={`http://localhost:5000/uploads/events/${invitation.event.image_url}`}
+                      src={`http://localhost:4000/uploads/events/${invitation.event.image_url}`}
                       alt="Event"
                       className="mt-6 rounded-lg"
                     />

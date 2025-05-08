@@ -1,5 +1,6 @@
 import { useState, ChangeEvent } from "react";
 import axios from "axios";
+import { discussionApi } from "@/constants/api";
 
 // Define a Theme enum
 export enum EventTheme {
@@ -148,6 +149,16 @@ export function useEventForm({ organizerId, onSuccess }: UseEventFormOptions) {
         {
           event_id: created._id, // Event ID
           user_ids: [organizerId], // Include organizer and attendees
+        },
+        { withCredentials: true }
+      );
+
+      await discussionApi.post(
+        "/",
+        {
+          event_id: created._id,
+          title: title,
+          content: description,
         },
         { withCredentials: true }
       );

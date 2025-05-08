@@ -54,12 +54,12 @@ const EventForm: React.FC = () => {
       <main className="flex-1 py-8 px-6">
         <div className="max-w-5xl mx-auto bg-white dark:bg-gray-800 rounded-2xl shadow-lg grid grid-cols-1 md:grid-cols-3">
           {/* Sidebar */}
-          <div className="bg-teal-400 dark:bg-teal-700 p-8 rounded-l-2xl text-white flex flex-col space-y-8">
+          <div className="bg-blue-400 dark:bg-blue-700 p-8 rounded-l-2xl text-white flex flex-col space-y-8">
             <div>
               <span
                 className={`w-8 h-8 flex items-center justify-center rounded-full border-2 ${
                   step === 1
-                    ? "border-white bg-white text-teal-400"
+                    ? "border-white bg-white text-blue-400"
                     : "border-white"
                 } font-bold`}
               >
@@ -71,7 +71,7 @@ const EventForm: React.FC = () => {
               <span
                 className={`w-8 h-8 flex items-center justify-center rounded-full border-2 ${
                   step === 2
-                    ? "border-white bg-white text-teal-400"
+                    ? "border-white bg-white text-blue-400"
                     : "border-white"
                 } font-bold`}
               >
@@ -97,7 +97,7 @@ const EventForm: React.FC = () => {
                       className={`mt-1 w-full border rounded-md px-3 py-2 focus:outline-none ${
                         errors.name
                           ? "border-red-500"
-                          : "focus:ring-2 focus:ring-teal-400"
+                          : "focus:ring-2 focus:ring-blue-400"
                       }`}
                     />
                     {errors.name && (
@@ -116,7 +116,7 @@ const EventForm: React.FC = () => {
                       className={`mt-1 w-full border rounded-md px-3 py-2 focus:outline-none ${
                         errors.location
                           ? "border-red-500"
-                          : "focus:ring-2 focus:ring-teal-400"
+                          : "focus:ring-2 focus:ring-blue-400"
                       }`}
                     >
                       <option value="">Select a location</option>
@@ -139,7 +139,7 @@ const EventForm: React.FC = () => {
                         className={`mt-1 w-full border rounded-md px-3 py-2 focus:outline-none ${
                           errors.date
                             ? "border-red-500"
-                            : "focus:ring-2 focus:ring-teal-400"
+                            : "focus:ring-2 focus:ring-blue-400"
                         }`}
                       />
                       {errors.date && (
@@ -157,7 +157,7 @@ const EventForm: React.FC = () => {
                         className={`mt-1 w-full border rounded-md px-3 py-2 focus:outline-none ${
                           errors.theme
                             ? "border-red-500"
-                            : "focus:ring-2 focus:ring-teal-400"
+                            : "focus:ring-2 focus:ring-blue-400"
                         }`}
                       >
                         {Object.values(EventTheme).map((themeOption) => (
@@ -183,7 +183,7 @@ const EventForm: React.FC = () => {
                         className={`mt-1 w-full border rounded-md px-3 py-2 focus:outline-none ${
                           errors.theme
                             ? "border-red-500"
-                            : "focus:ring-2 focus:ring-teal-400"
+                            : "focus:ring-2 focus:ring-blue-400"
                         }`}
                       />
                       {errors.description && (
@@ -198,7 +198,7 @@ const EventForm: React.FC = () => {
                     <button
                       type="button"
                       onClick={nextStep}
-                      className="px-6 py-2 bg-teal-400 text-white rounded hover:bg-teal-500"
+                      className="px-6 py-2 bg-blue-400 text-white rounded hover:bg-blue-500"
                     >
                       Next →
                     </button>
@@ -217,7 +217,7 @@ const EventForm: React.FC = () => {
                         value={data.startTime}
                         onChange={handleChange}
                         min={data.date === today ? nowTime : undefined}
-                        className="mt-1 w-full border rounded-md px-3 py-2 focus:outline-none focus:ring-2 focus:ring-teal-400"
+                        className="mt-1 w-full border rounded-md px-3 py-2 focus:outline-none focus:ring-2 focus:ring-blue-400"
                         required
                       />
                     </div>
@@ -230,7 +230,7 @@ const EventForm: React.FC = () => {
                         onChange={handleChange}
                         // disallow end time before the chosen start time
                         min={data.startTime || undefined}
-                        className="mt-1 w-full border rounded-md px-3 py-2 focus:outline-none focus:ring-2 focus:ring-teal-400"
+                        className="mt-1 w-full border rounded-md px-3 py-2 focus:outline-none focus:ring-2 focus:ring-blue-400"
                         required
                       />
                     </div>
@@ -242,10 +242,10 @@ const EventForm: React.FC = () => {
                       name="type"
                       value={data.type}
                       onChange={handleChange}
-                      className={`mt-1 w-full border rounded-md px-3 py-2 focus:outline-none focus:ring-2 focus:ring-teal-400 ${
+                      className={`mt-1 w-full border rounded-md px-3 py-2 focus:outline-none focus:ring-2 focus:ring-blue-400 ${
                         errors.type
                           ? "border-red-500"
-                          : "focus:ring-2 focus:ring-teal-400"
+                          : "focus:ring-2 focus:ring-blue-400"
                       }`}
                     >
                       <option>Public</option>
@@ -262,10 +262,10 @@ const EventForm: React.FC = () => {
                       name="status"
                       value={data.status}
                       onChange={handleChange}
-                      className={`mt-1 w-full border rounded-md px-3 py-2 focus:outline-none focus:ring-2 focus:ring-teal-400 ${
+                      className={`mt-1 w-full border rounded-md px-3 py-2 focus:outline-none focus:ring-2 focus:ring-blue-400 ${
                         errors.status
                           ? "border-red-500"
-                          : "focus:ring-2 focus:ring-teal-400"
+                          : "focus:ring-2 focus:ring-blue-400"
                       }`}
                     >
                       <option>Coming Soon</option>
@@ -301,7 +301,7 @@ const EventForm: React.FC = () => {
                     </button>
                     <button
                       type="submit"
-                      className="px-6 py-2 bg-teal-400 text-white rounded hover:bg-teal-500"
+                      className="px-6 py-2 bg-blue-400 text-white rounded hover:bg-blue-500"
                     >
                       Submit Form →
                     </button>
@@ -314,7 +314,7 @@ const EventForm: React.FC = () => {
       </main>
 
       {/* Footer */}
-      <footer className="bg-teal-300 py-6 mt-auto">
+      <footer className="bg-blue-300 py-6 mt-auto">
         <div className="max-w-7xl mx-auto text-gray-800 grid grid-cols-2 md:grid-cols-6 gap-4 px-6">
           <div className="col-span-2">
             <h3 className="font-bold text-xl text-white">PlanBro?</h3>

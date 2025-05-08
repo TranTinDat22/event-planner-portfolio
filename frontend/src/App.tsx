@@ -42,7 +42,7 @@ function App() {
                     <Route path="/events" element={<MyEventsPage />} />
                     <Route
                         path="/invitations"
-                        element={<div>Invitations Page</div>}
+                        element={<InvitationTestPage/>}
                     />
                     <Route path="/discussions" element={<Discussion />} />
                     <Route

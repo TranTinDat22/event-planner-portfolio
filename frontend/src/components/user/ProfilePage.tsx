@@ -30,7 +30,7 @@ const ProfilePage = () => {
     const fetchData = async () => {
       try {
         const res = await axios.get(
-          `http://localhost:5000/api/users/id/${userId}`,
+          `http://localhost:4000/api/users/id/${userId}`,
           { withCredentials: true }
         );
         const data = res.data;
@@ -84,7 +84,7 @@ const ProfilePage = () => {
     if (isInfoEditable) {
       axios
         .patch(
-          `http://localhost:5000/api/users/update/${userId}`,
+          `http://localhost:4000/api/users/update/${userId}`,
           personalInfo,
           { withCredentials: true }
         )
@@ -102,7 +102,7 @@ const ProfilePage = () => {
     if (isPasswordEditable && passwordInfo.newPassword) {
       axios
         .patch(
-          `http://localhost:5000/api/users/password/${userId}`,
+          `http://localhost:4000/api/users/password/${userId}`,
           passwordInfo,
           { withCredentials: true }
         )

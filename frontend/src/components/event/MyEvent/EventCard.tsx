@@ -14,15 +14,10 @@ export const EventCard: React.FC<EventCardProps> = ({ event }) => {
   const { user } = useAppSelector((state) => state.auth);
 
   const userId = user?._id;
-  const isOrganizer = userId === event.organizer_id; 
-
-  console.log("User ID:", userId);
-  console.log("Organizer ID:", event.organizer_id);
-  console.log("isOrganizer:", isOrganizer);
-
+  const isOrganizer = userId === event.organizer_id;
 
   const handleViewEventDetails = () => {
-    navigate(`/event/${event._id}/details` );
+    navigate(`/event/${event._id}/details`);
   };
 
   const HoverOverlay = ({ visible }: { visible: boolean }) => (
@@ -76,6 +71,13 @@ export const EventCard: React.FC<EventCardProps> = ({ event }) => {
           >
             <span className="text-white text-[10px] lg:text-sm font-bold leading-snug">
               {isPublic ? "Public" : "Private"}
+            </span>
+          </div>
+
+          {/* Role Tag: Organizer or Attendee */}
+          <div className="absolute top-2 right-2 lg:top-4 lg:right-4 px-2 py-0.5 lg:px-3 lg:py-1.5 rounded-xl bg-cyan-700 inline-flex items-center">
+            <span className="text-white text-[10px] lg:text-sm font-semibold leading-snug">
+              {isOrganizer ? "Organizer" : "Attendee"}
             </span>
           </div>
 

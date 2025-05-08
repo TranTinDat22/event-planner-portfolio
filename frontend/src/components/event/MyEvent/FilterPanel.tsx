@@ -5,8 +5,7 @@ export const FiltersPanel: React.FC<{ filters: Record<string, string>; onChange:
     Theme: ['Party', 'Competition', 'Anniversary', 'Wedding'],
     Type: ['Public', 'Private'],
     Location: ['Ho Chi Minh', 'Ha Noi'],
-    Role: ['Organizer', 'Attendee'],
-    Status: ['Upcoming', 'Completed'],
+    Status: ['Coming Soon', 'Completed', 'Ongoing'],
   }; 
 
   return (

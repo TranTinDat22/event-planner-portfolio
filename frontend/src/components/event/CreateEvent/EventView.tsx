@@ -29,7 +29,7 @@ const EventView = () => {
 
   return (
     <div className="max-w-4xl mx-auto my-8 p-8 bg-white shadow-md rounded-2xl">
-      <h1 className="text-3xl font-bold text-teal-500 mb-4">{event.title}</h1>
+      <h1 className="text-3xl font-bold text-blue-500 mb-4">{event.title}</h1>
       <p className="text-gray-600 mb-2">
         <strong>Location:</strong> {event.location}
       </p>

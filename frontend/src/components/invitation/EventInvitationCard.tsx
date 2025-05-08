@@ -35,7 +35,7 @@ const EventInvitationCard: React.FC<Props> = ({ invitationId, currentUserId  }) 
   useEffect(() => {
     const fetchInvitation = async () => {
       try {
-        const res = await axios.get(`http://localhost:5000/api/invitation/${invitationId}`);
+        const res = await axios.get(`http://localhost:4000/api/invitation/${invitationId}`);
         console.log('Fetched invitation:', res.data); // Add this
         setInvitation(res.data);
       } catch (err) {
@@ -53,7 +53,7 @@ const EventInvitationCard: React.FC<Props> = ({ invitationId, currentUserId  }) 
       if (!invitation?.senderId) return;
 
       try {
-        const res = await axios.get(`http://localhost:5000/api/users/id/${invitation.senderId}`);
+        const res = await axios.get(`http://localhost:4000/api/users/id/${invitation.senderId}`);
         setSender(res.data);
       } catch (err) {
         console.error('Failed to fetch sender info:', err);
@@ -74,7 +74,7 @@ const EventInvitationCard: React.FC<Props> = ({ invitationId, currentUserId  }) 
   
     try {
       await axios.patch(
-        `http://localhost:5000/api/invitation/${invitationId}/${decision}`,
+        `http://localhost:4000/api/invitation/${invitationId}/${decision}`,
         {},
         { withCredentials: true }
       );
