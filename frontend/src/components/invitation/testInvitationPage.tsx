@@ -53,9 +53,6 @@ const InvitationTestPage: React.FC = () => {
 
   return (
     <div className="p-8 bg-[#f5fcff] min-h-screen">
-    <div className="z-50 fixed top-4 left-4">
-      <SideBar />
-    </div>
       <h2 className="text-3xl font-bold text-sky-600 mb-6 pl-64">Invitations</h2>
       <div className="max-w-4xl mx-auto flex flex-col gap-6">
       {Array.isArray(notifications) ? (

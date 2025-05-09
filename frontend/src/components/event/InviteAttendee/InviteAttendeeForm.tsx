@@ -3,7 +3,7 @@ import { useParams } from "react-router-dom";
 import { useSelector } from "react-redux";
 import { RootState } from "@/redux/store";
 import axios from "axios";
-import { describe } from "node:test";
+import Banner from "@/components/layout/Banner";
 
 const AddUserToEvent = () => {
   const { id: eventId } = useParams();
@@ -81,13 +81,13 @@ const AddUserToEvent = () => {
         {
           event: eventId,
           receiverId: userId,
-          title: `invitation from ${user?.name} `,
-          description: `${user?.name} invites you to the ${event?.title} `,
+          title: `Invitation from ${user?.name}`,
+          description: `${user?.name} invites you to the ${event?.title}`,
         },
         { withCredentials: true }
       );
 
-      setMessage("User successfully invites to the event.");
+      setMessage("User successfully invited to the event.");
       console.log("Updated Group:", response.data);
     } catch (err: any) {
       setMessage(
@@ -98,31 +98,48 @@ const AddUserToEvent = () => {
   };
 
   return (
-    <div className="max-w-md mx-auto mt-10 p-6 border rounded shadow">
-      <h2 className="text-xl font-bold mb-4">Invite User to Event</h2>
-      <form onSubmit={handleSubmit} className="space-y-4">
-        <div>
-          <label className="block mb-1 font-medium">Username:</label>
-          <input
-            type="text"
-            value={username}
-            onChange={handleUsernameChange}
-            className="w-full border px-3 py-2 rounded"
-            required
-          />
-        </div>
+    <div className="flex flex-col items-center bg-gray-50 min-h-screen">
+      {/* Banner - Navbar */}
+      <Banner title="Invitations" />
 
-        {loading && <p className="text-sm text-gray-500">Loading user...</p>}
-        {message && <p className="mt-4 text-sm">{message}</p>}
+      {/* Form container */}
+      <div className="max-w-3xl mx-auto mt-12 bg-white shadow-lg rounded-2xl p-10 border border-gray-200">
+        <h2 className="text-3xl font-semibold text-gray-800 mb-8 text-center">
+          Invite a User to Event
+        </h2>
+        <form onSubmit={handleSubmit} className="space-y-6">
+          <div>
+            <label className="block mb-2 font-semibold text-gray-700">
+              Username
+            </label>
+            <input
+              type="text"
+              value={username}
+              onChange={handleUsernameChange}
+              placeholder="Enter username"
+              className="w-full px-6 py-3 border rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500"
+              required
+            />
+          </div>
 
-        <button
-          type="submit"
-          className="bg-blue-600 text-white px-4 py-2 rounded hover:bg-blue-700"
-          disabled={loading || !userId}
-        >
-          Make an invitation
-        </button>
-      </form>
+          {loading && (
+            <p className="text-sm text-blue-500 animate-pulse">Searching...</p>
+          )}
+          {message && (
+            <p className="text-sm text-center text-red-600 font-medium">
+              {message}
+            </p>
+          )}
+
+          <button
+            type="submit"
+            className="w-full bg-blue-600 text-white font-semibold py-3 rounded-lg hover:bg-blue-700 transition-all disabled:opacity-50"
+            disabled={loading || !userId}
+          >
+            Send Invitation
+          </button>
+        </form>
+      </div>
     </div>
   );
 };

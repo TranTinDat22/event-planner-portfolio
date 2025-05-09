@@ -5,6 +5,7 @@ import Logo from "@/components/layout/Navbar/Logo";
 import PageNavigation from "@/components/layout/Navbar/PageNavigation";
 import UserSection from "@/components/layout/Navbar/UserSection";
 import LogoutButton from "@/components/layout/Navbar/LogoutButton";
+import Sidebar from "@/components/common/Sidebar";
 
 const Navbar = () => {
     const [user, setUser] = useState<{
@@ -42,8 +43,9 @@ const Navbar = () => {
             <div className="h-[70px] sm:h-[80px] md:h-[100px] flex items-center justify-between gap-4">
                 {/* Logo (left) */}
                 <div className="flex-shrink-0">
-                    <Logo />
+                    <Sidebar />
                 </div>
+                <Logo />
 
                 {/* Page navigation (center, grows to take space) */}
                 <div className="hidden md:flex flex-grow justify-center overflow-x-auto">
@@ -61,7 +63,7 @@ const Navbar = () => {
                     className="md:hidden text-3xl ml-2"
                     onClick={() => setIsOpen(!isOpen)}
                 >
-                    {isOpen ? <FiX /> : <FiMenu />}
+                    {isOpen ? <Sidebar /> : <FiMenu />}
                 </button>
             </div>
 
