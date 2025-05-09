@@ -192,3 +192,10 @@ export const responseToInvitation = async (
     res.status(500).json({ error: error.message });
   }
 };
+// create an notification (modified the invitation)
+  export const createNotification = async(
+  req: Request,
+  res: Response
+): Promise<void> => {
+  
+  }
