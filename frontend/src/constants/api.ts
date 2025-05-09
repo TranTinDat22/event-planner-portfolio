@@ -1,7 +1,7 @@
 import axios from "axios";
 import { navigate } from "@/helpers/navigate"; // adjust path as needed
 
-const baseURL = "http://localhost:4000/api" || "http://localhost:4000/api";
+const baseURL = "http://localhost:4000/api";
 
 // Factory to create API clients with credentials
 const createApiClient = (path: string) =>
@@ -31,34 +31,36 @@ const attachResponseInterceptor = (
         (response) => response,
         async (error) => {
             const originalRequest = error.config;
-            const { response } = error; 
+            const { response } = error;
 
-      // Check for token expiration (401 + InvalidAccessToken)
-      if (
-        response?.status === 401 &&
-        response.data?.errorCode === "InvalidAccessToken"
-      ) {
-        try {
-          // Attempt token refresh
-          await refreshClient.post('/auth/refresh');
+            // Check for token expiration (401 + InvalidAccessToken)
+            if (
+                response?.status === 401 &&
+                response.data?.errorCode === "InvalidAccessToken"
+            ) {
+                try {
+                    // Attempt token refresh
+                    await refreshClient.post("/auth/refresh");
 
-          const newAccessToken = localStorage.getItem("accessToken");
-          if (newAccessToken) {
-            originalRequest.headers.Authorization = `Bearer ${newAccessToken}`;
-          }
+                    const newAccessToken = localStorage.getItem("accessToken");
+                    if (newAccessToken) {
+                        originalRequest.headers.Authorization = `Bearer ${newAccessToken}`;
+                    }
 
-          // Retry the original request
-          return apiInstance(originalRequest);
-        } catch (refreshError) {
-          // Clean up and redirect if refresh fails
-          localStorage.removeItem("accessToken");
-          navigate("/login", { replace: true });
+                    // Retry the original request
+                    return apiInstance(originalRequest);
+                } catch (refreshError) {
+                    // Clean up and redirect if refresh fails
+                    localStorage.removeItem("accessToken");
+                    navigate("/login", { replace: true });
 
-          return Promise.reject({
-            message: "Session expired. Please login again.",
-            code: "SESSION_EXPIRED",
-          });
-        }}}
+                    return Promise.reject({
+                        message: "Session expired. Please login again.",
+                        code: "SESSION_EXPIRED",
+                    });
+                }
+            }
+        }
     );
 };
 

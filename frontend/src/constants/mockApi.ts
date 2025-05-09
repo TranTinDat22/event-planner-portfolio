@@ -2,8 +2,8 @@ import axios from "axios";
 import { navigate } from "@/helpers/navigate";
 
 const options = {
-  baseURL: "http://localhost:4000/api", // API access point
-  withCredentials: true,
+    baseURL: "http://localhost:4000/api", // API access point
+    withCredentials: true,
 };
 
 const TokenRefreshClient = axios.create(options);
