@@ -1,6 +1,8 @@
 import React, { useEffect, useState } from 'react';
 import InvitationModal from '@/components/invitation/invitationDetailModal';
 import axios from 'axios';
+import { RootState } from '@/redux/store';
+import { useSelector } from 'react-redux';
 
 type Invitation = {
   _id: string;
@@ -29,6 +31,9 @@ const EventInvitationCard: React.FC<Props> = ({ invitationId, currentUserId  }) 
   const [sender, setSender] = useState<{ name: string } | null>(null);
   const [error, setError] = useState<string | null>(null);
   const [isModalOpen, setIsModalOpen] = useState(false);
+  const [message, setMessage] = useState("");
+  const user = useSelector((state: RootState) => state.auth.user);
+  const senderId = String(user?._id);
 
 
   // Fetch invitation
@@ -80,6 +85,21 @@ const EventInvitationCard: React.FC<Props> = ({ invitationId, currentUserId  }) 
       );
       setInvitation({ ...invitation, rsvpStatus: decision === 'accept' ? 'accepted' : 'declined' });
       alert(`You have ${decision === 'accept' ? 'accepted' : 'declined'} the invitation.`);
+      if (decision === "accept"){
+        try {
+        const response = await axios.post(
+          "http://localhost:4000/api/groups/add-user",
+          { event_id: event, user_id: user?._id},
+          { withCredentials: true }
+        );
+  
+        setMessage("User successfully added to the event.");
+        console.log("Updated Group:", response.data);
+      } catch (err: any) {
+        setMessage("Failed to add user: " + (err.response?.data?.error || "Unknown error"));
+      }
+  
+      }
     } catch (error) {
       console.error('RSVP failed:', error);
       alert('Something went wrong while submitting your RSVP.');

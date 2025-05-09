@@ -1,6 +1,9 @@
 import React, { useState, useEffect } from "react";
 import { useParams } from "react-router-dom";
+import { useSelector } from 'react-redux';
+import { RootState } from '@/redux/store'; 
 import axios from "axios";
+import { describe } from "node:test";
 
 const AddUserToEvent = () => {
   const { id: eventId } = useParams();
@@ -8,6 +11,27 @@ const AddUserToEvent = () => {
   const [userId, setUserId] = useState("");
   const [message, setMessage] = useState("");
   const [loading, setLoading] = useState(false);
+  const user = useSelector((state: RootState) => state.auth.user);
+  const senderId = String(user?._id);
+  const [event, setEvent] = useState<any>(null);
+
+useEffect(() => {
+  const fetchEvent = async () => {
+    try {
+      const response = await axios.get(`http://localhost:4000/api/events/${eventId}`, {
+        withCredentials: true,
+      });
+      setEvent(response.data);
+    } catch (err) {
+      console.error("Failed to fetch event", err);
+    }
+  };
+
+  if (eventId) {
+    fetchEvent();
+  }
+}, [eventId]);
+
 
   const handleUsernameChange = async (
     e: React.ChangeEvent<HTMLInputElement>
@@ -52,8 +76,13 @@ const AddUserToEvent = () => {
 
     try {
       const response = await axios.post(
-        "http://localhost:4000/api/groups/add-user",
-        { event_id: eventId, user_id: userId },
+        "http://localhost:4000/api/invitations/",
+        { event: eventId, 
+          receiverId: username ,
+          title: `invitation from ${senderId} `,
+          description: `${senderId} invites you to the ${event.name} `,
+          senderId: userId,
+        },
         { withCredentials: true }
       );
 
