@@ -3,7 +3,7 @@ import UserModel from "@/models/users.model";
 import EventModel from "@/models/events.model";
 import appAssert from "@/utils/appAssert";
 import { NOT_FOUND } from "@/constants/http";
-import bcrypt from "bcrypt";
+import bcrypt from "bcryptjs";
 
 interface UpdateUserData {
     username?: string;

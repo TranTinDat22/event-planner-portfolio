@@ -1,5 +1,9 @@
 import { useState } from "react";
-import { introspectUser, logOut } from "@/redux/slices/authSlice";
+import {
+    loginFailure,
+    loginStart,
+    loginSuccess,
+} from "@/redux/slices/authSlice";
 import { useAppDispatch } from "@/hooks/useAuth";
 import { authApi } from "@/constants/api";
 import { navigate } from "@/helpers/navigate";
@@ -18,17 +22,12 @@ export default function FormRegister() {
     const dispatch = useAppDispatch(); // Redux dispatch
 
     const handleAvatarChange = (e: React.ChangeEvent<HTMLInputElement>) => {
+        // Handle avatar file input change
         if (e.target.files) {
-            const file = e.target.files[0];
+            const file = e.target.files[0]; // Get the first file from the input
             if (file) {
-                // Check file size
-                if (file.size > 5 * 1024 * 1024) {
-                    // 5MB limit
-                    setError("File size should be less than 5MB.");
-                    return;
-                }
+                // Set the file to state
                 setAvatar(file);
-                setError(""); // Clear error message
             }
         }
     };
@@ -54,6 +53,7 @@ export default function FormRegister() {
             return;
         }
 
+        dispatch(loginStart()); // Begin Redux auth state update
         setIsLoading(true);
         setError("");
 
@@ -78,7 +78,10 @@ export default function FormRegister() {
             const user = response.data;
 
             localStorage.setItem("user", JSON.stringify(user));
-            dispatch(introspectUser(user)); // Ensure the user is logged in
+
+            console.log("Data being dispatched: ", user);
+
+            dispatch(loginSuccess(user)); // Dispatch User and set isLoading to false
             navigate("/");
 
             // Clear form fields
@@ -92,6 +95,7 @@ export default function FormRegister() {
         } catch (err: any) {
             const { message } = handleAxiosError(err);
             setError(message);
+            dispatch(loginFailure(message));
         } finally {
             setIsLoading(false);
         }

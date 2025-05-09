@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { useAppDispatch } from "@/hooks/useAuth";
-import { logOut, introspectUser } from "@/redux/slices/authSlice";
+import { loginStart, loginSuccess, loginFailure } from "@/redux/slices/authSlice";
 import { authApi } from "@/constants/api";
 import { navigate } from "@/helpers/navigate";
 import handleAxiosError from "@/errors/axiosErrors";
@@ -18,15 +18,16 @@ export default function FormLogin() {
     // Form submission handler
     const handleSubmit = async (e: React.FormEvent) => {
         e.preventDefault(); // Prevent default form submission behavior
-        setError(""); // Clear previous error
-        setIsLoading(true); // Start loading indicator
+        localStorage.clear();
 
         // Validate inputs before submission
         if (!email || !password) {
             setError("Missing email or password!");
-            setIsLoading(false);
             return;
         }
+
+        dispatch(loginStart());
+        setIsLoading(true); // Start loading indicator
 
         try {
             // API request to login endpoint
@@ -41,21 +42,25 @@ export default function FormLogin() {
                 }
             );
 
+            // console.log(response.data);
             const user = response.data;
 
-            // Dispatch loginSuccess with user data
-            dispatch(introspectUser({ dispatch })); // Call introspectUser to store the user state in Redux
+            localStorage.setItem("user", JSON.stringify(user));
 
-            // Check the user's role and redirect accordingly
+            console.log("Data being dispatched: ", user);
+
+            dispatch(loginSuccess(user)); // Pass user data into redux auth slice for processing and usage throughout the app
+
+            // Check the user"s role and redirect accordingly
             if (user.role === "admin") {
                 navigate(AdminNavigation.HOME.path); // Redirect to admin homepage
             } else {
                 navigate(UserNavigation.HOME.path); // Redirect to default homepage for non-admin users
             }
         } catch (err: any) {
-            const { message } = handleAxiosError(err); // Handle API errors
-            setError(message); // Display error message
-            dispatch(logOut({ dispatch })); // Log the user out if login fails
+            const { message } = handleAxiosError(err);
+            setError(message);
+            dispatch(loginFailure(message));
         } finally {
             setIsLoading(false); // Stop loading indicator regardless of outcome
         }

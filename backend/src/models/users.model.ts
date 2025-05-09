@@ -1,6 +1,7 @@
 import { compareValues } from "@/utils/bcrypt";
 import mongoose, { Document, Schema } from "mongoose";
-import bcrypt from "bcrypt";
+import bcrypt from "bcryptjs";
+import { UserRole, UserStatus } from "@/enums/user.enums";
 
 // 1. Interface for User TypeScript object
 export interface userModel extends Document {
@@ -9,6 +10,8 @@ export interface userModel extends Document {
     email: string;
     password: string;
     dateOfBirth: Date;
+    role: string;
+    status: string;
     verified: boolean;
     avatar?: string;
     createdAt?: Date;
@@ -43,6 +46,8 @@ const UserSchema: Schema = new Schema<userModel>(
         dateOfBirth: { type: Date, required: true },
         verified: { type: Boolean, default: false, required: true },
         avatar: { type: String, default: null },
+        role: { type: String, default: UserRole.USER },
+        status: { type: String, default: UserStatus.ACTIVE },
     },
     { timestamps: true }
 );

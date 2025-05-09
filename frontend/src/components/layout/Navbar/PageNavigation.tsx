@@ -4,7 +4,7 @@ import { UserNavigation } from "@/enums/user.enums";
 
 type PageNavigationProps = {
     className?: string;
-    role: string | null;
+    role: string;
 };
 
 const PageNavigation: React.FC<PageNavigationProps> = ({
