@@ -69,11 +69,11 @@ app.use("/api/groups", authenticate, groupRoutes); // Group routes
 // This serves everything under /uploads
 app.use(
     "/uploads/events",
-    express.static(path.join(__dirname, "@/uploads/events"))
+    express.static(path.join(__dirname, "../uploads/events"))
 );
 app.use(
     "/uploads/avatars",
-    express.static(path.join(__dirname, "@/uploads/avatars"))
+    express.static(path.join(__dirname, "../uploads/avatars"))
 );
 
 // Middleware to handle errors

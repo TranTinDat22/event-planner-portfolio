@@ -18,8 +18,8 @@ interface UpdateDiscussionData {
 }
 
 interface UpdateDiscussionData {
-    title?: string;
-    content?: string;
+  title?: string;
+  content?: string;
 }
 
 export default class DiscussionService {
@@ -89,7 +89,7 @@ export default class DiscussionService {
 
   // Create new discussion
   static async createDiscussion(data: CreateDiscussionData) {
-    console.log(data.organizer_id + ' ' + typeof(data.organizer_id) + '\n');
+    console.log(data.organizer_id + ' ' + typeof data.organizer_id + '\n');
     appAssert(
       Types.ObjectId.isValid(data.organizer_id),
       BAD_REQUEST,

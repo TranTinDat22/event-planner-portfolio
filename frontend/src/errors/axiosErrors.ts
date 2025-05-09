@@ -29,7 +29,8 @@ const handleAxiosError = (err: unknown): HandledError => {
     }
 
     return {
-      message: data?.errorCode || data?.message || 'Login failed. Please try again.',
+      message:
+        data?.errorCode || data?.message || 'Login failed. Please try again.',
       isHandled: true,
     };
   }

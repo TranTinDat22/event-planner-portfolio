@@ -8,6 +8,7 @@ import MyEventsPage from "@/components/event/MyEvent/MyEventPage";
 import EventView from "@/components/event/CreateEvent/EventView";
 import ProfilePage from "@/components/user/ProfilePage";
 import Layout from "@/pages/Layout";
+import LayoutWithoutFooter from "@/pages/LayoutWithoutFooter";
 import MockDiscussion from "@/pages/discussions/mockDiscussion";
 import Discussion from "@/pages/discussions/Discussion";
 import EventDetails from "@/pages/events/EventDetails";
@@ -35,27 +36,31 @@ function App() {
                 <Route path="/event/:id/details" element={<EventDetails />} />
 
                 {/* USER layout and routes */}
-                <Route path="/" element={<Layout />}>
+                <Route element={<Layout />}> {/* User layout with footer */}
                     <Route path="/dashboard" element={<WelcomeBanner />} />
                     <Route path="/events" element={<MyEventsPage />} />
                     <Route
                         path="/invitations"
                         element={<div>Invitations Page</div>}
                     />
-                    <Route path="/discussions" element={<Discussion />} />
                     <Route
                         path="/notifications"
                         element={<div>Notifications Page</div>}
-                    />
-                    <Route
-                        path="/mockdiscussion"
-                        element={<MockDiscussion />}
                     />
                     <Route path="/profile" element={<ProfilePage />} />
                     <Route path="/eventform" element={<EventForm />} />
                     <Route
                         path="/eventform/eventview/:id"
                         element={<EventView />}
+                    />                
+                </Route>
+
+                {/* USER layout without footer */}
+                <Route element={<LayoutWithoutFooter />}>
+                    <Route path="/discussions" element={<Discussion />} />
+                    <Route
+                        path="/mockdiscussion"
+                        element={<MockDiscussion />}
                     />
                 </Route>
 

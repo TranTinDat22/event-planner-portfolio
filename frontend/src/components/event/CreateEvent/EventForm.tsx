@@ -43,7 +43,7 @@ const EventForm: React.FC = () => {
               <span
                 className={`w-8 h-8 flex items-center justify-center rounded-full border-2 ${
                   step === 1
-                    ? 'border-white bg-white text-blue-400'
+                    ? 'border-white bg-white text-blue-700'
                     : 'border-white'
                 } font-bold`}
               >
@@ -55,7 +55,7 @@ const EventForm: React.FC = () => {
               <span
                 className={`w-8 h-8 flex items-center justify-center rounded-full border-2 ${
                   step === 2
-                    ? 'border-white bg-white text-blue-400'
+                    ? 'border-white bg-white text-blue-700'
                     : 'border-white'
                 } font-bold`}
               >
