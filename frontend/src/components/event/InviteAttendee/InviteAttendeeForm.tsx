@@ -1,7 +1,7 @@
 import React, { useState, useEffect } from "react";
 import { useParams } from "react-router-dom";
-import { useSelector } from 'react-redux';
-import { RootState } from '@/redux/store'; 
+import { useSelector } from "react-redux";
+import { RootState } from "@/redux/store";
 import axios from "axios";
 import { describe } from "node:test";
 
@@ -14,13 +14,15 @@ const AddUserToEvent = () => {
   const user = useSelector((state: RootState) => state.auth.user);
   const [event, setEvent] = useState<any>(null);
 
-
   useEffect(() => {
     const fetchEvent = async () => {
       try {
-        const response = await axios.get(`http://localhost:4000/api/events/${eventId}`, {
-          withCredentials: true,
-        });
+        const response = await axios.get(
+          `http://localhost:4000/api/events/${eventId}`,
+          {
+            withCredentials: true,
+          }
+        );
         setEvent(response.data);
       } catch (err) {
         console.error("Failed to fetch event", err);
@@ -76,10 +78,11 @@ const AddUserToEvent = () => {
     try {
       const response = await axios.post(
         "http://localhost:4000/api/invitation/",
-        { event: eventId, 
-          receiverId: userId ,
+        {
+          event: eventId,
+          receiverId: userId,
           title: `invitation from ${user?.name} `,
-          description: `${user?.name} invites you to the ${event?.title} `
+          description: `${user?.name} invites you to the ${event?.title} `,
         },
         { withCredentials: true }
       );
@@ -87,7 +90,10 @@ const AddUserToEvent = () => {
       setMessage("User successfully invites to the event.");
       console.log("Updated Group:", response.data);
     } catch (err: any) {
-      setMessage("Failed to add user: " + (err.response?.data?.error || `${err.response?.data?.error}`));
+      setMessage(
+        "Failed to add user: " +
+          (err.response?.data?.error || `${err.response?.data?.error}`)
+      );
     }
   };
 
