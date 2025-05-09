@@ -2,7 +2,7 @@ import { useAppSelector } from '@/hooks/useAuth';
 import { getUserId } from '@/store/authSlice';
 import { formatDistanceToNow } from 'date-fns';
 import { useDiscussionData } from '@/hooks/useDiscussionData';
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { navigate } from '@/helpers/navigate';
 
 export default function Discussion() {
@@ -22,6 +22,12 @@ export default function Discussion() {
 
   const [showInput, setShowInput] = useState(false);
   const [newMessage, setNewMessage] = useState('');
+
+  useEffect(() => {
+    if (error) {
+      alert(error);
+    }
+  }, [error]);
 
   if (!userId) {
     navigate('/login');

@@ -85,7 +85,8 @@ export function useDiscussionData(userId: string) {
         setSelectedDiscussionId(allDiscussions[0]._id);
       }
     } catch (err: any) {
-      handleAxiosError(err);
+      const { message } = handleAxiosError(err);
+      setError(message);
     } finally {
       setLoading(false);
     }
@@ -160,7 +161,8 @@ export function useDiscussionData(userId: string) {
       );
       setRepliesMap(replies);
     } catch (err: any) {
-      handleAxiosError(err);
+      const { message } = handleAxiosError(err);
+      setError(message);
     }
   };
 
@@ -172,7 +174,8 @@ export function useDiscussionData(userId: string) {
 
       return eventsGroup;
     } catch (err: any) {
-      handleAxiosError(err);
+      const { message } = handleAxiosError(err);
+      setError(message);
       return [];
     }
   };
@@ -182,7 +185,8 @@ export function useDiscussionData(userId: string) {
       const res = await userApi.get(`/id/${userId}`);
       return res.data.username;
     } catch (err: any) {
-      handleAxiosError(err);
+      const { message } = handleAxiosError(err);
+      setError(message);
     }
   };
 
@@ -209,7 +213,8 @@ export function useDiscussionData(userId: string) {
 
       await fetchMessages(selectedDiscussionId);
     } catch (err: any) {
-      handleAxiosError(err);
+      const { message } = handleAxiosError(err);
+      setError(message);
     } finally {
       setLoading(false);
     }
