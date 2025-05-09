@@ -70,7 +70,7 @@ const EventDetails = () => {
 
   const handleReturn = () => {
     // Navigate to My Events Page
-    navigate("/MyEvent");
+    navigate("/events");
   };
 
   return (

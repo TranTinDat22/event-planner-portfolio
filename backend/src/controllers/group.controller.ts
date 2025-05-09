@@ -1,6 +1,9 @@
 import { Request, Response } from "express";
 import * as groupService from "@/services/group.service"; 
 import EventService from "@/services/events.service";
+import mongoose from 'mongoose';
+import EventModel from "@/models/events.model";
+import GroupModel from "@/models/group.model";
 
 export const createGroupController = async (req: Request, res: Response) => {
     try {
@@ -63,17 +66,54 @@ export const deleteGroupController = async (req: Request, res: Response) => {
     }
 };
  
+// export const getEventsForUserController = async (req: Request, res: Response) => {
+//     try {
+//         const { userId } = req.params;
+
+//         const groups = await groupService.findGroupsByUserId(userId);
+//         const eventIds = groups.map(group => group.event_id.toString());
+
+//         const events = await EventService.getEventsByIds(eventIds);
+
+//         res.status(200).json(events);
+//     } catch (error) {
+//         res.status(500).json({ error: "Failed to get events for user" });
+//     }
+// };
+
 export const getEventsForUserController = async (req: Request, res: Response) => {
+    const { userId } = req.params;
+  
     try {
-        const { userId } = req.params;
-
-        const groups = await groupService.findGroupsByUserId(userId);
-        const eventIds = groups.map(group => group.event_id.toString());
-
-        const events = await EventService.getEventsByIds(eventIds);
-
-        res.status(200).json(events);
-    } catch (error) {
-        res.status(500).json({ error: "Failed to get events for user" });
+      console.log("Received request for userId:", userId);
+  
+      if (!mongoose.Types.ObjectId.isValid(userId)) {
+        console.log("Invalid user ID format");
+        return res.status(400).json({ message: "Invalid user ID" });
+      }
+  
+      const userObjectId = new mongoose.Types.ObjectId(userId);
+  
+      const groups = await GroupModel.find({ user_ids: userObjectId });
+      console.log("Groups found:", groups);
+  
+      const eventIdsFromGroups = groups.map((group) => group.event_id);
+      console.log("Event IDs from groups:", eventIdsFromGroups);
+  
+      const events = await EventModel.find({
+        $or: [
+          { type: "Public" },
+          { type: "Private", organizer_id: userObjectId },
+          { type: "Private", _id: { $in: eventIdsFromGroups } },
+        ],
+      }).sort({ date: -1 });
+  
+      console.log("Events found:", events);
+  
+      res.status(200).json(events);
+    } catch (error: any) {
+      console.error("Error fetching events for user:", error);
+      res.status(500).json({ message: "Internal server error" });
     }
-};
+  };
+  

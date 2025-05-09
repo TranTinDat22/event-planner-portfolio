@@ -75,7 +75,9 @@ export const EventCard: React.FC<EventCardProps> = ({ event }) => {
           </div>
 
           {/* Role Tag: Organizer or Attendee */}
-          <div className="absolute top-2 right-2 lg:top-4 lg:right-4 px-2 py-0.5 lg:px-3 lg:py-1.5 rounded-xl bg-cyan-700 inline-flex items-center">
+          <div className={`absolute top-2 right-2 lg:top-4 lg:right-4 px-2 py-0.5 lg:px-3 lg:py-1.5 rounded-xl inline-flex items-center ${
+              isOrganizer ? "bg-red-700" : "bg-cyan-700"
+            }`}>
             <span className="text-white text-[10px] lg:text-sm font-semibold leading-snug">
               {isOrganizer ? "Organizer" : "Attendee"}
             </span>

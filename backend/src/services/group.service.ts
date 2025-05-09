@@ -1,4 +1,4 @@
-import { GroupModel } from "@/models/group.model";
+import GroupModel from "@/models/group.model";
 import { Types } from "mongoose";
 
 export const createGroup = async (event_id: string, user_ids: string[]) => {

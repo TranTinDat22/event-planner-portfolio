@@ -27,4 +27,5 @@ const GroupSchema = new Schema<GroupDocument>(
   }
 );
 
-export const GroupModel = mongoose.model<GroupDocument>('Group', GroupSchema);
+const GroupModel = mongoose.model<GroupDocument>('Group', GroupSchema);
+export default GroupModel;
