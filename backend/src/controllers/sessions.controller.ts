@@ -1,8 +1,8 @@
 import { z } from 'zod';
-import { NOT_FOUND, OK } from '../constants/http';
-import SessionModel from '../models/session.model';
-import catchErrors from '../utils/catchErrors';
-import appAssert from '../utils/appAssert';
+import { NOT_FOUND, OK } from '@/constants/http';
+import SessionModel from '@/models/session.model';
+import catchErrors from '@/utils/catchErrors';
+import appAssert from '@/utils/appAssert';
 
 // Get sessions for the logged-in user
 // This function retrieves all active sessions for the user

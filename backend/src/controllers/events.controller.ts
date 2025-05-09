@@ -1,9 +1,8 @@
 import { Request, Response } from 'express';
-import catchError from '../utils/catchErrors';
-import EventService from '../services/events.service';
-import { OK, CREATED } from '../constants/http';
-
-import { eventSchema } from '../models/events.model';
+import catchError from '@/utils/catchErrors';
+import EventService from '@/services/events.service';
+import { OK, CREATED } from '@/constants/http';
+import { eventSchema } from '@/models/events.model';
 
 // Get all events
 export const getAllEvents = catchError(async (req: Request, res: Response) => {

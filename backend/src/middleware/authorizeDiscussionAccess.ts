@@ -1,9 +1,9 @@
 import { RequestHandler } from "express";
-import DiscussionModel from "../models/discussion.model";
-import EventModel from "../models/events.model";
-import { FORBIDDEN, NOT_FOUND } from "../constants/http";
-import AppErrorCode from "../constants/appErrorCode";
-import appAssert from "../utils/appAssert";
+import DiscussionModel from "@/models/discussion.model";
+import EventModel from "@/models/events.model";
+import { FORBIDDEN, NOT_FOUND } from "@/constants/http";
+import AppErrorCode from "@/constants/appErrorCode";
+import appAssert from "@/utils/appAssert";
 
 const authorizeDiscussionAccess: RequestHandler = async (req, res, next) => {
   const userId = req.userId;
