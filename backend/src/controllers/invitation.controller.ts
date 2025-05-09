@@ -163,6 +163,7 @@ export const responseToInvitation = async (
 
   // Validate decision
   const acceptedDecisions = ["accept", "deny"];
+  const rsvpStatus = decision === "accept" ? "accepted" : "declined";
   if (!acceptedDecisions.includes(decision)) {
     res.status(BAD_REQUEST).json({ error: "Decision must be 'accept' or 'deny'" });
     return;
@@ -173,7 +174,7 @@ export const responseToInvitation = async (
       {
         _id: invitationId
       },     
-      { rsvpStatus: decision },
+      { rsvpStatus: rsvpStatus },
       { new: true }
     );
   

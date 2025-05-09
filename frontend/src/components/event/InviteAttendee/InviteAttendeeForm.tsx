@@ -12,26 +12,25 @@ const AddUserToEvent = () => {
   const [message, setMessage] = useState("");
   const [loading, setLoading] = useState(false);
   const user = useSelector((state: RootState) => state.auth.user);
-  const senderId = String(user?._id);
   const [event, setEvent] = useState<any>(null);
 
-useEffect(() => {
-  const fetchEvent = async () => {
-    try {
-      const response = await axios.get(`http://localhost:4000/api/events/${eventId}`, {
-        withCredentials: true,
-      });
-      setEvent(response.data);
-    } catch (err) {
-      console.error("Failed to fetch event", err);
+
+  useEffect(() => {
+    const fetchEvent = async () => {
+      try {
+        const response = await axios.get(`http://localhost:4000/api/events/${eventId}`, {
+          withCredentials: true,
+        });
+        setEvent(response.data);
+      } catch (err) {
+        console.error("Failed to fetch event", err);
+      }
+    };
+
+    if (eventId) {
+      fetchEvent();
     }
-  };
-
-  if (eventId) {
-    fetchEvent();
-  }
-}, [eventId]);
-
+  }, [eventId]);
 
   const handleUsernameChange = async (
     e: React.ChangeEvent<HTMLInputElement>
@@ -76,26 +75,25 @@ useEffect(() => {
 
     try {
       const response = await axios.post(
-        "http://localhost:4000/api/invitations/",
+        "http://localhost:4000/api/invitation/",
         { event: eventId, 
-          receiverId: username ,
-          title: `invitation from ${senderId} `,
-          description: `${senderId} invites you to the ${event.name} `,
-          senderId: userId,
+          receiverId: userId ,
+          title: `invitation from ${user?.name} `,
+          description: `${user?.name} invites you to the ${event?.title} `
         },
         { withCredentials: true }
       );
 
-      setMessage("User successfully added to the event.");
+      setMessage("User successfully invites to the event.");
       console.log("Updated Group:", response.data);
     } catch (err: any) {
-      setMessage("Failed to add user: " + (err.response?.data?.error || "Unknown error"));
+      setMessage("Failed to add user: " + (err.response?.data?.error || `${err.response?.data?.error}`));
     }
   };
 
   return (
     <div className="max-w-md mx-auto mt-10 p-6 border rounded shadow">
-      <h2 className="text-xl font-bold mb-4">Add User to Event</h2>
+      <h2 className="text-xl font-bold mb-4">Invite User to Event</h2>
       <form onSubmit={handleSubmit} className="space-y-4">
         <div>
           <label className="block mb-1 font-medium">Username:</label>
@@ -116,7 +114,7 @@ useEffect(() => {
           className="bg-blue-600 text-white px-4 py-2 rounded hover:bg-blue-700"
           disabled={loading || !userId}
         >
-          Add User
+          Make an invitation
         </button>
       </form>
     </div>

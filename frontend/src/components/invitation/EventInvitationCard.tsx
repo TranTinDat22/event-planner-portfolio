@@ -89,7 +89,7 @@ const EventInvitationCard: React.FC<Props> = ({ invitationId, currentUserId  }) 
         try {
         const response = await axios.post(
           "http://localhost:4000/api/groups/add-user",
-          { event_id: event, user_id: user?._id},
+          { event_id: (event as any)?._id || (event as any)?.id, user_id: user?._id },
           { withCredentials: true }
         );
   

@@ -62,7 +62,7 @@ const InvitationModal: React.FC<ModalProps> = ({ isOpen, onClose, invitation }) 
           <span className="text-yellow-500 font-semibold text-sm bg-yellow-100 px-3 py-1 rounded-full">
             RSVP Pending
           </span>
-        ) : invitation.rsvpStatus === 'accept' ? (
+        ) : invitation.rsvpStatus === 'accepted' ? (
           <span className="text-green-600 font-semibold text-sm bg-green-100 px-3 py-1 rounded-full">
             RSVP Accepted
           </span>
