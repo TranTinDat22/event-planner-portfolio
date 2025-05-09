@@ -10,7 +10,7 @@ const dobSchema = z.coerce.date().refine(
     return date < today;
   },
   {
-    message: "Date of birth must be in the past.",
+    message: 'Date of birth must be in the past.',
   }
 );
 
@@ -19,19 +19,20 @@ export const loginSchema = z.object({
   email: z.string().email(),
   password: z.string(),
   userAgent: z.string().optional(),
-}); 
+});
 
 // Create ZOD schema for user register
-export const registerSchema = loginSchema.extend({
-  username: z.string().min(8).max(255), 
-  name: z.string().min(8).max(255), 
-  confirmPassword: z.string().min(8).max(255), 
-  dateOfBirth: dobSchema,  
-})
-.refine((data) => data.password === data.confirmPassword, {
-  message: "Passwords do not match", 
-  path: ["confirmPassword"],
-});
+export const registerSchema = loginSchema
+  .extend({
+    username: z.string().min(8).max(255),
+    name: z.string().min(8).max(255),
+    confirmPassword: z.string().min(8).max(255),
+    dateOfBirth: dobSchema,
+  })
+  .refine((data) => data.password === data.confirmPassword, {
+    message: 'Passwords do not match',
+    path: ['confirmPassword'],
+  });
 
 export const forgotPasswordSchema = z.object({
   email: z.string().email(),

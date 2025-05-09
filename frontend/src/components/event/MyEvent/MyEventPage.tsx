@@ -18,7 +18,7 @@ const MyEventsPage: React.FC = () => {
 
   //localStorage.setItem("userId", "661e1c879b8e5a00123abcd4");
 
-  //const userId = localStorage.getItem('userId');
+  //const userId = localStorage.getItem("userId");
 
   const userId = user?._id;
 
@@ -60,7 +60,7 @@ const MyEventsPage: React.FC = () => {
 
   return (
     <div className="flex flex-col items-center bg-white min-h-screen">
-      <Banner title="My Events"/>
+      <Banner title="My Events" />
       <div className="flex w-full max-w-7xl mt-8 px-4 gap-6">
         <FiltersPanel filters={filters} onChange={handleFilterChange} />
         <div className="flex-1">

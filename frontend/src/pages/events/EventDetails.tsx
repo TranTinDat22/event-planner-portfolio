@@ -55,7 +55,7 @@ const EventDetails = () => {
     if (event && event.organizer_id) {
       fetchOrganizer();
     }
-  }, [event]); // Only run when 'event' has been fetched
+  }, [event]); // Only run when "event" has been fetched
 
   if (!event) return <div className="text-center mt-8">Loading event...</div>;
   if (!organizer)
@@ -70,7 +70,7 @@ const EventDetails = () => {
 
   const handleReturn = () => {
     // Navigate to My Events Page
-    navigate("/MyEvent");
+    navigate("/events");
   };
 
   return (
