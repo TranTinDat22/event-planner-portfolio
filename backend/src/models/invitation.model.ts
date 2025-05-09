@@ -10,6 +10,7 @@ export interface IInvitation extends Document {
   receiverId: Types.ObjectId;
   rsvpStatus: String;
   event: Types.ObjectId;
+  expiresAt: Date;
 }
 
 // Define Mongoose schema
@@ -48,6 +49,16 @@ const invitationSchema: Schema<IInvitation> = new Schema({
     type: Schema.Types.ObjectId,
     ref: "Event",
     required: false,
+  },
+  expiresAt: {
+    type: Date,
+    required: false,
+    default: (): Date => {
+      const now = new Date();
+      now.setDate(now.getDate() + 7); // 7 days from now
+      return now;
+    },
+    index: { expires: 0 }, // TTL index
   },
 });
 
