@@ -18,6 +18,7 @@ import catchErrors from "@/utils/catchErrors";
 import userRoutes from "@/routers/users.router"; // Import user routes
 import authRoutes from "@/routers/auth.router"; // Import authentication routes
 import eventRoutes from "@/routers/events.router";
+import requestRoutes from "@/routers/joinRequest.router"
 import sessionRoutes from "@/routers/sessions.router";
 import discussionRoutes from "@/routers/discussion.router";
 import messagesRoutes from "@/routers/messages.router";
@@ -55,6 +56,8 @@ app.use("/api/auth", authRoutes);
 app.use("/api/users", userRoutes); // User routes
 
 app.use("/api/events", authenticate, eventRoutes); // Event routes
+
+app.use("/api/requests", authenticate, requestRoutes); // Request routes
 
 app.use("/api/sessions", authenticate, sessionRoutes); // Session routes
 
