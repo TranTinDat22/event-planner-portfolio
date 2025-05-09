@@ -23,7 +23,8 @@ import sessionRoutes from "@/routers/sessions.router";
 import discussionRoutes from "@/routers/discussion.router";
 import messagesRoutes from "@/routers/messages.router";
 import invitationRoutes from "@/routers/invitation.routers";
-import groupRoutes from "@/routers/group.router"; // Import group routes
+import groupRoutes from "@/routers/group.router"; // Import group routes 
+import settingRoutes from "@/routers/setting.router"
 
 dotenv.config(); // Load environment variables from .env file
 const app: Application = express();
@@ -68,6 +69,8 @@ app.use("/api/discussions", authenticate, discussionRoutes); // Discussion route
 app.use("/api/messages", authenticate, messagesRoutes); // Message routes
 
 app.use("/api/groups", authenticate, groupRoutes); // Group routes
+
+app.use("/api/setting", authenticate, settingRoutes) // admin/setting routes
 
 // This serves everything under /uploads
 app.use(

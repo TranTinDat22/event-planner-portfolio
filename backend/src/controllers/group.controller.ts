@@ -106,7 +106,9 @@ export const getEventsForUserController = async (req: Request, res: Response) =>
           { type: "Private", organizer_id: userObjectId },
           { type: "Private", _id: { $in: eventIdsFromGroups } },
         ],
-      }).sort({ date: -1 });
+      }).sort({ date: -1 }); 
+
+      const updatedEvents = await EventService.updateEventStatusBasedOnDate();
   
       console.log("Events found:", events);
   

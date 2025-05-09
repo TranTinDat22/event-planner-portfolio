@@ -270,7 +270,7 @@ const EventForm: React.FC = () => {
                     >
                       <option>Coming Soon</option>
                       <option>Ongoing</option>
-                      <option>Completed</option>
+                      
                     </select>{" "}
                     {errors.status && (
                       <p className="text-red-500 text-sm mt-1">
