@@ -13,7 +13,7 @@ type Invitation = {
     id: string;
     title: string;
     date: string;
-    isPublic: boolean;
+    type: string;
     attendeesCount: number;
     image_url: "string";
   };
@@ -115,6 +115,7 @@ const EventInvitationCard: React.FC<Props> = ({ invitationId, currentUserId  }) 
 
 
   const { event } = invitation;
+  const isPublic = event.type?.toLowerCase().trim() === 'public';
 
 
 
@@ -124,10 +125,10 @@ const EventInvitationCard: React.FC<Props> = ({ invitationId, currentUserId  }) 
       <div className="flex justify-between items-start mb-2">
         <span
           className={`px-3 py-1 rounded-full text-xs font-semibold text-white ${
-            event.isPublic ? 'bg-green-500' : 'bg-red-500'
+              isPublic ? 'bg-green-500' : 'bg-red-500'
           }`}
         >
-          {event.isPublic ? 'public' : 'private'}
+          {isPublic ? 'public' : 'private'}
         </span>
         <span className="text-gray-400 text-xs">
           {new Date(event.date).toLocaleString()}

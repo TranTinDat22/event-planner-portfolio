@@ -9,7 +9,7 @@ type ModalProps = {
     event: {
       title: string;
       date: string;
-      isPublic: boolean;
+      type: string;
       image_url: "string";
     };
     sender?: {
@@ -41,7 +41,7 @@ const InvitationModal: React.FC<ModalProps> = ({ isOpen, onClose, invitation }) 
             <h4 className="font-semibold">Event Details</h4>
             <p>Event: {invitation.event.title}</p>
             <p>Date: {new Date(invitation.event.date).toLocaleString()}</p>
-            <p>Status: {invitation.event.isPublic ? 'Public' : 'Private'}</p>
+            <p>Status: {invitation.event.type === 'public' ? 'Public' : 'Private'}</p>
             <img
                       src={`http://localhost:4000/uploads/events/${invitation.event.image_url}`}
                       alt="Event"

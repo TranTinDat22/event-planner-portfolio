@@ -197,5 +197,29 @@ export const responseToInvitation = async (
   req: Request,
   res: Response
 ): Promise<void> => {
-  
+  const { title, description, receiverId, event , rsvpStatus} = req.body;
+  if (!title || !description || !receiverId || rsvpStatus) {
+    res
+      .status(400)
+      .json({
+        error: "Title and description and the receiver id are required",
+      });
+    return;
   }
+  try {
+    
+    const sender = await UserModel.findById(req.userId);
+    appAssert(sender, BAD_REQUEST, "Missing sender ID")
+    const invitation: IInvitation = await Invitation.create({
+      title,
+      description,
+      senderId: sender._id,
+      receiverId,
+      rsvpStatus: rsvpStatus,
+      event: event
+    });
+    res.status(CREATED).json(invitation);
+  } catch (error: any) {
+    res.status(500).json({ error: error.message });
+  }
+};

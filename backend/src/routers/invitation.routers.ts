@@ -7,6 +7,7 @@ import {
     getInvitationBySender,
     getInvitationByReceiver,
     getInvitationByUser,
+    createNotification
 } from "@/controllers/invitation.controller";
 import model from "@/models/invitation.model"; // Optional if used elsewhere
 import authenticate from "@/middleware/authenticate";
@@ -19,8 +20,11 @@ router.get("/", getAllInvitation);
 // Get a single invitation by ID
 router.get("/:id", getInvitationByID);
 
-// Create all invitation
+// Create an invitation
 router.post("/", authenticate, createInvitation);
+
+// Create an Notifications
+router.post("/notification/", authenticate, createNotification)
 
 // Get all invitation by the userId
 router.get("/userId/:userId", getInvitationByUser);
