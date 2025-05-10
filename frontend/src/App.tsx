@@ -18,8 +18,8 @@ import InvitationCard from "@/pages/dashboard/InvitationCard";
 import WelcomeBanner from "@/components/layout/WelcomeBanner";
 
 const AdminDashboard = () => <div>Admin Dashboard</div>;
-const UserManagement = () => <div>User Management</div>;
-const EventManagement = () => <div>Event Management</div>;
+const UserManagementPage = () => <div>User Management</div>;
+const AdminEventManagementPage = () => <div>Event Management</div>;
 const InvitationManagement = () => <div>Invitation Management</div>;
 const NotificationManagement = () => <div>Notification Management</div>;
 const SettingManagement = () => <div>Settings</div>;
@@ -61,8 +61,14 @@ function App() {
 
                 {/* ADMIN layout and routes */}
                 <Route path="/admin/dashboard" element={<AdminDashboard />} />
-                <Route path="/admin/users" element={<UserManagement />} />
-                <Route path="/admin/events" element={<EventManagement />} />
+                <Route
+                    path="/eventmanagement/view"
+                    element={<AdminEventManagementPage />}
+                />
+                <Route
+                    path="/usermanagement/view"
+                    element={<UserManagementPage />}
+                />
                 <Route
                     path="/admin/invitations"
                     element={<InvitationManagement />}
