@@ -17,6 +17,7 @@ import Homepage from "@/pages/dashboard/Homepage";
 import { setNavigate } from "@/helpers/navigate";
 import InvitationCard from "@/pages/dashboard/InvitationCard";
 import WelcomeBanner from "@/components/layout/WelcomeBanner";
+import {UserManagementPage as AdminStatistics} from "@/pages/admin/statistics";
 
 const AdminDashboard = () => <div>Admin Dashboard</div>;
 const UserManagement = () => <div>User Management</div>;
@@ -52,7 +53,11 @@ function App() {
                     <Route
                         path="/eventform/eventview/:id"
                         element={<EventView />}
-                    />                
+                    />
+                    <Route
+                        path="/admin/statistics/user"
+                        element={<AdminStatistics />}
+                    />
                 </Route>
 
                 {/* USER layout without footer */}
