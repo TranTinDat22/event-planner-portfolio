@@ -20,8 +20,8 @@ export default class UserService {
 
     // Get user by ID
     static async getUserById(userId: string) {
-        const user = await UserModel.findById(userId);
-        return await UserModel.findById(user);
+    const user = await UserModel.findById(userId).select("-password");
+        return user;
     }
 
     // Search users by name (case-insensitive)

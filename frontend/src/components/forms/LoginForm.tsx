@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { useAppDispatch } from "@/hooks/useAuth";
-import { loginStart, loginSuccess, loginFailure } from "@/redux/slices/authSlice";
+// import { loginStart, loginSuccess, loginFailure } from "@/redux/slices/authSlice";
+import { introspectUser } from "@/redux/slices/authSlice";
 import { authApi } from "@/constants/api";
 import { navigate } from "@/helpers/navigate";
 import handleAxiosError from "@/errors/axiosErrors";
@@ -26,7 +27,8 @@ export default function FormLogin() {
             return;
         }
 
-        dispatch(loginStart());
+        // dispatch(loginStart());
+        // dispatch(introspectUser({ dispatch })); // Dispatch action to clear previous user data
         setIsLoading(true); // Start loading indicator
 
         try {
@@ -49,7 +51,8 @@ export default function FormLogin() {
 
             console.log("Data being dispatched: ", user);
 
-            dispatch(loginSuccess(user)); // Pass user data into redux auth slice for processing and usage throughout the app
+            // dispatch(loginSuccess(user)); // Pass user data into redux auth slice for processing and usage throughout the app
+            dispatch(introspectUser({ dispatch })); // Dispatch action to set user data in Redux store
 
             // Check the user"s role and redirect accordingly
             if (user.role === "admin") {
@@ -60,7 +63,8 @@ export default function FormLogin() {
         } catch (err: any) {
             const { message } = handleAxiosError(err);
             setError(message);
-            dispatch(loginFailure(message));
+            // dispatch(loginFailure(message));
+            dispatch(introspectUser({ dispatch }));
         } finally {
             setIsLoading(false); // Stop loading indicator regardless of outcome
         }

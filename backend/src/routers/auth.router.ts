@@ -6,10 +6,11 @@ import {
     refreshHandler,
     resetPasswordHandler,
     registerHandler,
-    // introspectUser,
+    introspectUser,
 } from "@/controllers/auth.controller";
 import upload from "@/utils/multer";
 import { wrapRequestHandler } from "@/helpers/handlers";
+import authenticate from "@/middleware/authenticate";
 const router = express.Router();
 
 // prefix: /auth/
@@ -20,6 +21,6 @@ router.post("/refresh", refreshHandler);
 // router.get('/verify/:code', verifyEmailHandler);
 router.post("/password/forgot", forgotPasswordHandler);
 router.post("/password/reset", resetPasswordHandler);
-// router.get("/introspect", introspectUser);
+router.get('/introspect', authenticate, introspectUser);
 
 export default router;
