@@ -6,7 +6,9 @@ import { eventsApi, userApi, requestsApi } from "@/constants/api";
 
 interface ButtonProps {
   type: string;
-  event?: Event;
+  event?: Event; 
+
+   onClick?: () => void;
 }
 
 const EventDetailButtons: React.FC<ButtonProps> = ({ type, event }) => {
@@ -19,10 +21,14 @@ const EventDetailButtons: React.FC<ButtonProps> = ({ type, event }) => {
   const isDeleteEventButton = type === "Delete";
   const isRequestButton = type === "Request";
   
-  const handleEditEvent = () => {};
+  const handleEditEvent = (e: React.MouseEvent<HTMLButtonElement>) => {  
+    if (!event) return;
+    navigate(`/event/${event._id}/edit`)
+  };
+  
   const handleReturn = () => {
     // Navigate to My Events Page
-    navigate("/events");
+    navigate("/events"); 
   };
 
   const handleInviteUsers = (e: React.MouseEvent) => {

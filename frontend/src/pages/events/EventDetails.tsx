@@ -1,31 +1,38 @@
 import "@/pages/events/event.css";
 import { navigate } from "@/helpers/navigate";
 import { useEffect, useState } from "react";
-import { useParams } from "react-router-dom";
+import { useNavigate, useParams } from "react-router-dom";
 import { useAppSelector } from "@/hooks/useAuth";
 import Banner from "@/components/layout/Banner";
 import EventDetailButtons from "./EventDetailButtons";
-import { eventsApi, userApi, requestsApi, invitationsApi, groupsApi } from "@/constants/api";
+import {
+  eventsApi,
+  userApi,
+  requestsApi,
+  invitationsApi,
+  groupsApi,
+} from "@/constants/api";
 import { Event } from "@/types/eventTypes";
 import AttendeeTable from "./AttendeeTable";
 
 const EventDetails = () => {
   const { id } = useParams();
   const { user } = useAppSelector((state) => state.auth);
+  const navigate = useNavigate();
 
   const [event, setEvent] = useState<Event | null>(null);
   const [organizer, setOrganizer] = useState<any>(null);
-  const [isAttendee, setIsAttendee] = useState<boolean>(false); 
+  const [isAttendee, setIsAttendee] = useState<boolean>(false);
   const [invitations, setInvitations] = useState<any[]>([]);
 
   useEffect(() => {
     if (!id) return;
-  
+
     const getEventAndOrganizer = async () => {
       try {
         const eventRes = await eventsApi.get(`/${id}`);
         setEvent(eventRes.data);
-  
+
         const organizerRes = await userApi.get(
           `/id/${eventRes.data.organizer_id}`
         );
@@ -34,7 +41,7 @@ const EventDetails = () => {
         console.error(err);
       }
     };
-  
+
     const checkIfUserIsAttendee = async () => {
       try {
         const groupRes = await groupsApi.get(`/${id}`);
@@ -45,7 +52,7 @@ const EventDetails = () => {
         console.error("Error checking attendee status:", err);
       }
     };
-  
+
     const fetchInvitations = async () => {
       if (!id) return;
       try {
@@ -56,11 +63,11 @@ const EventDetails = () => {
         setInvitations([]); // Optional fallback
       }
     };
-  
+
     getEventAndOrganizer();
     checkIfUserIsAttendee();
     fetchInvitations();
-  }, [id, user?._id]);  
+  }, [id, user?._id]);
 
   if (!event) return <div className="text-center mt-8">Loading event...</div>;
   if (!organizer)
@@ -93,7 +100,10 @@ const EventDetails = () => {
     <section className="event-details-container">
       <Banner title="View Event Details" />
       {/* Edit Event Button */}
-      <EventDetailButtons type="Edit Event" />
+      <EventDetailButtons
+        type="Edit Event"
+        event={event} 
+      />
       <div className="event-detail-header">
         {/* Back Button */}
         <EventDetailButtons type="Back Button" />
@@ -174,7 +184,8 @@ const EventDetails = () => {
               <img
                 src={`http://localhost:4000/uploads/events/${event.image_url}`}
                 alt={event.title}
-                className="w-full aspect-[2.2] object-cover rounded-[20px]"
+                className="w-full aspect-[2.2] object-cover rounded-[20px]" 
+                crossOrigin="anonymous"
               />
             )}
           </div>
@@ -241,9 +252,7 @@ const EventDetails = () => {
 
       {/* Attendee Table for Organizer */}
       <div className="w-[80vw] mx-auto mb-5">
-        <AttendeeTable
-          invitations={invitations}
-        />
+        <AttendeeTable invitations={invitations} />
       </div>
       {/* Buttons */}
       <div className="w-[80vw] mx-auto space-y-5 mb-5">
