@@ -21,7 +21,8 @@ export interface EventData {
 }
 
 const EventForm: React.FC = () => {
-  const { user } = useAppSelector((s) => s.auth);
+  const { user } = useAppSelector((s) => s.auth); 
+  
   const navigate = useNavigate();
 
   const today = new Date().toISOString().split("T")[0];

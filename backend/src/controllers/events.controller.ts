@@ -27,7 +27,8 @@ export const getEventsByOrganizerId = catchError(
   }
 );
 
-// Get events by attendee
+// Get events by attendee\
+
 export const getEventsByAttendeesId = catchError(
   async (req: Request, res: Response) => {
     const events = await EventService.getEventsByAttendee(

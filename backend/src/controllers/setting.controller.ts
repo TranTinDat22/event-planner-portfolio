@@ -40,4 +40,9 @@ export const enableAccount = async (req: Request, res: Response) => {
   const { userId } = req.params;
   const updated = await SettingService.enableAccount(userId);
   res.json({ message: `User ${userId} enabled`, setting: updated });
+}; 
+
+export const getDisabledUsers = async (req: Request, res: Response) => {
+  const setting = await SettingService.getSettings();
+  res.json({ disabledAccounts: setting.disabledAccounts });
 };

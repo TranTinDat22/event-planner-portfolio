@@ -13,8 +13,15 @@ export const getCurrentUser = catchError(
     appAssert(user, NOT_FOUND, 'User not found');
     res.status(OK).json(user);
   }
-);
+); 
 
+// GET: All users
+export const getAllUsers = catchError(
+  async (req: Request, res: Response): Promise<void> => {
+    const users = await UserService.getAllUsers();
+    res.status(OK).json(users);
+  }
+);
 
 // GET: user by ID
 export const getUserById = catchError(

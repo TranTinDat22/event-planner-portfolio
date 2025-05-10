@@ -17,6 +17,7 @@ export const discussionApi = createApiClient("/discussions");
 export const messageApi = createApiClient("/messages");
 export const eventsApi = createApiClient("/events"); 
 export const groupsApi = createApiClient("/groups")
+export const settingApi = createApiClient("/setting")
 
 // Client used for refreshing tokens
 const refreshClient = axios.create({

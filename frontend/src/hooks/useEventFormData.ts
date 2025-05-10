@@ -165,7 +165,9 @@ export function useEventForm({ organizerId, onSuccess }: UseEventFormOptions) {
 
       onSuccess?.(created._id);
     } catch (err: any) {
-      setError(err.response?.data?.message || err.message);
+      const msg = err.response?.data?.message || err.message;
+      setError(msg);
+      alert(msg); 
     } finally {
       setLoading(false);
     }

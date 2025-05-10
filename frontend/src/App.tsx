@@ -17,7 +17,8 @@ import { setNavigate } from "@/helpers/navigate";
 import InvitationCard from "@/pages/dashboard/InvitationCard";
 import WelcomeBanner from "@/components/layout/WelcomeBanner";
 import InviteAttendeeForm from "@/components/event/InviteAttendee/InviteAttendeeForm"; 
-import AdminEventManagementPage from "@/components/eventManagment/EventManagementPage"
+import AdminEventManagementPage from "@/components/eventManagment/EventManagementPage" 
+import UserManagementPage from "@/components/user/UserManagementPage";
 
 const AdminDashboard = () => <div>Admin Dashboard</div>;
 const UserManagement = () => <div>User Management</div>;
@@ -37,6 +38,7 @@ function App() {
                 <Route path="/event/:id/details" element={<EventDetails />} /> 
                 <Route path="/event/:id/invite" element={<InviteAttendeeForm/>}/> 
                 <Route path="/eventmanagement/view" element={<AdminEventManagementPage/>}/>
+                <Route path="usermanagement/view" element={<UserManagementPage/>}/>
 
                 {/* USER layout and routes */}
                 <Route path="/" element={<Layout />}>
