@@ -8,7 +8,8 @@ import { eventSchema } from '@/models/events.model';
 export const getAllEvents = catchError(async (req: Request, res: Response) => {
   const events = await EventService.getAllEvents();
   res.status(OK).json(events);
-});
+}); 
+
 
 // Get event by ID
 export const getEventById = catchError(async (req: Request, res: Response) => {

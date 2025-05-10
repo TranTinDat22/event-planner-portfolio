@@ -13,7 +13,7 @@ export interface userModel extends Document {
     avatar?: string;
     createdAt?: Date;
     updatedAt?: Date;
-    __v?: number; // Version for controlling OCC (Optimistic Concurrency Control)
+    __v?: number; 
 
     // Compare password method
     comparePassword(candidatePassword: string): Promise<boolean>;

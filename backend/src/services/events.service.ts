@@ -1,8 +1,10 @@
-import { Types } from "mongoose";
+import mongoose, { Types } from "mongoose";
 import EventModel from "@/models/events.model";
 import appAssert from "@/utils/appAssert";
 import { NOT_FOUND, BAD_REQUEST } from "@/constants/http";
-import SettingService from "./setting.service";
+import SettingService from "./setting.service"; 
+import UserModel from "@/models/users.model";
+
 
 interface CreateEventData {
   title: string;
@@ -41,8 +43,9 @@ export default class EventService {
   // Get all events
   static async getAllEvents() {
     return await EventModel.find({}).sort({ createdAt: -1 });
-  }
+  } 
 
+  
   // Get event by ID
   static async getEventById(id: string) {
     appAssert(Types.ObjectId.isValid(id), BAD_REQUEST, "Invalid event ID");
@@ -122,7 +125,7 @@ export default class EventService {
     // Enforce maximum events per user
     const userEventCount = await EventModel.countDocuments({
       organizer_id: eventData.organizer_id,
-      status: { $ne: "Completed" }, // ✅ Exclude completed events
+      status: { $ne: "Completed" }, 
     });
     if (userEventCount >= settings.maxEventsPerUser) {
       throw new Error("You have reached the maximum number of active events allowed.");
