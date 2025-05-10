@@ -20,6 +20,31 @@ export const getAllInvitation = async (
   }
 };
 
+//GET a Invitation by EventIdID
+export const getInvitationByEventId= async (
+  req: Request,
+  res: Response
+): Promise<void> => {
+  const { eventId } = req.params;
+  if (!mongoose.Types.ObjectId.isValid(eventId)) {
+    res.status(400).json({ error: "Event ID is invalid" });
+    return;
+  }
+  try {
+    const notificationsEventId = await Invitation.find({
+      event: new mongoose.Types.ObjectId(eventId),
+    }).sort({ createdAt: -1 })
+    .populate({
+        path: "receiverId",
+        select: "-password",
+    });
+    res.status(200).json(notificationsEventId);
+    return;
+  } catch (error: any) {
+    res.status(500).json({ error: error.error.message });
+  }
+};
+
 //GET a Invitation by receiver ID
 export const getInvitationByReceiver = async (
   req: Request,
@@ -40,6 +65,7 @@ export const getInvitationByReceiver = async (
     res.status(500).json({ error: error.error.message });
   }
 };
+
 //GET a Invitation by SenderID
 export const getInvitationBySender = async (
   req: Request,
@@ -57,6 +83,7 @@ export const getInvitationBySender = async (
     res.status(500).json({ error: error.error.message });
   }
 };
+
 //Get a Invitation by both the sender and the receiver (to be added)
 export const getInvitationByUser = async (
   req: Request,
@@ -79,6 +106,7 @@ export const getInvitationByUser = async (
     res.status(500).json({ error: error.error.message });
   }
 };
+
 // GET a single Invitation by ID
 export const getInvitationByID = async (
   req: Request,

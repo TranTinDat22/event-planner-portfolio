@@ -7,6 +7,7 @@ import {
     getInvitationBySender,
     getInvitationByReceiver,
     getInvitationByUser,
+    getInvitationByEventId,
     createNotification
 } from "@/controllers/invitation.controller";
 import model from "@/models/invitation.model"; // Optional if used elsewhere
@@ -34,6 +35,9 @@ router.get("/sender/:senderID1", getInvitationBySender);
 
 // Get all Invitation by the recieverID
 router.get("/receiver/:receiverId1", getInvitationByReceiver);
+
+// Get all Invitations by eventId
+router.get("/event/:eventId", getInvitationByEventId);
 
 // Response to an Invitaion (Update the RSVP status)
 router.patch("/:invitationId/:decision", authenticate, responseToInvitation);

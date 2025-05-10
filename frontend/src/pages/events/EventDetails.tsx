@@ -1,102 +1,102 @@
 import "@/pages/events/event.css";
-import { useNavigate } from "react-router-dom";
+import { navigate } from "@/helpers/navigate";
 import { useEffect, useState } from "react";
 import { useParams } from "react-router-dom";
 import { useAppSelector } from "@/hooks/useAuth";
 import Banner from "@/components/layout/Banner";
-import axios from "axios";
+import EventDetailButtons from "./EventDetailButtons";
+import { eventsApi, userApi, requestsApi, invitationsApi, groupsApi } from "@/constants/api";
+import { Event } from "@/types/eventTypes";
+import AttendeeTable from "./AttendeeTable";
 
 const EventDetails = () => {
-  const navigate = useNavigate();
-
-  const { id } = useParams(); // Grab the event ID from URL
+  const { id } = useParams();
   const { user } = useAppSelector((state) => state.auth);
 
-  const [event, setEvent] = useState<any>(null);
+  const [event, setEvent] = useState<Event | null>(null);
   const [organizer, setOrganizer] = useState<any>(null);
-
-  console.log(id);
-
-  const fetchEvent = async () => {
-    console.log("fetch event reached");
-    try {
-      const response = await axios.get(
-        `http://localhost:4000/api/events/${id}`,
-        { withCredentials: true }
-      );
-      console.log(response);
-      setEvent(response.data);
-    } catch (error) {
-      console.error(error);
-    }
-  };
-
-  const fetchOrganizer = async () => {
-    console.log("fetch organizer reached");
-    try {
-      const response = await axios.get(
-        `http://localhost:4000/api/users/id/${event.organizer_id}`,
-        { withCredentials: true }
-      );
-      console.log(response);
-      setOrganizer(response.data);
-    } catch (error) {
-      console.error(error);
-    }
-  };
+  const [isAttendee, setIsAttendee] = useState<boolean>(false); 
+  const [invitations, setInvitations] = useState<any[]>([]);
 
   useEffect(() => {
-    if (id) {
-      fetchEvent();
-    }
-  }, [id]);
-
-  useEffect(() => {
-    if (event && event.organizer_id) {
-      fetchOrganizer();
-    }
-  }, [event]); // Only run when 'event' has been fetched
+    if (!id) return;
+  
+    const getEventAndOrganizer = async () => {
+      try {
+        const eventRes = await eventsApi.get(`/${id}`);
+        setEvent(eventRes.data);
+  
+        const organizerRes = await userApi.get(
+          `/id/${eventRes.data.organizer_id}`
+        );
+        setOrganizer(organizerRes.data);
+      } catch (err) {
+        console.error(err);
+      }
+    };
+  
+    const checkIfUserIsAttendee = async () => {
+      try {
+        const groupRes = await groupsApi.get(`/${id}`);
+        const userIds = groupRes.data.user_ids;
+        const isAttendee = userIds.some((u: any) => u._id === user?._id);
+        setIsAttendee(isAttendee);
+      } catch (err) {
+        console.error("Error checking attendee status:", err);
+      }
+    };
+  
+    const fetchInvitations = async () => {
+      if (!id) return;
+      try {
+        const invitationRes = await invitationsApi.get(`/event/${id}`);
+        setInvitations(invitationRes.data);
+      } catch (error) {
+        console.error("Failed to fetch invitations:", error);
+        setInvitations([]); // Optional fallback
+      }
+    };
+  
+    getEventAndOrganizer();
+    checkIfUserIsAttendee();
+    fetchInvitations();
+  }, [id, user?._id]);  
 
   if (!event) return <div className="text-center mt-8">Loading event...</div>;
   if (!organizer)
     return <div className="text-center mt-8">Loading organizer...</div>;
 
-  console.log(event.organizer_id);
-
-  // Check the Event Type is Public/Private
   const isPublic = event.type === "Public";
-  // Check the current user is organizer or not
   const isOrganizer = user?._id === organizer._id;
 
-  const handleReturn = () => {
-    // Navigate to My Events Page
-    navigate("/events");
-  };
+  console.log("User is attendee:", isAttendee);
+
+  const userList = [
+    {
+      _id: "user1",
+      name: "Nguyen Dinh Khoi",
+      email: "dinhkhoi@gmail.com",
+    },
+    {
+      _id: "user2",
+      name: "Nguyen Loc",
+      email: "locdz@gmail.com",
+    },
+    {
+      _id: "user3",
+      name: "Toi la Khi",
+      email: "khivv@gmail.com",
+    },
+  ];
 
   return (
     <section className="event-details-container">
-      <Banner title="View Event Details"/>
+      <Banner title="View Event Details" />
+      {/* Edit Event Button */}
+      <EventDetailButtons type="Edit Event" />
       <div className="event-detail-header">
         {/* Back Button */}
-        <button
-          onClick={handleReturn}
-          className="lg:ml-10 py-1 hover:bg-black/5 rounded-[100px] hover:cursor-pointer"
-        >
-          <svg
-            xmlns="http://www.w3.org/2000/svg"
-            fill="none"
-            viewBox="0 0 24 24"
-            strokeWidth={1.5}
-            stroke="#3999BF"
-            className="size-6"
-          >
-            <path
-              strokeLinecap="round"
-              strokeLinejoin="round"
-              d="M15.75 19.5 8.25 12l7.5-7.5"
-            />
-          </svg>
-        </button>
+        <EventDetailButtons type="Back Button" />
 
         <div className="flex flex-col items-center space-y-1">
           {/* Title and Tag Grouped */}
@@ -107,7 +107,7 @@ const EventDetails = () => {
 
           {/* User Role */}
           <div className="user-role text-center">
-            {isOrganizer ? "(Organizer)" : "Attendee"}
+            {isOrganizer ? "(Organizer)" : "(Attendee)"}
           </div>
 
           {/* Date & Time */}
@@ -199,11 +199,7 @@ const EventDetails = () => {
         <div className="w-[80vw] bg-cyan-500/5 rounded-[10px] flex flex-col items-center gap-3 px-6 py-4">
           <div className="text-cyan-500 lg:text-xl font-bold">Organizer</div>
 
-          <div
-            data-state="Enabled"
-            data-style="Surface"
-            className="min-h-10 px-4 py-1 rounded-[40px] outline-1 outline-cyan-500/30 flex relative justify-center items-center gap-2"
-          >
+          <div className="min-h-10 px-4 py-1 rounded-[40px] outline-1 outline-cyan-500/30 flex relative justify-center items-center gap-2">
             {/* Organizer avatar + username */}
             <div className="flex items-center gap-2">
               {organizer.avatar && (
@@ -241,6 +237,34 @@ const EventDetails = () => {
             </p>
           </div>
         </div>
+      </div>
+
+      {/* Attendee Table for Organizer */}
+      <div className="w-[80vw] mx-auto mb-5">
+        <AttendeeTable
+          invitations={invitations}
+        />
+      </div>
+      {/* Buttons */}
+      <div className="w-[80vw] mx-auto space-y-5 mb-5">
+        {isOrganizer && (
+          <div className="flex flex-wrap gap-2 lg:flex-nowrap">
+            {/* Invite User Button */}
+            <EventDetailButtons type="Invite User" event={event} />
+
+            {/* Discussion Button */}
+            <EventDetailButtons type="Discussion" />
+
+            {/* Delete Event button */}
+            <EventDetailButtons type="Delete" />
+          </div>
+        )}
+        {/* Request to Join Event button */}
+        {!isOrganizer && isPublic && (
+          <EventDetailButtons type="Request" event={event} />
+        )}
+        {/* Discussion Button for Official Attendee */}
+        {!isOrganizer && isAttendee && <EventDetailButtons type="Discussion" />}
       </div>
     </section>
   );
