@@ -18,9 +18,11 @@ export default function AdminEventManagementPage() {
     eventsApi
       .get<Event[]>("/", { withCredentials: true })
       .then((res) => {
+        console.log(res.data);
         setEvents(res.data);
         setFilteredEvents(res.data); // Set the fetched events as the initial filtered events
       })
+    
       .catch((err) => {
         console.error("Error fetching events", err);
       });
@@ -205,7 +207,7 @@ export default function AdminEventManagementPage() {
                   <td className="px-4 py-3 border-b">{event.type}</td>
                   <td className="px-4 py-3 border-b">{event.date}</td>
                   <td className="px-4 py-3 border-b">{event.location}</td>
-                  <td className="px-4 py-3 border-b">{event.organizer_id}</td>
+                  <td className="px-4 py-3 border-b"> {event.organizer_id && event.organizer_id.username ? event.organizer_id.username : "N/A"}</td>
                   <td className="px-4 py-3 border-b">
                     <span
                       className={`inline-block px-2 py-1 text-xs font-medium ${

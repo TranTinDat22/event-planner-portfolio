@@ -42,7 +42,11 @@ interface UpdateEventData {
 export default class EventService {
   // Get all events
   static async getAllEvents() {
-    return await EventModel.find({}).sort({ createdAt: -1 });
+    return await EventModel.find({}).sort({ createdAt: -1 })
+    .populate({
+        path: "organizer_id",
+        select: "-password",
+    });
   } 
 
   
