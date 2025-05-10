@@ -15,3 +15,4 @@ export const UserNavigation = {
     DISCUSSION_BOARD: { label: "Discussion Boards", path: "/discussions" },
     NOTIFICATION: { label: "Notifications", path: "/notifications" },
 };
+

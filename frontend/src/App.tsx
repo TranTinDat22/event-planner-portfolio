@@ -37,8 +37,7 @@ function App() {
                 <Route path="/register" element={<Register />} />
                 <Route path="/event/:id/details" element={<EventDetails />} /> 
                 <Route path="/event/:id/invite" element={<InviteAttendeeForm/>}/> 
-                <Route path="/eventmanagement/view" element={<AdminEventManagementPage/>}/>
-                <Route path="usermanagement/view" element={<UserManagementPage/>}/>
+                
 
                 {/* USER layout and routes */}
                 <Route path="/" element={<Layout />}>
@@ -68,8 +67,8 @@ function App() {
 
                 {/* ADMIN layout and routes */}
                 <Route path="/admin/dashboard" element={<AdminDashboard />} />
-                <Route path="/admin/users" element={<UserManagement />} />
-                <Route path="/admin/events" element={<EventManagement />} />
+                <Route path="/eventmanagement/view" element={<AdminEventManagementPage/>}/>
+                <Route path="/usermanagement/view" element={<UserManagementPage/>}/>
                 <Route
                     path="/admin/invitations"
                     element={<InvitationManagement />}
