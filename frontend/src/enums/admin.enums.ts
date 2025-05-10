@@ -1,7 +1,7 @@
 export const AdminNavigation = {
     HOME: { label: "Home", path: "/admin/dashboard" },
-    USER_MANAGEMENT: { label: "User Management", path: "/eventmanagement/view" },
-    EVENT_MANAGEMENT: { label: "Event Management", path: "/usermanagement/view" },
+    USER_MANAGEMENT: { label: "User Management", path: "/usermanagement/view" },
+    EVENT_MANAGEMENT: { label: "Event Management", path: "/eventmanagement/view" },
     INVITATION_MANAGEMENT: {
         label: "Invitation Management",
         path: "/admin/invitations",
