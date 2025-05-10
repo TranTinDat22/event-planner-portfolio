@@ -36,4 +36,28 @@ export default class SettingService {
     setting.updatedAt = new Date();
     return await setting.save();
   }
+  
+  static async disableAccount(userId: string) {
+    const setting = await this.getSettings();
+    if (!setting.disabledAccounts.includes(userId)) {
+      setting.disabledAccounts.push(userId);
+      setting.updatedAt = new Date();
+      return await setting.save();
+    }
+    return setting;
+  }
+
+  static async enableAccount(userId: string) {
+    const setting = await this.getSettings();
+    setting.disabledAccounts = setting.disabledAccounts.filter(
+      (id) => id !== userId
+    );
+    setting.updatedAt = new Date();
+    return await setting.save();
+  }
+
+  static async isAccountDisabled(userId: string): Promise<boolean> {
+    const setting = await this.getSettings();
+    return setting.disabledAccounts.includes(userId);
+  }
 }

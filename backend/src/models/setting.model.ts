@@ -3,9 +3,7 @@ import mongoose, { Schema, Document } from "mongoose";
 export interface SettingDocument extends Document {
   maxEventsPerUser: number;
   maxInvitationsPerEvent: number;
-  notificationReminderDaysBefore: number;
-  notifyOnEventUpdate: boolean;
-  notifyUnresponsiveInvitees: boolean;
+  disabledAccounts: string[];
   allowPublicEvents: boolean;
   allowPrivateEvents: boolean;
   updatedAt: Date;
@@ -22,20 +20,9 @@ const SettingSchema: Schema<SettingDocument> = new Schema({
     required: true,
     default: 20,
   },
-  notificationReminderDaysBefore: {
-    type: Number,
-    required: true,
-    default: 2, 
-  },
-  notifyOnEventUpdate: {
-    type: Boolean,
-    required: true,
-    default: true,
-  },
-  notifyUnresponsiveInvitees: {
-    type: Boolean,
-    required: true,
-    default: true,
+   disabledAccounts: {
+    type: [String], // store user IDs as strings
+    default: [],
   },
   allowPublicEvents: {
     type: Boolean,

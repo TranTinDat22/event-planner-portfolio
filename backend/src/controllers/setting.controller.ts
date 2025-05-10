@@ -28,4 +28,16 @@ export const updateAllowPrivateEventsController = async (req: Request, res: Resp
   const { value } = req.body;
   const updated = await SettingService.updateAllowPrivateEvents(value);
   res.status(200).json(updated);
+}; 
+
+export const disableAccount = async (req: Request, res: Response) => {
+  const { userId } = req.params;
+  const updated = await SettingService.disableAccount(userId);
+  res.json({ message: `User ${userId} disabled`, setting: updated });
+};
+
+export const enableAccount = async (req: Request, res: Response) => {
+  const { userId } = req.params;
+  const updated = await SettingService.enableAccount(userId);
+  res.json({ message: `User ${userId} enabled`, setting: updated });
 };

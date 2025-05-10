@@ -1,7 +1,7 @@
 import { Types } from "mongoose";
 import EventModel from "@/models/events.model";
 import appAssert from "@/utils/appAssert";
-import { NOT_FOUND, BAD_REQUEST } from "@/constants/http"; 
+import { NOT_FOUND, BAD_REQUEST } from "@/constants/http";
 import SettingService from "./setting.service";
 
 interface CreateEventData {
@@ -110,16 +110,22 @@ export default class EventService {
       Types.ObjectId.isValid(eventData.organizer_id),
       BAD_REQUEST,
       "Invalid organizer ID"
-    ); 
-
+    );
 
     // Fetch settings
-    const settings = await SettingService.getSettings();
+    const settings = await SettingService.getSettings(); 
+
+    if (settings.disabledAccounts.includes(eventData.organizer_id.toString())) {
+    throw new Error("Your account has been disabled by the admin. You cannot create new events.");
+    }
 
     // Enforce maximum events per user
-    const userEventCount = await EventModel.countDocuments({ organizer_id: eventData.organizer_id });
+    const userEventCount = await EventModel.countDocuments({
+      organizer_id: eventData.organizer_id,
+      status: { $ne: "Completed" }, // ✅ Exclude completed events
+    });
     if (userEventCount >= settings.maxEventsPerUser) {
-      throw new Error("You have reached the maximum number of events allowed.");
+      throw new Error("You have reached the maximum number of active events allowed.");
     }
 
     // Check if public events are allowed (if event type is Public)
@@ -201,8 +207,7 @@ export default class EventService {
 
   // Update event status if the event date has passed by at least 24 hours
   static async updateEventStatusBasedOnDate() {
-    const now = new Date(); 
-
+    const now = new Date();
 
     // Find events that are not already completed
     const events = await EventModel.find({ status: { $ne: "Completed" } });
@@ -221,13 +226,13 @@ export default class EventService {
           event.status = "Completed"; // Set status to completed
           await event.save(); // Persist the change
           return event; // Return the updated event
-        } 
+        }
 
         if (diffInHours >= 0 && diffInHours < 24) {
-            event.status = "Ongoing"; // Set status to ongoing
-            await event.save(); // Persist the change
-            return event; // Return the updated event
-          }
+          event.status = "Ongoing"; // Set status to ongoing
+          await event.save(); // Persist the change
+          return event; // Return the updated event
+        }
 
         return null; // Return null for events that are not completed yet
       })
