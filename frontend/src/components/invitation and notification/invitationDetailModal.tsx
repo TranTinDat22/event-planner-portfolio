@@ -47,7 +47,7 @@ const InvitationModal: React.FC<ModalProps> = ({
             <p>Date: {new Date(invitation.event.date).toLocaleString()}</p>
             <p>
               Status:{" "}
-              {invitation.event.type === "public" ? "Public" : "Private"}
+              {invitation.event.type === "Public" ? "Public" : "Private"}
             </p>
             <img
               src={`http://localhost:4000/uploads/events/${invitation.event.image_url}`}
