@@ -11,7 +11,8 @@ import Layout from "@/pages/layout";
 import MockDiscussion from "@/pages/discussions/mockDiscussion";
 import Discussion from "@/pages/discussions/discussion";
 import EventDetails from "@/pages/events/EventDetails";
-import InvitationTestPage from "@/components/invitation/testInvitationPage";
+import InvitationTestPage from "@/components/invitation and notification/testInvitationPage";
+import NotificationPage from "./components/invitation and notification/NotificationPage";
 import Homepage from "@/pages/dashboard/Homepage";
 import { setNavigate } from "@/helpers/navigate";
 import InvitationCard from "@/pages/dashboard/InvitationCard";
@@ -53,7 +54,7 @@ function App() {
                     <Route path="/discussions" element={<Discussion />} />
                     <Route
                         path="/notifications"
-                        element={<div>Notifications Page</div>}
+                        element={<NotificationPage />}
                     />
                     <Route
                         path="/mockdiscussion"
@@ -78,7 +79,7 @@ function App() {
                 />
                 <Route
                     path="/admin/notifications"
-                    element={<NotificationManagement />}
+                    element={<NotificationPage />}
                 />
                 <Route path="/admin/settings" element={<SettingManagement />} />
             </Routes>

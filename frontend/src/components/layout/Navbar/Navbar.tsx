@@ -39,13 +39,14 @@ const Navbar = () => {
     }, []);
 
     return (
-        <nav className="relative bg-[#F4F4F4] px-3 md:px-20">
+        <nav className="relative bg-[#F4F4F4] px-3 md:px-10">
             <div className="h-[70px] sm:h-[80px] md:h-[100px] flex items-center justify-between gap-4">
                 {/* Logo (left) */}
-                <div className="flex-shrink-0">
+                <div className="flex items-center gap-2 ml-[-55px] md:ml-[-16px]">
                     <Sidebar />
+                    <Logo />
                 </div>
-                <Logo />
+
 
                 {/* Page navigation (center, grows to take space) */}
                 <div className="hidden md:flex flex-grow justify-center overflow-x-auto">
