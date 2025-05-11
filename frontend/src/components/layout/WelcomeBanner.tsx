@@ -8,6 +8,8 @@ import { navigate } from "@/helpers/navigate";
 const WelcomeBanner: React.FC = () => {
   const { user } = useAppSelector((state) => state.auth);
   const displayName = user?.name || user?.username || "User Name";
+  console.log(user);
+  console.log(user?.username);
 
   const avatarFilename = user?.avatar;
   const avatarURL = avatarFilename

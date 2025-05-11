@@ -13,6 +13,7 @@ const createApiClient = (path: string) =>
 // API instances
 export const authApi = createApiClient('/auth');
 export const userApi = createApiClient('/users');
+export const settingsApi = createApiClient('/setting');
 export const discussionApi = createApiClient('/discussions');
 export const messageApi = createApiClient('/messages');
 export const eventsApi = createApiClient('/events');
