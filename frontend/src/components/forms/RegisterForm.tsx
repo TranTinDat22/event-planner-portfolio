@@ -1,10 +1,10 @@
 import { useState } from "react";
-// import {
-//     loginFailure,
-//     loginStart,
-//     loginSuccess,
-// } from "@/redux/slices/authSlice";
-import { introspectUser } from "@/redux/slices/authSlice";
+import {
+    loginFailure,
+    loginStart,
+    loginSuccess,
+} from "@/redux/slices/authSlice";
+// import { introspectUser } from "@/redux/slices/authSlice";
 import { useAppDispatch } from "@/hooks/useAuth";
 import { authApi } from "@/constants/api";
 import { navigate } from "@/helpers/navigate";
@@ -54,8 +54,8 @@ export default function FormRegister() {
             return;
         }
 
-        // dispatch(loginStart()); // Begin Redux auth state update
-        dispatch(introspectUser({ dispatch })); // Clear previous user data
+        dispatch(loginStart()); // Begin Redux auth state update
+        // dispatch(introspectUser()); // Clear previous user data
         setIsLoading(true);
         setError("");
 
@@ -83,8 +83,8 @@ export default function FormRegister() {
 
             console.log("Data being dispatched: ", user);
 
-            // dispatch(loginSuccess(user)); // Dispatch User and set isLoading to false
-            dispatch(introspectUser({ dispatch })); // Dispatch action to set user data in Redux store
+            dispatch(loginSuccess(user)); // Dispatch User and set isLoading to false
+            // dispatch(introspectUser()); // Dispatch action to set user data in Redux store
             navigate("/");
 
             // Clear form fields
@@ -98,8 +98,8 @@ export default function FormRegister() {
         } catch (err: any) {
             const { message } = handleAxiosError(err);
             setError(message);
-            // dispatch(loginFailure(message));
-            dispatch(introspectUser({ dispatch }));
+            dispatch(loginFailure(message));
+            // dispatch(introspectUser());
         } finally {
             setIsLoading(false);
         }
