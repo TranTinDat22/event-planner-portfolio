@@ -6,6 +6,7 @@ import { BAD_REQUEST, CONFLICT, CREATED } from "@/constants/http";
 import appAssert from "@/utils/appAssert";
 import { request } from "http";
 import EventModel from "@/models/events.model";
+import SettingService from "@/services/setting.service";
 
 // GET all Invitations
 export const getAllInvitation = async (
@@ -146,6 +147,19 @@ export const createInvitation = async (
   try {
     const sender = await UserModel.findById(req.userId);
     appAssert(sender, BAD_REQUEST, "Missing sender ID");
+     // Get the maximum number of invitations allowed per event
+    const settings = await SettingService.getSettings();
+    const maxInvitations = settings.maxInvitationsPerEvent;
+
+    // Count existing invitations for the event
+    const currentInvitationsCount = await Invitation.countDocuments({ event });
+
+    if (currentInvitationsCount >= maxInvitations) {
+      res.status(400).json({
+        error: `Cannot send more invitations. Max allowed per event is ${maxInvitations}`,
+      });
+      return;
+    }
     const invitation: IInvitation = await Invitation.create({
       title,
       description,

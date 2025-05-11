@@ -10,7 +10,7 @@ type ModalProps = {
       title: string;
       date: string;
       type: string;
-      image_url: "string";
+      image_url: string;
     };
     sender?: {
       name: string;
@@ -58,7 +58,7 @@ const NotificationModal: React.FC<ModalProps> = ({
           </div>
 
           <div>
-            <h4 className="font-semibold">Invitation Details</h4>
+            <h4 className="font-semibold">Notification Details</h4>
             <p>From: {invitation.sender?.name || invitation.senderId}</p>
             <p>Description: {invitation.description}</p>
           </div>

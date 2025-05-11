@@ -10,13 +10,13 @@ type ModalProps = {
       title: string;
       date: string;
       type: string;
-      image_url: "string";
+      image_url: string;
     };
     sender?: {
       name: string;
     } | null;
     senderId: string;
-    rsvpStatus: String;
+    rsvpStatus: string;
   };
 };
 

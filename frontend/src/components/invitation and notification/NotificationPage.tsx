@@ -4,22 +4,23 @@ import { RootState } from '@/redux/store';
 import NotificationCard from './NotificationCard';
 import axios from 'axios';
 
-interface Invitation {
+type Invitation = {
   _id: string;
   title: string;
   description: string;
-  createdAt: string;
   senderId: string;
   receiverId: string;
-  rsvpStatus?: string;
+  rsvpStatus: string;
   event: {
     id: string;
     title: string;
     date: string;
     isPublic: boolean;
     attendeesCount: number;
+    type: string;
+    image_url: string;
   };
-}
+};
 
 const NotificationPage: React.FC = () => {
   const [notifications, setNotifications] = useState<Invitation[]>([]);
@@ -57,7 +58,7 @@ const NotificationPage: React.FC = () => {
       <div className="max-w-4xl mx-auto flex flex-col gap-5">
         {Array.isArray(notifications) && notifications.length > 0 ? (
           notifications.map((invitation) => (
-            <NotificationCard key={invitation._id} invitation={invitation} />
+            <NotificationCard key={invitation._id} data = {invitation} />
           ))
         ) : (
           <p className="text-center text-gray-500">No notifications available.</p>

@@ -1,15 +1,13 @@
 import React, { useEffect, useState } from 'react';
 import axios from 'axios';
-import InvitationModal from '@/components/invitation and notification/invitationDetailModal'; // adjust path as needed
-import { StringColorFormat } from '@faker-js/faker';
-
+import NotificationModal from './notificationDetailModal';
 type Invitation = {
   _id: string;
   title: string;
   description: string;
   senderId: string;
   receiverId: string;
-  rsvpStatus?: string;
+  rsvpStatus: string;
   event: {
     id: string;
     title: string;
@@ -17,7 +15,7 @@ type Invitation = {
     isPublic: boolean;
     attendeesCount: number;
     type: string;
-    image_url: string
+    image_url: string;
   };
 };
 
@@ -84,7 +82,7 @@ const NotificationCard: React.FC<Props> = ({ data }) => {
 
       {/* Modal */}
       {data && (
-        <InvitationModal
+        <NotificationModal
           isOpen={isModalOpen}
           onClose={() => setIsModalOpen(false)}
           invitation={{
