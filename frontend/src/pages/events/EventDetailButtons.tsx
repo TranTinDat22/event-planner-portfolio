@@ -22,6 +22,7 @@ const EventDetailButtons: React.FC<ButtonProps> = ({ type, event }) => {
   const isRequestButton = type === "Request";
   
   const handleEditEvent = (e: React.MouseEvent<HTMLButtonElement>) => {  
+    e.stopPropagation();
     if (!event) return;
     navigate(`/event/${event._id}/edit`)
   };
@@ -73,11 +74,14 @@ const EventDetailButtons: React.FC<ButtonProps> = ({ type, event }) => {
       );
       alert("Request sent successfully!");
       console.log("Join Request:", response.data);
-    } catch (error) {
+    } catch (error: any) {
       console.error("Failed to send join request", error);
-      alert("Failed to send join request.");
+  
+      const message =
+        error?.response?.data?.message || "Failed to send join request.";
+      alert(message); // This will now show the actual reason from the backend
     }
-  };
+  };  
 
   return (
     <>

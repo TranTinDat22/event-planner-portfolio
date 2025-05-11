@@ -1,15 +1,4 @@
-export interface User {
-    _id: string;
-    username: string;
-    name: string;
-    email: string;
-    dateOfBirth: string;
-    verified: boolean;
-    avatar: string | null;
-    createdAt: string;
-    updatedAt: string;
-    __v: number;
-  }
+import { User } from "./userTypes";
   
   export interface Invitation {
     _id: string;

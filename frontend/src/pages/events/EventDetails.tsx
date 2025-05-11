@@ -24,6 +24,8 @@ const EventDetails = () => {
   const [organizer, setOrganizer] = useState<any>(null);
   const [isAttendee, setIsAttendee] = useState<boolean>(false);
   const [invitations, setInvitations] = useState<any[]>([]);
+  const [requests, setRequests] = useState<any[]>([]);
+  // const [requestsAndInvi, setRequestsAndInvi] = useState<any[]>([]);
 
   useEffect(() => {
     if (!id) return;
@@ -64,9 +66,21 @@ const EventDetails = () => {
       }
     };
 
+    const fetchRequests = async () => {
+      if (!id) return;
+      try {
+        const requestsRes = await requestsApi.get(`/event/${id}`);
+        setRequests(requestsRes.data);
+      } catch (error) {
+        console.error("Failed to fetch requests:", error);
+        setRequests([]); // Optional fallback
+      }
+    };
+
     getEventAndOrganizer();
     checkIfUserIsAttendee();
     fetchInvitations();
+    fetchRequests();
   }, [id, user?._id]);
 
   if (!event) return <div className="text-center mt-8">Loading event...</div>;
@@ -251,9 +265,13 @@ const EventDetails = () => {
       </div>
 
       {/* Attendee Table for Organizer */}
-      <div className="w-[80vw] mx-auto mb-5">
-        <AttendeeTable invitations={invitations} />
-      </div>
+      {isOrganizer && isPublic && <div className="w-[80vw] mx-auto mb-5">
+        <AttendeeTable eventType="Public" invitations={invitations} requests={requests} />
+      </div>}
+      {isOrganizer && !isPublic && <div className="w-[80vw] mx-auto mb-5">
+        <AttendeeTable eventType="Private" invitations={invitations} />
+      </div>}
+      
       {/* Buttons */}
       <div className="w-[80vw] mx-auto space-y-5 mb-5">
         {isOrganizer && (

@@ -69,13 +69,34 @@ const AddUserToEvent = () => {
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-
+  
     if (!userId) {
       setMessage("Please select a valid user");
       return;
     }
-
+  
     try {
+      // 1. Check if an invitation already exists
+      const existingInvitesRes = await axios.get(
+        `http://localhost:4000/api/invitation/event/${eventId}`,
+        { withCredentials: true }
+      );
+  
+      const existingInvite = existingInvitesRes.data.find(
+        (invitation: any) => invitation.receiverId._id === userId
+      );
+  
+      if (existingInvite) {
+        if (existingInvite.rsvpStatus !== "pending") {
+          setMessage("This user has already responded to the invitation.");
+          return;
+        } else {
+          setMessage("Invitation already sent and awaiting response.");
+          return;
+        }
+      }
+  
+      // 2. Send new invitation
       const response = await axios.post(
         "http://localhost:4000/api/invitation/",
         {
@@ -86,7 +107,7 @@ const AddUserToEvent = () => {
         },
         { withCredentials: true }
       );
-
+  
       setMessage("User successfully invited to the event.");
       console.log("Updated Group:", response.data);
     } catch (err: any) {
@@ -95,7 +116,7 @@ const AddUserToEvent = () => {
           (err.response?.data?.error || `${err.response?.data?.error}`)
       );
     }
-  };
+  };  
 
   return (
     <div className="flex flex-col items-center bg-gray-50 min-h-screen">
