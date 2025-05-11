@@ -6,7 +6,7 @@ const LayoutWithoutFooter = () => {
   return (
     <div className="flex flex-col h-screen">
       <Navbar />
-      <main className="flex-grow">
+      <main className="flex-grow flex items-center justify-center bg-gray-50">
         <Outlet />
       </main>
     </div>
