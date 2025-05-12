@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { loginFailure, loginStart, loginSuccess } from '@/store/authSlice';
+import { loginFailure, loginStart, loginSuccess } from '@/redux/slices/authSlice';
 import { useAppDispatch } from '@/hooks/useAuth';
 import { authApi } from '@/constants/api';
 import { navigate } from '@/helpers/navigate';

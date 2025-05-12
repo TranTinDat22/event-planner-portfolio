@@ -1,20 +1,22 @@
 import { compareValues } from "@/utils/bcrypt";
 import mongoose, { Document, Schema } from "mongoose";
 import bcrypt from "bcrypt";
+import { UserRole } from "@/enums/user.enums";
 
 // 1. Interface for User TypeScript object
 export interface userModel extends Document {
-  username: string;
-  name: string;
-  email: string;
-  password: string;
-  dateOfBirth: Date;
-  verified: boolean;
-  admin?: boolean;
-  avatar?: string;
-  createdAt?: Date;
-  updatedAt?: Date;
-  __v?: number; // Version for controlling OCC (Optimistic Concurrency Control)
+    username: string;
+    name: string;
+    email: string;
+    password: string;
+    dateOfBirth: Date;
+    verified: boolean;
+    role: string;
+    admin?: boolean;
+    avatar?: string;
+    createdAt?: Date;
+    updatedAt?: Date;
+    __v?: number; // Version for controlling OCC (Optimistic Concurrency Control)
 
     // Compare password method
     comparePassword(candidatePassword: string): Promise<boolean>;
@@ -36,17 +38,18 @@ export interface userModel extends Document {
 
 // 2. Mongoose Schema
 const UserSchema: Schema = new Schema<userModel>(
-  {
-    username: { type: String, required: true, unique: true },
-    name: { type: String, required: true },
-    email: { type: String, required: true, unique: true },
-    password: { type: String, required: true },
-    dateOfBirth: { type: Date, required: true },
-    verified: { type: Boolean, default: false, required: true},
-    admin: { type: Boolean, default: false },
-    avatar: { type: String, default: null },
-  },
-  { timestamps: true }
+    {
+        username: { type: String, required: true, unique: true },
+        name: { type: String, required: true },
+        email: { type: String, required: true, unique: true },
+        password: { type: String, required: true },
+        dateOfBirth: { type: Date, required: true },
+        verified: { type: Boolean, default: false, required: true },
+        admin: { type: Boolean, default: false },
+        avatar: { type: String, default: null },
+        role: { type: String, enum: UserRole, default: UserRole.USER },
+    },
+    { timestamps: true }
 );
 
 // Hashed the password before saving it to the database

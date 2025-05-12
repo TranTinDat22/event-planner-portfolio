@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { useAppDispatch } from '@/hooks/useAuth';
-import { loginStart, loginSuccess, loginFailure } from '@/store/authSlice';
+import { loginStart, loginSuccess, loginFailure } from '@/redux/slices/authSlice';
 import { authApi } from '@/constants/api';
 import { navigate } from '@/helpers/navigate';
 import handleAxiosError from '@/errors/axiosErrors';
