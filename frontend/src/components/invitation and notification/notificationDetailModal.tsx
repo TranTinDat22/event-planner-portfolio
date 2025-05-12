@@ -1,12 +1,15 @@
-import React from "react";
+import axios from "axios";
+import React, { useEffect, useState } from "react";
 
 type ModalProps = {
   isOpen: boolean;
   onClose: () => void;
   invitation: {
+    id: string;
     title: string;
     description: string;
     event: {
+      id: string;
       title: string;
       date: string;
       type: string;
@@ -16,7 +19,7 @@ type ModalProps = {
       name: string;
     } | null;
     senderId: string;
-    rsvpStatus: String;
+    rsvpStatus: string;
   };
 };
 
@@ -26,7 +29,7 @@ const NotificationModal: React.FC<ModalProps> = ({
   invitation,
 }) => {
   if (!isOpen) return null;
-
+  console.log(invitation.event.image_url)
   return (
     <div className="fixed inset-0 bg-black/30 backdrop-blur-sm flex items-center justify-center z-50 p-4">
       <div className="bg-white rounded-xl p-6 max-w-2xl w-full max-h-[90vh] overflow-y-auto">
@@ -85,3 +88,7 @@ const NotificationModal: React.FC<ModalProps> = ({
 };
 
 export default NotificationModal;
+function setError(arg0: string) {
+  throw new Error("Function not implemented.");
+}
+

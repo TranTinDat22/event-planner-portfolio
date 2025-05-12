@@ -58,7 +58,7 @@ const NotificationPage: React.FC = () => {
       <div className="max-w-4xl mx-auto flex flex-col gap-5">
         {Array.isArray(notifications) && notifications.length > 0 ? (
           notifications.map((invitation) => (
-            <NotificationCard key={invitation._id} data = {invitation} />
+            <NotificationCard key={invitation._id} data = {invitation} invitationId= {invitation._id} />
           ))
         ) : (
           <p className="text-center text-gray-500">No notifications available.</p>

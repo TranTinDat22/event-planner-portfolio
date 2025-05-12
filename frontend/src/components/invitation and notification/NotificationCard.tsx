@@ -13,7 +13,6 @@ type Invitation = {
     title: string;
     date: string;
     isPublic: boolean;
-    attendeesCount: number;
     type: string;
     image_url: string;
   };
@@ -21,12 +20,17 @@ type Invitation = {
 
 type Props = {
   data: Invitation;
+  invitationId: string;
 };
 
-const NotificationCard: React.FC<Props> = ({ data }) => {
+const NotificationCard: React.FC<Props> = ({ data, invitationId }) => {
   const [sender, setSender] = useState<{ name: string } | null>(null);
   const [receiver, setReceiver] = useState<{ name: string } | null>(null);
-  const [isModalOpen, setIsModalOpen] = useState(false);
+  const [isModalOpen, setIsModalOpen] = useState(false);  
+  const [invitation, setInvitation] = useState<Invitation | null>(null);
+  const [error, setError] = useState<string | null>(null);
+    
+  
 
   useEffect(() => {
     const fetchUsers = async () => {
@@ -41,13 +45,44 @@ const NotificationCard: React.FC<Props> = ({ data }) => {
         console.error('Error fetching user info:', err);
       }
     };
-
+    console.log("Fetched invitation:", data);
     fetchUsers();
   }, [data.senderId, data.receiverId]);
+
+  //fetch the event data 
+  useEffect(() => {
+    const fetchInvitation = async () => {
+      try {
+        const res = await axios.get(
+          `http://localhost:4000/api/invitation/${invitationId}`
+        );
+        const invitationData = res.data;
+  
+        let eventDetails = invitationData.event;
+  
+        // If it's just a string (the ID), fetch the event details
+        if (typeof invitationData.event === "string") {
+          const eventRes = await axios.get(
+            `http://localhost:4000/api/events/${invitationData.event}`
+          );
+          eventDetails = eventRes.data;
+        }
+  
+        setInvitation({ ...invitationData, event: eventDetails });
+      } catch (err) {
+        console.error("Failed to fetch invitation:", err);
+        setError("Failed to load invitation");
+      }
+    };
+  
+    fetchInvitation();
+  }, [invitationId]);
+  
 
   const handleViewDetail = () => {
     setIsModalOpen(true);
   };
+  
 
   return (
     <div className="bg-white border border-gray-200 rounded-xl p-5 shadow-md max-w-3xl w-full text-sm mb-4">
@@ -81,13 +116,13 @@ const NotificationCard: React.FC<Props> = ({ data }) => {
       </div>
 
       {/* Modal */}
-      {data && (
+      {invitation && (
         <NotificationModal
           isOpen={isModalOpen}
           onClose={() => setIsModalOpen(false)}
           invitation={{
-            ...data,
-            sender: sender,
+            ...invitation,
+            sender: sender
           }}
         />
       )}

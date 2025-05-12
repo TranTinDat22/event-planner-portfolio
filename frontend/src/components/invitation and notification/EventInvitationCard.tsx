@@ -14,11 +14,10 @@ type Invitation = {
     title: string;
     date: string;
     type: string;
-    attendeesCount: number;
-    image_url: "string";
+    image_url: string;
   };
   receiverId: string;
-  rsvpStatus: String;
+  rsvpStatus: string;
 };
 
 type Props = {
@@ -47,7 +46,7 @@ const EventInvitationCard: React.FC<Props> = ({
         const res = await axios.get(
           `http://localhost:4000/api/invitation/${invitationId}`
         );
-        console.log("Fetched invitation:", res.data); // Add this
+        console.log("Fetched invitation:", res.data); 
         setInvitation(res.data);
       } catch (err) {
         console.error("Failed to fetch invitation:", err);

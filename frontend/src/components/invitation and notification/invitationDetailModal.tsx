@@ -7,6 +7,7 @@ type ModalProps = {
     title: string;
     description: string;
     event: {
+      id: string
       title: string;
       date: string;
       type: string;
@@ -25,6 +26,7 @@ const InvitationModal: React.FC<ModalProps> = ({
   onClose,
   invitation,
 }) => {
+  console.log (invitation.event.image_url);
   if (!isOpen) return null;
 
   return (
