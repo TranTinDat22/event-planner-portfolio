@@ -17,8 +17,9 @@ import Homepage from "@/pages/dashboard/Homepage";
 import { setNavigate } from "@/helpers/navigate";
 import InvitationCard from "@/pages/dashboard/InvitationCard";
 import WelcomeBanner from "@/components/layout/WelcomeBanner";
+import AdminDashboard from "./pages/admin/dashboard/Dashboard";
 
-const AdminDashboard = () => <div>Admin Dashboard</div>;
+// const AdminDashboard = () => <div>Admin Dashboard</div>;
 const UserManagement = () => <div>User Management</div>;
 const EventManagement = () => <div>Event Management</div>;
 const InvitationManagement = () => <div>Invitation Management</div>;
@@ -36,7 +37,9 @@ function App() {
                 <Route path="/event/:id/details" element={<EventDetails />} />
 
                 {/* USER layout and routes */}
-                <Route element={<Layout />}> {/* User layout with footer */}
+                <Route path="/" element={<Layout />}>
+                    {" "}
+                    {/* User layout with footer */}
                     <Route path="/dashboard" element={<WelcomeBanner />} />
                     <Route path="/events" element={<MyEventsPage />} />
                     <Route
@@ -52,7 +55,7 @@ function App() {
                     <Route
                         path="/eventform/eventview/:id"
                         element={<EventView />}
-                    />                
+                    />
                 </Route>
 
                 {/* USER layout without footer */}
@@ -65,18 +68,26 @@ function App() {
                 </Route>
 
                 {/* ADMIN layout and routes */}
-                <Route path="/admin/dashboard" element={<AdminDashboard />} />
-                <Route path="/admin/users" element={<UserManagement />} />
-                <Route path="/admin/events" element={<EventManagement />} />
-                <Route
-                    path="/admin/invitations"
-                    element={<InvitationManagement />}
-                />
-                <Route
-                    path="/admin/notifications"
-                    element={<NotificationManagement />}
-                />
-                <Route path="/admin/settings" element={<SettingManagement />} />
+                <Route path="/" element={<Layout />}>
+                    <Route
+                        path="/admin/dashboard"
+                        element={<AdminDashboard />}
+                    />
+                    <Route path="/admin/users" element={<UserManagement />} />
+                    <Route path="/admin/events" element={<EventManagement />} />
+                    <Route
+                        path="/admin/invitations"
+                        element={<InvitationManagement />}
+                    />
+                    <Route
+                        path="/admin/notifications"
+                        element={<NotificationManagement />}
+                    />
+                    <Route
+                        path="/admin/settings"
+                        element={<SettingManagement />}
+                    />
+                </Route>
             </Routes>
         </Provider>
     );
