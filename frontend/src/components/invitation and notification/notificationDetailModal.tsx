@@ -5,7 +5,6 @@ type ModalProps = {
   isOpen: boolean;
   onClose: () => void;
   invitation: {
-    id: string;
     title: string;
     description: string;
     event: {
