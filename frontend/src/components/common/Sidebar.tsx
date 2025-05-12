@@ -8,7 +8,7 @@ const Sidebar: React.FC = () => {
     { label: "Dashboard", href: "/" },
     { label: "Manage Users", href: "/users" },
     { label: "Invitations", href: "/invitations" },
-    { label: "Events", href: "/EventForm" },
+    { label: "Events", href: "/events" },
     { label: "Notifications", href: "/notifications" },
   ];
 
