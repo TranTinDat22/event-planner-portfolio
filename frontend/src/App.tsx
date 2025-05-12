@@ -1,4 +1,4 @@
-// import AdminDashboard from "./pages/admin/dashboard/Dashboard";
+import AdminDashboard from "./pages/admin/statistics/Dashboard";
 import { Route, Routes, useNavigate } from "react-router-dom";
 import Login from "@/pages/auth/Login";
 import Register from "@/pages/auth/Register";
@@ -20,7 +20,7 @@ import InvitationCard from "@/pages/dashboard/InvitationCard";
 import WelcomeBanner from "@/components/layout/WelcomeBanner";
 import { AdminSettings } from "@/pages/admin/AdminSettings";
 
-const AdminDashboard = () => <div>Admin Dashboard</div>;
+// const AdminDashboard = () => <div>Admin Dashboard</div>;
 const UserManagement = () => <div>User Management</div>;
 const EventManagement = () => <div>Event Management</div>;
 const InvitationManagement = () => <div>Invitation Management</div>;

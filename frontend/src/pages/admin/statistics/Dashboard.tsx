@@ -1,45 +1,48 @@
-// import StatisticDashboard from "@/components/dashboard/admin/StatisticDashboard";
-// import { useEffect } from "react";
-// import { useDispatch, useSelector } from "react-redux";
-// import { fetchStatistics } from "@/redux/slices/statisticsSlice";
-// import { RootState, AppDispatch } from "@/redux/store";
+import StatisticDashboard from "@/components/dashboard/admin/StatisticDashboard";
+import { useEffect } from "react";
+import { useDispatch, useSelector } from "react-redux";
+import { fetchStatistics } from "@/redux/slices/statisticsSlice";
+import { RootState, AppDispatch } from "@/redux/store";
 
-// const AdminDashboard = () => {
-//     const dispatch = useDispatch<AppDispatch>();
-//     const statistics = useSelector((state: RootState) => state.statistics.data);
-//     const loading = useSelector((state: RootState) => state.statistics.loading);
+const AdminDashboard = () => {
+    const dispatch = useDispatch<AppDispatch>();
 
-//     useEffect(() => {
-//         dispatch(fetchStatistics());
-//     }, [dispatch]);
+    const { data, loading, error } = useSelector(
+        (state: RootState) => state.statistics
+    );
 
-//     if (loading) {
-//         return <div>Loading...</div>;
-//     }
+    useEffect(() => {
+        dispatch(fetchStatistics());
+    }, [dispatch]);
 
-    
-//     return (
-//         <>
-//             <div className="w-full h-[690px] bg-[#D9D9D9] rounded-[20px] relative">
-//                 <div className="bg-[#E4F8FD] rounded-[20px] absolute top-[48px] bottom-[48px] left-[89px] right-[89px]">
-//                     <div className="absolute top-[30px] bottom-[30px] left-[46px] right-[46px]">
-//                         <div className="w-full h-[93px] mb-[10px]">
-//                             <div className="w-full h-[93px] mb-[10px] flex justify-center items-center">
-//                                 <span className="text-[#00B4D8] text-[48px] font-SFPro font-bold">
-//                                     Event Analytics
-//                                 </span>
-//                             </div>
-//                         </div>
+    if (loading) return <div>Loading...</div>;
 
-//                         <StatisticDashboard data={statistics} />
-//                     </div>
-//                 </div>
-//             </div>
-//         </>
-//     );
-// };
+    if (error || !data) return <div>Error loading statistics</div>;
 
-// export default AdminDashboard;
+    // console.log(statistics);
+
+    return (
+        <>
+            <div className="w-full h-[690px] bg-[#D9D9D9] rounded-[20px] relative">
+                <div className="bg-[#E4F8FD] rounded-[20px] absolute top-[48px] bottom-[48px] left-[89px] right-[89px]">
+                    <div className="absolute top-[30px] bottom-[30px] left-[46px] right-[46px]">
+                        <div className="w-full h-[93px] mb-[10px]">
+                            <div className="w-full h-[93px] mb-[10px] flex justify-center items-center">
+                                <span className="text-[#00B4D8] text-[48px] font-SFPro font-bold">
+                                    Event Analytics
+                                </span>
+                            </div>
+                        </div>
+
+                        <StatisticDashboard data={data} />
+                    </div>
+                </div>
+            </div>
+        </>
+    );
+};
+
+export default AdminDashboard;
 
 // {/* <div className="w-full h-[431px] flex flex-col gap-[30px]">
 //     <div className="flex gap-[50px] justify-center flex-grow">

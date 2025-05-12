@@ -1,9 +1,11 @@
 import { createSlice, createAsyncThunk } from "@reduxjs/toolkit";
 import { StatisticsType } from "@/types/statisticsType";
+import { statApi } from "@/constants/api";
 
 const initialState: {
     data: StatisticsType;
     loading: boolean;
+    error: string | null;
 } = {
     data: {
         totalEvents: 0,
@@ -33,14 +35,18 @@ const initialState: {
         roleDistribution: [],
     },
     loading: false,
+    error: null,
 };
 
 // Thunk to fetch statistics data
 export const fetchStatistics = createAsyncThunk(
     "statistics/fetchStatistics",
     async () => {
-        const response = await fetch("/api/admin/statistics");
-        const raw = await response.json();
+        const response = await statApi.get("/");
+
+        const raw = response.data;
+
+        console.log("raw", raw);
 
         // Chuyển đổi dữ liệu về đúng dạng StatisticsType
         const mapped: StatisticsType = {
@@ -89,13 +95,15 @@ const statisticsSlice = createSlice({
         builder
             .addCase(fetchStatistics.pending, (state) => {
                 state.loading = true;
+                state.error = null;
             })
             .addCase(fetchStatistics.fulfilled, (state, action) => {
                 state.loading = false;
                 state.data = action.payload;
             })
-            .addCase(fetchStatistics.rejected, (state) => {
+            .addCase(fetchStatistics.rejected, (state, action) => {
                 state.loading = false;
+                state.error = action.error.message || "Unknown error";
             });
     },
 });
