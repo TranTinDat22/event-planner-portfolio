@@ -147,7 +147,7 @@ const EventInvitationCard: React.FC<Props> = ({
   const isSender = invitation.senderId === currentUserId;
 
   const { event } = invitation;
-  const isPublic = event.type?.toLowerCase().trim() === "public";
+  const isPublic = event?.type?.toLowerCase().trim() === "public";
 
   return (
     <div className="bg-white border border-gray-300 rounded-xl p-4 shadow-sm max-w-3xl w-full relative text-sm">

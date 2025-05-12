@@ -98,7 +98,7 @@ const NotificationCard: React.FC<Props> = ({ data, invitationId }) => {
 
       {/* User Info */}
       <p className="text-sm text-gray-600 mb-1">
-        <span className="font-semibold">From:</span> {sender?.name ?? data.senderId} to {receiver?.name ?? data.receiverId}
+        <span className="font-semibold">From:</span> {sender?.name ?? data.senderId} <span className="font-semibold"> To</span> {receiver?.name ?? data.receiverId}
       </p>
 
       {/* Title + Description */}
