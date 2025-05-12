@@ -1,3 +1,4 @@
+// import AdminDashboard from "./pages/admin/dashboard/Dashboard";
 import { Route, Routes, useNavigate } from "react-router-dom";
 import Login from "@/pages/auth/Login";
 import Register from "@/pages/auth/Register";
@@ -7,7 +8,7 @@ import EventForm from "@/components/event/CreateEvent/EventForm";
 import MyEventsPage from "@/components/event/MyEvent/MyEventPage";
 import EventView from "@/components/event/CreateEvent/EventView";
 import ProfilePage from "@/components/user/ProfilePage";
-import Layout from "@/pages/Layout";
+import Layout from "@/pages/layout";
 import LayoutWithoutFooter from "@/pages/LayoutWithoutFooter";
 import MockDiscussion from "@/pages/discussions/mockDiscussion";
 import Discussion from "@/pages/discussions/discussion";
@@ -17,14 +18,13 @@ import Homepage from "@/pages/dashboard/Homepage";
 import { setNavigate } from "@/helpers/navigate";
 import InvitationCard from "@/pages/dashboard/InvitationCard";
 import WelcomeBanner from "@/components/layout/WelcomeBanner";
-import AdminDashboard from "./pages/admin/dashboard/Dashboard";
+import { AdminSettings } from "@/pages/admin/AdminSettings";
 
-// const AdminDashboard = () => <div>Admin Dashboard</div>;
+const AdminDashboard = () => <div>Admin Dashboard</div>;
 const UserManagement = () => <div>User Management</div>;
 const EventManagement = () => <div>Event Management</div>;
 const InvitationManagement = () => <div>Invitation Management</div>;
 const NotificationManagement = () => <div>Notification Management</div>;
-const SettingManagement = () => <div>Settings</div>;
 function App() {
     const navigate = useNavigate();
     setNavigate(navigate);
@@ -83,10 +83,7 @@ function App() {
                         path="/admin/notifications"
                         element={<NotificationManagement />}
                     />
-                    <Route
-                        path="/admin/settings"
-                        element={<SettingManagement />}
-                    />
+                    <Route path="/admin/settings" element={<AdminSettings />} />
                 </Route>
             </Routes>
         </Provider>

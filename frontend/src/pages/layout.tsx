@@ -7,7 +7,7 @@ const Layout: React.FC = () => {
     <div className="flex flex-col h-screen">
       <Navbar />
 
-      <main className="flex-grow">
+      <main className="flex-grow bg-gray-50">
         <Outlet /> {/* Render nested route content here */}
       </main>
 
