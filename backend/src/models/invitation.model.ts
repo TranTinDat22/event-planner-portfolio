@@ -1,5 +1,7 @@
 import mongoose, { Document, Schema, model, Types } from "mongoose";
 import { baseSchemaFields } from "@/models/base.model";
+import { InvitationStatus } from "@/enums/invitation.enums";
+
 // Define TypeScript interface for the document
 export interface IInvitation extends Document {
     title: string;
@@ -13,16 +15,17 @@ export interface IInvitation extends Document {
 }
 
 // Define Mongoose schema
-const invitationSchema: Schema<IInvitation> = new Schema({
+const invitationSchema = new Schema<IInvitation>({
     ...baseSchemaFields,
     rsvpStatus: {
         type: String,
-        default: "pending",
+        enum: Object.values(InvitationStatus),
+        default: InvitationStatus.PENDING,
     },
     event: {
         type: Schema.Types.ObjectId,
         ref: "Event",
-        required: false,
+        required: true,
     },
 });
 

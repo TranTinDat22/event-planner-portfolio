@@ -68,7 +68,7 @@ app.use("/api/messages", authenticate, messagesRoutes); // Message routes
 
 app.use("/api/groups", authenticate, groupRoutes); // Group routes
 
-app.use("/api/admin/statistics", statisticsRouter); // Statistics routes
+app.use("/api/stats", statisticsRouter); // Statistics routes
 
 app.use("/api/setting", authenticate, settingRoutes); // admin/setting routes
 

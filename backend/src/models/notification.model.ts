@@ -1,6 +1,6 @@
 import mongoose, { Document, Schema, model, Types } from "mongoose";
 import { baseSchemaFields } from "@/models/base.model";
-
+import { NotificationStatus } from "@/enums/notification.enums";
 export interface INotification extends Document {
     title: string;
     date?: Date;
@@ -8,12 +8,17 @@ export interface INotification extends Document {
     createdAt?: Date;
     senderId: Types.ObjectId;
     receiverId: Types.ObjectId;
-    rsvpStatus: String;
+    status: String;
     type: String;
     event: Types.ObjectId;
 }
 const notificationSchema = new Schema<INotification>({
     ...baseSchemaFields,
+    status: {
+        type: String,
+        enum: Object.values(NotificationStatus),
+        default: NotificationStatus.UNREAD,
+    },
     type: {
         type: String,
         enum: ["info", "warning", "event", "system"],

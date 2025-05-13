@@ -12,7 +12,6 @@ export interface userModel extends Document {
     dateOfBirth: Date;
     verified: boolean;
     role: string;
-    admin?: boolean;
     avatar?: string;
     createdAt?: Date;
     updatedAt?: Date;
@@ -45,7 +44,6 @@ const UserSchema: Schema = new Schema<userModel>(
         password: { type: String, required: true },
         dateOfBirth: { type: Date, required: true },
         verified: { type: Boolean, default: false, required: true },
-        admin: { type: Boolean, default: false },
         avatar: { type: String, default: null },
         role: { type: String, enum: UserRole, default: UserRole.USER },
     },

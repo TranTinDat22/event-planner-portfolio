@@ -46,7 +46,7 @@ const Navbar = () => {
                 </div>
 
                 {/* Page navigation (center, grows to take space) */}
-                <div className="hidden md:flex flex-grow justify-center overflow-x-auto">
+                <div className="hidden md:flex flex-grow justify-center overflow-visible">
                     <PageNavigation role={user?.role ?? null} />
                 </div>
 

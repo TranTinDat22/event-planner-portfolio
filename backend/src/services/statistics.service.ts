@@ -3,8 +3,9 @@ import Invitation from "@/models/invitation.model";
 import Discussion from "@/models/discussion.model";
 // import Notification from "@/models/no";
 import User from "@/models/users.model";
+import { formatResponseTime } from "@/helpers/time.helpers";
 
-const getAllStatistics = async () => {
+export const getAllStat = async () => {
     // Retrieve all statistics simultaneously
     // const [eventStats, invitationStats, discussionStats, notificationStats, userStats] = await Promise.all([
     const [eventStats, invitationStats, discussionStats, userStats] =
@@ -28,7 +29,7 @@ const getAllStatistics = async () => {
 /**
  * Retrieve event statistics including top organizers and most attended events
  */
-const getEventStats = async () => {
+export const getEventStats = async () => {
     const totalEvents = await Event.countDocuments();
     const upcomingEvents = await Event.countDocuments({
         date: { $gte: new Date() },
@@ -37,9 +38,9 @@ const getEventStats = async () => {
 
     // Retrieve most attended events and top event organizers (example assumes attendance model)
     const mostAttendedEvents = await Event.aggregate([
-        { $sort: { participants: -1 } }, // Sort events by participant count in descending order
+        { $project: { name: 1, participantCount: { $size: "$participants" } } },
+        { $sort: { participantCount: -1 } }, // Sort events by participant count in descending order
         { $limit: 5 }, // Limit to top 5 events
-        { $project: { name: 1, participants: 1 } }, // Include only name and participants
     ]);
 
     const topEventOrganizers = await Event.aggregate([
@@ -62,7 +63,7 @@ const getEventStats = async () => {
 /**
  * Retrieve invitation statistics
  */
-const getInvitationStats = async () => {
+export const getInvitationStats = async () => {
     const totalInvitations = await Invitation.countDocuments();
     const accepted = await Invitation.countDocuments({ status: "accepted" });
     const declined = await Invitation.countDocuments({ status: "declined" });
@@ -90,29 +91,49 @@ const getInvitationStats = async () => {
         accepted,
         declined,
         pending,
-        averageResponseTime,
+        averageResponseTime: formatResponseTime(averageResponseTime),
     };
 };
 
 /**
  * Retrieve discussion statistics
  */
-const getDiscussionStats = async () => {
+export const getDiscussionStats = async () => {
     const totalThreads = await Discussion.countDocuments();
-    const totalReplies = await Discussion.aggregate([
-        { $group: { _id: null, totalReplies: { $sum: "$totalReplies" } } },
+    // Retrieve top 3 active boards by counting the number of messages in each board
+    const topBoards = await Discussion.aggregate([
+        { $unwind: "$messages" },
+        { $group: { _id: "$boardId", messageCount: { $sum: 1 } } },
+        { $sort: { messageCount: -1 } },
+        { $limit: 3 },
+        { $project: { boardId: "$_id", messageCount: 1 } },
     ]);
 
+    // Retrieve top contributors by counting the number of messages sent by each user
+    const topContributors = await Discussion.aggregate([
+        { $unwind: "$messages" },
+        { $group: { _id: "$messages.senderId", messageCount: { $sum: 1 } } },
+        { $sort: { messageCount: -1 } },
+        { $limit: 5 },
+        { $project: { userId: "$_id", messageCount: 1 } },
+    ]);
     return {
         totalThreads,
-        totalReplies: totalReplies[0]?.totalReplies || 0,
+        topBoards: topBoards.map((item) => ({
+            boardId: item.boardId,
+            postCount: item.messageCount,
+        })),
+        topContributors: topContributors.map((item) => ({
+            userId: item.userId,
+            contributionCount: item.messageCount,
+        })),
     };
 };
 
 /**
  * Retrieve notification statistics
  */
-// const getNotificationStats = async () => {
+// export const getNotificationStats = async () => {
 //     const totalNotifications = await Notification.countDocuments();
 //     const sent = await Notification.countDocuments({ status: "sent" });
 //     const failed = await Notification.countDocuments({ status: "failed" });
@@ -127,17 +148,9 @@ const getDiscussionStats = async () => {
 /**
  * Retrieve user statistics including active users and new users per period
  */
-const getUserStats = async () => {
+export const getUserStats = async () => {
     const totalUsers = await User.countDocuments();
     const activeUsers = await User.countDocuments({ isActive: true });
-
-    // Active users in the last 7 days, 30 days
-    const activeUsers7Days = await User.countDocuments({
-        lastLogin: { $gte: new Date(Date.now() - 7 * 24 * 60 * 60 * 1000) }, // 7 days ago
-    });
-    const activeUsers30Days = await User.countDocuments({
-        lastLogin: { $gte: new Date(Date.now() - 30 * 24 * 60 * 60 * 1000) }, // 30 days ago
-    });
 
     // New users in the current month
     const newUsersThisMonth = await User.countDocuments({
@@ -155,11 +168,7 @@ const getUserStats = async () => {
     return {
         total: totalUsers,
         active: activeUsers,
-        activeUsers7Days,
-        activeUsers30Days,
         newUsersThisMonth,
         roleDistribution,
     };
 };
-
-export default { getAllStatistics };

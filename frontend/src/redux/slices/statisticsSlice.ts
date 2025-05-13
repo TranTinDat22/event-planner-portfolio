@@ -19,7 +19,6 @@ const initialState: {
         pendingInvitations: 0,
         averageResponseTime: 0,
         totalThreads: 0,
-        repliesPerBoard: [],
         topBoards: [],
         topContributors: [],
         totalNotifications: 0,
@@ -29,8 +28,6 @@ const initialState: {
             ignored: 0,
         },
         totalUsers: 0,
-        activeUsers7Days: 0,
-        activeUsers30Days: 0,
         newUsersThisMonth: 0,
         roleDistribution: [],
     },
@@ -64,7 +61,6 @@ export const fetchStatistics = createAsyncThunk(
             averageResponseTime: 0,
 
             totalThreads: raw.discussions.totalThreads,
-            repliesPerBoard: [],
             topBoards: [],
             topContributors: [],
 
@@ -76,8 +72,6 @@ export const fetchStatistics = createAsyncThunk(
             },
 
             totalUsers: raw.users.total,
-            activeUsers7Days: raw.users.active,
-            activeUsers30Days: 0,
             newUsersThisMonth: 0,
             roleDistribution: [],
         };

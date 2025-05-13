@@ -16,7 +16,6 @@ export interface StatisticsType {
 
   // Discussions
   totalThreads: number;
-  repliesPerBoard: { boardId: string; replyCount: number }[];
   topBoards: { boardId: string; postCount: number }[];
   topContributors: { userId: string; contributionCount: number }[];
 
@@ -30,8 +29,6 @@ export interface StatisticsType {
 
   // Users
   totalUsers: number;
-  activeUsers7Days: number;
-  activeUsers30Days: number;
   newUsersThisMonth: number;
   roleDistribution: { role: string; count: number }[];
 }
