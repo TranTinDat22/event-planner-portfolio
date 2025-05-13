@@ -21,7 +21,7 @@ export default class RequestService {
     const Requests = await RequestModel.find()
       .sort({ createdAt: -1 })
       .populate([
-        { path: "event_id" },
+        // { path: "event_id" },
         { path: "attendee_id", select: "-password" },
       ]);
 
@@ -33,7 +33,7 @@ export default class RequestService {
   // Get Request by ID
   static async getRequestById(id: string) {
     const Request = await RequestModel.findById(id).populate([
-      { path: "event_id" },
+      // { path: "event_id" },
       { path: "attendee_id", select: "-password" },
     ]);
 
@@ -47,7 +47,7 @@ export default class RequestService {
     const Requests = await RequestModel.find({ event_id: eventId })
       .sort({ createdAt: -1 })
       .populate([
-        { path: "event_id" },
+        // { path: "event_id" },
         { path: "attendee_id", select: "-password" },
       ]);
 
@@ -61,7 +61,7 @@ export default class RequestService {
         const Requests = await RequestModel.find({ attendee_id: AttendeeId })
           .sort({ createdAt: -1 })
           .populate([
-            { path: "event_id" },
+            // { path: "event_id" },
             { path: "attendee_id", select: "-password" },
           ]);
     

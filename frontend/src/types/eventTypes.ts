@@ -1,3 +1,7 @@
+// types/eventTypes.ts
+
+import { User } from "./userTypes";
+
 export interface Event {
   _id: string;
   title: string;
@@ -10,5 +14,8 @@ export interface Event {
   type: 'Public' | 'Private';
   status: string;
   image_url?: string;
-  organizer_id: string;
+  organizer_id: User; 
+  createdAt: string;
+  updatedAt: string;
+  __v: number;
 }

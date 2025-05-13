@@ -6,6 +6,7 @@ import { BAD_REQUEST, CONFLICT, CREATED } from "@/constants/http";
 import appAssert from "@/utils/appAssert";
 import { request } from "http";
 import EventModel from "@/models/events.model";
+import SettingService from "@/services/setting.service";
 
 // GET all Invitations
 export const getAllInvitation = async (
@@ -37,7 +38,7 @@ export const getInvitationByEventId= async (
     .populate({
         path: "receiverId",
         select: "-password",
-    });
+    }).sort({ createdAt: -1 });;
     res.status(200).json(notificationsEventId);
     return;
   } catch (error: any) {
@@ -99,7 +100,7 @@ export const getInvitationByUser = async (
         { senderId: new mongoose.Types.ObjectId(userId) },
         { receiverId: new mongoose.Types.ObjectId(userId) },
       ],
-    });
+    }).sort({ createdAt: -1 });;
     res.status(200).json(notificationsSenders);
     return;
   } catch (error: any) {
@@ -146,6 +147,19 @@ export const createInvitation = async (
   try {
     const sender = await UserModel.findById(req.userId);
     appAssert(sender, BAD_REQUEST, "Missing sender ID");
+     // Get the maximum number of invitations allowed per event
+    const settings = await SettingService.getSettings();
+    const maxInvitations = settings.maxInvitationsPerEvent;
+
+    // Count existing invitations for the event
+    const currentInvitationsCount = await Invitation.countDocuments({ event });
+
+    if (currentInvitationsCount >= maxInvitations) {
+      res.status(400).json({
+        error: `Cannot send more invitations. Max allowed per event is ${maxInvitations}`,
+      });
+      return;
+    }
     const invitation: IInvitation = await Invitation.create({
       title,
       description,
@@ -224,8 +238,8 @@ export const createNotification = async (
   req: Request,
   res: Response
 ): Promise<void> => {
-  const { title, description, receiverId, event, rsvpStatus } = req.body;
-  if (!title || !description || !receiverId || rsvpStatus) {
+  const { title, description, receiverId, event } = req.body;
+  if (!title || !description || !receiverId ) {
     res.status(400).json({
       error: "Title and description and the receiver id are required",
     });
@@ -239,11 +253,38 @@ export const createNotification = async (
       description,
       senderId: sender._id,
       receiverId,
-      rsvpStatus: rsvpStatus,
+      rsvpStatus: "notification",
       event: event,
     });
     res.status(CREATED).json(invitation);
   } catch (error: any) {
     res.status(500).json({ error: error.message });
+  }
+};
+
+export const getNotificationByUser = async (
+  req: Request,
+  res: Response
+): Promise<void> => {
+  const { userId } = req.params;
+  if (!mongoose.Types.ObjectId.isValid(userId)) {
+    res.status(400).json({ error: "id is invalid" });
+  }
+  try {
+    const notificationsSenders = await Invitation.find({
+      $or: [
+        { senderId: new mongoose.Types.ObjectId(userId),
+          rsvpStatus: "notification"
+         },
+        { receiverId: new mongoose.Types.ObjectId(userId),
+          rsvpStatus: "notification"
+         },
+        
+      ],
+    }).sort({ createdAt: -1 });;
+    res.status(200).json(notificationsSenders);
+    return;
+  } catch (error: any) {
+    res.status(500).json({ error: error.error.message });
   }
 };

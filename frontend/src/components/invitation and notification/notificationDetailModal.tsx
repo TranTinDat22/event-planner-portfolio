@@ -1,4 +1,5 @@
-import React from "react";
+import axios from "axios";
+import React, { useEffect, useState } from "react";
 
 type ModalProps = {
   isOpen: boolean;
@@ -7,26 +8,27 @@ type ModalProps = {
     title: string;
     description: string;
     event: {
+      id: string;
       title: string;
       date: string;
       type: string;
-      image_url: "string";
+      image_url: string;
     };
     sender?: {
       name: string;
     } | null;
     senderId: string;
-    rsvpStatus: String;
+    rsvpStatus: string;
   };
 };
 
-const InvitationModal: React.FC<ModalProps> = ({
+const NotificationModal: React.FC<ModalProps> = ({
   isOpen,
   onClose,
   invitation,
 }) => {
   if (!isOpen) return null;
-
+  console.log(invitation.event.image_url)
   return (
     <div className="fixed inset-0 bg-black/30 backdrop-blur-sm flex items-center justify-center z-50 p-4">
       <div className="bg-white rounded-xl p-6 max-w-2xl w-full max-h-[90vh] overflow-y-auto">
@@ -58,13 +60,13 @@ const InvitationModal: React.FC<ModalProps> = ({
           </div>
 
           <div>
-            <h4 className="font-semibold">Invitation Details</h4>
+            <h4 className="font-semibold">Notification Details</h4>
             <p>From: {invitation.sender?.name || invitation.senderId}</p>
             <p>Description: {invitation.description}</p>
           </div>
         </div>
         {/* RSVP Status */}
-        <div className="mt-6 flex justify-end">
+        {/* <div className="mt-6 flex justify-end">
           {invitation.rsvpStatus === "pending" ? (
             <span className="text-yellow-500 font-semibold text-sm bg-yellow-100 px-3 py-1 rounded-full">
               RSVP Pending
@@ -77,11 +79,15 @@ const InvitationModal: React.FC<ModalProps> = ({
             <span className="text-red-600 font-semibold text-sm bg-red-100 px-3 py-1 rounded-full">
               RSVP Declined
             </span>
-          )}
-        </div>
+          )} */}
+        {/* </div> */}
       </div>
     </div>
   );
 };
 
-export default InvitationModal;
+export default NotificationModal;
+function setError(arg0: string) {
+  throw new Error("Function not implemented.");
+}
+
