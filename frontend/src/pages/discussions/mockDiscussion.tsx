@@ -2,7 +2,6 @@ import { useState } from 'react';
 import { faker } from '@faker-js/faker';
 import { formatDistanceToNow } from 'date-fns';
 
-
 // Generate fake data for mock frontend application
 interface Message {
   messageId: string;
@@ -84,14 +83,13 @@ const MockDiscussion = () => {
   const selectedDiscussion = discussions.find(
     (d) => d._id === selectedDiscussionId
   );
-  
+
   const rootMessages = messages.filter(
     (msg) => msg.discussionId === selectedDiscussionId && !msg.parentMessageId
   );
 
   const repliesTo = (msgId: string) =>
     messages.filter((m) => m.parentMessageId === msgId);
-
 
   return (
     <div className="flex h-screen bg-[#e9f8fc] font-sans">

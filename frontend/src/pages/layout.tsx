@@ -3,17 +3,17 @@ import Navbar from '@/components/layout/Navbar/Navbar';
 import Footer from '@/components/layout/Footer';
 
 const Layout: React.FC = () => {
-    return (
-        <div className="flex flex-col h-screen">
-            <Navbar />
+  return (
+    <div className="flex flex-col h-screen">
+      <Navbar />
 
-            <main className="flex-grow">
-                <Outlet /> {/* Render nested route content here */}
-            </main>
+      <main className="flex-grow bg-gray-50">
+        <Outlet /> {/* Render nested route content here */}
+      </main>
 
-            <Footer />
-        </div>
-    );
+      <Footer />
+    </div>
+  );
 };
 
 export default Layout;

@@ -1,15 +1,15 @@
 import React, { useState } from 'react';
-import {Menu,X} from 'lucide-react';
+import { Menu, X } from 'lucide-react';
 
 const Sidebar: React.FC = () => {
   const [isOpen, setIsOpen] = useState(false);
 
   const mockMenuItems = [
-    { label: "Dashboard", href: "/" },
-    { label: "Manage Users", href: "/users" },
-    { label: "Invitations", href: "/invitations" },
-    { label: "Events", href: "/EventForm" },
-    { label: "Notifications", href: "/notifications" },
+    { label: 'Dashboard', href: '/' },
+    { label: 'Manage Users', href: '/users' },
+    { label: 'Invitations', href: '/invitations' },
+    { label: 'Events', href: '/EventForm' },
+    { label: 'Notifications', href: '/notifications' },
   ];
 
   return (
@@ -19,7 +19,7 @@ const Sidebar: React.FC = () => {
         onClick={() => setIsOpen(true)}
         className="p-2 m-2 rounded bg-gray-100 hover:bg-gray-200"
       >
-        <Menu/>
+        <Menu />
       </button>
 
       {/* Sidebar */}

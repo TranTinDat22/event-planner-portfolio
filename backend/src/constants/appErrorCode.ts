@@ -1,11 +1,19 @@
 
 const enum AppErrorCode {
+  // Invalid tokens
   InvalidAccessToken = "InvalidAccessToken",
+  InvalidRefreshToken = "InvalidRefreshToken",
+  InvalidSession = "InvalidSession",
+  
+  // Authentication errors with user's access and credentials
   UNAUTHORIZED = "UNAUTHORIZED",
-  UserNotFound = "UserNotFound",
+  AUTH_INVALID_CREDENTIALS = "AUTH_INVALID_CREDENTIALS",
+  AUTH_USER_NOT_FOUND = "AUTH_USER_NOT_FOUND",
+
+  // Request errors
+  BadRequest = "BadRequest",
   ResourceNotFound = "ResourceNotFound",
   Forbidden = "Forbidden",
 }
 
 export default AppErrorCode;
-

@@ -1,11 +1,9 @@
 import { Request, Response } from "express";
-import mongoose, { Types } from "mongoose";
+import mongoose from "mongoose";
 import Invitation, { IInvitation } from "@/models/invitation.model";
-import UserModel from '@/models/users.model'
+import UserModel from "@/models/users.model"
 import { BAD_REQUEST, CONFLICT, CREATED } from "@/constants/http";
 import appAssert from "@/utils/appAssert";
-import { request } from "http";
-import EventModel from "@/models/events.model";
 
 
 // GET all Invitations
@@ -91,7 +89,7 @@ export const getInvitationByID = async (
   }
 
   try {
-    const invitation = await Invitation.findById(id).populate('event');
+    const invitation = await Invitation.findById(id).populate("event");
     if (!invitation) {
       res.status(404).json({ error: "Invitation not found" });
       return;

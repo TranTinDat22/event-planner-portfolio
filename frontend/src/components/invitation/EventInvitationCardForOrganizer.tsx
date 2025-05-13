@@ -32,7 +32,9 @@ const EventInvitationCard: React.FC<Props> = ({ invitationId }) => {
   useEffect(() => {
     const fetchInvitation = async () => {
       try {
-        const res = await axios.get(`http://localhost:5000/api/invitation/${invitationId}`);
+        const res = await axios.get(
+          `http://localhost:5000/api/invitation/${invitationId}`
+        );
         setInvitation(res.data);
       } catch (err) {
         console.error('Failed to fetch invitation:', err);
@@ -49,7 +51,9 @@ const EventInvitationCard: React.FC<Props> = ({ invitationId }) => {
       if (!invitation?.senderId) return;
 
       try {
-        const res = await axios.get(`http://localhost:5000/api/users/id/${invitation.senderId}`);
+        const res = await axios.get(
+          `http://localhost:5000/api/users/id/${invitation.senderId}`
+        );
         setSender(res.data);
       } catch (err) {
         console.error('Failed to fetch sender info:', err);
@@ -63,7 +67,9 @@ const EventInvitationCard: React.FC<Props> = ({ invitationId }) => {
       if (!invitation?.senderId) return;
 
       try {
-        const res = await axios.get(`http://localhost:5000/api/users/id/${invitation.receiverId}`);
+        const res = await axios.get(
+          `http://localhost:5000/api/users/id/${invitation.receiverId}`
+        );
         setReciever(res.data);
       } catch (err) {
         console.error('Failed to fetch reciever info:', err);
@@ -113,7 +119,9 @@ const EventInvitationCard: React.FC<Props> = ({ invitationId }) => {
       {/* Sender, Title, Description */}
       <div className="mb-2">
         <p className="text-sm text-gray-600">
-          <span className="font-semibold">From:</span> {sender?.name ?? invitation.senderId} to {reciever?.name ?? invitation.receiverId}
+          <span className="font-semibold">From:</span>{' '}
+          {sender?.name ?? invitation.senderId} to{' '}
+          {reciever?.name ?? invitation.receiverId}
         </p>
         <p className="text-base font-bold text-gray-900">{invitation.title}</p>
         <p className="text-gray-700">{invitation.description}</p>
@@ -126,9 +134,9 @@ const EventInvitationCard: React.FC<Props> = ({ invitationId }) => {
         {/* <span className="text-gray-600">{event.attendeesCount}+ attendees</span> */}
 
         <div className="flex items-center justify-between mt-4 w-full">
-        <button className="text-blue-500 hover:underline">
-        View detail &gt;
-        </button>
+          <button className="text-blue-500 hover:underline">
+            View detail &gt;
+          </button>
           {!responded ? (
             <div className="flex gap-2 ">
               <button

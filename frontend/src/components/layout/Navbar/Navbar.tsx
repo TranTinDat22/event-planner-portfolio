@@ -38,7 +38,7 @@ const Navbar = () => {
     }, []);
 
     return (
-        <nav className="relative bg-[#F4F4F4] px-3 md:px-20">
+        <nav className="relative px-3 md:px-20">
             <div className="h-[70px] sm:h-[80px] md:h-[100px] flex items-center justify-between gap-4">
                 {/* Logo (left) */}
                 <div className="flex-shrink-0">
@@ -46,19 +46,19 @@ const Navbar = () => {
                 </div>
 
                 {/* Page navigation (center, grows to take space) */}
-                <div className="hidden md:flex flex-grow justify-center overflow-x-auto">
+                <div className="hidden min-[1000px]:flex flex-grow justify-center overflow-visible">
                     <PageNavigation role={user?.role ?? null} />
                 </div>
 
                 {/* Avatar + Logout (right) */}
-                <div className="hidden md:flex items-center gap-3 flex-shrink-0">
+                <div className="hidden min-[1000px]:flex items-center gap-3 flex-shrink-0">
                     {user && <UserSection src={user.avatar} userId={user.id} />}
                     <LogoutButton />
                 </div>
 
                 {/* Mobile menu toggle button */}
                 <button
-                    className="md:hidden text-3xl ml-2"
+                    className="min-[1000px]:hidden text-3xl ml-2"
                     onClick={() => setIsOpen(!isOpen)}
                 >
                     {isOpen ? <FiX /> : <FiMenu />}
@@ -67,13 +67,11 @@ const Navbar = () => {
 
             {/* Mobile navigation */}
             {isOpen && (
-                <div className="absolute z-20 top-[70px] left-0 w-full bg-[#F4F4F4] py-4 px-4 flex flex-col gap-4 md:hidden shadow-md mb-10">
+                <div className="absolute z-20 top-[70px] left-0 w-full bg-[#F4F4F4] py-4 px-4 flex flex-col gap-4 max-[1000px]:flex min-[1000px]:hidden shadow-md mb-10">
                     <PageNavigation role={user?.role ?? null} />
-                    {user && (
-                        <UserSection src={user.avatar} userId={user.id} />
-                    )}{" "}
+                    {user && <UserSection src={user.avatar} userId={user.id} />}
                     <span className="cursor-pointer ml-5">
-                        <LogoutButton />{" "}
+                        <LogoutButton />
                     </span>
                 </div>
             )}

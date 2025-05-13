@@ -3,7 +3,7 @@ import { createSlice } from '@reduxjs/toolkit';
 const discussionBoardSlice = createSlice({
   name: 'discussionBoard',
   initialState: {
-    posts: []
+    posts: [],
   },
   reducers: {
     // addPost: (state, action) => {
@@ -15,7 +15,7 @@ const discussionBoardSlice = createSlice({
     //     post.replies.push(action.payload.reply);
     //   }
     // }
-  }
+  },
 });
 
 // export const { addPost, replyPost } = discussionBoardSlice.actions;

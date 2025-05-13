@@ -22,7 +22,9 @@ import sessionRoutes from "@/routers/sessions.router";
 import discussionRoutes from "@/routers/discussion.router";
 import messagesRoutes from "@/routers/messages.router";
 import invitationRoutes from "@/routers/invitation.routers";
+import statisticsRouter from "@/routers/statistics.router"; // Import statistics routes
 import groupRoutes from "@/routers/group.router"; // Import group routes
+import settingRoutes from "@/routers/settings.router";
 
 dotenv.config(); // Load environment variables from .env file
 const app: Application = express();
@@ -41,7 +43,7 @@ app.use(cookieParser()); // Middleware to parse cookies
 // Verify website status
 app.get(
     "/",
-    catchErrors(async (req, res, next) => {
+    catchErrors(async (_req, res, _next) => {
         return res.status(httpStatus.OK).json({
             message: "Website is up and running!",
         });
@@ -52,7 +54,7 @@ app.get(
 app.use("/api/auth", authRoutes);
 
 // Protected routes (Each route requires authentication)
-app.use("/api/users", userRoutes); // User routes
+app.use("/api/users", authenticate, userRoutes); // User routes
 
 app.use("/api/events", authenticate, eventRoutes); // Event routes
 
@@ -66,14 +68,18 @@ app.use("/api/messages", authenticate, messagesRoutes); // Message routes
 
 app.use("/api/groups", authenticate, groupRoutes); // Group routes
 
+app.use("/api/stats", statisticsRouter); // Statistics routes
+
+app.use("/api/setting", authenticate, settingRoutes); // admin/setting routes
+
 // This serves everything under /uploads
 app.use(
     "/uploads/events",
-    express.static(path.join(__dirname, "@/uploads/events"))
+    express.static(path.join(__dirname, "../uploads/events"))
 );
 app.use(
     "/uploads/avatars",
-    express.static(path.join(__dirname, "@/uploads/avatars"))
+    express.static(path.join(__dirname, "../uploads/avatars"))
 );
 
 // Middleware to handle errors

@@ -1,5 +1,5 @@
-import React from "react";
-import { navigate } from "@/helpers/navigate";
+import React from 'react';
+import { navigate } from '@/helpers/navigate';
 
 type HomepageButtonsProps = {
   label: string;
@@ -7,16 +7,16 @@ type HomepageButtonsProps = {
 
 const HomepageButtons: React.FC<HomepageButtonsProps> = ({ label }) => {
   const handleClick = () => {
-    if (label === "Create New Event") {
-      navigate("/EventForm");
-    } else if (label === "View All Events") {
-      navigate("/MyEvent");
-    } else if (label === "View All Invitations") {
-      navigate("/");
-    } else if (label === "View Details") {
-      navigate("/event/:id/details");
+    if (label === 'Create New Event') {
+      navigate('/EventForm');
+    } else if (label === 'View All Events') {
+      navigate('/MyEvent');
+    } else if (label === 'View All Invitations') {
+      navigate('/');
+    } else if (label === 'View Details') {
+      navigate('/event/:id/details');
     } else {
-      console.warn("Unknown action for label:", label);
+      console.warn('Unknown action for label:', label);
     }
   };
 

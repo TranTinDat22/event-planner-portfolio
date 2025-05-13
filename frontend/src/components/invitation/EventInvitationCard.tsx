@@ -13,10 +13,10 @@ type Invitation = {
     date: string;
     isPublic: boolean;
     attendeesCount: number;
-    image_url: "string";
+    image_url: 'string';
   };
   receiverId: string;
-  rsvpStatus: String; 
+  rsvpStatus: String;
 };
 
 type Props = {
@@ -24,18 +24,22 @@ type Props = {
   currentUserId: string;
 };
 
-const EventInvitationCard: React.FC<Props> = ({ invitationId, currentUserId  }) => {
+const EventInvitationCard: React.FC<Props> = ({
+  invitationId,
+  currentUserId,
+}) => {
   const [invitation, setInvitation] = useState<Invitation | null>(null);
   const [sender, setSender] = useState<{ name: string } | null>(null);
   const [error, setError] = useState<string | null>(null);
   const [isModalOpen, setIsModalOpen] = useState(false);
 
-
   // Fetch invitation
   useEffect(() => {
     const fetchInvitation = async () => {
       try {
-        const res = await axios.get(`http://localhost:5000/api/invitation/${invitationId}`);
+        const res = await axios.get(
+          `http://localhost:5000/api/invitation/${invitationId}`
+        );
         console.log('Fetched invitation:', res.data); // Add this
         setInvitation(res.data);
       } catch (err) {
@@ -53,7 +57,9 @@ const EventInvitationCard: React.FC<Props> = ({ invitationId, currentUserId  }) 
       if (!invitation?.senderId) return;
 
       try {
-        const res = await axios.get(`http://localhost:5000/api/users/id/${invitation.senderId}`);
+        const res = await axios.get(
+          `http://localhost:5000/api/users/id/${invitation.senderId}`
+        );
         setSender(res.data);
       } catch (err) {
         console.error('Failed to fetch sender info:', err);
@@ -66,26 +72,30 @@ const EventInvitationCard: React.FC<Props> = ({ invitationId, currentUserId  }) 
   const viewDetail = () => {
     setIsModalOpen(true);
   };
-  
 
   const handleRSVP = async (decision: 'accept' | 'deny') => {
     if (!invitation) return;
-    
-  
+
     try {
       await axios.patch(
         `http://localhost:5000/api/invitation/${invitationId}/${decision}`,
         {},
         { withCredentials: true }
       );
-      setInvitation({ ...invitation, rsvpStatus: decision === 'accept' ? 'accepted' : 'declined' });
-      alert(`You have ${decision === 'accept' ? 'accepted' : 'declined'} the invitation.`);
+      setInvitation({
+        ...invitation,
+        rsvpStatus: decision === 'accept' ? 'accepted' : 'declined',
+      });
+      alert(
+        `You have ${
+          decision === 'accept' ? 'accepted' : 'declined'
+        } the invitation.`
+      );
     } catch (error) {
       console.error('RSVP failed:', error);
       alert('Something went wrong while submitting your RSVP.');
     }
   };
-  
 
   // UI early returns must be after all hook calls
   if (error) return <div>{error}</div>;
@@ -93,10 +103,7 @@ const EventInvitationCard: React.FC<Props> = ({ invitationId, currentUserId  }) 
   if (!invitation) return <div>Loading invitation...</div>;
   const isSender = invitation.senderId === currentUserId;
 
-
   const { event } = invitation;
-
-
 
   return (
     <div className="bg-white border border-gray-300 rounded-xl p-4 shadow-sm max-w-3xl w-full relative text-sm">
@@ -117,7 +124,8 @@ const EventInvitationCard: React.FC<Props> = ({ invitationId, currentUserId  }) 
       {/* Sender, Title, Description */}
       <div className="mb-2">
         <p className="text-sm text-gray-600">
-          <span className="font-semibold">From:</span> {sender?.name ?? invitation.senderId}
+          <span className="font-semibold">From:</span>{' '}
+          {sender?.name ?? invitation.senderId}
         </p>
         <p className="text-base font-bold text-gray-900">{invitation.title}</p>
         <p className="text-gray-700">{invitation.description}</p>
@@ -130,48 +138,48 @@ const EventInvitationCard: React.FC<Props> = ({ invitationId, currentUserId  }) 
         {/* <span className="text-gray-600">{event.attendeesCount}+ attendees</span> */}
 
         <div className="flex items-center justify-between mt-4 w-full">
-        <button className="text-blue-500 hover:underline" onClick={viewDetail}>
-        View detail &gt;
-        </button>
-        {!isSender && invitation.rsvpStatus === 'pending' ? (
-          <div className="flex gap-1.5">
-            <button
-              onClick={() => handleRSVP('accept')}
-              className="w-8 h-8 flex items-center justify-center bg-green-100 text-green-600 rounded-full hover:bg-green-200"
-              title="Accept"
-            >
-              ✓
-            </button>
-            <button
-              onClick={() => handleRSVP('deny')}
-              className="w-8 h-8 flex items-center justify-center bg-red-100 text-red-600 rounded-full hover:bg-red-200"
-              title="Deny"
-            >
-              ✕
-            </button>
-          </div>
-        ) : (
-          !isSender && <span className="text-green-600 font-medium">Responsed</span>
-        )}
-
-          
+          <button
+            className="text-blue-500 hover:underline"
+            onClick={viewDetail}
+          >
+            View detail &gt;
+          </button>
+          {!isSender && invitation.rsvpStatus === 'pending' ? (
+            <div className="flex gap-1.5">
+              <button
+                onClick={() => handleRSVP('accept')}
+                className="w-8 h-8 flex items-center justify-center bg-green-100 text-green-600 rounded-full hover:bg-green-200"
+                title="Accept"
+              >
+                ✓
+              </button>
+              <button
+                onClick={() => handleRSVP('deny')}
+                className="w-8 h-8 flex items-center justify-center bg-red-100 text-red-600 rounded-full hover:bg-red-200"
+                title="Deny"
+              >
+                ✕
+              </button>
+            </div>
+          ) : (
+            !isSender && (
+              <span className="text-green-600 font-medium">Responsed</span>
+            )
+          )}
         </div>
-        
       </div>
-            {invitation && (
+      {invitation && (
         <InvitationModal
           isOpen={isModalOpen}
           onClose={() => setIsModalOpen(false)}
-          invitation ={{
+          invitation={{
             ...invitation,
             sender: sender,
           }}
         />
       )}
-
-          </div>
-          
-        );
-      };
+    </div>
+  );
+};
 
 export default EventInvitationCard;

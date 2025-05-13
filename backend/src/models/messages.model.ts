@@ -1,4 +1,4 @@
-import mongoose, { Document, Schema } from "mongoose";
+import mongoose, { Document, Schema } from 'mongoose';
 
 /**
  * Interface representing a discussion Message document in MongoDB.
@@ -6,7 +6,7 @@ import mongoose, { Document, Schema } from "mongoose";
 export interface Message extends Document {
   messageId: string; // Unique identifier for the Message
   discussionId: string; // ID of the discussion this Message belongs to
-  parentMessageId?: string; // Optional ID of the parent Message if it's a reply to another Message
+  parentMessageId?: string; // Optional ID of the parent Message if it"s a reply to another Message
   authorId: string; // ID of the user who discussed the Message
   content: string; // The text content of the Message
   createdAt?: Date; // Timestamp for when the Message was created (auto-generated)
@@ -19,7 +19,7 @@ export interface Message extends Document {
 const MessageSchema: Schema<Message> = new Schema(
   {
     messageId: { type: String, required: true },
-    discussionId: { type: String, required: true }, // Associated discussion's ID
+    discussionId: { type: String, required: true }, // Associated discussion"s ID
     parentMessageId: { type: String, required: false }, // Optional parent Message ID for nested replies
     authorId: { type: String, required: true }, // User who authored the Message
     content: { type: String, required: true }, // Main content of the Message
@@ -34,5 +34,5 @@ MessageSchema.methods.omitSensitiveFields = function () {
 };
 
 // Exporting the model to be used in controllers/services
-const MessageModel = mongoose.model<Message>("Message", MessageSchema);
+const MessageModel = mongoose.model<Message>('Message', MessageSchema);
 export default MessageModel;

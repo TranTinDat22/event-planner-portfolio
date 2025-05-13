@@ -1,10 +1,10 @@
-import "@/pages/events/event.css";
-import { useNavigate } from "react-router-dom";
-import { useEffect, useState } from "react";
-import { useParams } from "react-router-dom";
-import { useAppSelector } from "@/hooks/useAuth";
-import Banner from "@/components/layout/Banner";
-import axios from "axios";
+import '@/pages/events/event.css';
+import { useNavigate } from 'react-router-dom';
+import { useEffect, useState } from 'react';
+import { useParams } from 'react-router-dom';
+import { useAppSelector } from '@/hooks/useAuth';
+import Banner from '@/components/layout/Banner';
+import axios from 'axios';
 
 const EventDetails = () => {
   const navigate = useNavigate();
@@ -18,7 +18,7 @@ const EventDetails = () => {
   console.log(id);
 
   const fetchEvent = async () => {
-    console.log("fetch event reached");
+    console.log('fetch event reached');
     try {
       const response = await axios.get(
         `http://localhost:4000/api/events/${id}`,
@@ -32,7 +32,7 @@ const EventDetails = () => {
   };
 
   const fetchOrganizer = async () => {
-    console.log("fetch organizer reached");
+    console.log('fetch organizer reached');
     try {
       const response = await axios.get(
         `http://localhost:4000/api/users/id/${event.organizer_id}`,
@@ -64,18 +64,18 @@ const EventDetails = () => {
   console.log(event.organizer_id);
 
   // Check the Event Type is Public/Private
-  const isPublic = event.type === "Public";
+  const isPublic = event.type === 'Public';
   // Check the current user is organizer or not
   const isOrganizer = user?._id === organizer._id;
 
   const handleReturn = () => {
     // Navigate to My Events Page
-    navigate("/MyEvent");
+    navigate('/MyEvent');
   };
 
   return (
     <section className="event-details-container">
-      <Banner title="View Event Details"/>
+      <Banner title="View Event Details" />
       <div className="event-detail-header">
         {/* Back Button */}
         <button
@@ -107,7 +107,7 @@ const EventDetails = () => {
 
           {/* User Role */}
           <div className="user-role text-center">
-            {isOrganizer ? "(Organizer)" : "Attendee"}
+            {isOrganizer ? '(Organizer)' : 'Attendee'}
           </div>
 
           {/* Date & Time */}
@@ -123,9 +123,9 @@ const EventDetails = () => {
                 >
                   <path d="M12.75 12.75a.75.75 0 1 1-1.5 0 .75.75 0 0 1 1.5 0ZM7.5 15.75a.75.75 0 1 0 0-1.5.75.75 0 0 0 0 1.5ZM8.25 17.25a.75.75 0 1 1-1.5 0 .75.75 0 0 1 1.5 0ZM9.75 15.75a.75.75 0 1 0 0-1.5.75.75 0 0 0 0 1.5ZM10.5 17.25a.75.75 0 1 1-1.5 0 .75.75 0 0 1 1.5 0ZM12 15.75a.75.75 0 1 0 0-1.5.75.75 0 0 0 0 1.5ZM12.75 17.25a.75.75 0 1 1-1.5 0 .75.75 0 0 1 1.5 0ZM14.25 15.75a.75.75 0 1 0 0-1.5.75.75 0 0 0 0 1.5ZM15 17.25a.75.75 0 1 1-1.5 0 .75.75 0 0 1 1.5 0ZM16.5 15.75a.75.75 0 1 0 0-1.5.75.75 0 0 0 0 1.5ZM15 12.75a.75.75 0 1 1-1.5 0 .75.75 0 0 1 1.5 0ZM16.5 13.5a.75.75 0 1 0 0-1.5.75.75 0 0 0 0 1.5Z" />
                   <path
-                    fill-rule="evenodd"
+                    fillRule="evenodd"
                     d="M6.75 2.25A.75.75 0 0 1 7.5 3v1.5h9V3A.75.75 0 0 1 18 3v1.5h.75a3 3 0 0 1 3 3v11.25a3 3 0 0 1-3 3H5.25a3 3 0 0 1-3-3V7.5a3 3 0 0 1 3-3H6V3a.75.75 0 0 1 .75-.75Zm13.5 9a1.5 1.5 0 0 0-1.5-1.5H5.25a1.5 1.5 0 0 0-1.5 1.5v7.5a1.5 1.5 0 0 0 1.5 1.5h13.5a1.5 1.5 0 0 0 1.5-1.5v-7.5Z"
-                    clip-rule="evenodd"
+                    clipRule="evenodd"
                   />
                 </svg>
               </div>
@@ -159,11 +159,11 @@ const EventDetails = () => {
           {/* Tag on top-left */}
           <div
             className={`absolute lg:top-7 lg:left-7 lg:px-5 lg:py-2.5 top-4 left-4 px-3 py-1.5 rounded-xl inline-flex items-center gap-1 ${
-              isPublic ? "bg-green-500" : "bg-red-500"
+              isPublic ? 'bg-green-500' : 'bg-red-500'
             }`}
           >
             <span className="text-white lg:text-xl font-bold leading-snug">
-              {isPublic ? "Public" : "Private"}
+              {isPublic ? 'Public' : 'Private'}
             </span>
           </div>
 
@@ -216,7 +216,7 @@ const EventDetails = () => {
 
               <div className="text-black lg:text-xl leading-tight">
                 {isOrganizer
-                  ? organizer.username + " (Me)"
+                  ? organizer.username + ' (Me)'
                   : organizer.username}
               </div>
             </div>
@@ -228,14 +228,14 @@ const EventDetails = () => {
                 Full name:
               </span>
               <span className="text-black lg:text-xl font-normal">
-                {" "}
+                {' '}
                 {organizer.name}
               </span>
             </p>
             <p>
               <span className="text-black lg:text-xl font-bold">Email:</span>
               <span className="text-black lg:text-xl font-normal">
-                {" "}
+                {' '}
                 {organizer.email}
               </span>
             </p>
