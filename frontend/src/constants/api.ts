@@ -62,6 +62,8 @@ const attachResponseInterceptor = (
           });
         }
       }
+      
+      return Promise.reject(error);
     }
   );
 };

@@ -37,7 +37,7 @@ export const protectRoute = async (
       user,
       UNAUTHORIZED,
       "Unauthorized: User not found",
-      AppErrorCode.UserNotFound
+      AppErrorCode.AUTH_USER_NOT_FOUND
     );
 
     // Assign user and optionally userId to the request

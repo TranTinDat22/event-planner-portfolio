@@ -20,6 +20,7 @@ const handleZodError = (res: Response, error: z.ZodError) => {
 
 // Handles application-specific errors
 const handleAppError = (res: Response, err: AppError) => {
+  console.log('\nreached app error: ', err.message);
   return res.status(err.statusCode).json({
     success: false,
     message: err.message,

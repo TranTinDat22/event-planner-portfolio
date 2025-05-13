@@ -6,6 +6,7 @@ import { navigate } from '@/helpers/navigate';
 import handleAxiosError from '@/errors/axiosErrors';
 import { AdminNavigation } from '@/enums/admin.enums';
 import { UserNavigation } from '@/enums/user.enums';
+import { AxiosError } from 'axios';
 
 export default function FormLogin() {
   // State management for form fields and UI
@@ -58,6 +59,8 @@ export default function FormLogin() {
         navigate(UserNavigation.HOME.path); // Redirect to default homepage for non-admin users
       }
     } catch (err: any) {
+      console.error("🔥 Raw error object:", err);
+
       const { message } = handleAxiosError(err);
       setError(message);
       dispatch(loginFailure(message));

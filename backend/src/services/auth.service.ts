@@ -1,4 +1,4 @@
-import UserModel, { userModel } from '@/models/users.model';
+import UserModel from '@/models/users.model';
 import SessionModel from '@/models/session.model';
 import {
   INTERNAL_SERVER_ERROR,
@@ -19,6 +19,7 @@ import { ONE_DAY_MS, thirtyDaysFromNow, oneYearFromNow } from '@/utils/date';
 import VerificationCodeModel from '@/models/verificationCode.model';
 import VerificationCodeType from '@/constants/verificationCodeTypes';
 import { sendResetPasswordEmail } from '@/utils/nodemailer';
+import AppErrorCode from '@/constants/appErrorCode';
 
 // LOGIN & REGISTER USER SERVICE
 export type CreateAccountParams = {
@@ -106,16 +107,16 @@ export const loginUser = async ({
   // }
 
   // 2. appAssert
-  appAssert(user, UNAUTHORIZED, 'Invalid email or password');
+  appAssert(user, UNAUTHORIZED, 'Invalid email or password', AppErrorCode.AUTH_INVALID_CREDENTIALS);
 
   // validate the password from the request
   const isValid = await user.comparePassword(password);
-  appAssert(isValid, UNAUTHORIZED, 'Invalid email or password');
+  appAssert(isValid, UNAUTHORIZED, 'Invalid email or password', AppErrorCode.AUTH_INVALID_CREDENTIALS);
 
   // Create a session
   const userID = user._id;
   const session = await SessionModel.create({
-    userID,
+    userId: userID,
     userAgent,
   });
 
@@ -145,7 +146,7 @@ export const refreshUserAccessToken = async (refreshToken: string) => {
   const { payload } = verifyToken<RefreshTokenPayload>(refreshToken, {
     secret: refreshTokenSignOptions.secret,
   });
-  appAssert(payload, UNAUTHORIZED, 'Invalid refresh token');
+  appAssert(payload, UNAUTHORIZED, 'Invalid refresh token', AppErrorCode.InvalidRefreshToken);
 
   // Assign new session to the user
   const session = await SessionModel.findById(payload.sessionId);
@@ -153,7 +154,8 @@ export const refreshUserAccessToken = async (refreshToken: string) => {
   appAssert(
     session && session.expiresAt.getTime() > now,
     UNAUTHORIZED,
-    'Session expired'
+    'Session expired',
+    AppErrorCode.InvalidSession
   );
 
   // Refresh session for another 30 days before their session expires
@@ -211,7 +213,7 @@ export const updateUserPassword = async (
   newPassword: string
 ) => {
   const user = await UserModel.findById(userId);
-  appAssert(user, NOT_FOUND, 'User not found');
+  appAssert(user, NOT_FOUND, 'User not found', AppErrorCode.AUTH_USER_NOT_FOUND);
 
   user.password = newPassword;
   await user.save();
@@ -222,7 +224,7 @@ export const updateUserPassword = async (
 export const sendResetPasswordEmailToUser = async (email: string) => {
   // Get user by email
   const user = await UserModel.findOne({ email });
-  appAssert(user, NOT_FOUND, 'User not found');
+  appAssert(user, NOT_FOUND, 'User not found', AppErrorCode.AUTH_USER_NOT_FOUND);
 
   // Send the verification code
   const token = generateResetToken(user.id);

@@ -6,10 +6,8 @@ import loginUser, {
   updateUserPassword,
   createAccount,
 } from '@/services/auth.service';
-import { Request, Response } from 'express';
 import { OK, UNAUTHORIZED, CREATED } from '@/constants/http';
 import {
-  emailSchema,
   forgotPasswordSchema,
   loginSchema,
   resetPasswordSchema,
@@ -26,6 +24,7 @@ import {
   setAuthCookies,
 } from '@/utils/cookies';
 import SessionModel from '@/models/session.model';
+import AppErrorCode from '@/constants/appErrorCode';
 
 // Validate Login function
 
@@ -76,7 +75,7 @@ export const logoutHandler = catchErrors(async (req, res) => {
 // Refresh Tokens
 export const refreshHandler = catchErrors(async (req, res) => {
   const refreshToken = req.cookies.refreshToken as string | undefined;
-  appAssert(refreshToken, UNAUTHORIZED, 'Missing refresh token');
+  appAssert(refreshToken, UNAUTHORIZED, 'Missing refresh token', AppErrorCode.InvalidRefreshToken);
 
   const { accessToken, newRefreshToken } = await refreshUserAccessToken(
     refreshToken
