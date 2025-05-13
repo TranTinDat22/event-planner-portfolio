@@ -41,7 +41,7 @@ const PageNavigation: React.FC<PageNavigationProps> = ({
     const handleMouseLeave = () => {
         const id = setTimeout(() => {
             setOpenIndex(null);
-        }, 300); // 👈 delay 300ms
+        }, 100); // delay 100ms
         setTimeoutId(id);
     };
 
@@ -51,11 +51,11 @@ const PageNavigation: React.FC<PageNavigationProps> = ({
                 {navItems.map((item: NavItem, index: number) => (
                     <li
                         key={index}
-                        className="relative cursor-pointer hover:bg-gray-200"
+                        className="relative cursor-pointer"
                         onMouseEnter={() => handleMouseEnter(index)}
                         onMouseLeave={handleMouseLeave}
                     >
-                        <span className="text-black text-base sm:text-lg md:text-xl font-medium font-['SF_Pro']">
+                        <span className="text-black hover:text-[#00B4D8] text-sm sm:text-base md:text-lg lg:text-xl font-medium font-['SF_Pro']">
                             {item.label}
                         </span>
                         {item.children && openIndex === index && (
@@ -65,7 +65,7 @@ const PageNavigation: React.FC<PageNavigationProps> = ({
                                         <li key={cIndex}>
                                             <Link
                                                 to={child.path}
-                                                className={`block px-4 py-2 whitespace-nowrap text-sm sm:text-base text-gray-800 hover:bg-blue-100 ${
+                                                className={`block px-4 py-2 whitespace-nowrap text-xs sm:text-sm md:text-base text-gray-800 hover:text-[#00B4D8] ${
                                                     isActive(child.path)
                                                         ? "font-bold"
                                                         : ""
