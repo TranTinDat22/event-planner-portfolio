@@ -7,7 +7,7 @@ import EventForm from '@/components/event/CreateEvent/EventForm';
 import MyEventsPage from '@/components/event/MyEvent/MyEventPage';
 import EventView from '@/components/event/CreateEvent/EventView';
 import ProfilePage from '@/components/user/ProfilePage';
-import Layout from '@/pages/Layout';
+import Layout from '@/pages/layout';
 import LayoutWithoutFooter from '@/pages/LayoutWithoutFooter';
 import MockDiscussion from '@/pages/discussions/mockDiscussion';
 import Discussion from '@/pages/discussions/discussion';
@@ -52,7 +52,7 @@ function App() {
           {/* ADMIN layout and routes */}
           <Route path="/admin/dashboard" element={<AdminDashboard />} />
           <Route path="/admin/users" element={<UserManagementPage />} />
-          <Route path="/admin/events" element={<EventManagement />} />
+          {/* <Route path="/admin/events" element={<EventManagement />} /> */}
           <Route path="/admin/invitations" element={<InvitationManagement />} />
           <Route
             path="/admin/notifications"

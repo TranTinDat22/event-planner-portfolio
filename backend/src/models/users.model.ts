@@ -44,7 +44,7 @@ const UserSchema: Schema = new Schema<userModel>(
     email: { type: String, required: true, unique: true },
     password: { type: String, required: true },
     dateOfBirth: { type: Date, required: true },
-    verified: { type: Boolean, default: false, required: true },
+    verified: { type: Boolean, default: false },
     avatar: { type: String, default: null },
     role: { type: String, default: UserRole.USER },
     status: { type: String, default: UserStatus.ACTIVE },
