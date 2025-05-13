@@ -7,9 +7,9 @@ type Props = {
 };
 
 const UserSection: React.FC<Props> = ({ src, userId }) => {
-  const handleClick = (userId: string) => {
-    navigate(`/${userId}/user-detail`); // Navigate to the user"s personal UserDetail page
-  };
+    const handleClick = (userId: string) => {
+        navigate(`/profile`); // Navigate to the user's personal UserDetail page
+    };
 
   return (
     <div

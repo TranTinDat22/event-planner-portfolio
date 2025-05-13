@@ -1,12 +1,12 @@
 import { useAppSelector } from '@/hooks/useAuth';
-import { getUserId } from '@/store/authSlice';
 import { formatDistanceToNow } from 'date-fns';
 import { useDiscussionData } from '@/hooks/useDiscussionData';
 import { useEffect, useState } from 'react';
 import { navigate } from '@/helpers/navigate';
 
 export default function Discussion() {
-  const userId = useAppSelector(getUserId);
+    const { user } = useAppSelector((state) => state.auth);
+    const userId = user?._id;
 
   const {
     discussions,

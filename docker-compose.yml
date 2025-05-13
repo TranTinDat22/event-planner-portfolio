@@ -1,0 +1,18 @@
+services:
+    mongo:
+        image: mongo:7.0.12
+        ports:
+            - "27017:27017"
+        volumes:
+            - mongo_volume:/data/db
+    backend:
+        build: ./backend
+        ports:
+            - "4000:4000"
+        env_file:
+            - ./backend/.env
+        environment:
+            - MONGO_URI=mongodb+srv://practice:wepracticedb69@cluster0.z6hrw31.mongodb.net/?retryWrites=true&w=majority&appName=Cluster0
+
+volumes:
+    mongo_volume:

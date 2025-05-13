@@ -1,5 +1,5 @@
 import { useDispatch } from 'react-redux';
-import { logout as logoutAction } from '@/store/authSlice'; // adjust path to your slice
+import { logout as logoutAction } from '@/redux/slices/authSlice'; // adjust path to your slice
 import Cookies from 'js-cookie'; // only if you"re using cookies
 import { authApi } from '@/constants/api';
 import { navigate } from '@/helpers/navigate';
@@ -17,7 +17,7 @@ export default function LogoutButton() {
     localStorage.removeItem('accessToken'); // If using localStorage
     try {
       // Delete cookies from backend using logout api
-      const response = authApi.get('/logout', { withCredentials: true });
+      const response = authApi.post('/logout', { withCredentials: true });
       console.log(response); // Console log user"s details to check
     } catch (err) {
       console.log(err);

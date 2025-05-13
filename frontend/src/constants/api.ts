@@ -1,7 +1,9 @@
-import axios from 'axios';
-import { navigate } from '@/helpers/navigate'; // adjust path as needed
+import axios from "axios";
+import { navigate } from "@/helpers/navigate"; // adjust path as needed
+import { store } from "@/redux/store";
+import { setToast } from "@/redux/slices/toastSlice";
 
-const baseURL = 'http://localhost:4000/api';
+const baseURL = "http://localhost:4000/api";
 
 // Factory to create API clients with credentials
 const createApiClient = (path: string) =>
@@ -25,47 +27,77 @@ const refreshClient = axios.create({
   withCredentials: true,
 });
 
+// Function to handle error messages
+const errorMessages: { [key: number]: string } = {
+    7007: "ABC => Dung cho custom error message",
+};
+
+const notDisplayErrorToast = [6005, 8009]; // List of error codes that should not display a toast
+
 // Interceptor logic
 const attachResponseInterceptor = (
   apiInstance: ReturnType<typeof createApiClient>
 ) => {
-  apiInstance.interceptors.response.use(
-    (response) => response,
-    async (error) => {
-      const originalRequest = error.config;
-      const { response } = error;
+    apiInstance.interceptors.response.use(
+        (response) => response,
+        async (error) => {
+            const originalRequest = error.config;
+            const { response } = error;
 
-      // Check for token expiration (401 + InvalidAccessToken)
-      if (
-        response?.status === 401 &&
-        response.data?.errorCode === 'InvalidAccessToken'
-      ) {
-        try {
-          // Attempt token refresh
-          await refreshClient.get('/auth/refresh');
+            const dispatch = store.dispatch;
 
-          const newAccessToken = localStorage.getItem('accessToken');
-          if (newAccessToken) {
-            originalRequest.headers.Authorization = `Bearer ${newAccessToken}`;
-          }
+            // Check for token expiration (401 + InvalidAccessToken)
+            if (
+                response?.status === 401 &&
+                response.data?.errorCode === "InvalidAccessToken"
+            ) {
+                try {
+                    // Attempt token refresh
+                    await refreshClient.post("/auth/refresh");
 
-          // Retry the original request
-          return apiInstance(originalRequest);
-        } catch (refreshError) {
-          // Clean up and redirect if refresh fails
-          localStorage.removeItem('accessToken');
-          navigate('/login', { replace: true });
+                    const newAccessToken = localStorage.getItem("accessToken");
+                    if (newAccessToken) {
+                        originalRequest.headers.Authorization = `Bearer ${newAccessToken}`;
+                    }
 
-          return Promise.reject({
-            message: 'Session expired. Please login again.',
-            code: 'SESSION_EXPIRED',
-          });
+                    // Retry the original request
+                    return apiInstance(originalRequest);
+                } catch (refreshError) {
+                    // Clean up and redirect if refresh fails
+                    localStorage.removeItem("accessToken");
+                    navigate("/login", { replace: true });
+
+                    dispatch(
+                        setToast({
+                            type: "error",
+                            message: "Session expired. Please login again.",
+                        })
+                    );
+
+                    return Promise.reject({
+                        message: "Session expired. Please login again.",
+                        code: "SESSION_EXPIRED",
+                    });
+                }
+            }
+
+            const errorCode = response?.data?.errorCode;
+            const message = response?.data?.message;
+
+            if (errorCode && !notDisplayErrorToast.includes(errorCode)) {
+                const msg =
+                    errorMessages[errorCode] || message || "An error occurred.";
+                dispatch(
+                    setToast({
+                        type: "error",
+                        message: msg,
+                    })
+                );
+            }
+
+            return Promise.reject(error);
         }
-      }
-      
-      return Promise.reject(error);
-    }
-  );
+    );
 };
 
 // Attach interceptors to all clients

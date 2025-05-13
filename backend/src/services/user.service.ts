@@ -3,7 +3,7 @@ import UserModel from "@/models/users.model";
 import EventModel from "@/models/events.model";
 import appAssert from "@/utils/appAssert";
 import { NOT_FOUND } from "@/constants/http";
-import bcrypt from "bcrypt";
+import bcrypt from "bcryptjs";
 
 interface UpdateUserData {
     username?: string;
@@ -20,8 +20,8 @@ export default class UserService {
 
     // Get user by ID
     static async getUserById(userId: string) {
-        const user = await UserModel.findById(userId);
-        return await UserModel.findById(user);
+    const user = await UserModel.findById(userId).select("-password");
+        return user;
     }
 
     // Search users by name (case-insensitive)

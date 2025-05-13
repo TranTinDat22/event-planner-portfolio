@@ -20,8 +20,8 @@ import WelcomeBanner from '@/components/layout/WelcomeBanner';
 import { AdminSettings } from '@/pages/admin/AdminSettings';
 
 const AdminDashboard = () => <div>Admin Dashboard</div>;
-const UserManagement = () => <div>User Management</div>;
-const EventManagement = () => <div>Event Management</div>;
+const UserManagementPage = () => <div>User Management</div>;
+const AdminEventManagementPage = () => <div>Event Management</div>;
 const InvitationManagement = () => <div>Invitation Management</div>;
 const NotificationManagement = () => <div>Notification Management</div>;
 function App() {
@@ -67,9 +67,29 @@ function App() {
           <Route path="/discussions" element={<Discussion />} />
           <Route path="/mockdiscussion" element={<MockDiscussion />} />
         </Route>
-      </Routes>
-    </Provider>
-  );
+
+                {/* ADMIN layout and routes */}
+                <Route path="/admin/dashboard" element={<AdminDashboard />} />
+                <Route
+                    path="/eventmanagement/view"
+                    element={<AdminEventManagementPage />}
+                />
+                <Route
+                    path="/usermanagement/view"
+                    element={<UserManagementPage />}
+                />
+                <Route
+                    path="/admin/invitations"
+                    element={<InvitationManagement />}
+                />
+                <Route
+                    path="/admin/notifications"
+                    element={<NotificationManagement />}
+                />
+                <Route path="/admin/settings" element={<SettingManagement />} />
+            </Routes>
+        </Provider>
+    );
 }
 
 export default App;
