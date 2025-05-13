@@ -1,7 +1,7 @@
 import React, { useEffect, useState } from 'react';
 import { useSelector } from 'react-redux';
 import { RootState } from '@/redux/store';
-import EventInvitationCard from '@/components/invitation/EventInvitationCard';
+import EventInvitationCard from '@/components/invitation and notification/EventInvitationCard';
 import axios from 'axios';
 import SideBar from '@/components/common/Sidebar';
 

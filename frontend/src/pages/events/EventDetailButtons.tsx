@@ -6,7 +6,7 @@ import {
   eventsApi,
   userApi,
   requestsApi,
-  groupsApi,
+  groupApi,
   invitationsApi,
 } from "@/constants/api";
 
@@ -50,7 +50,7 @@ const EventDetailButtons: React.FC<ButtonProps> = ({ type, event }) => {
       console.log("Starting deletion for event:", event);
 
       // Step 1: Get the group and list of attendees
-      const groupResponse = await groupsApi.get(`/${event._id}`, {
+      const groupResponse = await groupApi.get(`/${event._id}`, {
         withCredentials: true,
       });
       const group = groupResponse.data;
@@ -67,7 +67,7 @@ const EventDetailButtons: React.FC<ButtonProps> = ({ type, event }) => {
       console.log("Event delete response:", eventDeleteRes.status);
 
       // Step 3: Delete the group associated with the event
-      const groupDeleteRes = await groupsApi.delete(`/event/${event._id}`, {
+      const groupDeleteRes = await groupApi.delete(`/event/${event._id}`, {
         withCredentials: true,
       });
       console.log("Group delete response:", groupDeleteRes.status);

@@ -3,10 +3,26 @@ import axios from "axios";
 import { useNavigate } from "react-router-dom";
 import { Event } from "@/types/event.type";
 import { useAppSelector } from "@/hooks/useAuth";
-import { requestsApi, groupsApi } from "@/constants/api";
+import { requestsApi, groupApi } from "@/constants/api";
 
 interface EventCardProps {
-    event: Event;
+  event: {
+    _id: string;
+  title: string;
+  location: string;
+  description: string;
+  date: string;
+  start_time: string;
+  end_time: string;
+  theme: string;
+  type: 'Public' | 'Private';
+  status: string;
+  image_url?: string;
+  organizer_id: string; 
+  createdAt: string;
+  updatedAt: string;
+  __v: number;
+  };
 }
 
 export const EventCard: React.FC<EventCardProps> = ({ event }) => {
@@ -16,23 +32,31 @@ export const EventCard: React.FC<EventCardProps> = ({ event }) => {
 
     const isPublic = event.type === "Public";
     const userId = user?._id;
-    const isOrganizer = event.organizer_id._id === userId;
+    const isOrganizer = event.organizer_id === userId;
 
     useEffect(() => {
         if (!event._id) return;
 
         const checkIfUserIsAttendee = async () => {
-            try {
-                const groupRes = await groupsApi.get(`/${event._id}`);
-                const userIds = groupRes.data.user_ids;
-                const isAttendee = userIds.some(
-                    (u: any) => u._id === user?._id
-                );
-                setIsAttendee(isAttendee);
-            } catch (err) {
-                console.error("Error checking attendee status:", err);
-            }
-        };
+          try {
+              const groupRes = await groupApi.get(`/${event._id}`);
+      
+              if (!groupRes.data || !Array.isArray(groupRes.data.user_ids)) {
+                  console.warn("Group data is missing or malformed:", groupRes.data);
+                  setIsAttendee(false); // Or handle differently depending on your logic
+                  return;
+              }
+      
+              const userIds = groupRes.data.user_ids;
+              const isAttendee = userIds.some(
+                  (u: any) => u._id === user?._id
+              );
+              setIsAttendee(isAttendee);
+          } catch (err) {
+              console.error("Error checking attendee status:", err);
+              setIsAttendee(false); // Optional fallback
+          }
+      };
         checkIfUserIsAttendee();
     }, [event._id, user?._id]);
 

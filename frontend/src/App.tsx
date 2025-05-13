@@ -12,7 +12,8 @@ import LayoutWithoutFooter from "@/pages/LayoutWithoutFooter";
 import MockDiscussion from "@/pages/discussions/mockDiscussion";
 import Discussion from "@/pages/discussions/discussion";
 import EventDetails from "@/pages/events/EventDetails";
-// import InvitationTestPage from "@/components/invitation/testInvitationPage";
+import InvitationTestPage from "@/components/invitation and notification/testInvitationPage";
+import NotificationPage from "./components/invitation and notification/NotificationPage";
 import Homepage from "@/pages/dashboard/Homepage";
 import { setNavigate } from "@/helpers/navigate";
 // import InvitationCard from "@/pages/dashboard/InvitationCard";
@@ -48,11 +49,11 @@ function App() {
                     <Route path={RoutePath.EVENTS} element={<MyEventsPage />} />
                     <Route
                         path={RoutePath.INVITATIONS}
-                        element={<div>Invitations Page</div>}
+                        element={<InvitationTestPage/>}
                     />
                     <Route
                         path={RoutePath.NOTIFICATIONS}
-                        element={<div>Notifications Page</div>}
+                        element={<NotificationPage/>}
                     />
                     <Route path={RoutePath.PROFILE} element={<ProfilePage />} />
                     <Route

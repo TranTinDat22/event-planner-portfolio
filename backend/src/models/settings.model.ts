@@ -40,4 +40,8 @@ const SettingSchema: Schema<SettingDocument> = new Schema({
   },
 });
 
-export default mongoose.model<SettingDocument>('Setting', SettingSchema);
+// ✅ Prevent OverwriteModelError
+const SettingModel =
+  mongoose.models.Setting || mongoose.model<SettingDocument>('Setting', SettingSchema);
+
+export default SettingModel;

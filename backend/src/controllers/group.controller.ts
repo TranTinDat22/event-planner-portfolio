@@ -92,6 +92,8 @@ export const removeUserFromGroupController = catchError(
 export const getEventsForUserController = catchError(
     async (req: Request, res: Response) => {
         const { userId } = req.params;
+        console.log(userId);
+        
 
         try {
             console.log("Received request for userId:", userId);

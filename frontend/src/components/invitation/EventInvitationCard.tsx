@@ -1,6 +1,6 @@
-import React, { useEffect, useState } from 'react';
-import InvitationModal from '@/components/invitation/invitationDetailModal';
-import axios from 'axios';
+import React, { useEffect, useState } from "react";
+import InvitationModal from "@/components/invitation/invitationDetailModal";
+import axios from "axios";
 
 type Invitation = {
   _id: string;
@@ -13,7 +13,7 @@ type Invitation = {
     date: string;
     isPublic: boolean;
     attendeesCount: number;
-    image_url: 'string';
+    image_url: "string";
   };
   receiverId: string;
   rsvpStatus: String;
@@ -38,13 +38,13 @@ const EventInvitationCard: React.FC<Props> = ({
     const fetchInvitation = async () => {
       try {
         const res = await axios.get(
-          `http://localhost:5000/api/invitation/${invitationId}`
+          `http://localhost:4000/api/invitation/${invitationId}`
         );
-        console.log('Fetched invitation:', res.data); // Add this
+        console.log("Fetched invitation:", res.data); // Add this
         setInvitation(res.data);
       } catch (err) {
-        console.error('Failed to fetch invitation:', err);
-        setError('Failed to load invitation');
+        console.error("Failed to fetch invitation:", err);
+        setError("Failed to load invitation");
       }
     };
 
@@ -58,11 +58,11 @@ const EventInvitationCard: React.FC<Props> = ({
 
       try {
         const res = await axios.get(
-          `http://localhost:5000/api/users/id/${invitation.senderId}`
+          `http://localhost:4000/api/users/id/${invitation.senderId}`
         );
         setSender(res.data);
       } catch (err) {
-        console.error('Failed to fetch sender info:', err);
+        console.error("Failed to fetch sender info:", err);
       }
     };
 
@@ -73,27 +73,27 @@ const EventInvitationCard: React.FC<Props> = ({
     setIsModalOpen(true);
   };
 
-  const handleRSVP = async (decision: 'accept' | 'deny') => {
+  const handleRSVP = async (decision: "accept" | "deny") => {
     if (!invitation) return;
 
     try {
       await axios.patch(
-        `http://localhost:5000/api/invitation/${invitationId}/${decision}`,
+        `http://localhost:4000/api/invitation/${invitationId}/${decision}`,
         {},
         { withCredentials: true }
       );
       setInvitation({
         ...invitation,
-        rsvpStatus: decision === 'accept' ? 'accepted' : 'declined',
+        rsvpStatus: decision === "accept" ? "accepted" : "declined",
       });
       alert(
         `You have ${
-          decision === 'accept' ? 'accepted' : 'declined'
+          decision === "accept" ? "accepted" : "declined"
         } the invitation.`
       );
     } catch (error) {
-      console.error('RSVP failed:', error);
-      alert('Something went wrong while submitting your RSVP.');
+      console.error("RSVP failed:", error);
+      alert("Something went wrong while submitting your RSVP.");
     }
   };
 
@@ -111,10 +111,10 @@ const EventInvitationCard: React.FC<Props> = ({
       <div className="flex justify-between items-start mb-2">
         <span
           className={`px-3 py-1 rounded-full text-xs font-semibold text-white ${
-            event.isPublic ? 'bg-green-500' : 'bg-red-500'
+            event.isPublic ? "bg-green-500" : "bg-red-500"
           }`}
         >
-          {event.isPublic ? 'public' : 'private'}
+          {event.isPublic ? "public" : "private"}
         </span>
         <span className="text-gray-400 text-xs">
           {new Date(event.date).toLocaleString()}
@@ -124,7 +124,7 @@ const EventInvitationCard: React.FC<Props> = ({
       {/* Sender, Title, Description */}
       <div className="mb-2">
         <p className="text-sm text-gray-600">
-          <span className="font-semibold">From:</span>{' '}
+          <span className="font-semibold">From:</span>{" "}
           {sender?.name ?? invitation.senderId}
         </p>
         <p className="text-base font-bold text-gray-900">{invitation.title}</p>
@@ -144,17 +144,17 @@ const EventInvitationCard: React.FC<Props> = ({
           >
             View detail &gt;
           </button>
-          {!isSender && invitation.rsvpStatus === 'pending' ? (
+          {!isSender && invitation.rsvpStatus === "pending" ? (
             <div className="flex gap-1.5">
               <button
-                onClick={() => handleRSVP('accept')}
+                onClick={() => handleRSVP("accept")}
                 className="w-8 h-8 flex items-center justify-center bg-green-100 text-green-600 rounded-full hover:bg-green-200"
                 title="Accept"
               >
                 ✓
               </button>
               <button
-                onClick={() => handleRSVP('deny')}
+                onClick={() => handleRSVP("deny")}
                 className="w-8 h-8 flex items-center justify-center bg-red-100 text-red-600 rounded-full hover:bg-red-200"
                 title="Deny"
               >

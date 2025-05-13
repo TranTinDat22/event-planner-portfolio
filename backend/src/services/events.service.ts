@@ -166,4 +166,43 @@ export default class EventService {
     appAssert(event, NOT_FOUND, 'Event not found');
     return event;
   }
+  
+  // Update event status if the event date has passed by at least 24 hours
+  static async updateEventStatusBasedOnDate() {
+    const now = new Date();
+
+    // Find events that are not already completed
+    const events = await EventModel.find({ status: { $ne: "Completed" } });
+
+    // Create an array of promises to update events
+    const updatedEvents = await Promise.all(
+      events.map(async (event) => {
+        const eventDate = new Date(event.date); // Get the event's date
+
+        // Calculate the difference between now and the event's date
+        const diffInTime = now.getTime() - eventDate.getTime();
+        const diffInHours = diffInTime / (1000 * 3600); // Convert milliseconds to hours
+
+        // If 24 hours or more have passed since the event date, update the status to completed
+        if (diffInHours >= 24) {
+          event.status = "Completed"; // Set status to completed
+          await event.save(); // Persist the change
+          return event; // Return the updated event
+        }
+
+        if (diffInHours >= 0 && diffInHours < 24) {
+          event.status = "Ongoing"; // Set status to ongoing
+          await event.save(); // Persist the change
+          return event; // Return the updated event
+        }
+
+        return null; // Return null for events that are not completed yet
+      })
+    );
+
+    // Filter out the null values (events that were not updated)
+    return updatedEvents.filter(Boolean); // Remove null entries from the array
+  }
 }
+
+

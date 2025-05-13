@@ -5,7 +5,7 @@ import {
   eventsApi,
   invitationsApi,
   requestsApi,
-  groupsApi,
+  groupApi,
 } from "@/constants/api";
 import { Event } from "@/types/eventTypes";
 
@@ -99,7 +99,7 @@ export default function EditEventPage() {
       await eventsApi.patch(`/${id}`, form, { withCredentials: true });
 
       // Step 2: Fetch group info to get attendees
-      const groupResponse = await groupsApi.get(`/${id}`, {
+      const groupResponse = await groupApi.get(`/${id}`, {
         withCredentials: true,
       });
       const group = groupResponse.data;

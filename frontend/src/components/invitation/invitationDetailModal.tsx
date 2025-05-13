@@ -1,4 +1,4 @@
-import React from 'react';
+import React from "react";
 
 type ModalProps = {
   isOpen: boolean;
@@ -10,7 +10,7 @@ type ModalProps = {
       title: string;
       date: string;
       isPublic: boolean;
-      image_url: 'string';
+      image_url: "string";
     };
     sender?: {
       name: string;
@@ -45,9 +45,9 @@ const InvitationModal: React.FC<ModalProps> = ({
             <h4 className="font-semibold">Event Details</h4>
             <p>Event: {invitation.event.title}</p>
             <p>Date: {new Date(invitation.event.date).toLocaleString()}</p>
-            <p>Status: {invitation.event.isPublic ? 'Public' : 'Private'}</p>
+            <p>Status: {invitation.event.isPublic ? "Public" : "Private"}</p>
             <img
-              src={`http://localhost:5000/uploads/events/${invitation.event.image_url}`}
+              src={`http://localhost:4000/uploads/events/${invitation.event.image_url}`}
               alt="Event"
               className="mt-6 rounded-lg"
             />
@@ -62,11 +62,11 @@ const InvitationModal: React.FC<ModalProps> = ({
         </div>
         {/* RSVP Status */}
         <div className="mt-6 flex justify-end">
-          {invitation.rsvpStatus === 'pending' ? (
+          {invitation.rsvpStatus === "pending" ? (
             <span className="text-yellow-500 font-semibold text-sm bg-yellow-100 px-3 py-1 rounded-full">
               RSVP Pending
             </span>
-          ) : invitation.rsvpStatus === 'accept' ? (
+          ) : invitation.rsvpStatus === "accept" ? (
             <span className="text-green-600 font-semibold text-sm bg-green-100 px-3 py-1 rounded-full">
               RSVP Accepted
             </span>
