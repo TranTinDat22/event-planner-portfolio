@@ -76,7 +76,22 @@ const AddUserToEvent = () => {
     }
   
     try {
-      // 1. Check if an invitation already exists
+      // 1. Check if the user is already in the group
+      const groupRes = await axios.get(
+        `http://localhost:4000/api/groups/${eventId}`,
+        { withCredentials: true }
+      );
+  
+      const isAlreadyAttendee = groupRes.data.user_ids.some(
+        (u: any) => u._id === userId
+      );
+  
+      if (isAlreadyAttendee) {
+        setMessage("This user is already an attendee of the event.");
+        return;
+      }
+  
+      // 2. Check if an invitation already exists
       const existingInvitesRes = await axios.get(
         `http://localhost:4000/api/invitation/event/${eventId}`,
         { withCredentials: true }
@@ -96,7 +111,7 @@ const AddUserToEvent = () => {
         }
       }
   
-      // 2. Send new invitation
+      // 3. Send new invitation
       const response = await axios.post(
         "http://localhost:4000/api/invitation/",
         {
