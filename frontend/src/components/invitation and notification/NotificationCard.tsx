@@ -1,6 +1,8 @@
 import React, { useEffect, useState } from "react";
 import axios from "axios";
 import NotificationModal from "./notificationDetailModal";
+import { userApi, invitationsApi, eventsApi } from "@/constants/api";
+
 type Invitation = {
   _id: string;
   title: string;
@@ -32,8 +34,8 @@ const NotificationCard: React.FC<Props> = ({ data, invitationId }) => {
     const fetchUsers = async () => {
       try {
         const [senderRes, receiverRes] = await Promise.all([
-          axios.get(`http://localhost:4000/api/users/id/${data.senderId}`),
-          axios.get(`http://localhost:4000/api/users/id/${data.receiverId}`),
+          userApi.get(`/id/${data.senderId}`),
+          userApi.get(`/id/${data.receiverId}`),
         ]);
         setSender(senderRes.data);
         setReceiver(receiverRes.data);
@@ -49,15 +51,15 @@ const NotificationCard: React.FC<Props> = ({ data, invitationId }) => {
   useEffect(() => {
     const fetchInvitation = async () => {
       try {
-        const res = await axios.get(
-          `http://localhost:4000/api/invitation/${invitationId}`
+        const res = await invitationsApi.get(
+          `/${invitationId}`
         );
         const invitationData = res.data;
         let eventDetails = invitationData.event;
         // If it's just a string (the ID), fetch the event details
         if (typeof invitationData.event === "string") {
-          const eventRes = await axios.get(
-            `http://localhost:4000/api/events/${invitationData.event}`
+          const eventRes = await eventsApi.get(
+            `/${invitationData.event}`
           );
           eventDetails = eventRes.data;
         }

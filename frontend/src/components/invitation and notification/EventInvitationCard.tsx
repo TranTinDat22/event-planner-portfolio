@@ -3,6 +3,7 @@ import InvitationModal from "@/components/invitation and notification/invitation
 import axios from "axios";
 import { RootState } from "@/redux/store";
 import { useSelector } from "react-redux";
+import { invitationsApi, userApi, groupApi } from "@/constants/api";
 
 type Invitation = {
   _id: string;
@@ -43,8 +44,8 @@ const EventInvitationCard: React.FC<Props> = ({
   useEffect(() => {
     const fetchInvitation = async () => {
       try {
-        const res = await axios.get(
-          `http://localhost:4000/api/invitation/${invitationId}`
+        const res = await invitationsApi.get(
+          `/${invitationId}`
         );
         console.log("Fetched invitation:", res.data);
         setInvitation(res.data);
@@ -63,8 +64,8 @@ const EventInvitationCard: React.FC<Props> = ({
       if (!invitation?.senderId) return;
 
       try {
-        const res = await axios.get(
-          `http://localhost:4000/api/users/id/${invitation.senderId}`
+        const res = await userApi.get(
+          `/id/${invitation.senderId}`
         );
         setSender(res.data);
       } catch (err) {
@@ -80,8 +81,8 @@ const EventInvitationCard: React.FC<Props> = ({
       if (!invitation?.senderId) return;
 
       try {
-        const res = await axios.get(
-          `http://localhost:4000/api/users/id/${invitation.receiverId}`
+        const res = await userApi.get(
+          `/id/${invitation.receiverId}`
         );
         setReciever(res.data);
       } catch (err) {
@@ -100,8 +101,8 @@ const EventInvitationCard: React.FC<Props> = ({
     if (!invitation) return;
 
     try {
-      await axios.patch(
-        `http://localhost:4000/api/invitation/${invitationId}/${decision}`,
+      await invitationsApi.patch(
+        `/${invitationId}/${decision}`,
         {},
         { withCredentials: true }
       );
@@ -116,8 +117,8 @@ const EventInvitationCard: React.FC<Props> = ({
       );
       if (decision === "accept") {
         try {
-          const response = await axios.post(
-            "http://localhost:4000/api/groups/add-user",
+          const response = await groupApi.post(
+            "/add-user",
             {
               event_id: invitation.event?._id,
               user_id: user?._id,

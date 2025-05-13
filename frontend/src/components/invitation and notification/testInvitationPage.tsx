@@ -3,6 +3,7 @@ import { useSelector } from 'react-redux';
 import { RootState } from '@/redux/store';
 import EventInvitationCard from '@/components/invitation and notification/EventInvitationCard';
 import axios from 'axios';
+import { invitationsApi } from '@/constants/api';
 import SideBar from '@/components/common/Sidebar';
 
 interface Invitation {
@@ -31,7 +32,7 @@ const InvitationTestPage: React.FC = () => {
 
     const fetchNotifications = async () => {
       try {
-        const res = await axios.get(`http://localhost:4000/api/invitation/userId/${receiverId1}`, {
+        const res = await invitationsApi.get(`/userId/${receiverId1}`, {
           withCredentials: true
         }); 
         console.log('Fetched data:', res.data, Array.isArray(res.data)); 

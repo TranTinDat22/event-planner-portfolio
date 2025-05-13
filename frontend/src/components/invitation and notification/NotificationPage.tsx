@@ -3,6 +3,7 @@ import { useSelector } from 'react-redux';
 import { RootState } from '@/redux/store';
 import NotificationCard from './NotificationCard';
 import axios from 'axios';
+import { invitationsApi } from '@/constants/api';
 
 type Invitation = {
   _id: string;
@@ -33,7 +34,7 @@ const NotificationPage: React.FC = () => {
 
     const fetchNotifications = async () => {
       try {
-        const res = await axios.get(`http://localhost:4000/api/invitation/notification/${user._id}`, {
+        const res = await invitationsApi.get(`/notification/${user._id}`, {
           withCredentials: true,
         });
         setNotifications(res.data);
