@@ -134,7 +134,7 @@ export default function AdminEventManagementPage() {
             onChange={(e) => handleFilterChange(e, "theme")}
             className="border border-gray-300 rounded-md px-3 py-2 text-sm bg-white shadow-sm focus:outline-none focus:ring-2 focus:ring-blue-200"
           >
-            <option>Theme</option>
+             <option value="">Theme</option> 
             {["Party", "Competition", "Anniversary", "Wedding"].map((theme) => (
               <option key={theme}>{theme}</option>
             ))}
@@ -146,7 +146,7 @@ export default function AdminEventManagementPage() {
             onChange={(e) => handleFilterChange(e, "type")}
             className="border border-gray-300 rounded-md px-3 py-2 text-sm bg-white shadow-sm focus:outline-none focus:ring-2 focus:ring-blue-200"
           >
-            <option>Type</option>
+            <option value="">Type</option>
             {["Public", "Private"].map((type) => (
               <option key={type}>{type}</option>
             ))}
@@ -158,7 +158,7 @@ export default function AdminEventManagementPage() {
             onChange={(e) => handleFilterChange(e, "location")}
             className="border border-gray-300 rounded-md px-3 py-2 text-sm bg-white shadow-sm focus:outline-none focus:ring-2 focus:ring-blue-200"
           >
-            <option>Location</option>
+            <option value="">Location</option>
             {["Ho Chi Minh", "Ha Noi"].map((location) => (
               <option key={location}>{location}</option>
             ))}
@@ -170,7 +170,7 @@ export default function AdminEventManagementPage() {
             onChange={(e) => handleFilterChange(e, "status")}
             className="border border-gray-300 rounded-md px-3 py-2 text-sm bg-white shadow-sm focus:outline-none focus:ring-2 focus:ring-blue-200"
           >
-            <option>Status</option>
+              <option value="">Status</option>
             {["Coming Soon", "Completed", "Ongoing"].map((status) => (
               <option key={status}>{status}</option>
             ))}
