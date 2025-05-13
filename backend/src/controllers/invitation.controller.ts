@@ -9,26 +9,20 @@ import EventModel from "@/models/events.model";
 import SettingService from "@/services/setting.service";
 
 // GET all Invitations
-// GET all Invitations (Filtered by RSVP Status)
 export const getAllInvitation = async (
   req: Request,
   res: Response
 ): Promise<void> => {
   try {
-    const validStatuses = ["pending", "accepted", "declined"];
-    const invitations = await Invitation.find({
-      rsvpStatus: { $in: validStatuses },
-    }).sort({ createdAt: -1 });
-
+    const invitations = await Invitation.find({}).sort({ createdAt: -1 });
     res.status(200).json(invitations);
   } catch (error: any) {
     res.status(500).json({ error: error.message });
   }
 };
 
-
 //GET a Invitation by EventIdID
-export const getInvitationByEventId= async (
+export const getInvitationByEventId = async (
   req: Request,
   res: Response
 ): Promise<void> => {
@@ -40,11 +34,16 @@ export const getInvitationByEventId= async (
   try {
     const notificationsEventId = await Invitation.find({
       event: new mongoose.Types.ObjectId(eventId),
-    }).sort({ createdAt: -1 })
-    .populate({
-        path: "receiverId",
-        select: "-password",
-    }).sort({ createdAt: -1 });;
+      rsvpStatus: { $ne: "notification" }, // Exclude this RSVP type
+    })
+      .sort({ createdAt: -1 })
+      .populate([
+        { path: "event", select: "title" },
+        {
+          path: "receiverId",
+          select: "-password",
+        },
+      ]);
     res.status(200).json(notificationsEventId);
     return;
   } catch (error: any) {
@@ -52,24 +51,26 @@ export const getInvitationByEventId= async (
   }
 };
 
-//GET a Invitation by receiver ID
+// GET Invitations by receiver ID (excluding RSVP "notification")
 export const getInvitationByReceiver = async (
   req: Request,
   res: Response
 ): Promise<void> => {
   const { receiverId1 } = req.params;
+
   if (!mongoose.Types.ObjectId.isValid(receiverId1)) {
     res.status(400).json({ error: "id is invalid" });
     return;
   }
+
   try {
     const notificationsReceivers = await Invitation.find({
       receiverId: new mongoose.Types.ObjectId(receiverId1),
+      rsvpStatus: { $ne: "notification" }, // Exclude this RSVP type
     });
     res.status(200).json(notificationsReceivers);
-    return;
   } catch (error: any) {
-    res.status(500).json({ error: error.error.message });
+    res.status(500).json({ error: error.message });
   }
 };
 
@@ -97,25 +98,25 @@ export const getInvitationByUser = async (
   res: Response
 ): Promise<void> => {
   const { userId } = req.params;
-  const validStatuses = ["pending", "accepted", "declined"];
-
   if (!mongoose.Types.ObjectId.isValid(userId)) {
     res.status(400).json({ error: "id is invalid" });
   }
   try {
     const notificationsSenders = await Invitation.find({
       $or: [
-        { senderId: new mongoose.Types.ObjectId(userId) , rsvpStatus: {$in: validStatuses}},
-        { receiverId: new mongoose.Types.ObjectId(userId) , rsvpStatus: {$in :validStatuses}},
+        { senderId: new mongoose.Types.ObjectId(userId) },
+        { receiverId: new mongoose.Types.ObjectId(userId) },
       ],
-    }).sort({ createdAt: -1 });;
+      rsvpStatus: { $ne: "notification" }, // Exclude this RSVP type
+    })
+      .sort({ createdAt: -1 })
+      .populate("event");
     res.status(200).json(notificationsSenders);
     return;
   } catch (error: any) {
     res.status(500).json({ error: error.error.message });
   }
 };
-
 
 // GET a single Invitation by ID
 export const getInvitationByID = async (
@@ -156,7 +157,7 @@ export const createInvitation = async (
   try {
     const sender = await UserModel.findById(req.userId);
     appAssert(sender, BAD_REQUEST, "Missing sender ID");
-     // Get the maximum number of invitations allowed per event
+    // Get the maximum number of invitations allowed per event
     const settings = await SettingService.getSettings();
     const maxInvitations = settings.maxInvitationsPerEvent;
 
@@ -248,7 +249,7 @@ export const createNotification = async (
   res: Response
 ): Promise<void> => {
   const { title, description, receiverId, event } = req.body;
-  if (!title || !description || !receiverId ) {
+  if (!title || !description || !receiverId) {
     res.status(400).json({
       error: "Title and description and the receiver id are required",
     });
@@ -282,15 +283,18 @@ export const getNotificationByUser = async (
   try {
     const notificationsSenders = await Invitation.find({
       $or: [
-        { senderId: new mongoose.Types.ObjectId(userId),
-          rsvpStatus: "notification"
-         },
-        { receiverId: new mongoose.Types.ObjectId(userId),
-          rsvpStatus: "notification"
-         },
-        
+        {
+          senderId: new mongoose.Types.ObjectId(userId),
+          rsvpStatus: "notification",
+        },
+        {
+          receiverId: new mongoose.Types.ObjectId(userId),
+          rsvpStatus: "notification",
+        },
       ],
-    }).sort({ createdAt: -1 });;
+    })
+      .sort({ createdAt: -1 })
+      .populate("event");
     res.status(200).json(notificationsSenders);
     return;
   } catch (error: any) {

@@ -7,7 +7,10 @@ import { User } from "./userTypes";
     senderId: string;
     receiverId: User;
     rsvpStatus: string; // Add more if needed
-    event: string;
+    event: {
+        _id: string,
+        title: string,
+    },
     date: string;
     createdAt: string;
     updatedAt?: string;

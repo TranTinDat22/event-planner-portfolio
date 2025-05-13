@@ -1,5 +1,6 @@
 import "@/pages/events/event.css";
 import { navigate } from "@/helpers/navigate";
+import { useLocation } from "react-router-dom";
 import { useEffect, useState } from "react";
 import { useNavigate, useParams } from "react-router-dom";
 import { useAppSelector } from "@/hooks/useAuth";
@@ -17,15 +18,41 @@ import AttendeeTable from "./AttendeeTable";
 
 const EventDetails = () => {
   const { id } = useParams();
+  const location = useLocation();
   const { user } = useAppSelector((state) => state.auth);
-  const navigate = useNavigate();
-
   const [event, setEvent] = useState<Event | null>(null);
   const [organizer, setOrganizer] = useState<any>(null);
   const [isAttendee, setIsAttendee] = useState<boolean>(false);
   const [invitations, setInvitations] = useState<any[]>([]);
   const [requests, setRequests] = useState<any[]>([]);
-  // const [requestsAndInvi, setRequestsAndInvi] = useState<any[]>([]);
+
+  const fetchInvitations = async () => {
+    try {
+      const invitationsRes = await invitationsApi.get(`/event/${id}`, {
+        withCredentials: true,
+      });
+
+      console.log("Fetched invitations:", invitationsRes.data);
+      setInvitations(invitationsRes.data);
+    } catch (err) {
+      console.error("Failed to fetch invitations:", err);
+      setInvitations([]);
+    }
+  };
+
+  const fetchRequests = async () => {
+    try {
+      const requestsRes = await requestsApi.get(`/event/${id}`, {
+        withCredentials: true,
+      });
+
+      console.log("Fetched requests:", requestsRes.data);
+      setRequests(requestsRes.data);
+    } catch (err) {
+      console.error("Failed to fetch requests:", err);
+      setRequests([]);
+    }
+  };
 
   useEffect(() => {
     if (!id) return;
@@ -55,32 +82,10 @@ const EventDetails = () => {
       }
     };
 
-    const fetchInvitations = async () => {
-      if (!id) return;
-      try {
-        const invitationRes = await invitationsApi.get(`/event/${id}`);
-        setInvitations(invitationRes.data);
-      } catch (error) {
-        console.error("Failed to fetch invitations:", error);
-        setInvitations([]); // Optional fallback
-      }
-    };
-
-    const fetchRequests = async () => {
-      if (!id) return;
-      try {
-        const requestsRes = await requestsApi.get(`/event/${id}`);
-        setRequests(requestsRes.data);
-      } catch (error) {
-        console.error("Failed to fetch requests:", error);
-        setRequests([]); // Optional fallback
-      }
-    };
-
-    getEventAndOrganizer();
-    checkIfUserIsAttendee();
     fetchInvitations();
     fetchRequests();
+    getEventAndOrganizer();
+    checkIfUserIsAttendee();
   }, [id, user?._id]);
 
   if (!event) return <div className="text-center mt-8">Loading event...</div>;
@@ -90,34 +95,37 @@ const EventDetails = () => {
   const isPublic = event.type === "Public";
   const isOrganizer = user?._id === organizer._id;
 
-  console.log("User is attendee:", isAttendee);
-
-  const userList = [
-    {
-      _id: "user1",
-      name: "Nguyen Dinh Khoi",
-      email: "dinhkhoi@gmail.com",
-    },
-    {
-      _id: "user2",
-      name: "Nguyen Loc",
-      email: "locdz@gmail.com",
-    },
-    {
-      _id: "user3",
-      name: "Toi la Khi",
-      email: "khivv@gmail.com",
-    },
-  ];
+  const handleRSVPStatusChange = async (requestId, decision, userId) => {
+    try {
+      await requestsApi.patch(
+        `/${requestId}/${decision}`,
+        {},
+        { withCredentials: true }
+      );
+      if (decision === "accept") {
+        await groupsApi.post(
+          "/add-user",
+          { event_id: id, user_id: userId },
+          { withCredentials: true }
+        );
+      }
+      alert(
+        `You have ${
+          decision === "accept" ? "accepted" : "declined"
+        } the request.`
+      );
+      fetchRequests(); // Refresh the requests list after RSVP change
+    } catch (err) {
+      console.error("Error updating RSVP:", err);
+    }
+  };
 
   return (
     <section className="event-details-container">
       <Banner title="View Event Details" />
       {/* Edit Event Button */}
-      <EventDetailButtons
-        type="Edit Event"
-        event={event} 
-      />
+      {isOrganizer && <EventDetailButtons type="Edit Event" event={event} />}
+
       <div className="event-detail-header">
         {/* Back Button */}
         <EventDetailButtons type="Back Button" />
@@ -147,9 +155,9 @@ const EventDetails = () => {
                 >
                   <path d="M12.75 12.75a.75.75 0 1 1-1.5 0 .75.75 0 0 1 1.5 0ZM7.5 15.75a.75.75 0 1 0 0-1.5.75.75 0 0 0 0 1.5ZM8.25 17.25a.75.75 0 1 1-1.5 0 .75.75 0 0 1 1.5 0ZM9.75 15.75a.75.75 0 1 0 0-1.5.75.75 0 0 0 0 1.5ZM10.5 17.25a.75.75 0 1 1-1.5 0 .75.75 0 0 1 1.5 0ZM12 15.75a.75.75 0 1 0 0-1.5.75.75 0 0 0 0 1.5ZM12.75 17.25a.75.75 0 1 1-1.5 0 .75.75 0 0 1 1.5 0ZM14.25 15.75a.75.75 0 1 0 0-1.5.75.75 0 0 0 0 1.5ZM15 17.25a.75.75 0 1 1-1.5 0 .75.75 0 0 1 1.5 0ZM16.5 15.75a.75.75 0 1 0 0-1.5.75.75 0 0 0 0 1.5ZM15 12.75a.75.75 0 1 1-1.5 0 .75.75 0 0 1 1.5 0ZM16.5 13.5a.75.75 0 1 0 0-1.5.75.75 0 0 0 0 1.5Z" />
                   <path
-                    fill-rule="evenodd"
+                    fillRule="evenodd"
                     d="M6.75 2.25A.75.75 0 0 1 7.5 3v1.5h9V3A.75.75 0 0 1 18 3v1.5h.75a3 3 0 0 1 3 3v11.25a3 3 0 0 1-3 3H5.25a3 3 0 0 1-3-3V7.5a3 3 0 0 1 3-3H6V3a.75.75 0 0 1 .75-.75Zm13.5 9a1.5 1.5 0 0 0-1.5-1.5H5.25a1.5 1.5 0 0 0-1.5 1.5v7.5a1.5 1.5 0 0 0 1.5 1.5h13.5a1.5 1.5 0 0 0 1.5-1.5v-7.5Z"
-                    clip-rule="evenodd"
+                    clipRule="evenodd"
                   />
                 </svg>
               </div>
@@ -198,7 +206,7 @@ const EventDetails = () => {
               <img
                 src={`http://localhost:4000/uploads/events/${event.image_url}`}
                 alt={event.title}
-                className="w-full aspect-[2.2] object-cover rounded-[20px]" 
+                className="w-full aspect-[2.2] object-cover rounded-[20px]"
                 crossOrigin="anonymous"
               />
             )}
@@ -265,13 +273,22 @@ const EventDetails = () => {
       </div>
 
       {/* Attendee Table for Organizer */}
-      {isOrganizer && isPublic && <div className="w-[80vw] mx-auto mb-5">
-        <AttendeeTable eventType="Public" invitations={invitations} requests={requests} />
-      </div>}
-      {isOrganizer && !isPublic && <div className="w-[80vw] mx-auto mb-5">
-        <AttendeeTable eventType="Private" invitations={invitations} />
-      </div>}
-      
+      {isOrganizer && isPublic && (
+        <div className="w-[80vw] mx-auto mb-5">
+          <AttendeeTable
+            eventType="Public"
+            invitations={invitations}
+            requests={requests}
+            onRSVPStatusChange={handleRSVPStatusChange}
+          />
+        </div>
+      )}
+      {isOrganizer && !isPublic && (
+        <div className="w-[80vw] mx-auto mb-5">
+          <AttendeeTable eventType="Private" invitations={invitations} />
+        </div>
+      )}
+
       {/* Buttons */}
       <div className="w-[80vw] mx-auto space-y-5 mb-5">
         {isOrganizer && (
@@ -283,11 +300,11 @@ const EventDetails = () => {
             <EventDetailButtons type="Discussion" />
 
             {/* Delete Event button */}
-            <EventDetailButtons type="Delete" />
+            <EventDetailButtons type="Delete" event={event} />
           </div>
         )}
         {/* Request to Join Event button */}
-        {!isOrganizer && isPublic && (
+        {!isOrganizer && isPublic && !isAttendee && (
           <EventDetailButtons type="Request" event={event} />
         )}
         {/* Discussion Button for Official Attendee */}

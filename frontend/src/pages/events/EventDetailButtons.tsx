@@ -2,34 +2,31 @@ import React from "react";
 import { navigate } from "@/helpers/navigate";
 import { useAppSelector } from "@/hooks/useAuth";
 import { Event } from "@/types/eventTypes";
-import { eventsApi, userApi, requestsApi } from "@/constants/api";
+import {
+  eventsApi,
+  userApi,
+  requestsApi,
+  groupsApi,
+  invitationsApi,
+} from "@/constants/api";
 
 interface ButtonProps {
   type: string;
-  event?: Event; 
-
-   onClick?: () => void;
+  event?: Event;
 }
 
 const EventDetailButtons: React.FC<ButtonProps> = ({ type, event }) => {
   const { user } = useAppSelector((state) => state.auth);
 
-  const isBackButton = type === "Back Button";
-  const isEditEventButton = type === "Edit Event";
-  const isInviteUserButton = type === "Invite User";
-  const isDiscussionButton = type === "Discussion";
-  const isDeleteEventButton = type === "Delete";
-  const isRequestButton = type === "Request";
-  
-  const handleEditEvent = (e: React.MouseEvent<HTMLButtonElement>) => {  
+  const handleEditEvent = (e: React.MouseEvent<HTMLButtonElement>) => {
     e.stopPropagation();
     if (!event) return;
-    navigate(`/event/${event._id}/edit`)
+    navigate(`/event/${event._id}/edit`);
   };
-  
+
   const handleReturn = () => {
     // Navigate to My Events Page
-    navigate("/events"); 
+    navigate("/events");
   };
 
   const handleInviteUsers = (e: React.MouseEvent) => {
@@ -43,26 +40,81 @@ const EventDetailButtons: React.FC<ButtonProps> = ({ type, event }) => {
     navigate("/discussions");
   };
 
-  // Not finished
-  const handleDeleteEvent = async () => {
-    // const confirmDelete = window.confirm(
-    //   "Are you sure you want to delete this event?"
-    // );
-    // if (!confirmDelete) return;
-    // try {
-    //   await eventsApi.delete(`/${id}`);
-    //   alert("Event deleted successfully.");
-    //   navigate("/events"); // Redirect after successful deletion
-    // } catch (error) {
-    //   console.error("Error deleting event:", error);
-    //   alert("Failed to delete the event. Please try again.");
-    // }
+  const handleDeleteEvent = async (event: Event) => {
+    const confirmDelete = window.confirm(
+      "Are you sure you want to delete this event?"
+    );
+    if (!confirmDelete) return;
+
+    try {
+      console.log("Starting deletion for event:", event);
+
+      // Step 1: Get the group and list of attendees
+      const groupResponse = await groupsApi.get(`/${event._id}`, {
+        withCredentials: true,
+      });
+      const group = groupResponse.data;
+      const attendees = (group.user_ids || []).filter(
+        (user: any) => user._id !== event.organizer_id
+      );
+
+      console.log("Attendees to notify (excluding organizer):", attendees);
+
+      // Step 2: Delete the event
+      const eventDeleteRes = await eventsApi.delete(`/${event._id}`, {
+        withCredentials: true,
+      });
+      console.log("Event delete response:", eventDeleteRes.status);
+
+      // Step 3: Delete the group associated with the event
+      const groupDeleteRes = await groupsApi.delete(`/event/${event._id}`, {
+        withCredentials: true,
+      });
+      console.log("Group delete response:", groupDeleteRes.status);
+
+      // Step 4: Notify each attendee (excluding organizer)
+      const notifications = attendees.map((user: any, index: number) => {
+        const payload = {
+          title: "Event Cancelled",
+          description: `The event "${
+            event.title || "you were attending"
+          }" has been cancelled.`,
+          receiverId: user._id,
+          event: event._id,
+        };
+
+        console.log(`Sending notification to user[${index}]:`, payload);
+
+        return invitationsApi
+          .post(`/notification`, payload, { withCredentials: true })
+          .then((res) => {
+            console.log(`Notification to ${user._id} success:`, res.status);
+          })
+          .catch((err) => {
+            console.error(
+              `Notification to ${user._id} failed:`,
+              err.response?.data || err.message
+            );
+          });
+      });
+
+      await Promise.all(notifications);
+
+      alert("Event and group deleted. Attendees have been notified.");
+      navigate("/events");
+    } catch (error: any) {
+      console.error(
+        "Error during event deletion:",
+        error.response?.data || error.message
+      );
+      alert("Failed to delete the event and notify users.");
+    }
   };
 
   const handleRequestToJoin = async (e: React.MouseEvent) => {
     e.stopPropagation();
     if (!event || !user?._id) return;
-  
+
     try {
       const response = await requestsApi.post(
         "/",
@@ -76,16 +128,16 @@ const EventDetailButtons: React.FC<ButtonProps> = ({ type, event }) => {
       console.log("Join Request:", response.data);
     } catch (error: any) {
       console.error("Failed to send join request", error);
-  
+
       const message =
         error?.response?.data?.message || "Failed to send join request.";
       alert(message); // This will now show the actual reason from the backend
     }
-  };  
+  };
 
   return (
     <>
-      {isEditEventButton && (
+      {type === "Edit Event" && (
         <div className="w-[90vw] flex justify-end">
           <button
             onClick={handleEditEvent}
@@ -109,7 +161,7 @@ const EventDetailButtons: React.FC<ButtonProps> = ({ type, event }) => {
           </button>
         </div>
       )}
-      {isBackButton && (
+      {type === "Back Button" && (
         <button
           onClick={handleReturn}
           className="lg:ml-10 py-1 hover:bg-black/5 rounded-[100px] hover:cursor-pointer"
@@ -130,7 +182,7 @@ const EventDetailButtons: React.FC<ButtonProps> = ({ type, event }) => {
           </svg>
         </button>
       )}
-      {isInviteUserButton && (
+      {type === "Invite User" && (
         <button
           onClick={handleInviteUsers}
           className="cursor-pointer lg:h-14 bg-cyan-500 rounded-xl active:bg-cyan-600 px-2 py-1 lg:px-4 lg:py-3 "
@@ -152,7 +204,7 @@ const EventDetailButtons: React.FC<ButtonProps> = ({ type, event }) => {
           </div>
         </button>
       )}
-      {isDiscussionButton && (
+      {type === "Discussion" && (
         <button
           onClick={handleDiscussion}
           className="cursor-pointer lg:h-14 bg-white rounded-xl active:bg-cyan-600 outline-1 outline-cyan-500 px-2 py-1 lg:px-4 lg:py-3 "
@@ -165,9 +217,9 @@ const EventDetailButtons: React.FC<ButtonProps> = ({ type, event }) => {
               className="size-5 hidden lg:block lg:size-6"
             >
               <path
-                fill-rule="evenodd"
+                fillRule="evenodd"
                 d="M5.337 21.718a6.707 6.707 0 0 1-.533-.074.75.75 0 0 1-.44-1.223 3.73 3.73 0 0 0 .814-1.686c.023-.115-.022-.317-.254-.543C3.274 16.587 2.25 14.41 2.25 12c0-5.03 4.428-9 9.75-9s9.75 3.97 9.75 9c0 5.03-4.428 9-9.75 9-.833 0-1.643-.097-2.417-.279a6.721 6.721 0 0 1-4.246.997Z"
-                clip-rule="evenodd"
+                clipRule="evenodd"
               />
             </svg>
 
@@ -177,9 +229,9 @@ const EventDetailButtons: React.FC<ButtonProps> = ({ type, event }) => {
           </div>
         </button>
       )}
-      {isDeleteEventButton && (
+      {type === "Delete" && event && (
         <button
-          onClick={handleDeleteEvent}
+          onClick={() => handleDeleteEvent(event)}
           className="cursor-pointer bg-white rounded-xl outline-1 outline-red-500 px-2 py-1 mt-3 lg:mt-0 lg:px-4 lg:py-3 w-full lg:w-auto lg:ml-auto lg:h-14"
         >
           <div className="text-red-500 text-lg lg:text-xl font-sans">
@@ -187,25 +239,27 @@ const EventDetailButtons: React.FC<ButtonProps> = ({ type, event }) => {
           </div>
         </button>
       )}
-      {isRequestButton && <button
-            onClick={handleRequestToJoin}
-            className="cursor-pointer lg:h-14 bg-cyan-500 rounded-xl active:bg-cyan-600 px-2 py-1 lg:px-4 lg:py-3"
-          >
-            <div className="flex flex-row justify-center items-center  gap-2">
-              <svg
-                xmlns="http://www.w3.org/2000/svg"
-                viewBox="0 0 24 24"
-                fill="#FFFFFF"
-                className="size-5 hidden lg:block lg:size-6"
-              >
-                <path d="M3.478 2.404a.75.75 0 0 0-.926.941l2.432 7.905H13.5a.75.75 0 0 1 0 1.5H4.984l-2.432 7.905a.75.75 0 0 0 .926.94 60.519 60.519 0 0 0 18.445-8.986.75.75 0 0 0 0-1.218A60.517 60.517 0 0 0 3.478 2.404Z" />
-              </svg>
+      {type === "Request" && (
+        <button
+          onClick={handleRequestToJoin}
+          className="cursor-pointer lg:h-14 bg-cyan-500 rounded-xl active:bg-cyan-600 px-2 py-1 lg:px-4 lg:py-3"
+        >
+          <div className="flex flex-row justify-center items-center  gap-2">
+            <svg
+              xmlns="http://www.w3.org/2000/svg"
+              viewBox="0 0 24 24"
+              fill="#FFFFFF"
+              className="size-5 hidden lg:block lg:size-6"
+            >
+              <path d="M3.478 2.404a.75.75 0 0 0-.926.941l2.432 7.905H13.5a.75.75 0 0 1 0 1.5H4.984l-2.432 7.905a.75.75 0 0 0 .926.94 60.519 60.519 0 0 0 18.445-8.986.75.75 0 0 0 0-1.218A60.517 60.517 0 0 0 3.478 2.404Z" />
+            </svg>
 
-              <span className="text-white text-lg lg:text-xl font-sans">
-                Request to Join
-              </span>
-            </div>
-          </button>}
+            <span className="text-white text-lg lg:text-xl font-sans">
+              Request to Join
+            </span>
+          </div>
+        </button>
+      )}
     </>
   );
 };

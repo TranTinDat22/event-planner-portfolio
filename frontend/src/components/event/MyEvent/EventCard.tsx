@@ -1,20 +1,54 @@
-import React from "react";
+import React, {useState, useEffect} from "react";
 import axios from "axios";
 import { useNavigate } from "react-router-dom";
 import { Event } from "@/types/eventTypes";
 import { useAppSelector } from "@/hooks/useAuth";
+import { requestsApi, groupsApi } from "@/constants/api";
 
 interface EventCardProps {
-  event: Event;
+  event: {
+    _id: string;
+  title: string;
+  location: string;
+  description: string;
+  date: string;
+  start_time: string;
+  end_time: string;
+  theme: string;
+  type: 'Public' | 'Private';
+  status: string;
+  image_url?: string;
+  organizer_id: string; 
+  createdAt: string;
+  updatedAt: string;
+  __v: number;
+  };
 }
 
 export const EventCard: React.FC<EventCardProps> = ({ event }) => {
   const navigate = useNavigate();
   const { user } = useAppSelector((state) => state.auth);
+  const [isAttendee, setIsAttendee] = useState<boolean>(false);
 
   const isPublic = event.type === "Public";
   const userId = user?._id;
   const isOrganizer = userId === event.organizer_id._id;
+
+  useEffect(() => {
+    if (!event._id) return;
+
+    const checkIfUserIsAttendee = async () => {
+      try {
+        const groupRes = await groupsApi.get(`/${event._id}`);
+        const userIds = groupRes.data.user_ids;
+        const isAttendee = userIds.some((u: any) => u._id === user?._id);
+        setIsAttendee(isAttendee);
+      } catch (err) {
+        console.error("Error checking attendee status:", err);
+      }
+    };
+    checkIfUserIsAttendee();
+  }, [event._id, user?._id]);
 
   const handleViewEventDetails = () => {
     navigate(`/event/${event._id}/details`);
@@ -27,22 +61,27 @@ export const EventCard: React.FC<EventCardProps> = ({ event }) => {
 
   const handleRequestToJoin = async (e: React.MouseEvent) => {
     e.stopPropagation();
+    if (!event || !user?._id) return;
+
     try {
-      const response = await axios.post(
-        "http://localhost:4000/api/requests/",
+      const response = await requestsApi.post(
+        "/",
         {
           event_id: event._id,
-          attendee_id: user?._id,
+          attendee_id: user._id,
         },
         { withCredentials: true }
       );
       alert("Request sent successfully!");
       console.log("Join Request:", response.data);
-    } catch (error) {
+    } catch (error: any) {
       console.error("Failed to send join request", error);
-      alert("Failed to send join request.");
+
+      const message =
+        error?.response?.data?.message || "Failed to send join request.";
+      alert(message); // This will now show the actual reason from the backend
     }
-  };  
+  };
 
   return (
     <div
@@ -110,7 +149,7 @@ export const EventCard: React.FC<EventCardProps> = ({ event }) => {
               </button>
             )}
             {/* Request to Join Event button */}
-            {!isOrganizer && isPublic && (
+            {!isOrganizer && isPublic && !isAttendee && (
               <button
                 onClick={handleRequestToJoin}
                 className="w-24 h-6 lg:w-60 lg:h-7 px-2.5 py-1 bg-cyan-500 rounded-[10px]  leading-tight "

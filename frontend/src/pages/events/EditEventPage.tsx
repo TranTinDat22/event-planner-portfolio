@@ -1,14 +1,36 @@
 // src/pages/events/EditEventPage.tsx
 import React, { useEffect, useState, ChangeEvent, FormEvent } from "react";
 import { useParams, useNavigate } from "react-router-dom";
-import { eventsApi } from "@/constants/api";
+import {
+  eventsApi,
+  invitationsApi,
+  requestsApi,
+  groupsApi,
+} from "@/constants/api";
 import { Event } from "@/types/eventTypes";
 
 export default function EditEventPage() {
   const { id } = useParams<{ id: string }>();
+  const [event, setEvent] = useState<Event | null>(null);
+
   const navigate = useNavigate();
 
-  // local form state
+  useEffect(() => {
+    if (!id) return;
+
+    // Fetch the event data and avoid modifying invitations and requests when editing
+    const fetchEvent = async () => {
+      try {
+        const eventRes = await eventsApi.get(`/${id}`);
+        setEvent(eventRes.data);
+      } catch (err) {
+        console.error(err);
+      }
+    };
+    fetchEvent();
+  }, [id]);
+
+  // Local form state for editing event details
   const [form, setForm] = useState<{
     title: string;
     location: string;
@@ -35,12 +57,11 @@ export default function EditEventPage() {
   const [saving, setSaving] = useState(false);
   const [error, setError] = useState<string | null>(null);
 
-  // Fetch event on mount
   useEffect(() => {
     if (!id) return;
     eventsApi
       .get<Event>(`/${id}`)
-      .then(res => {
+      .then((res) => {
         const e = res.data;
         setForm({
           title: e.title,
@@ -54,7 +75,7 @@ export default function EditEventPage() {
           status: e.status,
         });
       })
-      .catch(err => {
+      .catch((err) => {
         console.error(err);
         setError("Failed to load event.");
       })
@@ -65,24 +86,60 @@ export default function EditEventPage() {
     e: ChangeEvent<HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement>
   ) => {
     const { name, value } = e.target;
-    setForm(f => ({ ...f, [name]: value }));
+    setForm((f) => ({ ...f, [name]: value }));
   };
 
-  const handleSubmit = (e: FormEvent) => {
+  const handleSubmit = async (e: FormEvent) => {
     e.preventDefault();
     setSaving(true);
     setError(null);
 
-    eventsApi
-      .patch(`/${id}`, form, { withCredentials: true })
-      .then(() => {
-        navigate(`/event/${id}/details`);
-      })
-      .catch(err => {
-        console.error(err);
-        setError(err.response?.data?.message || "Failed to save.");
-      })
-      .finally(() => setSaving(false));
+    try {
+      // Step 1: Update the event
+      await eventsApi.patch(`/${id}`, form, { withCredentials: true });
+
+      // Step 2: Fetch group info to get attendees
+      const groupResponse = await groupsApi.get(`/${id}`, {
+        withCredentials: true,
+      });
+      const group = groupResponse.data;
+      const attendees = (group.user_ids || []).filter(
+        (user: any) => user._id !== event?.organizer_id
+      );
+
+      // Step 3: Notify each attendee about the update
+      const notifications = attendees.map((user: any) => {
+        const payload = {
+          title: "Event Updated",
+          description: `The event "${form.title}" has been updated. Please check the new details.`,
+          receiverId: user._id,
+          event: id,
+        };
+
+        return invitationsApi
+          .post(`/notification`, payload, { withCredentials: true })
+          .then((res) => {
+            console.log(`Notification sent to ${user._id}:`, res.status);
+          })
+          .catch((err) => {
+            console.error(
+              `Failed to notify ${user._id}:`,
+              err.response?.data || err.message
+            );
+          });
+      });
+
+      await Promise.all(notifications);
+
+      alert("Event updated and attendees notified.");
+
+      navigate(`/event/${id}/details`);
+    } catch (err: any) {
+      console.error(err);
+      setError(err.response?.data?.message || "Failed to save.");
+    } finally {
+      setSaving(false);
+    }
   };
 
   if (loading) return <p>Loading event…</p>;
@@ -90,15 +147,7 @@ export default function EditEventPage() {
 
   return (
     <div className="max-w-xl mx-auto p-6 bg-white rounded shadow">
-      <h1 className="text-2xl font-bold mb-4">Edit Event</h1> 
-
-       {/* Back Button */}
-      <button
-        onClick={() => navigate(`/event/${id}/details`)}
-        className="mb-4 text-blue-600 hover:text-blue-700"
-      >
-        &lt; Back to Event Details
-      </button>
+      <h1 className="text-2xl font-bold mb-4">Edit Event</h1>
 
       <form onSubmit={handleSubmit} className="space-y-4">
         <div>
