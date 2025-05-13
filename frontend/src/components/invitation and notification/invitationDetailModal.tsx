@@ -43,25 +43,32 @@ const InvitationModal: React.FC<ModalProps> = ({
         </div>
 
         <div className="space-y-4">
+
           <div>
             <h4 className="font-semibold">Event Details</h4>
-            <p>Event: {invitation.event?.title}</p>
-            <p>
-              Date:{" "}
-              {invitation.event?.date
-                ? new Date(invitation.event.date).toLocaleString()
-                : "No date"}
-            </p>
-            <p>
-              Status:{" "}
-              {invitation.event?.type === "Public" ? "Public" : "Private"}
-            </p>
-            <img
-              src={`http://localhost:4000/uploads/events/${invitation.event?.image_url}`}
-              alt="Event"
-              className="mt-6 rounded-lg"
-            />
-            {/* <p>Attendees: {invitation.event.attendeesCount}</p> */}
+            {invitation.event ? (
+              <>
+                <p>Event: {invitation.event.title}</p>
+                <p>
+                  Date:{" "}
+                  {invitation.event.date
+                    ? new Date(invitation.event.date).toLocaleString()
+                    : "No date"}
+                </p>
+                <p>
+                  Status:{" "}
+                  {invitation.event.type === "Public" ? "Public" : "Private"}
+                </p>
+                <img
+                  src={`http://localhost:4000/uploads/events/${invitation.event.image_url}`}
+                  alt="Event"
+                  className="mt-6 rounded-lg"
+                />
+              </>
+            ) : (
+              <p className="text-red-500">This event has been deleted or is no longer available.</p>
+            )}
+
           </div>
 
           <div>
