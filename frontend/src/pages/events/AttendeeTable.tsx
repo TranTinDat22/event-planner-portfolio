@@ -31,56 +31,7 @@ const AttendeeTable: React.FC<AttendeeProps> = ({
   });
 
   const uniqueRequests = Array.from(latestRequestsMap.values());
-  const uninvitedRequests = uniqueRequests.filter(req => !invitationUserIds.has(req.attendee_id._id));
-
-  //moi add
-  const finalAttendeesMap = new Map<string, { type: "invitation" | "request", data: Invitation | RequestType }>();
-
-// STEP 1: Add latest invitations by userId
-invitations.forEach((inv) => {
-  finalAttendeesMap.set(inv.receiverId._id, { type: "invitation", data: inv });
-});
-
-// STEP 2: Add/compare requests
-uniqueRequests.forEach((req) => {
-  const userId = req.attendee_id._id;
-  const existing = finalAttendeesMap.get(userId);
-
-  if (!existing) {
-    // No invitation, just add request
-    finalAttendeesMap.set(userId, { type: "request", data: req });
-  } else {
-    const inv = existing.data as Invitation;
-
-    const invStatus = inv.rsvpStatus;
-    const reqStatus = req.status;
-
-    if (invStatus === reqStatus) {
-      // If same status, keep invitation
-      return;
-    }
-
-    // One is pending, prefer non-pending
-    if (invStatus === "pending" && reqStatus !== "pending") {
-      finalAttendeesMap.set(userId, { type: "request", data: req });
-      return;
-    }
-
-    if (reqStatus === "pending" && invStatus !== "pending") {
-      // Keep invitation
-      return;
-    }
-
-    // Both non-pending, choose latest
-    const invTime = new Date(inv.updatedAt || inv.createdAt).getTime();
-    const reqTime = new Date(req.updatedAt || req.createdAt).getTime();
-
-    if (reqTime > invTime) {
-      finalAttendeesMap.set(userId, { type: "request", data: req });
-    }
-    // Else, keep existing invitation
-  }
-});
+  // const uninvitedRequests = uniqueRequests.filter(req => !invitationUserIds.has(req.attendee_id._id));
 
   const handleSendReminder = async (
     userId: string,
@@ -132,75 +83,95 @@ uniqueRequests.forEach((req) => {
             </tr>
           </thead>
           {eventType == "Public" ?  <tbody>
-  {[...finalAttendeesMap.values()].map(({ type, data }) => {
-    const isInvitation = type === "invitation";
-    const user = isInvitation ? (data as Invitation).receiverId : (data as RequestType).attendee_id;
-    const status = isInvitation ? (data as Invitation).rsvpStatus : (data as RequestType).status;
-
-    return (
-      <tr key={user._id} className="border-b border-zinc-300">
-        <td className="text-black font-bold py-3 text-sm">{user.username}</td>
-        <td className="text-zinc-600 py-3 text-sm">{user.email}</td>
-        <td className="py-3">
-          {status === "pending" && (
-            <span className="bg-orange-100 text-amber-500 text-sm px-3 py-1 rounded-full">
-              {isInvitation ? "Pending" : "Requesting"}
-            </span>
-          )}
-          {status === "accepted" && (
-            <span className="bg-green-100 text-green-500 text-sm px-3 py-1 rounded-full">Accepted</span>
-          )}
-          {status === "declined" && (
-            <span className="bg-red-100 text-red-500 text-sm px-3 py-1 rounded-full">Declined</span>
-          )}
-        </td>
-        {eventType === "Public" && (
-          <td className="text-zinc-600 py-3 text-sm">{isInvitation ? "Invitation" : "Request"}</td>
-        )}
-        <td className="py-3">
-          {status === "pending" &&
-            (isInvitation ? (
-              <button
-                onClick={() =>
-                  handleSendReminder(
-                    user._id,
-                    user.username,
-                    (data as Invitation).event._id,
-                    (data as Invitation).event.title
-                  )
-                }
-                className="bg-white border border-cyan-500 text-cyan-500 text-sm px-4 py-1.5 rounded-xl"
-              >
-                Send Reminder
-              </button>
+            {invitations.length > 0 ? (
+              invitations.map((invitation) => (
+                <tr key={invitation.receiverId._id} className="border-b border-zinc-300">
+                  <td className="text-black font-bold py-3 text-sm">{invitation.receiverId.username}</td>
+                  <td className="text-zinc-600 py-3 text-sm">{invitation.receiverId.email}</td>
+                  <td className="py-3">
+                    {invitation.rsvpStatus === "pending" && (
+                      <span className="bg-orange-100 text-amber-500 text-sm px-3 py-1 rounded-full">Pending</span>
+                    )}
+                    {invitation.rsvpStatus === "accepted" && (
+                      <span className="bg-green-100 text-green-500 text-sm px-3 py-1 rounded-full">Accepted</span>
+                    )}
+                    {invitation.rsvpStatus === "declined" && (
+                      <span className="bg-red-100 text-red-500 text-sm px-3 py-1 rounded-full">Declined</span>
+                    )}
+                  </td>
+                  <td className="text-zinc-600 py-3 text-sm">Invitation</td>
+                  <td className="py-3">
+                    {invitation.rsvpStatus === "pending" && (
+                      <button
+                      onClick={() =>
+                        handleSendReminder(
+                          invitation.receiverId._id,
+                          invitation.receiverId.username,
+                          invitation.event._id, // You may need to pass this in props
+                          invitation.event.title // You may need to pass this in props
+                        )
+                      }
+                        className="bg-white border border-cyan-500 text-cyan-500 text-sm px-4 py-1.5 rounded-xl"
+                      >
+                        Send Reminder
+                      </button>
+                    )}
+                  </td>
+                </tr>
+              ))
             ) : (
-              onRSVPStatusChange && (
-                <div className="flex gap-2">
-                  <button
-                    onClick={() =>
-                      onRSVPStatusChange((data as RequestType)._id, "accept", user._id)
-                    }
-                    className="bg-green-500 text-white text-sm px-4 py-1.5 rounded-xl"
-                  >
-                    Accept
-                  </button>
-                  <button
-                    onClick={() =>
-                      onRSVPStatusChange((data as RequestType)._id, "deny", user._id)
-                    }
-                    className="bg-red-500 text-white text-sm px-4 py-1.5 rounded-xl"
-                  >
-                    Decline
-                  </button>
-                </div>
-              )
-            ))}
-        </td>
-      </tr>
-    );
-  })}
-</tbody>
- : <tbody>
+              <tr>
+                <td colSpan={4} className="text-center py-4 text-zinc-500 italic">
+                  &lt;You have not sent any invitations&gt;
+                </td>
+              </tr>
+            )}
+
+            {uniqueRequests.length > 0 ? (
+              uniqueRequests.map((request) => (
+                <tr key={request.attendee_id._id} className="border-b border-zinc-300">
+                  <td className="text-black font-bold py-3 text-sm">{request.attendee_id.username}</td>
+                  <td className="text-zinc-600 py-3 text-sm">{request.attendee_id.email}</td>
+                  <td className="py-3">
+                    {request.status === "pending" && (
+                      <span className="bg-orange-100 text-amber-500 text-sm px-3 py-1 rounded-full">Requesting</span>
+                    )}
+                    {request.status === "accepted" && (
+                      <span className="bg-green-100 text-green-500 text-sm px-3 py-1 rounded-full">Accepted</span>
+                    )}
+                    {request.status === "declined" && (
+                      <span className="bg-red-100 text-red-500 text-sm px-3 py-1 rounded-full">Declined</span>
+                    )}
+                  </td>
+                  <td className="text-zinc-600 py-3 text-sm">Request</td>
+                  <td className="py-3">
+                    {request.status === "pending" && onRSVPStatusChange && (
+                      <div className="flex gap-2">
+                        <button
+                          onClick={() => onRSVPStatusChange(request._id, "accept", request.attendee_id._id)}
+                          className="bg-green-500 text-white text-sm px-4 py-1.5 rounded-xl"
+                        >
+                          Accept
+                        </button>
+                        <button
+                          onClick={() => onRSVPStatusChange(request._id, "deny", request.attendee_id._id)}
+                          className="bg-red-500 text-white text-sm px-4 py-1.5 rounded-xl"
+                        >
+                          Decline
+                        </button>
+                      </div>
+                    )}
+                  </td>
+                </tr>
+              ))
+            ) :  (
+              <tr>
+                <td colSpan={4} className="text-center py-4 text-zinc-500 italic">
+                  &lt;You have not received any requests&gt;
+                </td>
+              </tr>
+            ) }
+          </tbody> : <tbody>
             {invitations.length > 0 ? (
               invitations.map((invitation) => (
                 <tr key={invitation.receiverId._id} className="border-b border-zinc-300">
