@@ -1,6 +1,7 @@
 import React, { useEffect, useState } from "react";
 import { Event } from "@/types/eventTypes";
 import { eventsApi } from "@/constants/api";
+import { useNavigate } from "react-router-dom";
 
 export default function AdminEventManagementPage() {
   const [activeTab, setActiveTab] = useState("overview");
@@ -12,6 +13,7 @@ export default function AdminEventManagementPage() {
   const [locationFilter, setLocationFilter] = useState("");
   const [statusFilter, setStatusFilter] = useState("");
   const [users, setUsers] = useState<{ [id: string]: string }>({});
+  const navigate = useNavigate();
 
   useEffect(() => {
     // Fetch events from the API when the component mounts
@@ -22,7 +24,7 @@ export default function AdminEventManagementPage() {
         setEvents(res.data);
         setFilteredEvents(res.data); // Set the fetched events as the initial filtered events
       })
-    
+
       .catch((err) => {
         console.error("Error fetching events", err);
       });
@@ -122,7 +124,7 @@ export default function AdminEventManagementPage() {
       <div className="flex flex-col lg:flex-row items-center justify-between gap-4 mb-6">
         <input
           type="text"
-          placeholder="Search"
+          placeholder="Search for event name"
           value={searchQuery}
           onChange={handleSearchChange}
           className="border border-gray-300 rounded-md px-4 py-2 w-full lg:w-1/3 shadow-sm focus:outline-none focus:ring-2 focus:ring-blue-200"
@@ -134,7 +136,7 @@ export default function AdminEventManagementPage() {
             onChange={(e) => handleFilterChange(e, "theme")}
             className="border border-gray-300 rounded-md px-3 py-2 text-sm bg-white shadow-sm focus:outline-none focus:ring-2 focus:ring-blue-200"
           >
-             <option value="">Theme</option> 
+            <option value="">Theme</option>
             {["Party", "Competition", "Anniversary", "Wedding"].map((theme) => (
               <option key={theme}>{theme}</option>
             ))}
@@ -170,7 +172,7 @@ export default function AdminEventManagementPage() {
             onChange={(e) => handleFilterChange(e, "status")}
             className="border border-gray-300 rounded-md px-3 py-2 text-sm bg-white shadow-sm focus:outline-none focus:ring-2 focus:ring-blue-200"
           >
-              <option value="">Status</option>
+            <option value="">Status</option>
             {["Coming Soon", "Completed", "Ongoing"].map((status) => (
               <option key={status}>{status}</option>
             ))}
@@ -191,6 +193,7 @@ export default function AdminEventManagementPage() {
                 "Location",
                 "Organizer",
                 "Status",
+                "Action",
               ].map((header) => (
                 <th key={header} className="px-4 py-3 border-b">
                   {header}
@@ -207,7 +210,12 @@ export default function AdminEventManagementPage() {
                   <td className="px-4 py-3 border-b">{event.type}</td>
                   <td className="px-4 py-3 border-b">{event.date}</td>
                   <td className="px-4 py-3 border-b">{event.location}</td>
-                  <td className="px-4 py-3 border-b"> {event.organizer_id && event.organizer_id.username ? event.organizer_id.username : "N/A"}</td>
+                  <td className="px-4 py-3 border-b">
+                    {" "}
+                    {event.organizer_id && event.organizer_id.username
+                      ? event.organizer_id.username
+                      : "N/A"}
+                  </td>
                   <td className="px-4 py-3 border-b">
                     <span
                       className={`inline-block px-2 py-1 text-xs font-medium ${
@@ -219,7 +227,15 @@ export default function AdminEventManagementPage() {
                       {event.status}
                     </span>
                   </td>
-                  <td className="px-4 py-3 border-b"></td>
+
+                  <td className="px-4 py-3 border-b">
+                    <button
+                      onClick={() => navigate(`/event/${event._id}/details`)}
+                      className="bg-blue-500 hover:bg-blue-600 text-white px-3 py-1 rounded-md text-sm shadow-sm transition duration-200"
+                    >
+                      View
+                    </button>
+                  </td>
                 </tr>
               ))
             ) : (

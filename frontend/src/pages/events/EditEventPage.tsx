@@ -90,7 +90,15 @@ export default function EditEventPage() {
 
   return (
     <div className="max-w-xl mx-auto p-6 bg-white rounded shadow">
-      <h1 className="text-2xl font-bold mb-4">Edit Event</h1>
+      <h1 className="text-2xl font-bold mb-4">Edit Event</h1> 
+
+       {/* Back Button */}
+      <button
+        onClick={() => navigate(`/event/${id}/details`)}
+        className="mb-4 text-blue-600 hover:text-blue-700"
+      >
+        &lt; Back to Event Details
+      </button>
 
       <form onSubmit={handleSubmit} className="space-y-4">
         <div>
