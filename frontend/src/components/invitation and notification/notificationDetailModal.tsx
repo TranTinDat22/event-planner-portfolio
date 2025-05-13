@@ -1,5 +1,3 @@
-import axios from "axios";
-import React, { useEffect, useState } from "react";
 
 type ModalProps = {
   isOpen: boolean;
@@ -53,7 +51,7 @@ const NotificationModal: React.FC<ModalProps> = ({
             </p>
             <img
               src={`http://localhost:4000/uploads/events/${invitation.event.image_url}`}
-              alt="Event"
+              alt="cant find a pic "
               className="mt-6 rounded-lg"
             />
             {/* <p>Attendees: {invitation.event.attendeesCount}</p> */}
