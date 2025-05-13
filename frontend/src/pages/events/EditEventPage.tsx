@@ -1,7 +1,12 @@
 // src/pages/events/EditEventPage.tsx
 import React, { useEffect, useState, ChangeEvent, FormEvent } from "react";
 import { useParams, useNavigate } from "react-router-dom";
-import { eventsApi, invitationsApi,requestsApi, groupsApi } from "@/constants/api";
+import {
+  eventsApi,
+  invitationsApi,
+  requestsApi,
+  groupsApi,
+} from "@/constants/api";
 import { Event } from "@/types/eventTypes";
 
 export default function EditEventPage() {
@@ -22,7 +27,6 @@ export default function EditEventPage() {
         console.error(err);
       }
     };
-    
     fetchEvent();
   }, [id]);
 
@@ -143,15 +147,7 @@ export default function EditEventPage() {
 
   return (
     <div className="max-w-xl mx-auto p-6 bg-white rounded shadow">
-      <h1 className="text-2xl font-bold mb-4">Edit Event</h1> 
-
-       {/* Back Button */}
-      <button
-        onClick={() => navigate(`/event/${id}/details`)}
-        className="mb-4 text-blue-600 hover:text-blue-700"
-      >
-        &lt; Back to Event Details
-      </button>
+      <h1 className="text-2xl font-bold mb-4">Edit Event</h1>
 
       <form onSubmit={handleSubmit} className="space-y-4">
         <div>

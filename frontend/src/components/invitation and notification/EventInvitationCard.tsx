@@ -46,7 +46,7 @@ const EventInvitationCard: React.FC<Props> = ({
         const res = await axios.get(
           `http://localhost:4000/api/invitation/${invitationId}`
         );
-        console.log("Fetched invitation:", res.data); 
+        console.log("Fetched invitation:", res.data);
         setInvitation(res.data);
       } catch (err) {
         console.error("Failed to fetch invitation:", err);
@@ -146,23 +146,7 @@ const EventInvitationCard: React.FC<Props> = ({
   if (!invitation) return <div>Loading invitation...</div>;
   const isSender = invitation.senderId === currentUserId;
 
-<<<<<<< Updated upstream
-  const event = invitation.event;
-
-  if (!event) {
-    return (
-      <div className="bg-white border border-gray-300 rounded-xl p-4 shadow-sm max-w-3xl w-full relative text-sm">
-        <p className="text-red-500 font-semibold">This event has been deleted.</p>
-        <p className="text-gray-500 text-sm">The invitation is no longer valid.</p>
-      </div>
-    );
-  }
-  
-  const isPublic = event?.type?.toLowerCase().trim() === "public";
-  
-=======
   const isPublic = invitation.event?.type?.toLowerCase().trim() === "public";
->>>>>>> Stashed changes
 
   return (
     <div className="bg-white border border-gray-300 rounded-xl p-4 shadow-sm max-w-3xl w-full relative text-sm">
@@ -176,7 +160,9 @@ const EventInvitationCard: React.FC<Props> = ({
           {isPublic ? "public" : "private"}
         </span>
         <span className="text-gray-400 text-xs">
-        {invitation.event?.date ? new Date(invitation.event.date).toLocaleString() : "No date"}
+          {invitation.event?.date
+            ? new Date(invitation.event.date).toLocaleString()
+            : "No date"}
         </span>
       </div>
 

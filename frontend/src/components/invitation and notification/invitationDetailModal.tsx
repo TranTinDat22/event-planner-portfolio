@@ -7,7 +7,7 @@ type ModalProps = {
     title: string;
     description: string;
     event: {
-      _id: string
+      _id: string;
       title: string;
       date: string;
       type: string;
@@ -26,7 +26,7 @@ const InvitationModal: React.FC<ModalProps> = ({
   onClose,
   invitation,
 }) => {
-  console.log (invitation.event?.image_url);
+  console.log(invitation.event?.image_url);
   if (!isOpen) return null;
 
   return (
@@ -46,7 +46,12 @@ const InvitationModal: React.FC<ModalProps> = ({
           <div>
             <h4 className="font-semibold">Event Details</h4>
             <p>Event: {invitation.event?.title}</p>
-            <p>Date: {invitation.event?.date ? new Date(invitation.event.date).toLocaleString() : "No date"}</p>
+            <p>
+              Date:{" "}
+              {invitation.event?.date
+                ? new Date(invitation.event.date).toLocaleString()
+                : "No date"}
+            </p>
             <p>
               Status:{" "}
               {invitation.event?.type === "Public" ? "Public" : "Private"}

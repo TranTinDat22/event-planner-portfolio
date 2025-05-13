@@ -31,7 +31,7 @@ const AttendeeTable: React.FC<AttendeeProps> = ({
   });
 
   const uniqueRequests = Array.from(latestRequestsMap.values());
-  // const uninvitedRequests = uniqueRequests.filter(req => !invitationUserIds.has(req.attendee_id._id));
+  const uninvitedRequests = uniqueRequests.filter(req => !invitationUserIds.has(req.attendee_id._id));
 
   const handleSendReminder = async (
     userId: string,
@@ -49,18 +49,19 @@ const AttendeeTable: React.FC<AttendeeProps> = ({
         event: eventId,
       };
   
+      console.log(payload);
       const res = await invitationsApi.post("/notification", payload, {
         withCredentials: true,
       });
   
-      console.log(`Reminder sent to ${username}}. Status:`, res.status);
-      alert(`Reminder sent to ${username}}`);
+      console.log(`Reminder sent to ${username}. Status:`, res.status);
+      alert(`Reminder sent to ${username}`);
     } catch (error: any) {
       console.error(
-        `Failed to send reminder to ${username}}:`,
+        `Failed to send reminder to ${username}:`,
         error.response?.data || error.message
       );
-      alert(`Failed to send reminder to ${username}}`);
+      alert(`Failed to send reminder to ${username}`);
     }
   };
   
@@ -105,7 +106,7 @@ const AttendeeTable: React.FC<AttendeeProps> = ({
                       onClick={() =>
                         handleSendReminder(
                           invitation.receiverId._id,
-                          invitation.receiverId.email,
+                          invitation.receiverId.username,
                           invitation.event._id, // You may need to pass this in props
                           invitation.event.title // You may need to pass this in props
                         )
@@ -190,9 +191,14 @@ const AttendeeTable: React.FC<AttendeeProps> = ({
                   <td className="py-3">
                     {invitation.rsvpStatus === "pending" && (
                       <button
-                        onClick={() =>
-                          console.log(`Reminder sent to ${invitation.receiverId.email}`)
-                        }
+                      onClick={() =>
+                        handleSendReminder(
+                          invitation.receiverId._id,
+                          invitation.receiverId.username,
+                          invitation.event._id, // You may need to pass this in props
+                          invitation.event.title // You may need to pass this in props
+                        )
+                      }
                         className="bg-white border border-cyan-500 text-cyan-500 text-sm px-4 py-1.5 rounded-xl"
                       >
                         Send Reminder
