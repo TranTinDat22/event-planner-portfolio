@@ -1,4 +1,4 @@
-import express from "express";
+import express from 'express';
 import {
     forgotPasswordHandler,
     loginHandler,
@@ -8,14 +8,24 @@ import {
     registerHandler,
 } from "@/controllers/auth.controller";
 import upload from "@/utils/multer";
-
+import { wrapRequestHandler } from "@/helpers/handlers";
+import authenticate from "@/middleware/authenticate";
 const router = express.Router();
 
 // prefix: /auth/
+// Register route
 router.post("/register", upload.single("avatars"), registerHandler);
+
+// Login route
 router.post("/login", loginHandler);
-router.get("/logout", logoutHandler);
+
+// Logout route
+router.post("/logout", logoutHandler);
+
+// Refresh tokens route
 router.post("/refresh", refreshHandler);
+
+// Additional features
 // router.get('/verify/:code', verifyEmailHandler);
 router.post("/password/forgot", forgotPasswordHandler);
 router.post("/password/reset", resetPasswordHandler);

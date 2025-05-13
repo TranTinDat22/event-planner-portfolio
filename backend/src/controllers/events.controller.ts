@@ -8,7 +8,8 @@ import { eventSchema } from '@/models/events.model';
 export const getAllEvents = catchError(async (req: Request, res: Response) => {
   const events = await EventService.getAllEvents();
   res.status(OK).json(events);
-});
+}); 
+
 
 // Get event by ID
 export const getEventById = catchError(async (req: Request, res: Response) => {
@@ -42,8 +43,9 @@ export const createEvent = catchError(async (req: Request, res: Response) => {
     ...req.body,
     image_url: req.file?.filename || undefined, // Add this line
   };
-
-  const newEvent = await EventService.createEvent(eventData);
+  
+  const newEvent = await EventService.createEvent(eventData); 
+  
   res.status(CREATED).json(newEvent);
 });
 

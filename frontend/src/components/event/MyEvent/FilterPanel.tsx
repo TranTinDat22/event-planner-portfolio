@@ -1,12 +1,14 @@
 import React from 'react';
 
-export const FiltersPanel: React.FC<{ filters: Record<string, string>; onChange: (filterKey: string, option: string, checked: boolean) => void }> = ({ filters, onChange }) => {
+export const FiltersPanel: React.FC<{
+  filters: Record<string, string>;
+  onChange: (filterKey: string, option: string, checked: boolean) => void;
+}> = ({ filters, onChange }) => {
   const sections: Record<string, string[]> = {
     Theme: ['Party', 'Competition', 'Anniversary', 'Wedding'],
     Type: ['Public', 'Private'],
-    Location: ['Ho Chi Minh', 'Melbourne Hub'],
-    Role: ['Organizer', 'Attendee'],
-    Status: ['Upcoming', 'Completed'],
+    Location: ['Ho Chi Minh', 'Ha Noi'],
+    Status: ['Coming Soon', 'Completed', 'Ongoing'],
   }; 
 
   return (
@@ -15,13 +17,13 @@ export const FiltersPanel: React.FC<{ filters: Record<string, string>; onChange:
       {Object.entries(sections).map(([section, options]) => (
         <div key={section} className="mb-4">
           <h3 className="text-sm font-semibold mb-2">{section}</h3>
-          {options.map(option => (
+          {options.map((option) => (
             <label key={option} className="block text-sm mb-1">
               <input
                 type="checkbox"
                 className="mr-2"
                 checked={filters[section] === option}
-                onChange={e => onChange(section, option, e.target.checked)}
+                onChange={(e) => onChange(section, option, e.target.checked)}
               />
               {option}
             </label>

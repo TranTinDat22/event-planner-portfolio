@@ -1,16 +1,13 @@
-import React, { useEffect, useState } from "react";
-import { EventCard } from "@/components/event/MyEvent/EventCard";
-import WelcomeBanner from "@/components/layout/WelcomeBanner";
-import { Event } from "@/types/eventTypes";
-import { eventsApi } from "@/constants/api";
-import { useAppSelector } from "@/hooks/useAuth";
-import pageRibbon from "@/assets/Page_Ribbon.png";
-import HomepageButtons from "./HomepageButtons";
-import DatePicker from "./DatePicker";
-import InvitationCard from "./InvitationCard";
-import { Invitation } from "@/types/invitationTypes";
-import { parseISO, isSameDay } from "date-fns";
-import axios from "axios";
+import React, { useEffect, useState } from 'react';
+import { EventCard } from '@/components/event/MyEvent/EventCard';
+import WelcomeBanner from '@/components/layout/WelcomeBanner';
+import { Event } from '@/types/event.type';
+import { eventsApi } from '@/constants/api';
+import { useAppSelector } from '@/hooks/useAuth';
+import pageRibbon from '@/assets/Page_Ribbon.png';
+import HomepageButtons from '@/pages/dashboard/HomepageButtons';
+import DatePicker from '@/pages/dashboard/DatePicker';
+import { parseISO, isSameDay } from 'date-fns';
 
 const CARD_WIDTH = 320; // Adjust this based on your card's actual width (including margin/padding)
 
@@ -87,7 +84,7 @@ const Homepage: React.FC = () => {
             src={pageRibbon}
             alt="Decorative ribbon"
             className="absolute z-0 -top-10 w-full pointer-events-none select-none"
-            style={{ height: "100%", objectFit: "cover" }}
+            style={{ height: '100%', objectFit: 'cover' }}
           />
           <div className="grid grid-cols-4 gap-40 lg:gap-80 overflow-y-auto max-h-screen px-3 lg:px-10">
             {events.map((event) => (

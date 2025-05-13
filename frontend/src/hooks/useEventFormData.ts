@@ -1,5 +1,7 @@
 import { useState, ChangeEvent } from "react";
 import axios from "axios";
+import { discussionApi } from "../constants/api";
+import handleAxiosError from "../errors/axiosErrors";
 
 // Define a Theme enum
 export enum EventTheme {
@@ -131,20 +133,61 @@ export function useEventForm({ organizerId, onSuccess }: UseEventFormOptions) {
         headers: { "Content-Type": "multipart/form-data" },
         withCredentials: true,
       });
+
       interface CreatedEventResponse {
         _id: string;
         image_url: string;
       }
 
       const created = res.data as CreatedEventResponse;
+
+      console.log("title: ", title);
+      console.log("eventId: ", created._id);
+
+      await discussionApi.post(
+        "/",
+        {
+          title: title,
+          event_id: created._id,
+          content: description,
+        },
+        {
+          withCredentials: true,
+        }
+      );
+
+      console.log("Created discussion: \n", res);
+
       setData((prev) => ({
         ...prev,
         image_url: created.image_url,
         imageFile: undefined,
       }));
+
+      await axios.post(
+        "http://localhost:4000/api/groups/",
+        {
+          event_id: created._id, // Event ID
+          user_ids: [organizerId], // Include organizer and attendees
+        },
+        { withCredentials: true }
+      );
+
+      await discussionApi.post(
+        "/",
+        {
+          event_id: created._id,
+          title: title,
+          content: description,
+        },
+        { withCredentials: true }
+      );
+
       onSuccess?.(created._id);
     } catch (err: any) {
-      setError(err.response?.data?.message || err.message);
+      const msg = err.response?.data?.message || err.message;
+      setError(msg);
+      alert(msg);
     } finally {
       setLoading(false);
     }

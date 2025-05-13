@@ -1,6 +1,8 @@
 import React, { useEffect, useState } from "react";
 import InvitationModal from "@/components/invitation/invitationDetailModal";
 import axios from "axios";
+import { useNavigate } from 'react-router-dom';
+import { Invitation } from '@/types/invitationTypes';
 
 type Invitation = {
   _id: string;

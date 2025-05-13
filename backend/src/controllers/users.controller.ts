@@ -1,4 +1,3 @@
-
 import { Request, Response } from 'express';
 import catchError from '@/utils/catchErrors';
 import { BAD_REQUEST, NOT_FOUND, OK } from '@/constants/http';
@@ -13,8 +12,15 @@ export const getCurrentUser = catchError(
     appAssert(user, NOT_FOUND, 'User not found');
     res.status(OK).json(user);
   }
-);
+); 
 
+// GET: All users
+export const getAllUsers = catchError(
+  async (req: Request, res: Response): Promise<void> => {
+    const users = await UserService.getAllUsers();
+    res.status(OK).json(users);
+  }
+);
 
 // GET: user by ID
 export const getUserById = catchError(
@@ -42,9 +48,21 @@ export const getUserByName = catchError(
     appAssert(users, NOT_FOUND, 'User not found');
     res.status(OK).json(users);
   }
-);
+); 
 
-// UPDATE: user's account details
+export const getUserByUsername = async (req: Request, res: Response) => {
+  const encodedUsername = req.params.username;
+  const decodedUsername = decodeURIComponent(encodedUsername); // Important
+
+  appAssert(decodedUsername, BAD_REQUEST, "Username parameter is required");
+
+  const user = await UserService.findUserByUsername(decodedUsername);
+  appAssert(user, NOT_FOUND, "User not found");
+
+  res.status(OK).json(user);
+};
+
+// UPDATE: user"s account details
 export const updateUser = catchError(
   async (req: Request, res: Response): Promise<void> => {
     const { id } = req.params;
@@ -114,19 +132,23 @@ export const leaveEvent = catchError(
     appAssert(updatedUser, NOT_FOUND, 'User not found');
     res.status(OK).json(updatedUser);
   }
-) 
+);
 
 export const changeUserPassword = catchError(
   async (req: Request, res: Response): Promise<void> => {
     const { id } = req.params;
-  const { currentPassword, newPassword } = req.body;
+    const { currentPassword, newPassword } = req.body;
 
-  try {
-    const result = await UserService.changePassword(id, currentPassword, newPassword);
-    res.status(200).json(result);
-  } catch (error: any) {
-    console.error("Password update error:", error);
-    res.status(400).json({ error: error.message });
+    try {
+      const result = await UserService.changePassword(
+        id,
+        currentPassword,
+        newPassword
+      );
+      res.status(200).json(result);
+    } catch (error: any) {
+      console.error('Password update error:', error);
+      res.status(400).json({ error: error.message });
+    }
   }
-  }
-)
+);
