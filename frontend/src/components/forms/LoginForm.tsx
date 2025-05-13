@@ -1,11 +1,15 @@
-import { useState } from 'react';
-import { useAppDispatch } from '@/hooks/useAuth';
-import { loginStart, loginSuccess, loginFailure } from '@/redux/slices/authSlice';
-import { authApi } from '@/constants/api';
-import { navigate } from '@/helpers/navigate';
-import handleAxiosError from '@/errors/axiosErrors';
-import { AdminNavigation } from "@/enums/admin.enums";
-import { UserNavigation } from "@/enums/user.enums";
+import { useState } from "react";
+import { useAppDispatch } from "@/hooks/useAuth";
+import {
+    loginStart,
+    loginSuccess,
+    loginFailure,
+} from "@/redux/slices/authSlice";
+import { authApi } from "@/constants/api";
+import { navigate } from "@/helpers/navigate";
+import handleAxiosError from "@/errors/axiosErrors";
+import { AdminNavigation } from "@/constants/admin.constants";
+import { UserNavigation } from "@/constants/user.constants";
 
 export default function FormLogin() {
     // State management for form fields and UI

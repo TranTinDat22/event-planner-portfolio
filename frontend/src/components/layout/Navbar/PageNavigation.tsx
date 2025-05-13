@@ -1,6 +1,6 @@
 import { Link, useLocation } from "react-router-dom";
-import { AdminNavigation, AdminNavigationPage } from "@/enums/admin.enums";
-import { UserNavigation, UserNavigationPage } from "@/enums/user.enums";
+import { AdminNavigation } from "@/constants/admin.constants";
+import { UserNavigation } from "@/constants/user.constants";
 import { UserRole } from "@/enums/user.enums";
 import { useState } from "react";
 
@@ -86,48 +86,3 @@ const PageNavigation: React.FC<PageNavigationProps> = ({
 };
 
 export default PageNavigation;
-
-// Ensure trailing slash is removed and then compare
-
-// return (
-//     <div className={`flex gap-2 ${className}`}>
-//         <ul className="flex flex-col sm:flex-row list-none gap-3 sm:gap-6 md:gap-9">
-//             {getNavigationItems().map((item, index) => {
-//                 const itemPath = item.path.replace(/\/$/, ""); // Normalize item path
-
-//                 return (
-//                     <li
-//                         key={index}
-//                         className="relative group cursor-pointer"
-//                     >
-//                         <Link
-//                             to={item.path}
-//                             className={`
-//                                 text-black
-//                                 text-base sm:text-lg md:text-xl
-//                                 font-medium font-["SF_Pro"]
-//                                 cursor-pointer
-//                                 ${
-//                                     currentPath === itemPath
-//                                         ? "font-bold"
-//                                         : ""
-//                                 }
-//                             `}
-//                         >
-//                             {item.label}
-//                         </Link>
-//                         {/* Underline effect */}
-//                         <span
-//                             className={`absolute left-0 bottom-0 w-0 h-1 bg-blue-500 transition-all duration-300 ease-in-out
-//                                 ${
-//                                     currentPath === itemPath
-//                                         ? "w-full"
-//                                         : "group-hover:w-full"
-//                                 }`}
-//                         ></span>
-//                     </li>
-//                 );
-//             })}
-//         </ul>
-//     </div>
-// );
