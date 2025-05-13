@@ -1,4 +1,3 @@
-
 import { Request, Response } from 'express';
 import catchError from '@/utils/catchErrors';
 import { BAD_REQUEST, NOT_FOUND, OK } from '@/constants/http';
@@ -63,7 +62,7 @@ export const getUserByUsername = async (req: Request, res: Response) => {
   res.status(OK).json(user);
 };
 
-// UPDATE: user's account details
+// UPDATE: user"s account details
 export const updateUser = catchError(
   async (req: Request, res: Response): Promise<void> => {
     const { id } = req.params;
@@ -133,19 +132,23 @@ export const leaveEvent = catchError(
     appAssert(updatedUser, NOT_FOUND, 'User not found');
     res.status(OK).json(updatedUser);
   }
-) 
+);
 
 export const changeUserPassword = catchError(
   async (req: Request, res: Response): Promise<void> => {
     const { id } = req.params;
-  const { currentPassword, newPassword } = req.body;
+    const { currentPassword, newPassword } = req.body;
 
-  try {
-    const result = await UserService.changePassword(id, currentPassword, newPassword);
-    res.status(200).json(result);
-  } catch (error: any) {
-    console.error("Password update error:", error);
-    res.status(400).json({ error: error.message });
+    try {
+      const result = await UserService.changePassword(
+        id,
+        currentPassword,
+        newPassword
+      );
+      res.status(200).json(result);
+    } catch (error: any) {
+      console.error('Password update error:', error);
+      res.status(400).json({ error: error.message });
+    }
   }
-  }
-)
+);

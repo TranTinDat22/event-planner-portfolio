@@ -1,9 +1,9 @@
-import React from "react";
-import "react-date-range/dist/styles.css";
-import "react-date-range/dist/theme/default.css";
-import { Calendar } from "react-date-range";
-import { EventCalendarCard } from "@/pages/dashboard/EventCalendarCard";
-import { Event } from "@/types/eventTypes";
+import React from 'react';
+import 'react-date-range/dist/styles.css';
+import 'react-date-range/dist/theme/default.css';
+import { Calendar } from 'react-date-range';
+import { EventCalendarCard } from '@/pages/dashboard/EventCalendarCard';
+import { Event } from '@/types/event.type';
 
 type DatePickerProps = {
   selectedDate: Date;
@@ -17,11 +17,11 @@ const DatePicker: React.FC<DatePickerProps> = ({
   calendarEvents,
 }) => {
   const formatDate = (date: Date) => {
-    return date.toLocaleDateString("en-US", {
-      weekday: "short",
-      month: "long",
-      day: "numeric",
-      year: "numeric",
+    return date.toLocaleDateString('en-US', {
+      weekday: 'short',
+      month: 'long',
+      day: 'numeric',
+      year: 'numeric',
     });
   };
 
@@ -40,7 +40,7 @@ const DatePicker: React.FC<DatePickerProps> = ({
             {/* Input */}
             <input
               type="date"
-              value={selectedDate.toISOString().split("T")[0]}
+              value={selectedDate.toISOString().split('T')[0]}
               onChange={(e) => onDateChange(new Date(e.target.value))}
               className="w-full rounded-md px-3 py-2 outline-1 outline-cyan-500"
             />

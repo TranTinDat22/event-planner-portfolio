@@ -1,12 +1,12 @@
-import React, { useEffect, useState } from "react";
-import { EventCard } from "@/components/event/MyEvent/EventCard";
-import WelcomeBanner from "@/components/layout/WelcomeBanner";
-import { Event } from "@/types/eventTypes";
-import { eventsApi } from "@/constants/api";
-import { useAppSelector } from "@/hooks/useAuth";
-import pageRibbon from "@/assets/Page_Ribbon.png";
-import HomepageButtons from "@/pages/dashboard/HomepageButtons";
-import DatePicker from "@/pages/dashboard/DatePicker";
+import React, { useEffect, useState } from 'react';
+import { EventCard } from '@/components/event/MyEvent/EventCard';
+import WelcomeBanner from '@/components/layout/WelcomeBanner';
+import { Event } from '@/types/event.type';
+import { eventsApi } from '@/constants/api';
+import { useAppSelector } from '@/hooks/useAuth';
+import pageRibbon from '@/assets/Page_Ribbon.png';
+import HomepageButtons from '@/pages/dashboard/HomepageButtons';
+import DatePicker from '@/pages/dashboard/DatePicker';
 import { parseISO, isSameDay } from 'date-fns';
 
 const CARD_WIDTH = 320; // Adjust this based on your card's actual width (including margin/padding)
@@ -40,19 +40,19 @@ const Homepage: React.FC = () => {
   useEffect(() => {
     if (events.length === 0) return;
     calculateVisibleEvents();
-    window.addEventListener("resize", calculateVisibleEvents);
-    return () => window.removeEventListener("resize", calculateVisibleEvents);
+    window.addEventListener('resize', calculateVisibleEvents);
+    return () => window.removeEventListener('resize', calculateVisibleEvents);
   }, [events]);
 
   // Filter on client side when date or events change
   useEffect(() => {
     if (!events.length) return;
-  
-    const filtered = events.filter(event => {
+
+    const filtered = events.filter((event) => {
       if (!event.date) return false;
       return isSameDay(parseISO(event.date), selectedDate);
     });
-  
+
     setCalendarEvents(filtered);
   }, [selectedDate, events]);
 
@@ -73,7 +73,7 @@ const Homepage: React.FC = () => {
             src={pageRibbon}
             alt="Decorative ribbon"
             className="absolute z-0 -top-10 w-full pointer-events-none select-none"
-            style={{ height: "100%", objectFit: "cover" }}
+            style={{ height: '100%', objectFit: 'cover' }}
           />
           <div className="flex gap-5 lg:gap-10 flex-wrap justify-center z-10">
             {visibleEvents.map((event) => (
@@ -96,7 +96,11 @@ const Homepage: React.FC = () => {
         <div className="text-center text-cyan-500 text-xl lg:text-4xl font-bold">
           Events Calendar
         </div>
-        <DatePicker selectedDate={selectedDate} onDateChange={setSelectedDate} calendarEvents={calendarEvents}/>
+        <DatePicker
+          selectedDate={selectedDate}
+          onDateChange={setSelectedDate}
+          calendarEvents={calendarEvents}
+        />
         {/* <div className="mt-4 flex gap-5 lg:gap-10 flex-wrap justify-center z-10">
           {calendarEvents.length > 0 ? (
             calendarEvents.map((event) => (

@@ -8,7 +8,7 @@ import MyEventsPage from "@/components/event/MyEvent/MyEventPage";
 import EventView from "@/components/event/CreateEvent/EventView";
 import ProfilePage from "@/components/user/ProfilePage";
 import Layout from "@/pages/layout";
-// import LayoutWithoutFooter from "@/pages/LayoutWithoutFooter";
+import LayoutWithoutFooter from "@/pages/LayoutWithoutFooter";
 import MockDiscussion from "@/pages/discussions/mockDiscussion";
 import Discussion from "@/pages/discussions/discussion";
 import EventDetails from "@/pages/events/EventDetails";
@@ -17,8 +17,8 @@ import Homepage from "@/pages/dashboard/Homepage";
 import { setNavigate } from "@/helpers/navigate";
 // import InvitationCard from "@/pages/dashboard/InvitationCard";
 // import WelcomeBanner from "@/components/layout/WelcomeBanner";
-// import { AdminSettings } from "@/pages/admin/AdminSettings";
-// import AdminDashboard from "@/pages/admin/statistics/Dashboard";
+import { AdminSettings } from "@/pages/admin/AdminSettings";
+import AdminDashboard from "@/pages/admin/statistics/Dashboard";
 import { RoutePath } from "@/constants/route.constants";
 
 // const AdminDashboard = () => <div>Admin Dashboard</div>;
@@ -81,14 +81,14 @@ function App() {
                         path={RoutePath.ADMIN_NOTIFICATIONS}
                         element={<NotificationManagement />}
                     />
-                    {/* <Route
+                    <Route
                         path={RoutePath.ADMIN_SETTINGS}
                         element={<AdminSettings />}
-                    /> */}
+                    />
                 </Route>
 
                 {/* Pages without footer (shared layout without footer) */}
-                {/* <Route element={<LayoutWithoutFooter />}>
+                <Route element={<LayoutWithoutFooter />}>
                     <Route
                         path={RoutePath.DISCUSSIONS}
                         element={<Discussion />}
@@ -97,7 +97,7 @@ function App() {
                         path={RoutePath.MOCK_DISCUSSION}
                         element={<MockDiscussion />}
                     />
-                </Route> */}
+                </Route>
             </Routes>
         </Provider>
     );

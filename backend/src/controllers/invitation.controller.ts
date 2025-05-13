@@ -1,5 +1,5 @@
 import { Request, Response } from "express";
-import mongoose, { Types } from "mongoose";
+import mongoose from "mongoose";
 import Invitation, { IInvitation } from "@/models/invitation.model";
 import UserModel from "@/models/users.model";
 import { BAD_REQUEST, CONFLICT, CREATED } from "@/constants/http";

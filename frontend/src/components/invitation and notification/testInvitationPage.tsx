@@ -1,7 +1,7 @@
 import React, { useEffect, useState } from 'react';
 import { useSelector } from 'react-redux';
-import { RootState } from '@/redux/store'; 
-import EventInvitationCard from '@/components/invitation and notification/EventInvitationCard'; 
+import { RootState } from '@/redux/store';
+import EventInvitationCard from '@/components/invitation/EventInvitationCard';
 import axios from 'axios';
 import SideBar from '@/components/common/Sidebar';
 
@@ -13,7 +13,6 @@ interface Invitation {
   receiverId1: string;
 }
 
-
 const InvitationTestPage: React.FC = () => {
   const [notifications, setNotifications] = useState<Invitation[]>([]);
   const [loading, setLoading] = useState(true);
@@ -23,7 +22,7 @@ const InvitationTestPage: React.FC = () => {
     if (user) {
       console.log(user._id);
     } else {
-      console.log("user not found");
+      console.log('user not found');
     }
   }, [user]);
 
@@ -55,15 +54,17 @@ const InvitationTestPage: React.FC = () => {
     <div className="p-8 bg-[#f5fcff] min-h-screen">
       <h2 className="text-3xl font-bold text-sky-600 mb-6 pl-64">Invitations</h2>
       <div className="max-w-4xl mx-auto flex flex-col gap-6">
-      {Array.isArray(notifications) ? (
-  notifications.map((invitation) => (
-    <EventInvitationCard key={invitation._id} invitationId={invitation._id}   currentUserId={receiverId1}
-/>
-  ))
-) : (
-  <p className="text-red-500">Invalid notification data.</p>
-)}
-
+        {Array.isArray(notifications) ? (
+          notifications.map((invitation) => (
+            <EventInvitationCard
+              key={invitation._id}
+              invitationId={invitation._id}
+              currentUserId={receiverId1}
+            />
+          ))
+        ) : (
+          <p className="text-red-500">Invalid notification data.</p>
+        )}
       </div>
     </div>
   );

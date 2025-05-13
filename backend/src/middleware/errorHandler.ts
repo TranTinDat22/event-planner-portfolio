@@ -20,9 +20,10 @@ const handleZodError = (res: Response, error: z.ZodError) => {
 
 // Handles application-specific errors
 const handleAppError = (res: Response, err: AppError) => {
-  return res.status(err.statusCode).json({ 
+  console.log('\nreached app error: ', err.message);
+  return res.status(err.statusCode).json({
     success: false,
-    message: err.message, 
+    message: err.message,
     errorCode: err.errorCode,
   });
 };
@@ -36,7 +37,7 @@ const errorHandler: ErrorRequestHandler = (error, req, res, next): void => {
     return;
   }
 
-  if(error instanceof AppError){
+  if (error instanceof AppError) {
     handleAppError(res, error);
     return;
   }

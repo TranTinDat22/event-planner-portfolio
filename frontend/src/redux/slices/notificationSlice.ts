@@ -4,7 +4,7 @@ const notificationSlice = createSlice({
   name: 'notifications',
   initialState: {
     notifications: [],
-    schedule: 'daily'
+    schedule: 'daily',
   },
   reducers: {
     setNotificationSchedule: (state, action) => {
@@ -13,7 +13,7 @@ const notificationSlice = createSlice({
     // sendSystemNotification: (state, action) => {
     //   state.notifications.push(action.payload);
     // }
-  }
+  },
 });
 
 export const { setNotificationSchedule } = notificationSlice.actions;

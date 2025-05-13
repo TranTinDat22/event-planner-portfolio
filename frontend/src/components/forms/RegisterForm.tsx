@@ -1,9 +1,9 @@
-import { useState } from 'react';
-import { loginFailure, loginStart, loginSuccess } from '@/store/authSlice';
-import { useAppDispatch } from '@/hooks/useAuth';
-import { authApi } from '@/constants/api';
-import { navigate } from '@/helpers/navigate';
-import handleAxiosError from '@/errors/axiosErrors';
+import { useState } from "react";
+import { loginFailure, loginStart, loginSuccess } from "@/redux/slices/authSlice";
+import { useAppDispatch } from "@/hooks/useAuth";
+import { authApi } from "@/constants/api";
+import { navigate } from "@/helpers/navigate";
+import handleAxiosError from "@/errors/axiosErrors";
 
 export default function FormRegister() {
     const [username, setUsername] = useState("");

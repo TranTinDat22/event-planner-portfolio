@@ -1,10 +1,10 @@
-import { Request, Response, NextFunction } from "express";
-import mongoose from "mongoose";
-import UserModel from "@/models/users.model";
-import { verifyToken, AccessTokenPayload } from "@/utils/jwt";
-import appAssert from "@/utils/appAssert";
-import { UNAUTHORIZED } from "@/constants/http";
-import AppErrorCode from "@/constants/appErrorCode";
+import { Request, Response, NextFunction } from 'express';
+import mongoose from 'mongoose';
+import UserModel from '@/models/users.model';
+import { verifyToken, AccessTokenPayload } from '@/utils/jwt';
+import appAssert from '@/utils/appAssert';
+import { UNAUTHORIZED } from '@/constants/http';
+import AppErrorCode from '@/constants/appErrorCode';
 
 export const protectRoute = async (
   req: Request,
@@ -17,7 +17,7 @@ export const protectRoute = async (
     appAssert(
       token,
       UNAUTHORIZED,
-      "Unauthorized: No token provided",
+      'Unauthorized: No token provided',
       AppErrorCode.InvalidAccessToken
     );
 
@@ -26,18 +26,18 @@ export const protectRoute = async (
     appAssert(
       payload,
       UNAUTHORIZED,
-      error === "jwt expired" ? "Token expired" : "Invalid token",
+      error === 'jwt expired' ? 'Token expired' : 'Invalid token',
       AppErrorCode.InvalidAccessToken
     );
 
     const { userId } = payload;
 
-    const user = await UserModel.findById(userId).select("-password");
+    const user = await UserModel.findById(userId).select('-password');
     appAssert(
       user,
       UNAUTHORIZED,
-      "Unauthorized: User not found",
-      AppErrorCode.UserNotFound
+      'Unauthorized: User not found',
+      AppErrorCode.AUTH_USER_NOT_FOUND
     );
 
     // Assign user and optionally userId to the request
@@ -46,9 +46,9 @@ export const protectRoute = async (
 
     next();
   } catch (error: any) {
-    console.error("Error in protectRoute middleware:", error.message);
+    console.error('Error in protectRoute middleware:', error.message);
     next(error); // ✅ Call next with error instead of returning a response
-}
+  }
 };
 
 export default protectRoute;

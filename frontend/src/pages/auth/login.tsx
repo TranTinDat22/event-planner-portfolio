@@ -1,6 +1,5 @@
 import FormLogin from '@/components/forms/LoginForm';
 import Page_Ribbon from '@/assets/Page_Ribbon.png';
-
 export default function Login() {
   return (
     <div className="relative min-h-screen bg-blue-50 flex items-center justify-center overflow-hidden">

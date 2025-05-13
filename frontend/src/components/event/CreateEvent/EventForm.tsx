@@ -40,7 +40,7 @@ const EventForm: React.FC = () => {
     handleFileChange,
     submit,
   } = useEventForm({
-    organizerId: user?._id || "",
+    organizerId: user?._id || '',
     onSuccess: (id: string) => navigate(`/EventForm/EventView/${id}`),
   });
 
@@ -50,10 +50,10 @@ const EventForm: React.FC = () => {
   };
 
   return (
-    <div className="min-h-screen bg-gray-50 dark:bg-gray-900 flex flex-col">
+    <div className="min-h-screen bg-gray-50 flex flex-col">
       {/* Form section */}
       <main className="flex-1 py-8 px-6">
-        <div className="max-w-5xl mx-auto bg-white dark:bg-gray-800 rounded-2xl shadow-lg grid grid-cols-1 md:grid-cols-3">
+        <div className="max-w-5xl mx-auto bg-white rounded-2xl shadow-lg grid grid-cols-1 md:grid-cols-3">
           {/* Sidebar */}
           <div className="bg-blue-400 dark:bg-blue-700 p-8 rounded-l-2xl text-white flex flex-col space-y-8">
             <div>
@@ -251,7 +251,7 @@ const EventForm: React.FC = () => {
                     >
                       <option>Public</option>
                       <option>Private</option>
-                    </select>{" "}
+                    </select>{' '}
                     {errors.type && (
                       <p className="text-red-500 text-sm mt-1">{errors.type}</p>
                     )}
