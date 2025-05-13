@@ -9,17 +9,23 @@ import EventModel from "@/models/events.model";
 import SettingService from "@/services/setting.service";
 
 // GET all Invitations
+// GET all Invitations (Filtered by RSVP Status)
 export const getAllInvitation = async (
   req: Request,
   res: Response
 ): Promise<void> => {
   try {
-    const invitations = await Invitation.find({}).sort({ createdAt: -1 });
+    const validStatuses = ["pending", "accepted", "declined"];
+    const invitations = await Invitation.find({
+      rsvpStatus: { $in: validStatuses },
+    }).sort({ createdAt: -1 });
+
     res.status(200).json(invitations);
   } catch (error: any) {
     res.status(500).json({ error: error.message });
   }
 };
+
 
 //GET a Invitation by EventIdID
 export const getInvitationByEventId= async (
@@ -91,14 +97,16 @@ export const getInvitationByUser = async (
   res: Response
 ): Promise<void> => {
   const { userId } = req.params;
+  const validStatuses = ["pending", "accepted", "declined"];
+
   if (!mongoose.Types.ObjectId.isValid(userId)) {
     res.status(400).json({ error: "id is invalid" });
   }
   try {
     const notificationsSenders = await Invitation.find({
       $or: [
-        { senderId: new mongoose.Types.ObjectId(userId) },
-        { receiverId: new mongoose.Types.ObjectId(userId) },
+        { senderId: new mongoose.Types.ObjectId(userId) , rsvpStatus: {$in: validStatuses}},
+        { receiverId: new mongoose.Types.ObjectId(userId) , rsvpStatus: {$in :validStatuses}},
       ],
     }).sort({ createdAt: -1 });;
     res.status(200).json(notificationsSenders);
@@ -107,6 +115,7 @@ export const getInvitationByUser = async (
     res.status(500).json({ error: error.error.message });
   }
 };
+
 
 // GET a single Invitation by ID
 export const getInvitationByID = async (

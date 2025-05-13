@@ -146,8 +146,19 @@ const EventInvitationCard: React.FC<Props> = ({
   if (!invitation) return <div>Loading invitation...</div>;
   const isSender = invitation.senderId === currentUserId;
 
-  const { event } = invitation;
+  const event = invitation.event;
+
+  if (!event) {
+    return (
+      <div className="bg-white border border-gray-300 rounded-xl p-4 shadow-sm max-w-3xl w-full relative text-sm">
+        <p className="text-red-500 font-semibold">This event has been deleted.</p>
+        <p className="text-gray-500 text-sm">The invitation is no longer valid.</p>
+      </div>
+    );
+  }
+  
   const isPublic = event?.type?.toLowerCase().trim() === "public";
+  
 
   return (
     <div className="bg-white border border-gray-300 rounded-xl p-4 shadow-sm max-w-3xl w-full relative text-sm">
