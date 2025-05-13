@@ -40,11 +40,14 @@ export const getInvitationByEventId= async (
   try {
     const notificationsEventId = await Invitation.find({
       event: new mongoose.Types.ObjectId(eventId),
+      rsvpStatus: { $ne: "notification" }, // Exclude this RSVP type
     }).sort({ createdAt: -1 })
-    .populate({
+    .populate([
+      { path: "event", select: "title" },
+      {
         path: "receiverId",
         select: "-password",
-    }).sort({ createdAt: -1 });;
+    }]);
     res.status(200).json(notificationsEventId);
     return;
   } catch (error: any) {
@@ -52,26 +55,29 @@ export const getInvitationByEventId= async (
   }
 };
 
-//GET a Invitation by receiver ID
+// GET Invitations by receiver ID (excluding RSVP "notification")
 export const getInvitationByReceiver = async (
   req: Request,
   res: Response
 ): Promise<void> => {
   const { receiverId1 } = req.params;
+
   if (!mongoose.Types.ObjectId.isValid(receiverId1)) {
     res.status(400).json({ error: "id is invalid" });
     return;
   }
+
   try {
     const notificationsReceivers = await Invitation.find({
       receiverId: new mongoose.Types.ObjectId(receiverId1),
+      rsvpStatus: { $ne: "notification" }, // Exclude this RSVP type
     });
     res.status(200).json(notificationsReceivers);
-    return;
   } catch (error: any) {
-    res.status(500).json({ error: error.error.message });
+    res.status(500).json({ error: error.message });
   }
 };
+
 
 //GET a Invitation by SenderID
 export const getInvitationBySender = async (
@@ -108,7 +114,8 @@ export const getInvitationByUser = async (
         { senderId: new mongoose.Types.ObjectId(userId) , rsvpStatus: {$in: validStatuses}},
         { receiverId: new mongoose.Types.ObjectId(userId) , rsvpStatus: {$in :validStatuses}},
       ],
-    }).sort({ createdAt: -1 });;
+      rsvpStatus: { $ne: "notification" }, // Exclude this RSVP type
+    }).sort({ createdAt: -1 }).populate("event");;
     res.status(200).json(notificationsSenders);
     return;
   } catch (error: any) {
@@ -290,7 +297,7 @@ export const getNotificationByUser = async (
          },
         
       ],
-    }).sort({ createdAt: -1 });;
+    }).sort({ createdAt: -1 }).populate("event");;
     res.status(200).json(notificationsSenders);
     return;
   } catch (error: any) {

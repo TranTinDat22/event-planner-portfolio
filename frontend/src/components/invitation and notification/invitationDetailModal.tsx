@@ -7,12 +7,12 @@ type ModalProps = {
     title: string;
     description: string;
     event: {
-      id: string
+      _id: string
       title: string;
       date: string;
       type: string;
       image_url: string;
-    };
+    } | null; // <- mark event as possibly null;
     sender?: {
       name: string;
     } | null;
@@ -26,7 +26,7 @@ const InvitationModal: React.FC<ModalProps> = ({
   onClose,
   invitation,
 }) => {
-  console.log (invitation.event.image_url);
+  console.log (invitation.event?.image_url);
   if (!isOpen) return null;
 
   return (
@@ -45,14 +45,14 @@ const InvitationModal: React.FC<ModalProps> = ({
         <div className="space-y-4">
           <div>
             <h4 className="font-semibold">Event Details</h4>
-            <p>Event: {invitation.event.title}</p>
-            <p>Date: {new Date(invitation.event.date).toLocaleString()}</p>
+            <p>Event: {invitation.event?.title}</p>
+            <p>Date: {invitation.event?.date ? new Date(invitation.event.date).toLocaleString() : "No date"}</p>
             <p>
               Status:{" "}
-              {invitation.event.type === "Public" ? "Public" : "Private"}
+              {invitation.event?.type === "Public" ? "Public" : "Private"}
             </p>
             <img
-              src={`http://localhost:4000/uploads/events/${invitation.event.image_url}`}
+              src={`http://localhost:4000/uploads/events/${invitation.event?.image_url}`}
               alt="Event"
               className="mt-6 rounded-lg"
             />

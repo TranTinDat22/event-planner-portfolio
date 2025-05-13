@@ -10,12 +10,12 @@ type Invitation = {
   description: string;
   senderId: string;
   event: {
-    id: string;
+    _id: string;
     title: string;
     date: string;
     type: string;
     image_url: string;
-  };
+  } | null; // <- mark event as possibly null
   receiverId: string;
   rsvpStatus: string;
 };
@@ -119,7 +119,7 @@ const EventInvitationCard: React.FC<Props> = ({
           const response = await axios.post(
             "http://localhost:4000/api/groups/add-user",
             {
-              event_id: (event as any)?._id || (event as any)?.id,
+              event_id: invitation.event?._id,
               user_id: user?._id,
             },
             { withCredentials: true }
@@ -146,6 +146,7 @@ const EventInvitationCard: React.FC<Props> = ({
   if (!invitation) return <div>Loading invitation...</div>;
   const isSender = invitation.senderId === currentUserId;
 
+<<<<<<< Updated upstream
   const event = invitation.event;
 
   if (!event) {
@@ -159,6 +160,9 @@ const EventInvitationCard: React.FC<Props> = ({
   
   const isPublic = event?.type?.toLowerCase().trim() === "public";
   
+=======
+  const isPublic = invitation.event?.type?.toLowerCase().trim() === "public";
+>>>>>>> Stashed changes
 
   return (
     <div className="bg-white border border-gray-300 rounded-xl p-4 shadow-sm max-w-3xl w-full relative text-sm">
@@ -172,7 +176,7 @@ const EventInvitationCard: React.FC<Props> = ({
           {isPublic ? "public" : "private"}
         </span>
         <span className="text-gray-400 text-xs">
-          {new Date(event.date).toLocaleString()}
+        {invitation.event?.date ? new Date(invitation.event.date).toLocaleString() : "No date"}
         </span>
       </div>
 

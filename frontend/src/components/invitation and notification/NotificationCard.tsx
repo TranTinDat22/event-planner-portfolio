@@ -6,16 +6,15 @@ type Invitation = {
   title: string;
   description: string;
   senderId: string;
-  receiverId: string;
-  rsvpStatus: string;
   event: {
-    id: string;
+    _id: string;
     title: string;
     date: string;
-    isPublic: boolean;
     type: string;
     image_url: string;
-  };
+  } | null; // <- mark event as possibly null
+  receiverId: string;
+  rsvpStatus: string;
 };
 
 type Props = {
@@ -102,15 +101,20 @@ const NotificationCard: React.FC<Props> = ({ data, invitationId }) => {
     <div className="bg-white border border-gray-200 rounded-xl p-5 shadow-md max-w-3xl w-full text-sm mb-4">
       {/* Header Info */}
       <div className="flex justify-between items-center mb-2">
+<<<<<<< Updated upstream
         <span
           className={`px-3 py-1 rounded-full text-xs font-semibold text-white ${
             data.event.isPublic ? "bg-green-500" : "bg-red-500"
           }`}
         >
           {data.event.isPublic ? "Public" : "Private"}
+=======
+        <span className={`px-3 py-1 rounded-full text-xs font-semibold text-white ${data.event?.type === 'Public' ? 'bg-green-500' : 'bg-red-500'}`}>
+          {data.event?.type === 'Public' ? 'Public' : 'Private'}
+>>>>>>> Stashed changes
         </span>
         <span className="text-gray-400 text-xs">
-          {new Date(data.event.date).toLocaleString()}
+          {data.event?.date ? new Date(data.event?.date).toLocaleString() : "No date"}
         </span>
       </div>
 
