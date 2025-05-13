@@ -20,6 +20,7 @@ export const discussionApi = createApiClient('/discussions');
 export const messageApi = createApiClient('/messages');
 export const eventsApi = createApiClient('/events');
 export const groupApi = createApiClient('/groups');
+export const statApi = createApiClient('/admin/statistics');
 
 // Client used for refreshing tokens
 const refreshClient = axios.create({

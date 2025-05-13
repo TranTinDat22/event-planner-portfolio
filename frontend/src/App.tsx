@@ -1,6 +1,6 @@
 import { Route, Routes, useNavigate } from 'react-router-dom';
 import Login from '@/pages/auth/login';
-import Register from '@/pages/auth/register';
+import Register from '@/pages/auth/Register';
 import { Provider } from 'react-redux';
 import { store } from '@/redux/store';
 import EventForm from '@/components/event/CreateEvent/EventForm';
@@ -18,10 +18,13 @@ import { setNavigate } from '@/helpers/navigate';
 import InvitationCard from '@/pages/dashboard/InvitationCard';
 import WelcomeBanner from '@/components/layout/WelcomeBanner';
 import { AdminSettings } from '@/pages/admin/AdminSettings';
+import AdminDashboard from './pages/admin/statistics/Dashboard';
 
-const AdminDashboard = () => <div>Admin Dashboard</div>;
+// const AdminDashboard = () => <div>Admin Dashboard</div>;
 const UserManagementPage = () => <div>User Management</div>;
 const AdminEventManagementPage = () => <div>Event Management</div>;
+const UserManagement = () => <div>User Management</div>;
+const EventManagement = () => <div>Event Management</div>;
 const InvitationManagement = () => <div>Invitation Management</div>;
 const NotificationManagement = () => <div>Notification Management</div>;
 function App() {
