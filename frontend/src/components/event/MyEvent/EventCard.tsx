@@ -14,7 +14,7 @@ export const EventCard: React.FC<EventCardProps> = ({ event }) => {
 
   const isPublic = event.type === "Public";
   const userId = user?._id;
-  const isOrganizer = userId === event.organizer_id;
+  const isOrganizer = userId === event.organizer_id._id;
 
   const handleViewEventDetails = () => {
     navigate(`/event/${event._id}/details`);

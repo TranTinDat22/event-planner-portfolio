@@ -3,7 +3,7 @@ import { Event } from "@/types/eventTypes";
 import { eventsApi } from "@/constants/api";
 import { useNavigate } from "react-router-dom";
 
-export default function AdminEventManagementPage() {
+export default function EventManagementPage() {
   const [activeTab, setActiveTab] = useState("overview");
   const [events, setEvents] = useState<Event[]>([]);
   const [filteredEvents, setFilteredEvents] = useState<Event[]>([]);

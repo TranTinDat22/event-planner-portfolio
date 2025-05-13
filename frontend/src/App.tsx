@@ -21,6 +21,7 @@ import InviteAttendeeForm from "@/components/event/InviteAttendee/InviteAttendee
 import AdminEventManagementPage from "@/components/eventManagment/EventManagementPage" 
 import UserManagementPage from "@/components/user/UserManagementPage";
 import EditEventPage from "@/pages/events/EditEventPage";
+import EventManagementPage from "@/components/eventManagment/EventManagementPage";
 
 
 const AdminDashboard = () => <div>Admin Dashboard</div>;
@@ -71,7 +72,7 @@ function App() {
 
                 {/* ADMIN layout and routes */}
                 <Route path="/admin/dashboard" element={<AdminDashboard />} />
-                <Route path="/eventmanagement/view" element={<AdminEventManagementPage/>}/>
+                <Route path="/eventmanagement/view" element={<EventManagementPage/>}/>
                 <Route path="/usermanagement/view" element={<UserManagementPage/>}/>
                 <Route
                     path="/admin/invitations"
