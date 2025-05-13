@@ -5,8 +5,8 @@ import { useEffect, useState } from 'react';
 import { navigate } from '@/helpers/navigate';
 
 export default function Discussion() {
-    const { user } = useAppSelector((state) => state.auth);
-    const userId = user?._id;
+  const { user } = useAppSelector((state) => state.auth);
+  const userId = user?._id;
 
   const {
     discussions,

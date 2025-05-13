@@ -1,4 +1,4 @@
-import SettingModel from "@/models/settings.model";
+import SettingModel from '@/models/settings.model';
 
 export default class SettingService {
   static async getSettings() {
@@ -36,7 +36,7 @@ export default class SettingService {
     setting.updatedAt = new Date();
     return await setting.save();
   }
-  
+
   static async disableAccount(userId: string) {
     const setting = await this.getSettings();
     if (!setting.disabledAccounts.includes(userId)) {

@@ -1,31 +1,31 @@
-import { createSlice, PayloadAction } from "@reduxjs/toolkit";
+import { createSlice, PayloadAction } from '@reduxjs/toolkit';
 
-type ToastType = "success" | "error";
+type ToastType = 'success' | 'error';
 
 type Toast = {
-    message: string;
-    type: ToastType;
+  message: string;
+  type: ToastType;
 };
 
 type ToastState = {
-    currentToast: Toast | null;
+  currentToast: Toast | null;
 };
 
 const initialState: ToastState = {
-    currentToast: null,
+  currentToast: null,
 };
 
 const toastSlice = createSlice({
-    name: "toast",
-    initialState,
-    reducers: {
-        setToast: (state, action: PayloadAction<Toast>) => {
-            state.currentToast = action.payload;
-        },
-        clearToast: (state) => {
-            state.currentToast = null;
-        },
+  name: 'toast',
+  initialState,
+  reducers: {
+    setToast: (state, action: PayloadAction<Toast>) => {
+      state.currentToast = action.payload;
     },
+    clearToast: (state) => {
+      state.currentToast = null;
+    },
+  },
 });
 
 export const { setToast, clearToast } = toastSlice.actions;

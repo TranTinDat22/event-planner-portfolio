@@ -1,6 +1,6 @@
 import { Route, Routes, useNavigate } from 'react-router-dom';
-import Login from '@/pages/auth/Login';
-import Register from '@/pages/auth/Register';
+import Login from '@/pages/auth/login';
+import Register from '@/pages/auth/register';
 import { Provider } from 'react-redux';
 import { store } from '@/redux/store';
 import EventForm from '@/components/event/CreateEvent/EventForm';
@@ -49,10 +49,9 @@ function App() {
           <Route path="/profile" element={<ProfilePage />} />
           <Route path="/eventform" element={<EventForm />} />
           <Route path="/eventform/eventview/:id" element={<EventView />} />
-          
           {/* ADMIN layout and routes */}
           <Route path="/admin/dashboard" element={<AdminDashboard />} />
-          <Route path="/admin/users" element={<UserManagement />} />
+          <Route path="/admin/users" element={<UserManagementPage />} />
           <Route path="/admin/events" element={<EventManagement />} />
           <Route path="/admin/invitations" element={<InvitationManagement />} />
           <Route
@@ -68,28 +67,22 @@ function App() {
           <Route path="/mockdiscussion" element={<MockDiscussion />} />
         </Route>
 
-                {/* ADMIN layout and routes */}
-                <Route path="/admin/dashboard" element={<AdminDashboard />} />
-                <Route
-                    path="/eventmanagement/view"
-                    element={<AdminEventManagementPage />}
-                />
-                <Route
-                    path="/usermanagement/view"
-                    element={<UserManagementPage />}
-                />
-                <Route
-                    path="/admin/invitations"
-                    element={<InvitationManagement />}
-                />
-                <Route
-                    path="/admin/notifications"
-                    element={<NotificationManagement />}
-                />
-                <Route path="/admin/settings" element={<SettingManagement />} />
-            </Routes>
-        </Provider>
-    );
+        {/* ADMIN layout and routes */}
+        <Route path="/admin/dashboard" element={<AdminDashboard />} />
+        <Route
+          path="/eventmanagement/view"
+          element={<AdminEventManagementPage />}
+        />
+        <Route path="/usermanagement/view" element={<UserManagementPage />} />
+        <Route path="/admin/invitations" element={<InvitationManagement />} />
+        <Route
+          path="/admin/notifications"
+          element={<NotificationManagement />}
+        />
+        <Route path="/admin/settings" element={<AdminSettings />} />
+      </Routes>
+    </Provider>
+  );
 }
 
 export default App;

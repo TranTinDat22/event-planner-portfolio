@@ -2,7 +2,9 @@ import z from 'zod';
 
 export const emailSchema = z
   .string({ required_error: 'Email is required' })
-  .email('Enter a valid email address').min(1).max(255);
+  .email('Enter a valid email address')
+  .min(1)
+  .max(255);
 const passwordSchema = z
   .string({ required_error: 'Password is required' })
   .min(6, { message: 'Password must be at least 6 characters' })

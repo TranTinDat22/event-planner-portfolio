@@ -18,15 +18,15 @@ import { verifyToken } from '@/utils/jwt';
 import appAssert from '@/utils/appAssert';
 import catchErrors from '@/utils/catchErrors';
 import {
-    clearAuthCookies,
-    getAccessTokenCookieOptions,
-    getRefreshTokenCookieOptions,
-    setAuthCookies,
-} from "@/utils/cookies";
-import SessionModel from "@/models/session.model";
-import UserService from "@/services/user.service";
-import mongoose from "mongoose";
-import AppErrorCode from "@/constants/appErrorCode";
+  clearAuthCookies,
+  getAccessTokenCookieOptions,
+  getRefreshTokenCookieOptions,
+  setAuthCookies,
+} from '@/utils/cookies';
+import SessionModel from '@/models/session.model';
+import UserService from '@/services/user.service';
+import mongoose from 'mongoose';
+import AppErrorCode from '@/constants/appErrorCode';
 // Validate Login function
 
 // Register function
@@ -76,7 +76,12 @@ export const logoutHandler = catchErrors(async (req, res) => {
 // Refresh Tokens
 export const refreshHandler = catchErrors(async (req, res) => {
   const refreshToken = req.cookies.refreshToken as string | undefined;
-  appAssert(refreshToken, UNAUTHORIZED, 'Missing refresh token', AppErrorCode.InvalidRefreshToken);
+  appAssert(
+    refreshToken,
+    UNAUTHORIZED,
+    'Missing refresh token',
+    AppErrorCode.InvalidRefreshToken
+  );
 
   const { accessToken, newRefreshToken } = await refreshUserAccessToken(
     refreshToken
@@ -128,42 +133,3 @@ export const resetPasswordHandler = catchErrors(async (req, res) => {
   // 3. Send the message
   return res.status(OK).json({ message: 'Password updated successfully' });
 });
-
-export const introspectUser = catchErrors(
-    async (req: Request, res: Response): Promise<void> => {
-        try {
-            // Kiểm tra xem userId có trong request không
-            const userId =
-                req.userId instanceof mongoose.Types.ObjectId
-                    ? req.userId.toString()
-                    : req.userId;
-
-            // Kiểm tra xem userId có hợp lệ không
-            appAssert(
-                userId,
-                UNAUTHORIZED,
-                "Unauthorized user",
-                AppErrorCode.InvalidAccessToken
-            );
-
-            const user = await UserService.getUserById(userId);
-
-            // Kiểm tra xem người dùng có tồn tại không
-            appAssert(user, 404, "User not found", AppErrorCode.UserNotFound);
-
-            res.status(200).json({
-                status: "success",
-                result: {
-                    isAuthenticated: true,
-                    user,
-                },
-            });
-        } catch (error) {
-            console.error("Error introspecting user:", error);
-            res.status(500).json({
-                status: "error",
-                message: "Internal server error",
-            });
-        }
-    }
-);

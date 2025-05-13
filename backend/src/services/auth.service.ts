@@ -107,11 +107,21 @@ export const loginUser = async ({
   // }
 
   // 2. appAssert
-  appAssert(user, UNAUTHORIZED, 'Invalid email or password', AppErrorCode.AUTH_INVALID_CREDENTIALS);
+  appAssert(
+    user,
+    UNAUTHORIZED,
+    'Invalid email or password',
+    AppErrorCode.AUTH_INVALID_CREDENTIALS
+  );
 
   // validate the password from the request
   const isValid = await user.comparePassword(password);
-  appAssert(isValid, UNAUTHORIZED, 'Invalid email or password', AppErrorCode.AUTH_INVALID_CREDENTIALS);
+  appAssert(
+    isValid,
+    UNAUTHORIZED,
+    'Invalid email or password',
+    AppErrorCode.AUTH_INVALID_CREDENTIALS
+  );
 
   // Create a session
   const userID = user._id;
@@ -146,7 +156,12 @@ export const refreshUserAccessToken = async (refreshToken: string) => {
   const { payload } = verifyToken<RefreshTokenPayload>(refreshToken, {
     secret: refreshTokenSignOptions.secret,
   });
-  appAssert(payload, UNAUTHORIZED, 'Invalid refresh token', AppErrorCode.InvalidRefreshToken);
+  appAssert(
+    payload,
+    UNAUTHORIZED,
+    'Invalid refresh token',
+    AppErrorCode.InvalidRefreshToken
+  );
 
   // Assign new session to the user
   const session = await SessionModel.findById(payload.sessionId);
@@ -213,7 +228,12 @@ export const updateUserPassword = async (
   newPassword: string
 ) => {
   const user = await UserModel.findById(userId);
-  appAssert(user, NOT_FOUND, 'User not found', AppErrorCode.AUTH_USER_NOT_FOUND);
+  appAssert(
+    user,
+    NOT_FOUND,
+    'User not found',
+    AppErrorCode.AUTH_USER_NOT_FOUND
+  );
 
   user.password = newPassword;
   await user.save();
@@ -224,7 +244,12 @@ export const updateUserPassword = async (
 export const sendResetPasswordEmailToUser = async (email: string) => {
   // Get user by email
   const user = await UserModel.findOne({ email });
-  appAssert(user, NOT_FOUND, 'User not found', AppErrorCode.AUTH_USER_NOT_FOUND);
+  appAssert(
+    user,
+    NOT_FOUND,
+    'User not found',
+    AppErrorCode.AUTH_USER_NOT_FOUND
+  );
 
   // Send the verification code
   const token = generateResetToken(user.id);

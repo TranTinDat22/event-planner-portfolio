@@ -1,4 +1,4 @@
-import mongoose, { Schema, Document } from "mongoose";
+import mongoose, { Schema, Document } from 'mongoose';
 
 export interface SettingDocument extends Document {
   maxEventsPerUser: number;
@@ -20,7 +20,7 @@ const SettingSchema: Schema<SettingDocument> = new Schema({
     required: true,
     default: 20,
   },
-   disabledAccounts: {
+  disabledAccounts: {
     type: [String], // store user IDs as strings
     default: [],
   },
@@ -40,4 +40,4 @@ const SettingSchema: Schema<SettingDocument> = new Schema({
   },
 });
 
-export default mongoose.model<SettingDocument>("Setting", SettingSchema);
+export default mongoose.model<SettingDocument>('Setting', SettingSchema);
