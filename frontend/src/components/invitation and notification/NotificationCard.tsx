@@ -7,7 +7,6 @@ type Invitation = {
   description: string;
   senderId: string;
   event: {
-    _id: string;
     title: string;
     date: string;
     type: string;
@@ -72,6 +71,22 @@ const NotificationCard: React.FC<Props> = ({ data, invitationId }) => {
   }, [invitationId]);
 
   const handleViewDetail = () => {
+    {invitation?.event === null ? (
+      <div className="bg-gray-100 border border-red-300 rounded-xl p-4 text-red-600">
+        <p className="font-semibold">This event has been deleted.</p>
+        <p>The notification is kept for your record, but the event no longer exists.</p>
+      </div>
+    ) : (
+      <div className="mt-4 text-right">
+        <button
+          className="text-blue-600 hover:underline text-sm"
+          onClick={handleViewDetail}
+        >
+          View event details &gt;
+        </button>
+      </div>
+    )}
+    
     setIsModalOpen(true);
   };
 
