@@ -87,9 +87,51 @@ export const removeUserFromGroupController = catchError(
 //     } catch (error) {
 //         res.status(500).json({ error: "Failed to get events for user" });
 //     }
-// };
+// }; 
 
+// controllers/event.controller.ts
 export const getEventsForUserController = catchError(
+  async (req: Request, res: Response) => {
+    const { userId } = req.params;
+    const page = parseInt(req.query.page as string) || 1;
+    const limit = parseInt(req.query.limit as string) || 6;
+    const skip = (page - 1) * limit;
+
+    if (!mongoose.Types.ObjectId.isValid(userId)) {
+      return res.status(400).json({ message: "Invalid user ID" });
+    }
+
+    const userObjectId = new mongoose.Types.ObjectId(userId);
+
+    const groups = await GroupModel.find({ user_ids: userObjectId });
+    const eventIdsFromGroups = groups.map((group) => group.event_id);
+
+    const eventFilter = {
+      $or: [
+        { type: "Public" },
+        { type: "Private", organizer_id: userObjectId },
+        { type: "Private", _id: { $in: eventIdsFromGroups } },
+      ],
+    };
+
+    const [events, total] = await Promise.all([
+      EventModel.find(eventFilter).sort({ date: -1 }).skip(skip).limit(limit),
+      EventModel.countDocuments(eventFilter),
+    ]);
+
+    await EventService.updateEventStatusBasedOnDate(); // optional async status update
+
+    res.status(200).json({
+      events,
+      total,
+      currentPage: page,
+      totalPages: Math.ceil(total / limit),
+    });
+  }
+);
+
+
+/*export const getEventsForUserController = catchError(
     async (req: Request, res: Response) => {
         const { userId } = req.params;
         console.log(userId);
@@ -130,7 +172,7 @@ export const getEventsForUserController = catchError(
             res.status(500).json({ message: "Internal server error" });
         }
     }
-);
+);*/
 
 export const deleteGroupController = catchError(
     async (req: Request, res: Response) => {
