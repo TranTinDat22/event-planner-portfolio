@@ -1,38 +1,30 @@
-import axios from "axios";
-import React, { useEffect, useState } from "react";
+import React from "react";
 
 type ModalProps = {
   isOpen: boolean;
   onClose: () => void;
-  invitation: {
+  notification: {
     title: string;
     description: string;
-    event: {
-      title: string;
-      date: string;
-      type: string;
-      image_url: string;
-    } | null;
     sender?: {
       name: string;
     } | null;
     senderId: string;
-    rsvpStatus: string;
   };
 };
 
 const NotificationModal: React.FC<ModalProps> = ({
   isOpen,
   onClose,
-  invitation,
+  notification,
 }) => {
   if (!isOpen) return null;
-  console.log(invitation.event?.image_url);
+
   return (
     <div className="fixed inset-0 bg-black/30 backdrop-blur-sm flex items-center justify-center z-50 p-4">
       <div className="bg-white rounded-xl p-6 max-w-2xl w-full max-h-[90vh] overflow-y-auto">
         <div className="flex justify-between items-start mb-4">
-          <h3 className="text-xl font-bold">{invitation.title}</h3>
+          <h3 className="text-xl font-bold">{notification.title}</h3>
           <button
             onClick={onClose}
             className="w-8 h-8 flex items-center justify-center bg-red-100 text-red-600 rounded-full hover:bg-red-200"
@@ -42,56 +34,15 @@ const NotificationModal: React.FC<ModalProps> = ({
         </div>
 
         <div className="space-y-4">
-        <div>
-  <h4 className="font-semibold">Event Details</h4>
-  {invitation.event ? (
-    <>
-      <p>Event: {invitation.event.title}</p>
-      <p>Date: {new Date(invitation.event.date).toLocaleString()}</p>
-      <p>
-        Status:{" "}
-        {invitation.event.type === "public" ? "Public" : "Private"}
-      </p>
-      <img
-        src={`http://localhost:4000/uploads/events/${invitation.event.image_url}`}
-        alt="Event"
-        className="mt-6 rounded-lg"
-      />
-    </>
-  ) : (
-    <p className="text-red-500">This event has been deleted or is no longer available.</p>
-  )}
-</div>
-
-
           <div>
-            <h4 className="font-semibold">Notification Details</h4>
-            <p>From: {invitation.sender?.name || invitation.senderId}</p>
-            <p>Description: {invitation.description}</p>
+            <h4 className="font-bold">Notification Details</h4>
+            <p>From: {notification.sender?.name || notification.senderId}</p>
+            <p>Description: {notification.description}</p>
           </div>
-        </div>
-        {/* RSVP Status */}
-        {/* <div className="mt-6 flex justify-end"> 
-{invitation.rsvpStatus === "pending" ? ( 
-<span className="text-yellow-500 font-semibold text-sm bg-yellow-100 px-3 py-1 rounded-full"> 
-RSVP Pending 
-</span> 
-) : invitation.rsvpStatus === "accepted" ? ( 
-<span className="text-green-600 font-semibold text-sm bg-green-100 px-3 py-1 rounded-full"> 
-RSVP Accepted 
-</span> 
-) : ( 
-<span className="text-red-600 font-semibold text-sm bg-red-100 px-3 py-1 rounded-full"> 
-RSVP Declined 
-</span> 
-)} */}
-        {/* </div> */}
+          </div>
       </div>
     </div>
   );
 };
 
 export default NotificationModal;
-function setError(arg0: string) {
-  throw new Error("Function not implemented.");
-}

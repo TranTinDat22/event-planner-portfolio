@@ -5,7 +5,6 @@ export enum NotificationStatus {
 
 export enum NotificationType {
     GENERAL = "general",
-    INVITATION = "invitation",
     REMINDER = "reminder",
     UPDATE = "update",
 }
