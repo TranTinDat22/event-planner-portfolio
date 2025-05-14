@@ -14,6 +14,7 @@ export const RoutePath = {
     EVENT_DETAILS: "/event/:id/details",
     EVENT_INVITATIONS: "/event/:id/invite",
     EVENT_EDIT: "/event/:id/edit",
+    
     DISCUSSIONS: "/discussions",
     MOCK_DISCUSSION: "/mockdiscussion",
 

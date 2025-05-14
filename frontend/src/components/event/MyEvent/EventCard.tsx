@@ -1,11 +1,30 @@
 import React, { useState, useEffect } from "react";
 import axios from "axios";
 import { useNavigate } from "react-router-dom";
-import { Event } from "@/types/event.type";
+// import { Event } from "@/types/event.type";
 import { useAppSelector } from "@/hooks/useAuth";
 import { requestsApi, groupApi } from "@/constants/api";
 import { generatePath } from "react-router-dom";
 import { RoutePath } from "@/constants/route.constants";
+
+type Event = {
+  _id: string;
+  title: string;
+  location: string;
+  description: string;
+  date: string;
+  start_time: string;
+  end_time: string;
+  theme: string;
+  type: 'Public' | 'Private';
+  status: string;
+  image_url?: string;
+  organizer_id: string; 
+  createdAt: string;
+  updatedAt: string;
+  __v: number;
+}
+
 interface EventCardProps {
   event: Event
 }
@@ -17,7 +36,7 @@ export const EventCard: React.FC<EventCardProps> = ({ event }) => {
 
     const isPublic = event.type === "Public";
     const userId = user?._id;
-    const isOrganizer = event.organizer_id._id === userId;
+    const isOrganizer = event.organizer_id === userId;
 
     useEffect(() => {
         if (!event._id) return;
@@ -46,7 +65,7 @@ export const EventCard: React.FC<EventCardProps> = ({ event }) => {
     }, [event._id, user?._id]);
 
     const handleViewEventDetails = () => {
-        navigate(generatePath(RoutePath.EVENT_VIEW, { id: event._id }));
+        navigate(generatePath(RoutePath.EVENT_DETAILS, { id: event._id }));
     };
 
     const handleInviteUsers = (e: React.MouseEvent) => {
