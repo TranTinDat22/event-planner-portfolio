@@ -1,69 +1,70 @@
 import React, { useEffect, useState } from "react";
 import InvitationModal from "@/components/invitation and notification/invitationDetailModal";
-import axios from "axios";
-import { invitationsApi, userApi } from "@/constants/api";
+import { userApi } from "@/constants/api";
+import { useAppSelector } from "@/hooks/useAuth";
 
 type Invitation = {
+  _id: string;
   title: string;
-    description: string;
-    event: {
-      _id: string;
-      title: string;
-      date: string;
-      type: string;
-      image_url: string;
-    } | null; // <- mark event as possibly null;
-    sender?: {
-      name: string;
-    } | null;
-    senderId: string;
-    rsvpStatus: string;
+  description: string;
+  senderId: string;
+  event: {
+    _id: string;
+    title: string;
+    date: string;
+    type: string;
+    image_url: string;
+  } | null; // <- mark event as possibly null
+  receiverId: string;
+  rsvpStatus: string;
 };
 
 type Props = {
-  invitationId: string;
-  currentUserId: string;
-  refreshInvitations: () => void;
+  invitation: Invitation;
+  onRSVPStatusChange?: (
+    invitationId: string,
+    decision: "accept" | "deny",
+    userId: string
+  ) => void;
 };
 
 const InvitationCard: React.FC<Props> = ({
-  invitationId,
-  currentUserId,
-  refreshInvitations,
+  invitation,
+  onRSVPStatusChange,
 }) => {
-  const [invitation, setInvitation] = useState<Invitation | null>(null);
+  // const [invitation, setInvitation] = useState<Invitation | null>(null);
   const [sender, setSender] = useState<{ name: string; avatar: string } | null>(
     null
   );
+  const { user } = useAppSelector((state) => state.auth);
   const [error, setError] = useState<string | null>(null);
   const [isModalOpen, setIsModalOpen] = useState(false);
 
-  useEffect(() => {
-    const fetchInvitation = async () => {
-      try {
-        const res = await invitationsApi.get(
-          `/${invitationId}`,
-          { withCredentials: true }
-        );
-        setInvitation(res.data);
-      } catch (err) {
-        console.error("Failed to fetch invitation:", err);
-        setError("Failed to load invitation");
-      }
-    };
+  // useEffect(() => {
+  //   const fetchInvitation = async () => {
+  //     try {
+  //       const res = await invitationsApi.get(
+  //         `/${invitationId}`,
+  //         { withCredentials: true }
+  //       );
+  //       setInvitation(res.data);
+  //     } catch (err) {
+  //       console.error("Failed to fetch invitation:", err);
+  //       setError("Failed to load invitation");
+  //     }
+  //   };
 
-    fetchInvitation();
-  }, [invitationId]);
+  //   fetchInvitation();
+  // }, [invitationId]);
 
   useEffect(() => {
     const fetchSender = async () => {
       if (!invitation?.senderId) return;
 
       try {
-        const res = await userApi.get(
-          `/id/${invitation.senderId}`,
-          { withCredentials: true }
-        );
+        const res = await userApi.get(`/id/${invitation.senderId}`, {
+          withCredentials: true,
+        });
         setSender(res.data);
       } catch (err) {
         console.error("Failed to fetch sender info:", err);
@@ -75,32 +76,31 @@ const InvitationCard: React.FC<Props> = ({
 
   const viewDetail = () => setIsModalOpen(true);
 
-  const handleRSVP = async (decision: "accept" | "deny") => {
-    if (!invitation) return;
+  // const handleRSVP = async (decision: "accept" | "deny") => {
+  //   if (!invitation) return;
 
-    try {
-      await invitationsApi.patch(
-        `/${invitationId}/${decision}`,
-        {},
-        { withCredentials: true }
-      );
-      refreshInvitations();
-      setInvitation({
-        ...invitation,
-        rsvpStatus: decision === "accept" ? "accepted" : "declined",
-      });
-    } catch (error) {
-      console.error("RSVP failed:", error);
-      alert("Something went wrong while submitting your RSVP.");
-    }
-  };
+  //   try {
+  //     await invitationsApi.patch(
+  //       `/${invitation._id}/${decision}`,
+  //       {},
+  //       { withCredentials: true }
+  //     );
+  //     refreshInvitations();
+  //     setInvitation({
+  //       ...invitation,
+  //       rsvpStatus: decision === "accept" ? "accepted" : "declined",
+  //     });
+  //   } catch (error) {
+  //     console.error("RSVP failed:", error);
+  //     alert("Something went wrong while submitting your RSVP.");
+  //   }
+  // };
 
   if (error) return <div>{error}</div>;
   if (!invitation) return <div>Loading invitation...</div>;
 
-  const isSender = invitation.senderId === currentUserId;
+  const isSender = invitation.senderId === user?._id;
   const isPublic = invitation.event?.type === "Public";
-  const { event } = invitation;
 
   return (
     <div className="w-48 h-40 lg:w-96 lg:h-80 relative shadow-md rounded-lg overflow-hidden bg-cyan-500/50">
@@ -123,7 +123,10 @@ const InvitationCard: React.FC<Props> = ({
             d="M12 6v6h4.5m4.5 0a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z"
           />
         </svg>
-        <span>{event?.date && new Date(event.date).toLocaleDateString()}</span>
+        <span>
+          {invitation.event?.date &&
+            new Date(invitation.event.date).toLocaleDateString()}
+        </span>
       </div>
 
       <div
@@ -157,52 +160,60 @@ const InvitationCard: React.FC<Props> = ({
       </div>
 
       {/* Bottom Row: RSVP + View Details */}
-      {!isSender && (
-        <div className="absolute bottom-3 left-2 right-2 lg:bottom-5 lg:left-6 lg:right-6 z-10 flex justify-between items-center">
-          {invitation.rsvpStatus === "pending" ? (
-            <div className="flex items-center gap-2 lg:gap-3">
-              <button
-                onClick={() => handleRSVP("accept")}
-                title="Accept"
-                className="w-5 h-5 lg:w-10 lg:h-10 bg-white rounded-full flex items-center justify-center"
+
+      <div className="absolute bottom-3 left-2 right-2 lg:bottom-5 lg:left-6 lg:right-6 z-10 flex justify-between items-center">
+        {!isSender &&
+        invitation.rsvpStatus === "pending" &&
+        onRSVPStatusChange &&
+        user ? (
+          <div className="flex items-center gap-2 lg:gap-3">
+            <button
+              onClick={() =>
+                onRSVPStatusChange(invitation._id, "accept", user._id)
+              }
+              title="Accept"
+              className="w-5 h-5 lg:w-10 lg:h-10 bg-white rounded-full flex items-center justify-center"
+            >
+              <svg
+                xmlns="http://www.w3.org/2000/svg"
+                fill="none"
+                viewBox="0 0 24 24"
+                strokeWidth={1.5}
+                stroke="#00B4D8"
+                className="size-4 lg:size-6"
               >
-                <svg
-                  xmlns="http://www.w3.org/2000/svg"
-                  fill="none"
-                  viewBox="0 0 24 24"
-                  strokeWidth={1.5}
-                  stroke="#00B4D8"
-                  className="size-4 lg:size-6"
-                >
-                  <path
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                    d="m4.5 12.75 6 6 9-13.5"
-                  />
-                </svg>
-              </button>
-              <button
-                onClick={() => handleRSVP("deny")}
-                title="Deny"
-                className="w-5 h-5 lg:w-10 lg:h-10 bg-white rounded-full flex items-center justify-center"
+                <path
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                  d="m4.5 12.75 6 6 9-13.5"
+                />
+              </svg>
+            </button>
+            <button
+              onClick={() =>
+                onRSVPStatusChange(invitation._id, "deny", user._id)
+              }
+              title="Deny"
+              className="w-5 h-5 lg:w-10 lg:h-10 bg-white rounded-full flex items-center justify-center"
+            >
+              <svg
+                xmlns="http://www.w3.org/2000/svg"
+                fill="none"
+                viewBox="0 0 24 24"
+                strokeWidth={1.5}
+                stroke="#00B4D8"
+                className="size-4 lg:size-6"
               >
-                <svg
-                  xmlns="http://www.w3.org/2000/svg"
-                  fill="none"
-                  viewBox="0 0 24 24"
-                  strokeWidth={1.5}
-                  stroke="#00B4D8"
-                  className="size-4 lg:size-6"
-                >
-                  <path
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                    d="M6 18 18 6M6 6l12 12"
-                  />
-                </svg>
-              </button>
-            </div>
-          ) : (
+                <path
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                  d="M6 18 18 6M6 6l12 12"
+                />
+              </svg>
+            </button>
+          </div>
+        ) : (
+          invitation.rsvpStatus !== "pending" && (
             <div className="h-6 lg:h-10 bg-white rounded-full px-1 lg:px-4 flex items-center gap-0.25 lg:gap-2">
               <div className="w-4 h-4 lg:w-6 lg:h-6 relative">
                 {invitation.rsvpStatus === "accepted" ? (
@@ -241,16 +252,16 @@ const InvitationCard: React.FC<Props> = ({
                 {invitation.rsvpStatus === "accepted" ? "Accepted" : "Declined"}
               </div>
             </div>
-          )}
+          )
+        )}
 
-          <button
-            onClick={viewDetail}
-            className="bg-cyan-500 text-white text-xs lg:text-base px-2 py-1 lg:px-4 lg:py-2 rounded-lg font-bold"
-          >
-            View Details
-          </button>
-        </div>
-      )}
+        <button
+          onClick={viewDetail}
+          className="bg-cyan-500 text-white text-xs lg:text-base px-2 py-1 lg:px-4 lg:py-2 rounded-lg font-bold"
+        >
+          View Details
+        </button>
+      </div>
 
       {/* Modal */}
       {invitation && (
