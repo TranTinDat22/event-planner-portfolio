@@ -1,15 +1,32 @@
 import React, { useEffect, useState } from 'react';
 import { EventCard } from '@/components/event/MyEvent/EventCard';
 import WelcomeBanner from '@/components/layout/WelcomeBanner';
-import { Event } from '@/types/event.type';
-import { eventsApi } from '@/constants/api';
+import InvitationCard from './InvitationCard';
+import { Invitation } from '@/types/invitationTypes';
+import { eventsApi, invitationsApi } from '@/constants/api';
 import { useAppSelector } from '@/hooks/useAuth';
 import pageRibbon from '@/assets/Page_Ribbon.png';
 import HomepageButtons from '@/pages/dashboard/HomepageButtons';
 import DatePicker from '@/pages/dashboard/DatePicker';
 import { parseISO, isSameDay } from 'date-fns';
 
-const CARD_WIDTH = 320; // Adjust this based on your card's actual width (including margin/padding)
+type Event = {
+  _id: string;
+  title: string;
+  location: string;
+  description: string;
+  date: string;
+  start_time: string;
+  end_time: string;
+  theme: string;
+  type: 'Public' | 'Private';
+  status: string;
+  image_url?: string;
+  organizer_id: string; 
+  createdAt: string;
+  updatedAt: string;
+  __v: number;
+}
 
 const Homepage: React.FC = () => {
   const [events, setEvents] = useState<Event[]>([]);
@@ -20,23 +37,23 @@ const Homepage: React.FC = () => {
   const [selectedDate, setSelectedDate] = useState(new Date());
   const [calendarEvents, setCalendarEvents] = useState<Event[]>([]);
 
-  const [notifications, setNotifications] = useState<Invitation[]>([]);
+  const [invitations, setInvitations] = useState<Invitation[]>([]);
   const [loadingInvitations, setLoadingInvitations] = useState(true);
   const receiverId1 = String(user?._id);
   const userId = user?._id;
 
   const fetchNotifications = async () => {
     try {
-      const res = await axios.get(
-        `http://localhost:4000/api/invitation/userId/${receiverId1}`,
+      const res = await invitationsApi.get(
+        `/userId/${receiverId1}`,
         {
           withCredentials: true,
         }
       );
       console.log("Fetched data:", res.data, Array.isArray(res.data));
-      setNotifications(res.data);
+      setInvitations(res.data);
     } catch (error) {
-      console.error("Failed to fetch notifications", error);
+      console.error("Failed to fetch invitations", error);
     } finally {
       setLoadingInvitations(false);
     }
@@ -104,8 +121,8 @@ const Homepage: React.FC = () => {
           <div className="grid grid-cols-4 gap-52 lg:gap-105 overflow-y-auto max-h-screen px-3 lg:px-10">
             {loadingInvitations ? (
               <div className="p-8 text-center">Loading invitations...</div>
-            ) : Array.isArray(notifications) ? (
-              notifications.map((invitation) => (
+            ) : Array.isArray(invitations) ? (
+              invitations.map((invitation) => (
                 <InvitationCard
                   key={invitation._id}
                   invitationId={invitation._id}

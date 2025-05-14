@@ -7,7 +7,7 @@ import {
   requestsApi,
   groupApi,
 } from "@/constants/api";
-import { Event } from "@/types/eventTypes";
+import { Event } from "@/types/event.type";
 
 export default function EditEventPage() {
   const { id } = useParams<{ id: string }>();

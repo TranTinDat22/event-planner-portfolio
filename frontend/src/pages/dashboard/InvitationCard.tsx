@@ -1,24 +1,23 @@
 import React, { useEffect, useState } from "react";
-import InvitationModal from "@/components/invitation/invitationDetailModal";
+import InvitationModal from "@/components/invitation and notification/invitationDetailModal";
 import axios from "axios";
-import { useNavigate } from 'react-router-dom';
-import { Invitation } from '@/types/invitationTypes';
+import { invitationsApi, userApi } from "@/constants/api";
 
 type Invitation = {
-  _id: string;
   title: string;
-  description: string;
-  senderId: string;
-  event: {
-    id: string;
-    title: string;
-    date: string;
-    isPublic: boolean;
-    attendeesCount: number;
-    image_url: string;
-  };
-  receiverId: string;
-  rsvpStatus: string;
+    description: string;
+    event: {
+      _id: string;
+      title: string;
+      date: string;
+      type: string;
+      image_url: string;
+    } | null; // <- mark event as possibly null;
+    sender?: {
+      name: string;
+    } | null;
+    senderId: string;
+    rsvpStatus: string;
 };
 
 type Props = {
@@ -42,8 +41,8 @@ const InvitationCard: React.FC<Props> = ({
   useEffect(() => {
     const fetchInvitation = async () => {
       try {
-        const res = await axios.get(
-          `http://localhost:4000/api/invitation/${invitationId}`,
+        const res = await invitationsApi.get(
+          `/${invitationId}`,
           { withCredentials: true }
         );
         setInvitation(res.data);
@@ -61,8 +60,8 @@ const InvitationCard: React.FC<Props> = ({
       if (!invitation?.senderId) return;
 
       try {
-        const res = await axios.get(
-          `http://localhost:4000/api/users/id/${invitation.senderId}`,
+        const res = await userApi.get(
+          `/id/${invitation.senderId}`,
           { withCredentials: true }
         );
         setSender(res.data);
@@ -80,8 +79,8 @@ const InvitationCard: React.FC<Props> = ({
     if (!invitation) return;
 
     try {
-      await axios.patch(
-        `http://localhost:4000/api/invitation/${invitationId}/${decision}`,
+      await invitationsApi.patch(
+        `/${invitationId}/${decision}`,
         {},
         { withCredentials: true }
       );
@@ -100,6 +99,7 @@ const InvitationCard: React.FC<Props> = ({
   if (!invitation) return <div>Loading invitation...</div>;
 
   const isSender = invitation.senderId === currentUserId;
+  const isPublic = invitation.event?.type === "Public";
   const { event } = invitation;
 
   return (
@@ -123,15 +123,15 @@ const InvitationCard: React.FC<Props> = ({
             d="M12 6v6h4.5m4.5 0a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z"
           />
         </svg>
-        <span>{new Date(event.date).toLocaleDateString()}</span>
+        <span>{event?.date && new Date(event.date).toLocaleDateString()}</span>
       </div>
 
       <div
         className={`absolute top-2 right-2 lg:top-4 lg:right-4 text-white text-[10px] lg:text-sm px-2 py-0.5 lg:px-3 lg:py-1 rounded z-10 ${
-          event.isPublic ? "bg-green-500" : "bg-red-500"
+          isPublic ? "bg-green-500" : "bg-red-500"
         }`}
       >
-        {event.isPublic ? "Public" : "Private"}
+        {isPublic ? "Public" : "Private"}
       </div>
 
       {/* Center Content */}

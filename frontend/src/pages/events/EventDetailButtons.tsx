@@ -1,7 +1,7 @@
 import React from "react";
 import { navigate } from "@/helpers/navigate";
 import { useAppSelector } from "@/hooks/useAuth";
-import { Event } from "@/types/eventTypes";
+import { Event } from "@/types/event.type";
 import {
   eventsApi,
   userApi,
