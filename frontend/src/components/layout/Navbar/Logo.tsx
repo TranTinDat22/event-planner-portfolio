@@ -1,12 +1,13 @@
 import React from 'react';
 import { useNavigate } from 'react-router-dom';
 import LogoRounded from '@/assets/logo/Logo_PB_RoundEdges.png';
+import { RoutePath } from '@/constants/route.constants';
 
 const Logo: React.FC = () => {
   const navigate = useNavigate();
 
   const handleClick = () => {
-    navigate('/dashboard');
+    navigate(RoutePath.DASHBOARD);
   };
 
   return (

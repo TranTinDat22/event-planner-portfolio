@@ -1,7 +1,8 @@
 import React from 'react';
 import { useNavigate } from 'react-router-dom';
 import { Event } from '@/types/event.type';
-
+import { RoutePath } from '@/constants/route.constants';
+import { generatePath } from 'react-router-dom';
 interface EventCalendarCardProps {
   event: Event;
 }
@@ -12,7 +13,7 @@ export const EventCalendarCard: React.FC<EventCalendarCardProps> = ({
   const navigate = useNavigate();
 
   const handleViewEventDetails = () => {
-    navigate(`/event/${event._id}/details`);
+    navigate(generatePath(RoutePath.EVENT_DETAILS, { id: event._id }));
   };
 
   return (

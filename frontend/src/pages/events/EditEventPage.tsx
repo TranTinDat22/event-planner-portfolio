@@ -7,7 +7,9 @@ import {
   requestsApi,
   groupApi,
 } from "@/constants/api";
-import { Event } from "@/types/eventTypes";
+import { Event } from "@/types/event.type";
+import { RoutePath } from "@/constants/route.constants";
+import { generatePath } from "react-router-dom";
 
 export default function EditEventPage() {
   const { id } = useParams<{ id: string }>();
@@ -133,7 +135,7 @@ export default function EditEventPage() {
 
       alert("Event updated and attendees notified.");
 
-      navigate(`/event/${id}/details`);
+      navigate(generatePath(RoutePath.EVENT_DETAILS, { id }));
     } catch (err: any) {
       console.error(err);
       setError(err.response?.data?.message || "Failed to save.");

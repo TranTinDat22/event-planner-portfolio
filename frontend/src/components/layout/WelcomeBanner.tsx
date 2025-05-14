@@ -4,6 +4,7 @@ import fullBlueLine from '@/assets/Full_blueLine.png';
 import fullRibbon from '@/assets/Full_ribbon.png';
 import defaultAvatar from '@/assets/default-avatar.jpg';
 import { navigate } from '@/helpers/navigate';
+import { RoutePath } from '@/constants/route.constants';
 
 const WelcomeBanner: React.FC = () => {
     const { user } = useAppSelector((state) => state.auth);
@@ -15,7 +16,7 @@ const WelcomeBanner: React.FC = () => {
         : defaultAvatar;
 
     const handleCreateNewEvent = () => {
-        navigate("/EventForm");
+        navigate(RoutePath.EVENT_FORM);
     };
     return (
         <div className="relative bg-[#E5F6FB] rounded-md p-6 sm:p-10">

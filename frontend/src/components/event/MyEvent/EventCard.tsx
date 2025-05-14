@@ -4,25 +4,10 @@ import { useNavigate } from "react-router-dom";
 import { Event } from "@/types/event.type";
 import { useAppSelector } from "@/hooks/useAuth";
 import { requestsApi, groupApi } from "@/constants/api";
-
+import { generatePath } from "react-router-dom";
+import { RoutePath } from "@/constants/route.constants";
 interface EventCardProps {
-  event: {
-    _id: string;
-  title: string;
-  location: string;
-  description: string;
-  date: string;
-  start_time: string;
-  end_time: string;
-  theme: string;
-  type: 'Public' | 'Private';
-  status: string;
-  image_url?: string;
-  organizer_id: string; 
-  createdAt: string;
-  updatedAt: string;
-  __v: number;
-  };
+  event: Event
 }
 
 export const EventCard: React.FC<EventCardProps> = ({ event }) => {
@@ -32,7 +17,7 @@ export const EventCard: React.FC<EventCardProps> = ({ event }) => {
 
     const isPublic = event.type === "Public";
     const userId = user?._id;
-    const isOrganizer = event.organizer_id === userId;
+    const isOrganizer = event.organizer_id._id === userId;
 
     useEffect(() => {
         if (!event._id) return;
@@ -61,12 +46,12 @@ export const EventCard: React.FC<EventCardProps> = ({ event }) => {
     }, [event._id, user?._id]);
 
     const handleViewEventDetails = () => {
-        navigate(`/event/${event._id}/details`);
+        navigate(generatePath(RoutePath.EVENT_VIEW, { id: event._id }));
     };
 
     const handleInviteUsers = (e: React.MouseEvent) => {
         e.stopPropagation();
-        navigate(`/event/${event._id}/invite`);
+        navigate(generatePath(RoutePath.EVENT_INVITATIONS, { id: event._id }));
     };
 
     const handleRequestToJoin = async (e: React.MouseEvent) => {

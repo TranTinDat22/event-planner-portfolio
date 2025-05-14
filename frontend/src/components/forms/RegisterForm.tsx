@@ -4,6 +4,7 @@ import { useAppDispatch } from "@/hooks/useAuth";
 import { authApi } from "@/constants/api";
 import { navigate } from "@/helpers/navigate";
 import handleAxiosError from "@/errors/axiosErrors";
+import { RoutePath } from "@/constants/route.constants";
 
 export default function FormRegister() {
     const [username, setUsername] = useState("");
@@ -286,7 +287,7 @@ export default function FormRegister() {
             <p className="text-center text-sm text-gray-600 mt-6">
                 Already have an account?{" "}
                 <a
-                    onClick={() => navigate("/login")}
+                    onClick={() => navigate(RoutePath.LOGIN)}
                     className="text-blue-500 hover:underline cursor-pointer"
                 >
                     Login here
