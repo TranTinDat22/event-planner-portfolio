@@ -11,9 +11,12 @@ export const RoutePath = {
     PROFILE: "/profile",
     EVENT_FORM: "/eventform",
     EVENT_VIEW: "/eventform/eventview/:id",
+    EVENT_DETAILS: "/event/:id/details",
+    EVENT_INVITATIONS: "/event/:id/invite",
+    EVENT_EDIT: "/event/:id/edit",
+    
     DISCUSSIONS: "/discussions",
     MOCK_DISCUSSION: "/mockdiscussion",
-    EVENT_DETAILS: "/event/:id/details",
 
     // Admin
     USER_MANAGEMENT: "/usermanagement/view",

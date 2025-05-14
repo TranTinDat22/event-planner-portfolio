@@ -5,6 +5,7 @@ import mongoose from "mongoose";
 import EventModel from "@/models/events.model";
 import GroupModel from "@/models/group.model";
 import catchError from "@/utils/catchErrors";
+import { getEventsForUserService } from "@/services/group.service";
 
 export const createGroupController = catchError(
     async (req: Request, res: Response) => {
@@ -74,63 +75,17 @@ export const removeUserFromGroupController = catchError(
     }
 );
 
-// export const getEventsForUserController = async (req: Request, res: Response) => {
-//     try {
-//         const { userId } = req.params;
-
-//         const groups = await groupService.findGroupsByUserId(userId);
-//         const eventIds = groups.map(group => group.event_id.toString());
-
-//         const events = await EventService.getEventsByIds(eventIds);
-
-//         res.status(200).json(events);
-//     } catch (error) {
-//         res.status(500).json({ error: "Failed to get events for user" });
-//     }
-// };
-
 export const getEventsForUserController = catchError(
-    async (req: Request, res: Response) => {
-        const { userId } = req.params;
-        console.log(userId);
-        
+  async (req: Request, res: Response) => {
+    const { userId } = req.params;
+    const page = parseInt(req.query.page as string) || 1;
+    const limit = parseInt(req.query.limit as string) || 6;
 
-        try {
-            console.log("Received request for userId:", userId);
-
-            if (!mongoose.Types.ObjectId.isValid(userId)) {
-                console.log("Invalid user ID format");
-                return res.status(400).json({ message: "Invalid user ID" });
-            }
-
-            const userObjectId = new mongoose.Types.ObjectId(userId);
-
-            const groups = await GroupModel.find({ user_ids: userObjectId });
-            console.log("Groups found:", groups);
-
-            const eventIdsFromGroups = groups.map((group) => group.event_id);
-            console.log("Event IDs from groups:", eventIdsFromGroups);
-
-            const events = await EventModel.find({
-                $or: [
-                    { type: "Public" },
-                    { type: "Private", organizer_id: userObjectId },
-                    { type: "Private", _id: { $in: eventIdsFromGroups } },
-                ],
-            }).sort({ date: -1 });
-
-            const updatedEvents =
-                await EventService.updateEventStatusBasedOnDate();
-
-            console.log("Events found:", events);
-
-            res.status(200).json(events);
-        } catch (error: any) {
-            console.error("Error fetching events for user:", error);
-            res.status(500).json({ message: "Internal server error" });
-        }
-    }
+    const result = await getEventsForUserService(userId, page, limit);
+    res.status(200).json(result);
+  }
 );
+
 
 export const deleteGroupController = catchError(
     async (req: Request, res: Response) => {

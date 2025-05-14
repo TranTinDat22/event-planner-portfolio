@@ -1,13 +1,14 @@
 import React, { useState, useEffect } from "react";
 import axios from "axios";
 import { useNavigate } from "react-router-dom";
-import { Event } from "@/types/event.type";
+// import { Event } from "@/types/event.type";
 import { useAppSelector } from "@/hooks/useAuth";
 import { requestsApi, groupApi } from "@/constants/api";
+import { generatePath } from "react-router-dom";
+import { RoutePath } from "@/constants/route.constants";
 
-interface EventCardProps {
-  event: {
-    _id: string;
+type Event = {
+  _id: string;
   title: string;
   location: string;
   description: string;
@@ -22,7 +23,10 @@ interface EventCardProps {
   createdAt: string;
   updatedAt: string;
   __v: number;
-  };
+}
+
+interface EventCardProps {
+  event: Event
 }
 
 export const EventCard: React.FC<EventCardProps> = ({ event }) => {
@@ -61,12 +65,12 @@ export const EventCard: React.FC<EventCardProps> = ({ event }) => {
     }, [event._id, user?._id]);
 
     const handleViewEventDetails = () => {
-        navigate(`/event/${event._id}/details`);
+        navigate(generatePath(RoutePath.EVENT_DETAILS, { id: event._id }));
     };
 
     const handleInviteUsers = (e: React.MouseEvent) => {
         e.stopPropagation();
-        navigate(`/event/${event._id}/invite`);
+        navigate(generatePath(RoutePath.EVENT_INVITATIONS, { id: event._id }));
     };
 
     const handleRequestToJoin = async (e: React.MouseEvent) => {

@@ -9,6 +9,8 @@ import {
   groupApi,
   invitationsApi,
 } from "@/constants/api";
+import { RoutePath } from "@/constants/route.constants";
+import { generatePath } from "react-router-dom";
 
 interface ButtonProps {
   type: string;
@@ -21,23 +23,23 @@ const EventDetailButtons: React.FC<ButtonProps> = ({ type, event }) => {
   const handleEditEvent = (e: React.MouseEvent<HTMLButtonElement>) => {
     e.stopPropagation();
     if (!event) return;
-    navigate(`/event/${event._id}/edit`);
+    navigate(generatePath(RoutePath.EVENT_EDIT, { id: event._id }));
   };
 
   const handleReturn = () => {
     // Navigate to My Events Page
-    navigate("/events");
+    navigate(RoutePath.EVENTS);
   };
 
   const handleInviteUsers = (e: React.MouseEvent) => {
     e.stopPropagation();
     if (!event) return;
-    navigate(`/event/${event._id}/invite`);
+    navigate(generatePath(RoutePath.EVENT_INVITATIONS, { id: event._id }));
   };
 
   const handleDiscussion = () => {
     // Navigate to discussion board
-    navigate("/discussions");
+    navigate(RoutePath.DISCUSSIONS);
   };
 
   const handleDeleteEvent = async (event: Event) => {
@@ -101,7 +103,7 @@ const EventDetailButtons: React.FC<ButtonProps> = ({ type, event }) => {
       await Promise.all(notifications);
 
       alert("Event and group deleted. Attendees have been notified.");
-      navigate("/events");
+      navigate(RoutePath.EVENTS);
     } catch (error: any) {
       console.error(
         "Error during event deletion:",

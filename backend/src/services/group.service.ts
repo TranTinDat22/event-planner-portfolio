@@ -1,5 +1,6 @@
 import GroupModel from "@/models/group.model";
 import { Types } from "mongoose";
+import EventModel from "@/models/events.model";
 
 export const createGroup = async (event_id: string, user_ids: string[]) => {
   return GroupModel.create({
@@ -46,3 +47,39 @@ export const findGroupsByUserId = async (userId: string) => {
     // This assumes `user_ids` is an array field in your group schema
     return await GroupModel.find({ user_ids: userId });
   };
+ 
+export const getEventsForUserService = async (
+  userId: string,
+  page: number = 1,
+  limit: number = 6
+) => {
+  if (!Types.ObjectId.isValid(userId)) {
+    throw new Error("Invalid user ID");
+  }
+
+  const skip = (page - 1) * limit;
+  const userObjectId = new Types.ObjectId(userId);
+
+  const groups = await GroupModel.find({ user_ids: userObjectId });
+  const eventIdsFromGroups = groups.map((group) => group.event_id);
+
+  const eventFilter = {
+    $or: [
+      { type: "Public" },
+      { type: "Private", organizer_id: userObjectId },
+      { type: "Private", _id: { $in: eventIdsFromGroups } },
+    ],
+  };
+
+  const [events, total] = await Promise.all([
+    EventModel.find(eventFilter).sort({ date: -1 }).skip(skip).limit(limit),
+    EventModel.countDocuments(eventFilter),
+  ]);
+
+  return {
+    events,
+    total,
+    currentPage: page,
+    totalPages: Math.ceil(total / limit),
+  };
+};

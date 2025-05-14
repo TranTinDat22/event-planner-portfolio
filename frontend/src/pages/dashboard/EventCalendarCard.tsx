@@ -29,7 +29,7 @@ export const EventCalendarCard: React.FC<EventCalendarCardProps> = ({
   const navigate = useNavigate();
 
   const handleViewEventDetails = () => {
-    navigate(`/event/${event._id}/details`);
+    navigate(generatePath(RoutePath.EVENT_DETAILS, { id: event._id }));
   };
 
   return (

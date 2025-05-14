@@ -8,8 +8,7 @@ import {
 import { authApi } from "@/constants/api";
 import { navigate } from "@/helpers/navigate";
 import handleAxiosError from "@/errors/axiosErrors";
-import { AdminNavigation } from "@/constants/admin.constants";
-import { UserNavigation } from "@/constants/user.constants";
+import { RoutePath } from "@/constants/route.constants";
 
 export default function FormLogin() {
     // State management for form fields and UI
@@ -56,11 +55,7 @@ export default function FormLogin() {
             dispatch(loginSuccess(user)); // Pass user data into redux auth slice for processing and usage throughout the app
 
             // Check the user's role and redirect accordingly
-            if (user.role === "admin") {
-                navigate(AdminNavigation.HOME.path); // Redirect to admin homepage
-            } else {
-                navigate(UserNavigation.HOME.path); // Redirect to default homepage for non-admin users
-            }
+            navigate(RoutePath.DASHBOARD)
         } catch (err: any) {
             const { message } = handleAxiosError(err);
             setError(message);
@@ -141,7 +136,7 @@ export default function FormLogin() {
             <p className="text-center text-sm text-gray-600 mt-6">
                 Don’t have an account?{" "}
                 <a
-                    onClick={() => navigate("/register")}
+                    onClick={() => navigate(RoutePath.REGISTER)}
                     className="text-blue-500 hover:underline cursor-pointer"
                 >
                     Register here

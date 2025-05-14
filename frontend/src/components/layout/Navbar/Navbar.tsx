@@ -43,7 +43,7 @@ const Navbar = () => {
             <div className="h-[70px] sm:h-[80px] md:h-[100px] flex items-center justify-between gap-4">
                 {/* Logo (left) */}
                 <div className="flex items-center gap-2 ml-[-55px] md:ml-[-16px]">
-                    <Sidebar />
+                    {/* <Sidebar /> */}
                     <Logo />
                 </div>
 

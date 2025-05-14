@@ -4,6 +4,7 @@ import Cookies from 'js-cookie'; // only if you"re using cookies
 import { authApi } from '@/constants/api';
 import { navigate } from '@/helpers/navigate';
 import { FiLogOut } from 'react-icons/fi';
+import { RoutePath } from '@/constants/route.constants';
 
 export default function LogoutButton() {
   const dispatch = useDispatch();
@@ -24,7 +25,7 @@ export default function LogoutButton() {
     }
 
     // Redirect to login page
-    navigate('/login');
+    navigate(RoutePath.LOGIN);
   };
 
   return (

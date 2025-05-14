@@ -2,6 +2,7 @@ import axios from "axios";
 import { navigate } from "@/helpers/navigate"; // adjust path as needed
 import { store } from "@/redux/store";
 import { setToast } from "@/redux/slices/toastSlice";
+import { RoutePath } from "./route.constants";
 
 const baseURL = "http://localhost:4000/api";
 
@@ -69,7 +70,7 @@ const attachResponseInterceptor = (
                 } catch (refreshError) {
                     // Clean up and redirect if refresh fails
                     localStorage.removeItem("accessToken");
-                    navigate("/login", { replace: true });
+                    navigate(RoutePath.LOGIN, { replace: true });
 
                     dispatch(
                         setToast({
