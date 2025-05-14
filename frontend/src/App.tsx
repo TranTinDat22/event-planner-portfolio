@@ -19,12 +19,12 @@ import { setNavigate } from "@/helpers/navigate";
 // import InvitationCard from "@/pages/dashboard/InvitationCard";
 // import WelcomeBanner from "@/components/layout/WelcomeBanner";
 import { AdminSettings } from "@/pages/admin/AdminSettings";
-import AdminDashboard from "@/pages/admin/statistics/Dashboard";
 import { RoutePath } from "@/constants/route.constants";
-
+import UserManagementPage from "@/components/user/UserManagementPage";
+import EventManagementPage from "@/components/eventManagment/EventManagementPage";
 // const AdminDashboard = () => <div>Admin Dashboard</div>;
-const UserManagementPage = () => <div>User Management</div>;
-const AdminEventManagementPage = () => <div>Event Management</div>;
+// const UserManagementPage = () => <div>User Management</div>;
+// const AdminEventManagementPage = () => <div>Event Management</div>;
 const InvitationManagement = () => <div>Invitation Management</div>;
 const NotificationManagement = () => <div>Notification Management</div>;
 function App() {
@@ -72,7 +72,7 @@ function App() {
                     />
                     <Route
                         path={RoutePath.EVENT_MANAGEMENT}
-                        element={<AdminEventManagementPage />}
+                        element={<EventManagementPage />}
                     />
                     <Route
                         path={RoutePath.ADMIN_INVITATIONS}
