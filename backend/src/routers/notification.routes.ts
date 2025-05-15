@@ -3,6 +3,7 @@ import {
     createNotificationForUpdate,
     createNotificationForReminder,
     createNotificationForGeneral,
+    createNotificationForCancel,
     getNotificationByUser,
     markreadNotification
 } from "../controllers/notification.controller"
@@ -16,6 +17,9 @@ router.post("/general/", authenticate, createNotificationForGeneral)
 
 // Create an Notifications
 router.post("/update/", authenticate, createNotificationForUpdate)
+
+// Create an Notifications
+router.post("/cancel/", authenticate, createNotificationForCancel)
 
 // Create an Notifications
 router.post("/reminder/", authenticate, createNotificationForReminder)

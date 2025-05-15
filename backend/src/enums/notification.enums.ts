@@ -7,4 +7,5 @@ export enum NotificationType {
     GENERAL = "general",
     REMINDER = "reminder",
     UPDATE = "update",
+    CANCEL = "cancel",
 }

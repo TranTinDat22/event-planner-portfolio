@@ -3,7 +3,7 @@ import React, { useEffect, useState, ChangeEvent, FormEvent } from "react";
 import { useParams, useNavigate } from "react-router-dom";
 import {
   eventsApi,
-  invitationsApi,
+  notificationApi,
   requestsApi,
   groupApi,
 } from "@/constants/api";
@@ -95,12 +95,12 @@ export default function EditEventPage() {
     e.preventDefault();
     setSaving(true);
     setError(null);
-
+  
     try {
-      // Step 1: Update the event
+      // 1. Update the event
       await eventsApi.patch(`/${id}`, form, { withCredentials: true });
-
-      // Step 2: Fetch group info to get attendees
+  
+      // 2. Get group info to find attendees
       const groupResponse = await groupApi.get(`/${id}`, {
         withCredentials: true,
       });
@@ -108,18 +108,18 @@ export default function EditEventPage() {
       const attendees = (group.user_ids || []).filter(
         (user: any) => user._id !== event?.organizer_id
       );
-
-      // Step 3: Notify each attendee about the update
+  
+      // 3. Send notifications to attendees (via /api/notification/update/)
       const notifications = attendees.map((user: any) => {
         const payload = {
           title: "Event Updated",
           description: `The event "${form.title}" has been updated. Please check the new details.`,
           receiverId: user._id,
-          event: id,
+          event: id, // Link the event ID
         };
-
-        return invitationsApi
-          .post(`/notification`, payload, { withCredentials: true })
+  
+        return notificationApi
+          .post(`/update/`, payload, { withCredentials: true })
           .then((res) => {
             console.log(`Notification sent to ${user._id}:`, res.status);
           })
@@ -130,11 +130,10 @@ export default function EditEventPage() {
             );
           });
       });
-
+  
       await Promise.all(notifications);
-
+  
       alert("Event updated and attendees notified.");
-
       navigate(generatePath(RoutePath.EVENT_DETAILS, { id }));
     } catch (err: any) {
       console.error(err);
@@ -143,7 +142,7 @@ export default function EditEventPage() {
       setSaving(false);
     }
   };
-
+  
   if (loading) return <p>Loading event…</p>;
   if (error) return <p className="text-red-600">{error}</p>;
 

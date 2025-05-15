@@ -57,6 +57,8 @@ const NotificationCard: React.FC<Props> = ({ data }) => {
         return <span className="text-purple-600 bg-purple-100 px-2 py-0.5 rounded-full text-xs font-medium">Reminder</span>;
       case NotificationType.UPDATE:
         return <span className="text-indigo-600 bg-indigo-100 px-2 py-0.5 rounded-full text-xs font-medium">Update</span>;
+        case NotificationType.CANCEL:
+          return <span className="text-red-600 bg-rose-100 px-2 py-0.5 rounded-full text-xs font-medium">Cancel</span>;
       default:
         return null;
     }

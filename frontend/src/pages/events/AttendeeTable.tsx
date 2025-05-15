@@ -1,7 +1,7 @@
 import React from "react";
 import { Invitation } from "@/types/invitationTypes";
 import { RequestType } from "@/types/requestTypes";
-import { invitationsApi } from "@/constants/api";
+import { notificationApi } from "@/constants/api";
 
 interface AttendeeProps {
   eventType: string;
@@ -49,8 +49,10 @@ const AttendeeTable: React.FC<AttendeeProps> = ({
         event: eventId,
       };
   
-      console.log(payload);
-      const res = await invitationsApi.post("/notification", payload, {
+      console.log("Sending payload:", payload);
+  
+      // ✅ Use notificationApi instead of invitationsApi
+      const res = await notificationApi.post("/reminder", payload, {
         withCredentials: true,
       });
   
@@ -63,7 +65,7 @@ const AttendeeTable: React.FC<AttendeeProps> = ({
       );
       alert(`Failed to send reminder to ${username}`);
     }
-  };
+  };  
   
   return (
     <div className="w-[90vw] max-w-full bg-white rounded-2xl shadow-md border border-cyan-500 p-4 sm:p-6 overflow-x-auto">

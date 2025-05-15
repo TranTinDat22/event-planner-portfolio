@@ -6,7 +6,34 @@ import appAssert from "@/utils/appAssert";
 import Notification, { INotification } from "@/models/notification.model";
 import { NotificationStatus, NotificationType } from "@/enums/notification.enums";
 
-
+// create an notification for cancel type
+export const createNotificationForCancel = async (
+  req: Request,
+  res: Response
+): Promise<void> => {
+  const { title, description, receiverId } = req.body;
+  if (!title || !description || !receiverId) {
+    res.status(400).json({
+      error: "missing components in body of request ",
+    });
+    return;
+  }
+  try {
+    const sender = await UserModel.findById(req.userId);
+    appAssert(sender, BAD_REQUEST, "Missing sender ID");
+    const notification: INotification = await Notification.create({
+      title,
+      description,
+      senderId: sender._id,
+      receiverId,
+      status: NotificationStatus.UNREAD,
+      type: NotificationType.CANCEL,
+    });
+    res.status(CREATED).json(notification);
+  } catch (error: any) {
+    res.status(500).json({ error: error.message });
+  }
+};
 
 // create an notification for update type
 export const createNotificationForUpdate = async (

@@ -1,9 +1,8 @@
 import React, { useState, useEffect } from "react";
-import axios from "axios";
 import { useNavigate } from "react-router-dom";
 // import { Event } from "@/types/event.type";
 import { useAppSelector } from "@/hooks/useAuth";
-import { requestsApi, groupApi } from "@/constants/api";
+import { requestsApi, groupApi, notificationApi } from "@/constants/api";
 import { generatePath } from "react-router-dom";
 import { RoutePath } from "@/constants/route.constants";
 
@@ -73,30 +72,52 @@ export const EventCard: React.FC<EventCardProps> = ({ event }) => {
         navigate(generatePath(RoutePath.EVENT_INVITATIONS, { id: event._id }));
     };
 
+    
     const handleRequestToJoin = async (e: React.MouseEvent) => {
-        e.stopPropagation();
-        if (!event || !user?._id) return;
-
-        try {
-            const response = await requestsApi.post(
-                "/",
-                {
-                    event_id: event._id,
-                    attendee_id: user._id,
-                },
-                { withCredentials: true }
-            );
-            alert("Request sent successfully!");
-            console.log("Join Request:", response.data);
-        } catch (error: any) {
-            console.error("Failed to send join request", error);
-
-            const message =
-                error?.response?.data?.message ||
-                "Failed to send join request.";
-            alert(message); // This will now show the actual reason from the backend
-        }
-    };
+      e.stopPropagation();
+      if (!event || !user?._id) return;
+    
+      try {
+        // Step 1: Send the join request
+        const response = await requestsApi.post(
+          "/",
+          {
+            event_id: event._id,
+            attendee_id: user._id,
+          },
+          { withCredentials: true }
+        );
+        alert("Request sent successfully!");
+        console.log("Join Request:", response.data);
+    
+        // Step 2: Notify the event organizer
+        const notificationPayload = {
+          title: "New Join Request",
+          description: `${user.username} has requested to join your event "${event.title}".`,
+          receiverId: event.organizer_id,
+          event: event._id,
+        };
+    
+        const notificationRes = await notificationApi.post(
+          "/general",
+          notificationPayload,
+          { withCredentials: true }
+        );
+    
+        console.log(
+          `Notification sent to organizer (${event.organizer_id}):`,
+          notificationRes.status
+        );
+      } catch (error: any) {
+        console.error("Failed to send join request or notification:", error);
+    
+        const message =
+          error?.response?.data?.message ||
+          error?.response?.data?.error ||
+          "Failed to send join request.";
+        alert(message);
+      }
+    };  
 
     return (
         <div
