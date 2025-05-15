@@ -2,29 +2,21 @@ import React, { useEffect, useState } from 'react';
 import { useSelector } from 'react-redux';
 import { RootState } from '@/redux/store';
 import NotificationCard from './NotificationCard';
-import axios from 'axios';
-import { invitationsApi } from '@/constants/api';
+import { notificationApi } from "@/constants/api";
+import {NotificationType, NotificationStatus} from "./notification.enums"
 
-type Invitation = {
+type Notification = {
   _id: string;
   title: string;
   description: string;
   senderId: string;
   receiverId: string;
-  rsvpStatus: string;
-  event: {
-    id: string;
-    title: string;
-    date: string;
-    isPublic: boolean;
-    attendeesCount: number;
-    type: string;
-    image_url: string;
-  };
+  status: NotificationStatus;
+  type: NotificationType;
 };
 
 const NotificationPage: React.FC = () => {
-  const [notifications, setNotifications] = useState<Invitation[]>([]);
+  const [notifications, setNotifications] = useState<Notification[]>([]);
   const [loading, setLoading] = useState(true);
 
   const user = useSelector((state: RootState) => state.auth.user);
@@ -34,7 +26,7 @@ const NotificationPage: React.FC = () => {
 
     const fetchNotifications = async () => {
       try {
-        const res = await invitationsApi.get(`/notification/${user._id}`, {
+        const res = await notificationApi.get(`/${user._id}`, {
           withCredentials: true,
         });
         setNotifications(res.data);
@@ -58,8 +50,12 @@ const NotificationPage: React.FC = () => {
 
       <div className="max-w-4xl mx-auto flex flex-col gap-5">
         {Array.isArray(notifications) && notifications.length > 0 ? (
-          notifications.map((invitation) => (
-            <NotificationCard key={invitation._id} data = {invitation} invitationId= {invitation._id} />
+          notifications.map((notification) => (
+            <NotificationCard
+              key={notification._id}
+              data={notification}
+              notificationId={notification._id}
+            />
           ))
         ) : (
           <p className="text-center text-gray-500">No notifications available.</p>

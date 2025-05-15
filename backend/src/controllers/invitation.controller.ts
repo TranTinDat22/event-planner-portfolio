@@ -7,6 +7,7 @@ import appAssert from "@/utils/appAssert";
 import { request } from "http";
 import EventModel from "@/models/events.model";
 import SettingService from "@/services/setting.service";
+import { InvitationStatus } from "@/enums/invitation.enums";
 
 // GET all Invitations
 export const getAllInvitation = async (
@@ -98,25 +99,64 @@ export const getInvitationByUser = async (
   res: Response
 ): Promise<void> => {
   const { userId } = req.params;
+
   if (!mongoose.Types.ObjectId.isValid(userId)) {
     res.status(400).json({ error: "id is invalid" });
-  }
-  try {
-    const notificationsSenders = await Invitation.find({
-      $or: [
-        { senderId: new mongoose.Types.ObjectId(userId) },
-        { receiverId: new mongoose.Types.ObjectId(userId) },
-      ],
-      rsvpStatus: { $ne: "notification" }, // Exclude this RSVP type
-    })
-      .sort({ createdAt: -1 })
-      .populate("event");
-    res.status(200).json(notificationsSenders);
     return;
+  }
+
+  try {
+    const invitations = await Invitation.aggregate([
+      {
+        $match: {
+          $or: [
+            { senderId: new mongoose.Types.ObjectId(userId) },
+            { receiverId: new mongoose.Types.ObjectId(userId) },
+          ],
+        },
+      },
+      {
+        $addFields: {
+          sortOrder: {
+            $switch: {
+              branches: [
+                { case: { $eq: ["$rsvpStatus", "pending"] }, then: 0 },
+                { case: { $eq: ["$rsvpStatus", "accepted"] }, then: 1 },
+                { case: { $eq: ["$rsvpStatus", "rejected"] }, then: 2 },
+              ],
+              default: 3,
+            },
+          },
+        },
+      },
+      {
+        $sort: {
+          sortOrder: 1,        // sort by RSVP priority
+          createdAt: -1,       // newest first within the same status
+        },
+      },
+      {
+        $lookup: {
+          from: "events",
+          localField: "event",
+          foreignField: "_id",
+          as: "event",
+        },
+      },
+      {
+        $unwind: {
+          path: "$event",
+          preserveNullAndEmptyArrays: true,
+        },
+      },
+    ]);
+
+    res.status(200).json(invitations);
   } catch (error: any) {
-    res.status(500).json({ error: error.error.message });
+    res.status(500).json({ error: error.message || "Server error" });
   }
 };
+
 
 // GET a single Invitation by ID
 export const getInvitationByID = async (
@@ -241,63 +281,5 @@ export const responseToInvitation = async (
     });
   } catch (error: any) {
     res.status(500).json({ error: error.message });
-  }
-};
-// create an notification (modified the invitation)
-export const createNotification = async (
-  req: Request,
-  res: Response
-): Promise<void> => {
-  const { title, description, receiverId, event } = req.body;
-  if (!title || !description || !receiverId) {
-    res.status(400).json({
-      error: "Title and description and the receiver id are required",
-    });
-    return;
-  }
-  try {
-    const sender = await UserModel.findById(req.userId);
-    appAssert(sender, BAD_REQUEST, "Missing sender ID");
-    const invitation: IInvitation = await Invitation.create({
-      title,
-      description,
-      senderId: sender._id,
-      receiverId,
-      rsvpStatus: "notification",
-      event: event,
-    });
-    res.status(CREATED).json(invitation);
-  } catch (error: any) {
-    res.status(500).json({ error: error.message });
-  }
-};
-
-export const getNotificationByUser = async (
-  req: Request,
-  res: Response
-): Promise<void> => {
-  const { userId } = req.params;
-  if (!mongoose.Types.ObjectId.isValid(userId)) {
-    res.status(400).json({ error: "id is invalid" });
-  }
-  try {
-    const notificationsSenders = await Invitation.find({
-      $or: [
-        {
-          senderId: new mongoose.Types.ObjectId(userId),
-          rsvpStatus: "notification",
-        },
-        {
-          receiverId: new mongoose.Types.ObjectId(userId),
-          rsvpStatus: "notification",
-        },
-      ],
-    })
-      .sort({ createdAt: -1 })
-      .populate("event");
-    res.status(200).json(notificationsSenders);
-    return;
-  } catch (error: any) {
-    res.status(500).json({ error: error.error.message });
   }
 };

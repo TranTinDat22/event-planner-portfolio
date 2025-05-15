@@ -25,6 +25,7 @@ export const groupApi = createApiClient("/groups")
 export const settingApi = createApiClient("/setting")
 export const settingsApi = createApiClient('/setting');
 export const statApi = createApiClient('/admin/statistics');
+export const notificationApi = createApiClient('/notification')
 
 // Client used for refreshing tokens
 const refreshClient = axios.create({

@@ -26,6 +26,7 @@ import invitationRoutes from "@/routers/invitation.routers";
 import statisticsRouter from "@/routers/statistics.router"; // Import statistics routes
 import groupRoutes from "@/routers/group.router"; // Import group routes
 import settingRoutes from "@/routers/settings.router";
+import notificationRoutes from "./routers/notification.routes";
 
 dotenv.config(); // Load environment variables from .env file
 const app: Application = express();
@@ -64,6 +65,8 @@ app.use("/api/requests", authenticate, requestRoutes); // Request routes
 app.use("/api/sessions", authenticate, sessionRoutes); // Session routes
 
 app.use("/api/invitation", invitationRoutes); // Invitation routes
+
+app.use ("/api/notification", notificationRoutes); // Notification routes
 
 app.use("/api/discussions", authenticate, discussionRoutes); // Discussion routes
 

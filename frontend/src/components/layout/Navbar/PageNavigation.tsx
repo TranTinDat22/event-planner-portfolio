@@ -3,6 +3,7 @@ import { AdminNavigation } from "@/constants/admin.constants";
 import { UserNavigation } from "@/constants/user.constants";
 import { UserRole } from "@/enums/user.enums";
 import { useState } from "react";
+import { CloudCog } from "lucide-react";
 
 type PageNavigationProps = {
     className?: string;
@@ -29,6 +30,8 @@ const PageNavigation: React.FC<PageNavigationProps> = ({
         role === UserRole.ADMIN
             ? Object.values(AdminNavigation)
             : Object.values(UserNavigation);
+            console.log (role);
+            console.log (navItems)
 
     const [openIndex, setOpenIndex] = useState<number | null>(null);
     const [timeoutId, setTimeoutId] = useState<NodeJS.Timeout | null>(null);

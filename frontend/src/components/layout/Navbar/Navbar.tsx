@@ -22,7 +22,7 @@ const Navbar = () => {
                 // DEBUG: fake user nếu không có API thật
                 const fakeUser = {
                     id: "1",
-                    role: "admin",
+                    role: "user",
                     avatar: "https://i.pravatar.cc/150?img=3", // ảnh avatar giả
                 };
                 setUser(fakeUser);

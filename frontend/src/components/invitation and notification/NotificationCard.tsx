@@ -1,34 +1,28 @@
 import React, { useEffect, useState } from "react";
-import axios from "axios";
+import { userApi, notificationApi } from "@/constants/api";
 import NotificationModal from "./notificationDetailModal";
-import { userApi, invitationsApi, eventsApi } from "@/constants/api";
+import {NotificationType, NotificationStatus} from "./notification.enums"
 
-type Invitation = {
+type Notification = {
   _id: string;
   title: string;
   description: string;
   senderId: string;
-  event: {
-    title: string;
-    date: string;
-    type: string;
-    image_url: string;
-  } | null; // <- mark event as possibly null
   receiverId: string;
-  rsvpStatus: string;
+  status: NotificationStatus;
+  type: NotificationType;
 };
 
 type Props = {
-  data: Invitation;
-  invitationId: string;
+  data: Notification;
+  notificationId: string;
 };
 
-const NotificationCard: React.FC<Props> = ({ data, invitationId }) => {
+const NotificationCard: React.FC<Props> = ({ data }) => {
   const [sender, setSender] = useState<{ name: string } | null>(null);
   const [receiver, setReceiver] = useState<{ name: string } | null>(null);
   const [isModalOpen, setIsModalOpen] = useState(false);
-  const [invitation, setInvitation] = useState<Invitation | null>(null);
-  const [error, setError] = useState<string | null>(null);
+  const [status, setStatus] = useState<NotificationStatus>(data.status);
 
   useEffect(() => {
     const fetchUsers = async () => {
@@ -43,100 +37,84 @@ const NotificationCard: React.FC<Props> = ({ data, invitationId }) => {
         console.error("Error fetching user info:", err);
       }
     };
-    console.log("Fetched invitation:", data);
     fetchUsers();
   }, [data.senderId, data.receiverId]);
 
-  //fetch the event data
-  useEffect(() => {
-    const fetchInvitation = async () => {
-      try {
-        const res = await invitationsApi.get(
-          `/${invitationId}`
-        );
-        const invitationData = res.data;
-        let eventDetails = invitationData.event;
-        // If it's just a string (the ID), fetch the event details
-        if (typeof invitationData.event === "string") {
-          const eventRes = await eventsApi.get(
-            `/${invitationData.event}`
-          );
-          eventDetails = eventRes.data;
-        }
-        setInvitation({ ...invitationData, event: eventDetails });
-      } catch (err) {
-        console.error("Failed to fetch invitation:", err);
-        setError("Failed to load invitation");
-      }
-    };
-    fetchInvitation();
-  }, [invitationId]);
-
-  const handleViewDetail = () => {
-    {invitation?.event === null ? (
-      <div className="bg-gray-100 border border-red-300 rounded-xl p-4 text-red-600">
-        <p className="font-semibold">This event has been deleted.</p>
-        <p>The notification is kept for your record, but the event no longer exists.</p>
-      </div>
-    ) : (
-      <div className="mt-4 text-right">
-        <button
-          className="text-blue-600 hover:underline text-sm"
-          onClick={handleViewDetail}
-        >
-          View event details &gt;
-        </button>
-      </div>
-    )}
-    
-    setIsModalOpen(true);
+  const markAsRead = async () => {
+    try {
+      await notificationApi.patch(`/mark-as-read/${data._id}`);
+      setStatus(NotificationStatus.READ);
+    } catch (error) {
+      console.error("Failed to mark as read:", error);
+    }
   };
 
+  const getTypeBadge = (type: NotificationType) => {
+    switch (type) {
+      case NotificationType.GENERAL:
+        return <span className="text-blue-600 bg-blue-100 px-2 py-0.5 rounded-full text-xs font-medium">General</span>;
+      case NotificationType.REMINDER:
+        return <span className="text-purple-600 bg-purple-100 px-2 py-0.5 rounded-full text-xs font-medium">Reminder</span>;
+      case NotificationType.UPDATE:
+        return <span className="text-indigo-600 bg-indigo-100 px-2 py-0.5 rounded-full text-xs font-medium">Update</span>;
+      default:
+        return null;
+    }
+  };
+    const isRead = data.status === NotificationStatus.READ;
+
+
   return (
-    <div className="bg-white border border-gray-200 rounded-xl p-5 shadow-md max-w-3xl w-full text-sm mb-4">
-      {/* Header Info */}
-      <div className="flex justify-between items-center mb-2">
+    <div className={`border rounded-xl p-5 shadow-md max-w-3xl w-full text-sm mb-4 transition-all ${status === NotificationStatus.UNREAD ? "bg-gray-50 border-gray-300" : "bg-white border-gray-200"}`}>
+      
+      {/* Header */}
+      <div className="flex justify-between items-center mb-1">
+        <p className="text-sm text-gray-600">
+          <span className="font-semibold">From:</span> {sender?.name ?? data.senderId} to {receiver?.name ?? data.receiverId}
+        </p>
+        {getTypeBadge(data.type)}
+      </div>
+      <div className="flex justify-between items-start mb-2">
         <span
           className={`px-3 py-1 rounded-full text-xs font-semibold text-white ${
-            data.event?.type === "Public" ? "bg-green-500" : "bg-red-500"
+            isRead ? "bg-green-500" : "bg-red-500"
           }`}
         >
-          {data.event?.type === "Public" ? "Public" : "Private"}
-        </span>
-        <span className="text-gray-400 text-xs">
-          {data.event?.date
-            ? new Date(data.event?.date).toLocaleString()
-            : "No date"}
+          {isRead ? "read" : "not read"}
         </span>
       </div>
 
-      {/* User Info */}
-      <p className="text-sm text-gray-600 mb-1">
-        <span className="font-semibold">From:</span>{" "}
-        {sender?.name ?? data.senderId} to {receiver?.name ?? data.receiverId}
-      </p>
 
       {/* Title + Description */}
       <h2 className="text-lg font-semibold text-gray-900 mb-1">{data.title}</h2>
       <p className="text-gray-800 leading-relaxed">{data.description}</p>
 
-      {/* View event link */}
-      <div className="mt-4 text-right">
+      {/* Action buttons */}
+      <div className="flex justify-between mt-4 items-center">
         <button
-          className="text-blue-600 hover:underline text-sm"
-          onClick={handleViewDetail}
+          className="text-blue-500 hover:underline"
+          onClick={() => setIsModalOpen(true)}
         >
-          View event details &gt;
+          View detail &gt;
         </button>
+
+        {status === NotificationStatus.UNREAD && (
+          <button
+            onClick={markAsRead}
+            className="text-xs bg-green-600 text-white px-3 py-1 rounded hover:bg-green-700"
+          >
+            Mark as Read
+          </button>
+        )}
       </div>
 
       {/* Modal */}
-      {invitation && (
+      {data && (
         <NotificationModal
           isOpen={isModalOpen}
           onClose={() => setIsModalOpen(false)}
-          invitation={{
-            ...invitation,
+          notification={{
+            ...data,
             sender: sender,
           }}
         />
