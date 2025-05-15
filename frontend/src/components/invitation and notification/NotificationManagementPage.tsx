@@ -1,52 +1,58 @@
-import React, { useEffect, useState } from "react";
+import { useEffect, useState } from "react";
 import { notificationApi, userApi } from "@/constants/api";
 
 interface Notification {
   _id: string;
   title: string;
   description: string;
-  status: string; // e.g. "UNREAD", "READ"
-  type: string; // e.g. "update", "general", "reminder"
+  status: string;
+  type: string;
   senderId: string;
   receiverId: string;
   createdAt?: string;
 }
 
-interface User {
-  _id: string;
-  username: string;
-  email: string;
-}
-
 export default function NotificationListPage() {
   const [notifications, setNotifications] = useState<Notification[]>([]);
-  const [sender, setSender] = useState<User | null>(null);
-  const [receiver, setReceiver] = useState<User | null>(null);
+  const [usernames, setUsernames] = useState<Record<string, string>>({});
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {
-    const fetchNotifications = async () => {
+    async function fetchData() {
       try {
         const res = await notificationApi.get("/");
-        const data = res.data;
+        const data: Notification[] = res.data;
         setNotifications(data);
 
-        if (data.length > 0) {
-          // Fetch only from the first notification for demo (as per request - no map)
-          const firstNotification = data[0];
-          const senderRes = await userApi.get(`/id/${firstNotification.senderId}`);
-          const receiverRes = await userApi.get(`/id/${firstNotification.receiverId}`);
-          setSender(senderRes.data);
-          setReceiver(receiverRes.data);
+        const userCache: Record<string, string> = {};
+        for (const notif of data) {
+          if (!userCache[notif.senderId]) {
+            try {
+              const senderRes = await userApi.get(`/id/${notif.senderId}`);
+              userCache[notif.senderId] = senderRes.data.username;
+            } catch {
+              userCache[notif.senderId] = notif.senderId;
+            }
+          }
+          if (!userCache[notif.receiverId]) {
+            try {
+              const receiverRes = await userApi.get(`/id/${notif.receiverId}`);
+              userCache[notif.receiverId] = receiverRes.data.username;
+            } catch {
+              userCache[notif.receiverId] = notif.receiverId;
+            }
+          }
         }
+
+        setUsernames(userCache);
       } catch (err) {
         console.error("Failed to fetch notifications", err);
       } finally {
         setLoading(false);
       }
-    };
+    }
 
-    fetchNotifications();
+    fetchData();
   }, []);
 
   const getRowColor = (status: string) => {
@@ -82,20 +88,13 @@ export default function NotificationListPage() {
             </thead>
             <tbody>
               {notifications.map((notif) => (
-                <tr
-                  key={notif._id}
-                  className={`hover:bg-gray-100 ${getRowColor(notif.status)}`}
-                >
+                <tr key={notif._id} className={`hover:bg-gray-100 ${getRowColor(notif.status)}`}>
                   <td className="p-4 border-b">{notif.title}</td>
                   <td className="p-4 border-b">{notif.description}</td>
                   <td className="p-4 border-b">{notif.type}</td>
                   <td className="p-4 border-b">{notif.status}</td>
-                  <td className="p-4 border-b">
-                    {sender && notif.senderId === sender._id ? sender.username : notif.senderId}
-                  </td>
-                  <td className="p-4 border-b">
-                    {receiver && notif.receiverId === receiver._id ? receiver.username : notif.receiverId}
-                  </td>
+                  <td className="p-4 border-b">{usernames[notif.senderId] || notif.senderId}</td>
+                  <td className="p-4 border-b">{usernames[notif.receiverId] || notif.receiverId}</td>
                   <td className="p-4 border-b">
                     {notif.createdAt ? new Date(notif.createdAt).toLocaleDateString() : "-"}
                   </td>

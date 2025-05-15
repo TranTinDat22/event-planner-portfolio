@@ -24,7 +24,7 @@ import { AdminSettings } from "@/pages/admin/AdminSettings";
 import { RoutePath } from "@/constants/route.constants";
 import UserManagementPage from "@/components/user/UserManagementPage";
 import EventManagementPage from "@/components/eventManagment/EventManagementPage";
-import InvitationManagement from "@/components/invitation and notification/InvitationMangaentPage";
+import InvitationManagement from "@/components/invitation and notification/InvitationManagementPage";
 import NotificationManagement from "@/components/invitation and notification/NotificationManagementPage"
 // const AdminDashboard = () => <div>Admin Dashboard</div>;
 // const UserManagementPage = () => <div>User Management</div>;
