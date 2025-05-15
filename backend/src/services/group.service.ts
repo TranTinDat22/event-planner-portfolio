@@ -1,85 +1,132 @@
 import GroupModel from "@/models/group.model";
-import { Types } from "mongoose";
 import EventModel from "@/models/events.model";
+import { Types } from "mongoose";
+import { EventType } from "@/enums/event.enums";
 
-export const createGroup = async (event_id: string, user_ids: string[]) => {
-  return GroupModel.create({
-    event_id: new Types.ObjectId(event_id),
-    user_ids: user_ids.map((id) => new Types.ObjectId(id)),
-  });
-};
+/**
+ * Service class for managing groups and related operations.
+ */
+export default class GroupService {
+    /**
+     * Creates a new group for a given event with specified user IDs.
+     * @param eventId - The ID of the event.
+     * @param userIds - Array of user IDs to add to the group.
+     */
+    async createGroup(eventId: string, userIds: string[]) {
+        return GroupModel.create({
+            event_id: new Types.ObjectId(eventId),
+            user_ids: userIds.map((id) => new Types.ObjectId(id)),
+        });
+    }
 
-export const addUserToGroup = async (event_id: string, user_id: string) => {
-    console.log("Adding user to group with event_id:", event_id, "user_id:", user_id); // Log the received values
-    const updatedGroup = await GroupModel.findOneAndUpdate(
-        { event_id: new Types.ObjectId(event_id) },
-        { $addToSet: { user_ids: new Types.ObjectId(user_id) } },
-        { new: true }
-    );
-    console.log("Updated Group:", updatedGroup); // Log the updated group after operation
-    return updatedGroup;
-};
+    /**
+     * Adds a user to a group associated with a specific event.
+     * @param eventId - The ID of the event.
+     * @param userId - The ID of the user to add.
+     */
+    async addUserToGroup(eventId: string, userId: string) {
+        console.log(
+            "Adding user to group with event_id:",
+            eventId,
+            "user_id:",
+            userId
+        );
+        const updatedGroup = await GroupModel.findOneAndUpdate(
+            { event_id: new Types.ObjectId(eventId) },
+            { $addToSet: { user_ids: new Types.ObjectId(userId) } },
+            { new: true }
+        );
+        console.log("Updated Group:", updatedGroup);
+        return updatedGroup;
+    }
 
-export const getUsersByEvent = async (event_id: string) => {
-  return GroupModel.findOne({ event_id: new Types.ObjectId(event_id) })
-    .populate('user_ids', '-password') // không lấy password
-    .lean();
-};
+    /**
+     * Retrieves a group by its associated event ID.
+     * @param eventId - The ID of the event.
+     */
+    async getGroupByEventId(eventId: string) {
+        return GroupModel.findOne({ event_id: new Types.ObjectId(eventId) })
+            .populate("user_ids", "-password") // Exclude password field
+            .lean();
+    }
 
-export const removeUserFromGroup = async (
-  event_id: string,
-  user_id: string
-) => {
-  return GroupModel.findOneAndUpdate(
-    { event_id: new Types.ObjectId(event_id) },
-    { $pull: { user_ids: new Types.ObjectId(user_id) } },
-    { new: true }
-  );
-};
+    /**
+     * Removes a user from a group associated with a specific event.
+     * @param eventId - The ID of the event.
+     * @param userId - The ID of the user to remove.
+     */
+    async removeUserFromGroup(eventId: string, userId: string) {
+        return GroupModel.findOneAndUpdate(
+            { event_id: new Types.ObjectId(eventId) },
+            { $pull: { user_ids: new Types.ObjectId(userId) } },
+            { new: true }
+        );
+    }
 
-export const deleteGroup = async (event_id: string) => {
-    return GroupModel.findOneAndDelete({
-        event_id: new Types.ObjectId(event_id),
-    });
-}; 
+    /**
+     * Deletes a group associated with a specific event.
+     * @param eventId - The ID of the event.
+     */
+    async deleteGroup(eventId: string) {
+        return GroupModel.findOneAndDelete({
+            event_id: new Types.ObjectId(eventId),
+        });
+    }
 
-export const findGroupsByUserId = async (userId: string) => {
-    // This assumes `user_ids` is an array field in your group schema
-    return await GroupModel.find({ user_ids: userId });
-  };
- 
-export const getEventsForUserService = async (
-  userId: string,
-  page: number = 1,
-  limit: number = 6
-) => {
-  if (!Types.ObjectId.isValid(userId)) {
-    throw new Error("Invalid user ID");
-  }
+    /**
+     * Finds all groups that a user is a member of.
+     * @param userId - The ID of the user.
+     */
+    async findGroupsByUserId(userId: string) {
+        return GroupModel.find({ user_ids: new Types.ObjectId(userId) });
+    }
 
-  const skip = (page - 1) * limit;
-  const userObjectId = new Types.ObjectId(userId);
+    /**
+     * Retrieves paginated events for a user, including public events,
+     * private events organized by the user, and private events the user is a member of.
+     * @param userId - The ID of the user.
+     * @param page - The page number for pagination.
+     * @param limit - The number of events per page.
+     */
+    async getEventsForUserService(
+        userId: string,
+        page: number = 1,
+        limit: number = 6
+    ) {
+        if (!Types.ObjectId.isValid(userId)) {
+            throw new Error("Invalid user ID");
+        }
 
-  const groups = await GroupModel.find({ user_ids: userObjectId });
-  const eventIdsFromGroups = groups.map((group) => group.event_id);
+        const skip = (page - 1) * limit;
+        const userObjectId = new Types.ObjectId(userId);
 
-  const eventFilter = {
-    $or: [
-      { type: "Public" },
-      { type: "Private", organizer_id: userObjectId },
-      { type: "Private", _id: { $in: eventIdsFromGroups } },
-    ],
-  };
+        // Find all groups the user is a member of
+        const groups = await GroupModel.find({ user_ids: userObjectId });
+        const eventIdsFromGroups = groups.map((group) => group.eventId);
 
-  const [events, total] = await Promise.all([
-    EventModel.find(eventFilter).sort({ date: -1 }).skip(skip).limit(limit),
-    EventModel.countDocuments(eventFilter),
-  ]);
+        // Build filter for events
+        const eventFilter = {
+            $or: [
+                { type: EventType.PUBLIC },
+                { type: EventType.PRIVATE, organizer_id: userObjectId },
+                { type: EventType.PRIVATE, _id: { $in: eventIdsFromGroups } },
+            ],
+        };
 
-  return {
-    events,
-    total,
-    currentPage: page,
-    totalPages: Math.ceil(total / limit),
-  };
-};
+        // Fetch events and total count in parallel
+        const [events, total] = await Promise.all([
+            EventModel.find(eventFilter)
+                .sort({ date: -1 })
+                .skip(skip)
+                .limit(limit),
+            EventModel.countDocuments(eventFilter),
+        ]);
+
+        return {
+            events,
+            total,
+            currentPage: page,
+            totalPages: Math.ceil(total / limit),
+        };
+    }
+}

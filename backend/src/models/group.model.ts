@@ -1,31 +1,41 @@
-import mongoose, { Schema, Document } from 'mongoose';
+import mongoose, { Schema, Document, Types } from 'mongoose';
 
-export interface GroupDocument extends Document {
-  event_id: mongoose.Schema.Types.ObjectId; // Reference to Event
-  user_ids: mongoose.Schema.Types.ObjectId[]; // References to Users
+/**
+ * Interface representing a Group document in MongoDB.
+ */
+export interface IGroup extends Document {
+  eventId: Types.ObjectId;           // Reference to Event
+  userIds: Types.ObjectId[];         // References to Users
   createdAt: Date;
   updatedAt: Date;
 }
 
-const GroupSchema = new Schema<GroupDocument>(
+/**
+ * Mongoose schema for the Group collection.
+ */
+const GroupSchema = new Schema<IGroup>(
   {
-    event_id: {
-      type: mongoose.Schema.Types.ObjectId,
+    eventId: {
+      type: Schema.Types.ObjectId,
       ref: 'Event',
       required: true,
     },
-    user_ids: [
+    userIds: [
       {
-        type: mongoose.Schema.Types.ObjectId,
+        type: Schema.Types.ObjectId,
         ref: 'User',
         required: true,
       },
     ],
   },
   {
-    timestamps: true, // Tự động thêm createdAt, updatedAt
+    timestamps: true, // Automatically adds createdAt and updatedAt fields
   }
 );
 
-const GroupModel = mongoose.model<GroupDocument>('Group', GroupSchema);
+/**
+ * Mongoose model for Group.
+ */
+const GroupModel = mongoose.model<IGroup>('Group', GroupSchema);
+
 export default GroupModel;

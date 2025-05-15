@@ -1,27 +1,35 @@
 import Event from "@/models/events.model";
 import Invitation from "@/models/invitation.model";
 import Discussion from "@/models/discussion.model";
-// import Notification from "@/models/no";
+import Notification from "@/models/notification.model";
 import User from "@/models/users.model";
 import { formatResponseTime } from "@/helpers/time.helpers";
+import {
+    NotificationStatus,
+    NotificationType,
+} from "@/enums/notification.enums";
 
 export const getAllStat = async () => {
     // Retrieve all statistics simultaneously
-    // const [eventStats, invitationStats, discussionStats, notificationStats, userStats] = await Promise.all([
-    const [eventStats, invitationStats, discussionStats, userStats] =
-        await Promise.all([
-            getEventStats(),
-            getInvitationStats(),
-            getDiscussionStats(),
-            // getNotificationStats(),
-            getUserStats(),
-        ]);
+    const [
+        eventStats,
+        invitationStats,
+        discussionStats,
+        notificationStats,
+        userStats,
+    ] = await Promise.all([
+        getEventStats(),
+        getInvitationStats(),
+        getDiscussionStats(),
+        getNotificationStats(),
+        getUserStats(),
+    ]);
 
     return {
         events: eventStats,
         invitations: invitationStats,
         discussions: discussionStats,
-        // notifications: notificationStats,
+        notifications: notificationStats,
         users: userStats,
     };
 };
@@ -133,17 +141,34 @@ export const getDiscussionStats = async () => {
 /**
  * Retrieve notification statistics
  */
-// export const getNotificationStats = async () => {
-//     const totalNotifications = await Notification.countDocuments();
-//     const sent = await Notification.countDocuments({ status: "sent" });
-//     const failed = await Notification.countDocuments({ status: "failed" });
+export const getNotificationStats = async () => {
+    const totalNotifications = await Notification.countDocuments();
+    const unread = await Notification.countDocuments({
+        status: NotificationStatus.UNREAD,
+    });
 
-//     return {
-//         total: totalNotifications,
-//         sent,
-//         failed,
-//     };
-// };
+    const reminder = await Notification.countDocuments({
+        type: NotificationType.REMINDER,
+    });
+    const updated = await Notification.countDocuments({
+        type: NotificationType.UPDATE,
+    });
+    const cancelled = await Notification.countDocuments({
+        type: NotificationType.CANCEL,
+    });
+    const general = await Notification.countDocuments({
+        type: NotificationType.GENERAL,
+    });
+
+    return {
+        total: totalNotifications,
+        unread,
+        reminder,
+        updated,
+        cancelled,
+        general,
+    };
+};
 
 /**
  * Retrieve user statistics including active users and new users per period

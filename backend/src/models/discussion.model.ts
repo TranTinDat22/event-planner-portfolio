@@ -1,50 +1,65 @@
-import mongoose, { Document, Schema } from 'mongoose';
+import mongoose, { Document, Schema } from "mongoose";
 
-export interface Discussion extends Document {
-  title: string; // Title of the discussion
-  content?: string; // Optional: brief description of the topic
-  event_id: mongoose.Schema.Types.ObjectId; // Associated event (if this is tied to a specific event)
-  organizer_id: mongoose.Schema.Types.ObjectId; // ID of the user who started the discussion
-  attendees?: mongoose.Schema.Types.ObjectId[];
-  created_at?: Date; // Timestamp of when the discussion was created
-  updated_at?: Date; // Timestamp for last activity
-  is_locked: boolean; // Optional: whether new messages can be added
+/**
+ * Interface representing a Discussion document in MongoDB.
+ */
+export interface IDiscussion extends Document {
+    title: string; // Title of the discussion
+    content?: string; // Optional: brief description of the topic
+    eventId: mongoose.Types.ObjectId; // Associated event
+    organizerId: mongoose.Types.ObjectId; // User who started the discussion
+    attendees?: mongoose.Types.ObjectId[]; // Users participating in the discussion
+    createdAt?: Date; // Timestamp of creation
+    updatedAt?: Date; // Timestamp of last update
+    isLocked: boolean; // Whether new messages can be added
 }
 
-const discussionSchema: Schema = new Schema<Discussion>(
-  {
-    organizer_id: {
-      type: mongoose.Schema.Types.ObjectId,
-      ref: 'User',
-      required: true,
+/**
+ * Mongoose schema for the Discussion model.
+ */
+const DiscussionSchema: Schema<IDiscussion> = new Schema(
+    {
+        organizerId: {
+            type: mongoose.Schema.Types.ObjectId,
+            ref: "User",
+            required: true,
+        },
+        eventId: {
+            type: mongoose.Schema.Types.ObjectId,
+            ref: "Event",
+            required: true,
+        },
+        title: {
+            type: String,
+            required: true,
+            trim: true,
+        },
+        content: {
+            type: String,
+            trim: true,
+        },
+        attendees: [
+            {
+                type: mongoose.Schema.Types.ObjectId,
+                ref: "User",
+            },
+        ],
+        isLocked: {
+            type: Boolean,
+            default: false,
+        },
     },
-    event_id: {
-      type: mongoose.Schema.Types.ObjectId,
-      ref: 'Event',
-      required: true,
-    },
-    title: {
-      type: String,
-      required: true,
-    },
-    content: {
-      type: String,
-    },
-    attendees: [
-      {
-        type: mongoose.Schema.Types.ObjectId,
-        ref: 'User', // Users collection
-      },
-    ],
-  },
-  {
-    timestamps: true,
-  }
+    {
+        timestamps: true, // Automatically adds createdAt and updatedAt fields
+    }
 );
 
-// 3. Model export
-const DiscussionModel = mongoose.model<Discussion>(
-  'Discussion',
-  discussionSchema
+/**
+ * Discussion model.
+ */
+const DiscussionModel = mongoose.model<IDiscussion>(
+    "Discussion",
+    DiscussionSchema
 );
+
 export default DiscussionModel;

@@ -2,16 +2,16 @@
  * Enum representing the status of a notification.
  */
 export enum NotificationStatus {
-    UNREAD = "unread",
-    READ = "read",
+    UNREAD = "Unread",
+    READ = "Read",
 }
 
 /**
  * Enum representing the type of a notification.
  */
 export enum NotificationType {
-    GENERAL = "general",
-    REMINDER = "reminder",
-    UPDATE = "update",
-    CANCEL = "cancel",
+    GENERAL = "General",
+    REMINDER = "Reminder",
+    UPDATE = "Update",
+    CANCEL = "Cancel",
 }

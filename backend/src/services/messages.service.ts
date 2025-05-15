@@ -1,48 +1,66 @@
-import MessageModel from '@/models/messages.model';
-import { v4 as uuidv4 } from 'uuid';
-class MessageService {
-  async createMessage(data: {
-    discussionId: string;
-    parentMessageId?: string;
-    authorId: string;
-    content: string;
-  }) {
-    const message = new MessageModel({
-      ...data,
-      messageId: uuidv4(),
-    });
-    return await message.save();
-  }
+import MessageModel from "@/models/messages.model";
+import { v4 as uuidv4 } from "uuid";
 
-  async getMessagesByDiscussion(discussionId: string) {
-    return await MessageModel.find({ discussionId }).sort({ createdAt: 1 });
-  }
+/**
+ * Service class for handling message-related operations.
+ */
+export default class MessageService {
+    /**
+     * Creates a new message in a discussion.
+     * @param data - The message data.
+     * @returns The saved message document.
+     */
+    async createMessage(data: {
+        discussionId: string;
+        parentMessageId?: string;
+        authorId: string;
+        content: string;
+    }) {
+        const message = new MessageModel({
+            ...data,
+            messageId: uuidv4(),
+        });
+        return await message.save();
+    }
 
-  async getMessageById(messageId: string) {
-    return await MessageModel.findOne({ messageId });
-  }
+    /**
+     * Retrieves all messages for a given discussion, sorted by creation time.
+     * @param discussionId - The ID of the discussion.
+     * @returns Array of message documents.
+     */
+    async getMessagesByDiscussion(discussionId: string) {
+        return await MessageModel.find({ discussionId }).sort({ createdAt: 1 });
+    }
 
-  async updateMessage(messageId: string, content: string) {
-    return await MessageModel.findOneAndUpdate({
-      messageId,
-      content,
-      new: true,
-    });
-  }
+    /**
+     * Retrieves a message by its unique message ID.
+     * @param messageId - The unique message ID.
+     * @returns The message document, or null if not found.
+     */
+    async getMessageById(messageId: string) {
+        return await MessageModel.findOne({ messageId });
+    }
 
-  async deleteMessage(messageId: string) {
-    return await MessageModel.findOneAndDelete({ messageId });
-  }
+    /**
+     * Updates the content of a message by its ID.
+     * @param messageId - The unique message ID.
+     * @param content - The new content for the message.
+     * @returns The updated message document, or null if not found.
+     */
+    async updateMessage(messageId: string, content: string) {
+        return await MessageModel.findOneAndUpdate(
+            { messageId },
+            { content },
+            { new: true }
+        );
+    }
+
+    /**
+     * Deletes a message by its unique message ID.
+     * @param messageId - The unique message ID.
+     * @returns The deleted message document, or null if not found.
+     */
+    async deleteMessage(messageId: string) {
+        return await MessageModel.findOneAndDelete({ messageId });
+    }
 }
-
-export default new MessageService();
-
-// export interface Message extends Document {
-//     messageId: string;          // Unique identifier for the Message
-//     postId: string;              // ID of the post this Message belongs to
-//     parentMessageId?: string;   // Optional ID of the parent Message if it"s a reply to another Message
-//     authorId: string;            // ID of the user who posted the Message
-//     content: string;             // The text content of the Message
-//     createdAt?: Date;            // Timestamp for when the Message was created (auto-generated)
-//     updatedAt?: Date;            // Timestamp for when the Message was last updated (auto-generated)
-// }

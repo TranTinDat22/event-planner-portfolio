@@ -2,7 +2,9 @@ import mongoose, { Document, Schema, model, Types } from "mongoose";
 import { baseSchemaFields } from "@/models/base.model";
 import { InvitationStatus } from "@/enums/invitation.enums";
 
-// Define TypeScript interface for the document
+/**
+ * Interface representing an Invitation document in MongoDB.
+ */
 export interface IInvitation extends Document {
     title: string;
     date?: Date;
@@ -10,25 +12,33 @@ export interface IInvitation extends Document {
     createdAt?: Date;
     senderId: Types.ObjectId;
     receiverId: Types.ObjectId;
-    rsvpStatus: String;
+    rsvpStatus: string;
     event: Types.ObjectId;
 }
 
-// Define Mongoose schema
-const invitationSchema = new Schema<IInvitation>({
-    ...baseSchemaFields,
-    rsvpStatus: {
-        type: String,
-        enum: Object.values(InvitationStatus),
-        default: InvitationStatus.PENDING,
+/**
+ * Mongoose schema for the Invitation model.
+ */
+const invitationSchema = new Schema<IInvitation>(
+    {
+        ...baseSchemaFields,
+        rsvpStatus: {
+            type: String,
+            enum: Object.values(InvitationStatus),
+            default: InvitationStatus.PENDING,
+        },
+        event: {
+            type: Schema.Types.ObjectId,
+            ref: "Event",
+            required: true,
+        },
     },
-    event: {
-        type: Schema.Types.ObjectId,
-        ref: "Event",
-        required: true,
-    },
-});
+    {
+        timestamps: true, // Automatically manage createdAt and updatedAt fields
+    }
+);
 
-// Export the model
-const Invitation = mongoose.model<IInvitation>("Invitation", invitationSchema);
+// Export the Invitation model
+const Invitation = model<IInvitation>("Invitation", invitationSchema);
+
 export default Invitation;

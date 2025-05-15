@@ -1,132 +1,171 @@
 import { Types } from "mongoose";
 import RequestModel from "@/models/joinRequest.model";
-import UserModel from "@/models/users.model";
 import EventModel from "@/models/events.model";
 import appAssert from "@/utils/appAssert";
 import { NOT_FOUND, BAD_REQUEST } from "@/constants/http";
+import { RequestStatus } from "@/enums/request.enums";
 
+/**
+ * Data required to create a join request.
+ */
 interface CreateRequestData {
-  event_id: Types.ObjectId;
-  attendee_id: Types.ObjectId;
-  status: string;
+    event_id: Types.ObjectId;
+    attendee_id: Types.ObjectId;
+    status: string;
 }
 
+/**
+ * Data required to update a join request.
+ */
 interface UpdateRequestData {
-  status: string;
+    status: string;
 }
 
-export default class RequestService {
-  // Get all Requests
-  static async getAllRequests() {
-    const Requests = await RequestModel.find()
-      .sort({ createdAt: -1 })
-      .populate([
-        // { path: "event_id" },
-        { path: "attendee_id", select: "-password" },
-      ]);
+/**
+ * Service class for managing join requests.
+ */
+export default class JoinRequestService {
+    /**
+     * Get all join requests.
+     */
+    static async getAllRequests() {
+        const requests = await RequestModel.find()
+            .sort({ createdAt: -1 })
+            .populate([
+                // { path: "event_id" },
+                { path: "attendee_id", select: "-password" },
+            ]);
 
-    appAssert(Requests.length > 0, NOT_FOUND, "No Requests found");
+        appAssert(requests.length > 0, NOT_FOUND, "No requests found");
 
-    return Requests;
-  }
+        return requests;
+    }
 
-  // Get Request by ID
-  static async getRequestById(id: string) {
-    const Request = await RequestModel.findById(id).populate([
-      // { path: "event_id" },
-      { path: "attendee_id", select: "-password" },
-    ]);
-
-    appAssert(Request, NOT_FOUND, "Request not found");
-
-    return Request;
-  }
-
-  // Get Request by eventID
-  static async getRequestsByEventId(eventId: string) {
-    const Requests = await RequestModel.find({ event_id: eventId })
-      .sort({ createdAt: -1 })
-      .populate([
-        // { path: "event_id" },
-        { path: "attendee_id", select: "-password" },
-      ]);
-
-    appAssert(Requests.length > 0, NOT_FOUND, "No Requests found for event");
-
-    return Requests;
-  }
-
-    // Get Request by AttendeeID
-    static async getRequestsByAttendeeId(AttendeeId: string) {
-        const Requests = await RequestModel.find({ attendee_id: AttendeeId })
-          .sort({ createdAt: -1 })
-          .populate([
+    /**
+     * Get a join request by its ID.
+     * @param id Request ID
+     */
+    static async getRequestById(id: string) {
+        const request = await RequestModel.findById(id).populate([
             // { path: "event_id" },
             { path: "attendee_id", select: "-password" },
-          ]);
-    
-        appAssert(Requests.length > 0, NOT_FOUND, "No Requests found for attendee");
-    
-        return Requests;
-      }
+        ]);
 
-  // Create new Request
-  static async createRequest(data: CreateRequestData) {
-    appAssert(
-      Types.ObjectId.isValid(data.event_id),
-      BAD_REQUEST,
-      "Invalid event ID"
-    );
+        appAssert(request, NOT_FOUND, "Request not found");
 
-    const event = await EventModel.findById(data.event_id);
-    appAssert(event, NOT_FOUND, "Event not found");
+        return request;
+    }
 
-    // Prevent duplicate request
-    const existing = await RequestModel.findOne({
-      event_id: data.event_id,
-      attendee_id: data.attendee_id,
-      status: { $in: ["pending", "accepted"] },
-    });
-    appAssert(
-      !existing,
-      BAD_REQUEST,
-      "Join request already exists or was accepted"
-    );
+    /**
+     * Get all join requests for a specific event.
+     * @param eventId Event ID
+     */
+    static async getRequestsByEventId(eventId: string) {
+        const requests = await RequestModel.find({ event_id: eventId })
+            .sort({ createdAt: -1 })
+            .populate([
+                // { path: "event_id" },
+                { path: "attendee_id", select: "-password" },
+            ]);
 
-    const newRequest = await RequestModel.create({
-      event_id: data.event_id,
-      attendee_id: data.attendee_id,
-      status: data.status,
-    });
+        appAssert(
+            requests.length > 0,
+            NOT_FOUND,
+            "No requests found for event"
+        );
 
-    return newRequest;
-  }
+        return requests;
+    }
 
-  // Update Request
-  static async updateRequest(RequestId: string, updateData: UpdateRequestData) {
-    appAssert(
-      Types.ObjectId.isValid(RequestId),
-      BAD_REQUEST,
-      "Invalid Request ID"
-    );
-    const request = await RequestModel.findById(RequestId);
-    appAssert(request, NOT_FOUND, "Request not found");
+    /**
+     * Get all join requests for a specific attendee.
+     * @param attendeeId Attendee ID
+     */
+    static async getRequestsByAttendeeId(attendeeId: string) {
+        const requests = await RequestModel.find({ attendee_id: attendeeId })
+            .sort({ createdAt: -1 })
+            .populate([
+                // { path: "event_id" },
+                { path: "attendee_id", select: "-password" },
+            ]);
 
-    const newRequest = await RequestModel.findByIdAndUpdate(
-      RequestId,
-      updateData,
-      { new: true }
-    );
+        appAssert(
+            requests.length > 0,
+            NOT_FOUND,
+            "No requests found for attendee"
+        );
 
-    appAssert(newRequest, NOT_FOUND, "Request not found");
+        return requests;
+    }
 
-    // If accepted, add to event attendees
-    // if (updateData.status === "accepted") {
-    //   await EventModel.findByIdAndUpdate(request.event_id, {
-    //     $addToSet: { attendees: request.attendee_id },
-    //   });
-    // }
+    /**
+     * Create a new join request.
+     * @param data Request data
+     */
+    static async createRequest(data: CreateRequestData) {
+        appAssert(
+            Types.ObjectId.isValid(data.event_id),
+            BAD_REQUEST,
+            "Invalid event ID"
+        );
 
-    return newRequest;
-  }
+        const event = await EventModel.findById(data.event_id);
+        appAssert(event, NOT_FOUND, "Event not found");
+
+        // Prevent duplicate request
+        const existing = await RequestModel.findOne({
+            event_id: data.event_id,
+            attendee_id: data.attendee_id,
+            status: { $in: [RequestStatus.PENDING, RequestStatus.ACCEPTED] },
+        });
+        appAssert(
+            !existing,
+            BAD_REQUEST,
+            "Join request already exists or was accepted"
+        );
+
+        const newRequest = await RequestModel.create({
+            event_id: data.event_id,
+            attendee_id: data.attendee_id,
+            status: data.status,
+        });
+
+        return newRequest;
+    }
+
+    /**
+     * Update a join request.
+     * @param requestId Request ID
+     * @param updateData Data to update
+     */
+    static async updateRequest(
+        requestId: string,
+        updateData: UpdateRequestData
+    ) {
+        appAssert(
+            Types.ObjectId.isValid(requestId),
+            BAD_REQUEST,
+            "Invalid request ID"
+        );
+
+        const request = await RequestModel.findById(requestId);
+        appAssert(request, NOT_FOUND, "Request not found");
+
+        const updatedRequest = await RequestModel.findByIdAndUpdate(
+            requestId,
+            updateData,
+            { new: true }
+        );
+
+        appAssert(updatedRequest, NOT_FOUND, "Request not found");
+
+        // If accepted, add attendee to event's attendees list
+        // if (updateData.status === RequestStatus.ACCEPTED) {
+        //     await EventModel.findByIdAndUpdate(request.event_id, {
+        //         $addToSet: { attendees: request.attendee_id },
+        //     });
+        // }
+
+        return updatedRequest;
+    }
 }

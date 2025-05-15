@@ -1,39 +1,47 @@
 import { BAD_REQUEST, INTERNAL_SERVER_ERROR } from "@/constants/http";
-import { ErrorRequestHandler, Response, NextFunction } from "express";
+import { ErrorRequestHandler, Response } from "express";
 import AppError from "@/utils/appError";
 import { z, ZodError } from "zod";
 
-// Error handling middleware for Express.js applications
-// Handles specific errors:
-
-// Handles Zod validation errors
+/**
+ * Handles Zod validation errors and sends a formatted response.
+ * @param res Express response object
+ * @param error ZodError instance
+ */
 const handleZodError = (res: Response, error: z.ZodError) => {
-    const errors = error.issues.map((error) => ({
-        path: error.path.join("."),
-        message: error.message,
+    const errors = error.issues.map((issue) => ({
+        path: issue.path.join("."),
+        message: issue.message,
     }));
     return res.status(BAD_REQUEST).json({
-        message: error.message,
+        message: "Validation failed",
         errors,
     });
 };
 
-// Handles application-specific errors
-const handleAppError = (res: Response, err: AppError) => {
-    console.log("\nreached app error: ", err.message);
-    return res.status(err.statusCode).json({
+/**
+ * Handles application-specific errors and sends a formatted response.
+ * @param res Express response object
+ * @param error AppError instance
+ */
+const handleAppError = (res: Response, error: AppError) => {
+    console.error("AppError:", error.message);
+    return res.status(error.statusCode).json({
         success: false,
-        message: err.message,
-        errorCode: err.errorCode,
+        message: error.message,
+        errorCode: error.errorCode,
     });
 };
 
-// Main error handler function
-const errorHandler: ErrorRequestHandler = (error, req, res, next): void => {
-    console.log(`PATH: ${req.path}`, error);
+/**
+ * Express error handling middleware.
+ * Handles Zod validation errors, application errors, and generic errors.
+ */
+const errorHandler: ErrorRequestHandler = (error, req, res, _next): void => {
+    console.error(`Error at path: ${req.path}:`, error);
 
     if (error instanceof ZodError) {
-        handleZodError(res, error); // no return
+        handleZodError(res, error);
         return;
     }
 

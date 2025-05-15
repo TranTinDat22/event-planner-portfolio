@@ -1,6 +1,13 @@
-import mongoose, { Document, Schema, model, Types } from "mongoose";
+import mongoose, { Document, Schema, Types } from "mongoose";
 import { baseSchemaFields } from "@/models/base.model";
-import { NotificationStatus } from "@/enums/notification.enums";
+import {
+    NotificationStatus,
+    NotificationType,
+} from "@/enums/notification.enums";
+
+/**
+ * Interface representing a Notification document in MongoDB.
+ */
 export interface INotification extends Document {
     title: string;
     date?: Date;
@@ -8,26 +15,35 @@ export interface INotification extends Document {
     createdAt?: Date;
     senderId: Types.ObjectId;
     receiverId: Types.ObjectId;
-    status: String;
-    type: String;
+    status: string;
+    type: string;
     event: Types.ObjectId;
 }
+
+/**
+ * Mongoose schema for Notification.
+ */
 const notificationSchema = new Schema<INotification>({
     ...baseSchemaFields,
     status: {
         type: String,
         enum: Object.values(NotificationStatus),
         default: NotificationStatus.UNREAD,
+        required: true,
     },
     type: {
         type: String,
-        enum: ["update", "general", "reminder", "cancel"],
+        enum: Object.values(NotificationType),
         required: true,
     },
 });
 
+/**
+ * Notification model.
+ */
 const Notification = mongoose.model<INotification>(
     "Notification",
     notificationSchema
 );
+
 export default Notification;

@@ -1,47 +1,55 @@
-import mongoose, { Document, Schema, model } from "mongoose";
+import { EventType } from "@/enums/event.enums";
+import mongoose, { Document, Schema, Model, model } from "mongoose";
 
-// 1. Define the TypeScript interface for the event document
-export interface EventDocument extends mongoose.Document {
-  title: string;
-  start_time: string;
-  end_time: string;
-  type: string;
-  location: string;
-  description: string;
-  image_url: string;
-  organizer_id: mongoose.Schema.Types.ObjectId; // Users collection
-  date: Date;
-  createdAt: Date;
-  updatedAt: Date;
-  theme: string;
-  status: string;
-  attendees?: mongoose.Schema.Types.ObjectId[];
+/**
+ * Interface representing an Event document in MongoDB.
+ */
+export interface IEvent extends Document {
+    title: string;
+    startTime: string;
+    endTime: string;
+    type: string;
+    location: string;
+    description: string;
+    imageUrl?: string;
+    organizerId: mongoose.Types.ObjectId;
+    date: Date;
+    createdAt: Date;
+    updatedAt: Date;
+    theme?: string;
+    status: string;
 }
 
-// 2. Define the Mongoose schema
-export const eventSchema: Schema = new Schema<EventDocument>(
-  {
-    title: { type: String, required: true },
-    start_time: { type: String, required: true },
-    end_time: { type: String, required: true },
-    date: { type: Date, required: true },
-    type: { type: String, required: true },
-    location: { type: String, required: true },
-    description: { type: String, required: true },
-    image_url: { type: String },
-    organizer_id: {
-      type: mongoose.Schema.Types.ObjectId,
-      ref: "User",
-      required: true,
+/**
+ * Mongoose schema for the Event model.
+ */
+const EventSchema: Schema<IEvent> = new Schema<IEvent>(
+    {
+        title: { type: String, required: true },
+        startTime: { type: String, required: true },
+        endTime: { type: String, required: true },
+        date: { type: Date, required: true },
+        type: { type: String, enum: Object.values(EventType), required: true },
+        location: { type: String, required: true },
+        description: { type: String, required: true },
+        imageUrl: { type: String },
+        organizerId: {
+            type: mongoose.Schema.Types.ObjectId,
+            ref: "User",
+            required: true,
+        },
+        status: { type: String, required: true },
+        theme: { type: String },
     },
-    status: { type: String, required: true },
-    theme: { type: String },
-  },
-  {
-    timestamps: true, // adds createdAt and updatedAt
-  }
+    {
+        timestamps: true, // Automatically adds createdAt and updatedAt fields
+    }
 );
 
-// 3. Export the model
-const EventModel = model<EventDocument>('Event', eventSchema);
-export default EventModel;
+/**
+ * Event model.
+ */
+const Event: Model<IEvent> = model<IEvent>("Event", EventSchema);
+
+export default Event;
+export { EventSchema };

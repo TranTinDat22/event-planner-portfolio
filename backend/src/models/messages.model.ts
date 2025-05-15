@@ -1,38 +1,46 @@
 import mongoose, { Document, Schema } from 'mongoose';
 
 /**
- * Interface representing a discussion Message document in MongoDB.
+ * Interface representing a Message document in MongoDB.
  */
-export interface Message extends Document {
-  messageId: string; // Unique identifier for the Message
-  discussionId: string; // ID of the discussion this Message belongs to
-  parentMessageId?: string; // Optional ID of the parent Message if it"s a reply to another Message
-  authorId: string; // ID of the user who discussed the Message
-  content: string; // The text content of the Message
-  createdAt?: Date; // Timestamp for when the Message was created (auto-generated)
-  updatedAt?: Date; // Timestamp for when the Message was last updated (auto-generated)
+export interface IMessage extends Document {
+  messageId: string; // Unique identifier for the message
+  discussionId: string; // ID of the discussion this message belongs to
+  parentMessageId?: string; // Optional ID of the parent message (for replies)
+  authorId: string; // ID of the user who authored the message
+  content: string; // The text content of the message
+  createdAt?: Date; // Timestamp when the message was created (auto-generated)
+  updatedAt?: Date; // Timestamp when the message was last updated (auto-generated)
 }
 
 /**
- * Mongoose schema definition for a Message in a discussion thread.
+ * Mongoose schema definition for a message in a discussion thread.
  */
-const MessageSchema: Schema<Message> = new Schema(
+const MessageSchema: Schema<IMessage> = new Schema(
   {
     messageId: { type: String, required: true },
-    discussionId: { type: String, required: true }, // Associated discussion"s ID
-    parentMessageId: { type: String, required: false }, // Optional parent Message ID for nested replies
-    authorId: { type: String, required: true }, // User who authored the Message
-    content: { type: String, required: true }, // Main content of the Message
+    discussionId: { type: String, required: true },
+    parentMessageId: { type: String, required: false },
+    authorId: { type: String, required: true },
+    content: { type: String, required: true },
   },
   {
-    timestamps: true, // Automatically add createdAt and updatedAt fields
+    timestamps: true, // Automatically adds createdAt and updatedAt fields
   }
 );
 
+/**
+ * Instance method to omit sensitive fields from the returned object.
+ * Extend this method if you need to exclude fields before sending to clients.
+ */
 MessageSchema.methods.omitSensitiveFields = function () {
+  // Currently returns the full object; customize as needed.
   return this.toObject();
 };
 
-// Exporting the model to be used in controllers/services
-const MessageModel = mongoose.model<Message>('Message', MessageSchema);
+/**
+ * MessageModel - Mongoose model for messages.
+ */
+const MessageModel = mongoose.model<IMessage>('Message', MessageSchema);
+
 export default MessageModel;
