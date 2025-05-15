@@ -8,7 +8,7 @@ import {
     registerHandler,
 } from "@/controllers/auth.controller";
 import upload from "@/utils/multer";
-import { wrapRequestHandler } from "@/helpers/handlers";
+// import { wrapRequestHandler } from "@/helpers/handlers";
 import authenticate from "@/middleware/authenticate";
 const router = express.Router();
 
