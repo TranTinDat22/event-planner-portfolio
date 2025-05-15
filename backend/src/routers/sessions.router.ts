@@ -1,9 +1,9 @@
 import { Router } from 'express';
 import { getSessionsHandler } from '@/controllers/sessions.controller';
 
-const sessionRouter = Router();
+const sessionsRouter = Router();
 
-// prefix "/session"
-sessionRouter.get('/', getSessionsHandler);
+// GET /sessions - Retrieve all sessions
+sessionsRouter.get('/', getSessionsHandler);
 
-export default sessionRouter;
+export default sessionsRouter;

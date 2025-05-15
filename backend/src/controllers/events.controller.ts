@@ -3,64 +3,78 @@ import catchError from "@/utils/catchErrors";
 import EventService from "@/services/events.service";
 import { OK, CREATED } from "@/constants/http";
 
-// Get all events
+/**
+ * Controller to get all events.
+ */
 export const getAllEvents = catchError(async (req: Request, res: Response) => {
     const events = await EventService.getAllEvents();
     res.status(OK).json(events);
 });
 
-// Get event by ID
+/**
+ * Controller to get an event by its ID.
+ */
 export const getEventById = catchError(async (req: Request, res: Response) => {
-    const event = await EventService.getEventById(req.params.id);
+    const { id } = req.params;
+    const event = await EventService.getEventById(id);
     res.status(OK).json(event);
 });
 
-// Get events by organizer
+/**
+ * Controller to get events by organizer ID.
+ */
 export const getEventsByOrganizerId = catchError(
     async (req: Request, res: Response) => {
-        const events = await EventService.getEventsByOrganizer(
-            req.params.organizer_id
-        );
+        const { organizer_id } = req.params;
+        const events = await EventService.getEventsByOrganizer(organizer_id);
         res.status(OK).json(events);
     }
 );
 
-// Get events by attendee
+/**
+ * Controller to get events by attendee ID.
+ */
 export const getEventsByAttendeesId = catchError(
     async (req: Request, res: Response) => {
-        const events = await EventService.getEventsByAttendee(
-            req.params.attendee_id
-        );
+        const { attendee_id } = req.params;
+        const events = await EventService.getEventsByAttendee(attendee_id);
         res.status(OK).json(events);
     }
 );
 
-// Create new event
+/**
+ * Controller to create a new event.
+ */
 export const createEvent = catchError(async (req: Request, res: Response) => {
     const eventData = {
         ...req.body,
-        image_url: req.file?.filename || undefined, // Add this line
+        image_url: req.file?.filename || undefined,
     };
-
     const newEvent = await EventService.createEvent(eventData);
-
     res.status(CREATED).json(newEvent);
 });
 
-// Add attendee to event
+/**
+ * Controller to add an attendee to an event.
+ */
 export const addAttendee = catchError(async (req: Request, res: Response) => {
     const { event_id, user_id } = req.params;
     const updatedEvent = await EventService.addAttendee(event_id, user_id);
     res.status(OK).json(updatedEvent);
 });
 
-// Delete event
+/**
+ * Controller to delete an event by its ID.
+ */
 export const deleteEvent = catchError(async (req: Request, res: Response) => {
-    await EventService.deleteEvent(req.params.id);
+    const { id } = req.params;
+    await EventService.deleteEvent(id);
     res.status(OK).json({ message: "Successfully deleted your event" });
 });
 
-// Delete event by organizer
+/**
+ * Controller to delete an event by organizer ID and event ID.
+ */
 export const deleteEventByOrganizerId = catchError(
     async (req: Request, res: Response) => {
         const { organizer_id, event_id } = req.params;
@@ -72,7 +86,9 @@ export const deleteEventByOrganizerId = catchError(
     }
 );
 
-// Remove attendee from event
+/**
+ * Controller to remove an attendee from an event.
+ */
 export const deleteAttendee = catchError(
     async (req: Request, res: Response) => {
         const { event_id, user_id } = req.params;
@@ -84,8 +100,11 @@ export const deleteAttendee = catchError(
     }
 );
 
-// Update event
+/**
+ * Controller to update an event by its ID.
+ */
 export const updateEvent = catchError(async (req: Request, res: Response) => {
-    const event = await EventService.updateEvent(req.params.id, req.body);
+    const { id } = req.params;
+    const event = await EventService.updateEvent(id, req.body);
     res.status(OK).json(event);
 });

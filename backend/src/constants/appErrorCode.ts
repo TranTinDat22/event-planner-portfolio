@@ -1,3 +1,7 @@
+/**
+ * Enum representing application-specific error codes.
+ * Use these codes to standardize error handling across the backend.
+ */
 const enum AppErrorCode {
     // Invalid tokens
     InvalidAccessToken = "InvalidAccessToken",

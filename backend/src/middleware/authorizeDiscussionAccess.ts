@@ -1,10 +1,14 @@
 import { RequestHandler } from "express";
 import DiscussionModel from "@/models/discussion.model";
 import EventModel from "@/models/events.model";
-import { FORBIDDEN, NOT_FOUND } from "@/constants/http";
+import { NOT_FOUND } from "@/constants/http";
 import AppErrorCode from "@/constants/appErrorCode";
 import appAssert from "@/utils/appAssert";
 
+/**
+ * Middleware to authorize user access to a discussion.
+ * Allows access if the user is the event organizer or an attendee.
+ */
 const authorizeDiscussionAccess: RequestHandler = async (req, res, next) => {
     const userId = req.userId;
     const discussionId = req.params.discussionId || req.body.discussionId;

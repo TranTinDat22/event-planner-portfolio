@@ -63,6 +63,29 @@ const fullNameSchema = z
     });
 
 /**
+ * Verification code validation schema
+ * - Required
+ * - Length: 1-512 characters
+ */
+export const verificationCodeSchema = z.string().min(1).max(512);
+
+/**
+ * Date of birth validation schema
+ * - Required
+ * - Must be a valid date
+ * - Must be in the past
+ */
+const dateOfBirthSchema = z.coerce.date().refine(
+    (date) => {
+        const today = new Date();
+        return date < today;
+    },
+    {
+        message: "Date of birth must be in the past.",
+    }
+);
+
+/**
  * Login schema
  */
 export const loginSchema = z.object({
@@ -81,9 +104,25 @@ export const registerSchema = loginSchema
     .extend({
         username: usernameSchema,
         name: fullNameSchema,
+        dateOfBirth: dateOfBirthSchema,
         confirmPassword: z.string().min(8).max(255),
     })
     .refine((data) => data.password === data.confirmPassword, {
         message: "Passwords do not match",
         path: ["confirmPassword"],
     });
+
+/**
+ * Forgot password schema
+ */
+export const forgotPasswordSchema = z.object({
+    email: emailSchema,
+});
+
+/**
+ * Reset password schema
+ */
+export const resetPasswordSchema = z.object({
+    password: passwordSchema,
+    verificationCode: verificationCodeSchema,
+});

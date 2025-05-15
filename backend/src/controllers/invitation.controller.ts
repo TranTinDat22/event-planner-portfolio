@@ -11,7 +11,7 @@ import {
 import catchErrors from "@/utils/catchErrors";
 import { InvitationStatus } from "@/enums/invitation.enums";
 import UserModel from "@/models/users.model";
-import SettingService from "@/services/setting.service";
+import SettingService from "@/services/settings.service";
 import appAssert from "@/utils/appAssert";
 
 /**
@@ -264,7 +264,7 @@ export const respondToInvitation = catchErrors(
         }
 
         const rsvpStatus =
-            decision === "accept"
+            decision === InvitationStatus.ACCEPTED
                 ? InvitationStatus.ACCEPTED
                 : InvitationStatus.DECLINED;
 

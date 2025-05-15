@@ -9,33 +9,58 @@ import {
     getInvitationsByUser,
     getInvitationsByEventId,
 } from "@/controllers/invitation.controller";
-import model from "@/models/invitation.model"; // Optional if used elsewhere
 import authenticate from "@/middleware/authenticate";
 
 const router = express.Router();
 
-// Get all invitations
+/**
+ * @route   GET /invitations
+ * @desc    Get all invitations
+ */
 router.get("/", getAllInvitations);
 
-// Get a single invitation by ID
+/**
+ * @route   GET /invitations/:id
+ * @desc    Get a single invitation by ID
+ */
 router.get("/:id", getInvitationById);
 
-// Create an invitation
+/**
+ * @route   POST /invitations
+ * @desc    Create a new invitation
+ * @access  Protected
+ */
 router.post("/", authenticate, createInvitation);
 
-// Get all invitation by the userId
-router.get("/userId/:userId", getInvitationsByUser);
+/**
+ * @route   GET /invitations/user/:userId
+ * @desc    Get all invitations for a user by userId
+ */
+router.get("/user/:userId", getInvitationsByUser);
 
-// Get all invitation by the senderID
-router.get("/sender/:senderID1", getInvitationsBySender);
+/**
+ * @route   GET /invitations/sender/:senderId
+ * @desc    Get all invitations sent by a sender
+ */
+router.get("/sender/:senderId", getInvitationsBySender);
 
-// Get all Invitation by the recieverID
-router.get("/receiver/:receiverId1", getInvitationsByReceiver);
+/**
+ * @route   GET /invitations/receiver/:receiverId
+ * @desc    Get all invitations received by a receiver
+ */
+router.get("/receiver/:receiverId", getInvitationsByReceiver);
 
-// Get all Invitations by eventId
+/**
+ * @route   GET /invitations/event/:eventId
+ * @desc    Get all invitations for an event
+ */
 router.get("/event/:eventId", getInvitationsByEventId);
 
-// Response to an Invitation (Update the RSVP status)
+/**
+ * @route   PATCH /invitations/:invitationId/:decision
+ * @desc    Respond to an invitation (update RSVP status)
+ * @access  Protected
+ */
 router.patch("/:invitationId/:decision", authenticate, respondToInvitation);
 
 export default router;

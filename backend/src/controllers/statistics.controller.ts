@@ -5,6 +5,7 @@ import {
     getEventStats,
     getInvitationStats,
     getUserStats,
+    getNotificationStats,
 } from "@/services/statistics.service";
 import catchError from "@/utils/catchErrors";
 
@@ -54,6 +55,16 @@ export const getDiscussionStatistics = catchError(
 export const getInvitationStatistics = catchError(
     async (req: Request, res: Response) => {
         const stats = await getInvitationStats();
+        res.json(stats);
+    }
+);
+
+/**
+ * Controller to handle the retrieval of notification statistics.
+ */
+export const getNotificationStatistics = catchError(
+    async (req: Request, res: Response) => {
+        const stats = await getNotificationStats();
         res.json(stats);
     }
 );

@@ -1,32 +1,54 @@
+import express from "express";
 import {
     createMessage,
     getMessages,
     updateMessage,
     deleteMessage,
 } from "@/controllers/messages.controller";
-import express from "express";
 import authorizeDiscussionAccess from "@/middleware/authorizeDiscussionAccess";
 
 const router = express.Router();
 
-// Create new message function
+/**
+ * @route   POST /newMessage
+ * @desc    Create a new message in a discussion
+ * @access  Protected (requires discussion access)
+ */
 router.post(
     "/newMessage",
     authorizeDiscussionAccess,
     createMessage
 );
 
-// Get all messages
+/**
+ * @route   GET /:discussionId
+ * @desc    Get all messages for a discussion
+ * @access  Protected (requires discussion access)
+ */
 router.get(
     "/:discussionId",
     authorizeDiscussionAccess,
     getMessages
 );
 
-// Update message
-router.put("/:messageId", updateMessage);
+/**
+ * @route   PUT /:messageId
+ * @desc    Update a specific message
+ * @access  Protected (implement authorization as needed)
+ */
+router.put(
+    "/:messageId",
+    updateMessage
+);
 
-// Delete message
-router.delete("/:messageId", deleteMessage);
+/**
+ * @route   DELETE /:messageId
+ * @desc    Delete a specific message
+ * @access  Protected (implement authorization as needed)
+ */
+router.delete(
+    "/:messageId",
+    deleteMessage
+);
 
 export default router;

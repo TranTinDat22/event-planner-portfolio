@@ -8,26 +8,49 @@ import {
     respondToJoinRequest,
 } from "@/controllers/joinRequest.controller";
 import authenticate from "@/middleware/authenticate";
-import { get } from "http";
 
 const router = express.Router();
 
-// Get All Requests
+/**
+ * @route   GET /all
+ * @desc    Get all join requests
+ * @access  Protected
+ */
 router.get("/all", authenticate, getAllJoinRequests);
 
-// Get single request by ID
+/**
+ * @route   GET /:id
+ * @desc    Get a single join request by ID
+ * @access  Protected
+ */
 router.get("/:id", authenticate, getJoinRequestById);
 
-// Get all requests by eventId
-router.get("/event/:event_id", getJoinRequestsByEventId);
+/**
+ * @route   GET /event/:eventId
+ * @desc    Get all join requests for a specific event
+ * @access  Public
+ */
+router.get("/event/:eventId", getJoinRequestsByEventId);
 
-// Get all requests by attendeeId
-router.get("/attendee/:attendee_id", getJoinRequestsByAttendeeId);
+/**
+ * @route   GET /attendee/:attendeeId
+ * @desc    Get all join requests for a specific attendee
+ * @access  Public
+ */
+router.get("/attendee/:attendeeId", getJoinRequestsByAttendeeId);
 
-// Create new request
+/**
+ * @route   POST /
+ * @desc    Create a new join request
+ * @access  Protected
+ */
 router.post("/", authenticate, createJoinRequest);
 
-// Response to an Request (Update the RSVP status)
+/**
+ * @route   PATCH /:requestId/:decision
+ * @desc    Respond to a join request (update RSVP status)
+ * @access  Protected
+ */
 router.patch("/:requestId/:decision", authenticate, respondToJoinRequest);
 
 export default router;

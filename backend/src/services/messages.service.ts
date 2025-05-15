@@ -10,7 +10,7 @@ export default class MessageService {
      * @param data - The message data.
      * @returns The saved message document.
      */
-    async createMessage(data: {
+    static async createMessage(data: {
         discussionId: string;
         parentMessageId?: string;
         authorId: string;
@@ -28,7 +28,7 @@ export default class MessageService {
      * @param discussionId - The ID of the discussion.
      * @returns Array of message documents.
      */
-    async getMessagesByDiscussion(discussionId: string) {
+    static async getMessagesByDiscussion(discussionId: string) {
         return await MessageModel.find({ discussionId }).sort({ createdAt: 1 });
     }
 
@@ -37,7 +37,7 @@ export default class MessageService {
      * @param messageId - The unique message ID.
      * @returns The message document, or null if not found.
      */
-    async getMessageById(messageId: string) {
+    static async getMessageById(messageId: string) {
         return await MessageModel.findOne({ messageId });
     }
 
@@ -47,7 +47,7 @@ export default class MessageService {
      * @param content - The new content for the message.
      * @returns The updated message document, or null if not found.
      */
-    async updateMessage(messageId: string, content: string) {
+    static async updateMessage(messageId: string, content: string) {
         return await MessageModel.findOneAndUpdate(
             { messageId },
             { content },
@@ -60,7 +60,7 @@ export default class MessageService {
      * @param messageId - The unique message ID.
      * @returns The deleted message document, or null if not found.
      */
-    async deleteMessage(messageId: string) {
+    static async deleteMessage(messageId: string) {
         return await MessageModel.findOneAndDelete({ messageId });
     }
 }

@@ -5,20 +5,52 @@ import {
     getEventStatistics,
     getInvitationStatistics,
     getUserStatistics,
+    getNotificationStatistics
 } from "@/controllers/statistics.controller";
 
 const router = express.Router();
 
-// Add '/stats' prefix to all routes
-router.use("/stats", (req, res, next) => {
-    next();
-});
+// Prefix all statistics routes with '/stats'
+const statsRouter = express.Router();
 
-/** Retrieve statistics for admin */
-router.get("/all", getAllStatistics); // tại event hông retrive nên cía này hông sài được
-router.get("/discussion", getDiscussionStatistics); //topBoards với topContributors hông retrieve được được
-router.get("/event", getEventStatistics); // Lỗi qq gì đó dont know, hông retrieve được
-router.get("/invitation", getInvitationStatistics); // Hông tính được time :v do toàn pending
-router.get("/user", getUserStatistics); // Hông lấy được role :V dont know why
+/**
+ * @route   GET /stats/all
+ * @desc    Retrieve all statistics for admin
+ */
+statsRouter.get("/all", getAllStatistics);
+
+/**
+ * @route   GET /stats/discussion
+ * @desc    Retrieve discussion-related statistics
+ */
+statsRouter.get("/discussion", getDiscussionStatistics);
+
+/**
+ * @route   GET /stats/event
+ * @desc    Retrieve event-related statistics
+ */
+statsRouter.get("/event", getEventStatistics);
+
+/**
+ * @route   GET /stats/invitation
+ * @desc    Retrieve invitation-related statistics
+ */
+statsRouter.get("/invitation", getInvitationStatistics);
+
+/**
+ * @route   GET /stats/user
+ * @desc    Retrieve user-related statistics
+ */
+statsRouter.get("/user", getUserStatistics);
+
+
+/**
+ * @route   GET /stats/notification
+ * @desc    Retrieve notification-related statistics
+ */
+statsRouter.get("/notification", getNotificationStatistics);
+
+// Mount the statsRouter under '/stats' prefix
+router.use("/stats", statsRouter);
 
 export default router;

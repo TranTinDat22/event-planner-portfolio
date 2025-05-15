@@ -1,7 +1,7 @@
 import { Request, Response } from "express";
 import catchError from "@/utils/catchErrors";
 import messagesService from "@/services/messages.service";
-import { OK, CREATED, NOT_FOUND } from "@/constants/http";
+import { OK, CREATED, NOT_FOUND, BAD_REQUEST } from "@/constants/http";
 
 /**
  * Create a new message.
@@ -43,7 +43,7 @@ export const updateMessage = catchError(async (req: Request, res: Response) => {
     const { messageId } = req.params;
     const { content } = req.body;
     if (!content) {
-        res.status(400).json({
+        res.status(BAD_REQUEST).json({
             error: "Content is required to update message",
         });
         return;

@@ -12,7 +12,7 @@ export default class GroupService {
      * @param eventId - The ID of the event.
      * @param userIds - Array of user IDs to add to the group.
      */
-    async createGroup(eventId: string, userIds: string[]) {
+    static async createGroup(eventId: string, userIds: string[]) {
         return GroupModel.create({
             event_id: new Types.ObjectId(eventId),
             user_ids: userIds.map((id) => new Types.ObjectId(id)),
@@ -24,7 +24,7 @@ export default class GroupService {
      * @param eventId - The ID of the event.
      * @param userId - The ID of the user to add.
      */
-    async addUserToGroup(eventId: string, userId: string) {
+    static async addUserToGroup(eventId: string, userId: string) {
         console.log(
             "Adding user to group with event_id:",
             eventId,
@@ -44,7 +44,7 @@ export default class GroupService {
      * Retrieves a group by its associated event ID.
      * @param eventId - The ID of the event.
      */
-    async getGroupByEventId(eventId: string) {
+    static async getGroupByEventId(eventId: string) {
         return GroupModel.findOne({ event_id: new Types.ObjectId(eventId) })
             .populate("user_ids", "-password") // Exclude password field
             .lean();
@@ -55,7 +55,7 @@ export default class GroupService {
      * @param eventId - The ID of the event.
      * @param userId - The ID of the user to remove.
      */
-    async removeUserFromGroup(eventId: string, userId: string) {
+    static async removeUserFromGroup(eventId: string, userId: string) {
         return GroupModel.findOneAndUpdate(
             { event_id: new Types.ObjectId(eventId) },
             { $pull: { user_ids: new Types.ObjectId(userId) } },
@@ -67,7 +67,7 @@ export default class GroupService {
      * Deletes a group associated with a specific event.
      * @param eventId - The ID of the event.
      */
-    async deleteGroup(eventId: string) {
+    static async deleteGroup(eventId: string) {
         return GroupModel.findOneAndDelete({
             event_id: new Types.ObjectId(eventId),
         });
@@ -77,7 +77,7 @@ export default class GroupService {
      * Finds all groups that a user is a member of.
      * @param userId - The ID of the user.
      */
-    async findGroupsByUserId(userId: string) {
+    static async findGroupsByUserId(userId: string) {
         return GroupModel.find({ user_ids: new Types.ObjectId(userId) });
     }
 
@@ -88,7 +88,7 @@ export default class GroupService {
      * @param page - The page number for pagination.
      * @param limit - The number of events per page.
      */
-    async getEventsForUserService(
+    static async getEventsForUserService(
         userId: string,
         page: number = 1,
         limit: number = 6

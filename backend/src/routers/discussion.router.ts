@@ -1,36 +1,60 @@
-import express from 'express';
+import express from "express";
 import {
-  getAllDiscussions,
-  getDiscussionById,
-  getDiscussionsByOrganizerId,
-  getDiscussionsByEventId,
-  createDiscussion,
-  updateDiscussion,
-} from '@/controllers/discussion.controller';
-import authenticate from '@/middleware/authenticate';
+    getAllDiscussions,
+    getDiscussionById,
+    getDiscussionsByOrganizerId,
+    getDiscussionsByEventId,
+    createDiscussion,
+    updateDiscussion,
+} from "@/controllers/discussion.controller";
+import authenticate from "@/middleware/authenticate";
 
 const router = express.Router();
 
-// Get All Discussions
-router.get('/all', authenticate, getAllDiscussions);
+/**
+ * @route   GET /all
+ * @desc    Get all discussions
+ * @access  Private
+ */
+router.get("/all", authenticate, getAllDiscussions);
 
-// Get single discussion by ID
-router.get('/:id', authenticate, getDiscussionById);
+/**
+ * @route   GET /:id
+ * @desc    Get a single discussion by ID
+ * @access  Private
+ */
+router.get("/:id", authenticate, getDiscussionById);
 
-// Get discussions by organizer userId
+/**
+ * @route   GET /organizer/:organizerId
+ * @desc    Get discussions by organizer userId
+ * @access  Private
+ */
 router.get(
-  '/organizer/:organizerId',
-  authenticate,
-  getDiscussionsByOrganizerId
+    "/organizer/:organizerId",
+    authenticate,
+    getDiscussionsByOrganizerId
 );
 
-// Get discussions by eventId
-router.get('/event/:eventId', authenticate, getDiscussionsByEventId);
+/**
+ * @route   GET /event/:eventId
+ * @desc    Get discussions by eventId
+ * @access  Private
+ */
+router.get("/event/:eventId", authenticate, getDiscussionsByEventId);
 
-// Create new discussion
-router.post('/', createDiscussion);
+/**
+ * @route   POST /
+ * @desc    Create a new discussion
+ * @access  Public
+ */
+router.post("/", createDiscussion);
 
-// Update discussion
-router.patch('/:id', updateDiscussion);
+/**
+ * @route   PATCH /:id
+ * @desc    Update a discussion
+ * @access  Public
+ */
+router.patch("/:id", updateDiscussion);
 
 export default router;
