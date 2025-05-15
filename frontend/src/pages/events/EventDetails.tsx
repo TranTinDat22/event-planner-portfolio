@@ -12,6 +12,7 @@ import {
     requestsApi,
     invitationsApi,
     groupApi,
+    notificationApi
 } from "@/constants/api";
 import { Event } from "@/types/event.type";
 import AttendeeTable from "./AttendeeTable";
@@ -98,29 +99,57 @@ const EventDetails = () => {
     const isOrganizer = user?._id === organizer._id;
 
     const handleRSVPStatusChange = async (requestId, decision, userId) => {
-        try {
-            await requestsApi.patch(
-                `/${requestId}/${decision}`,
-                {},
-                { withCredentials: true }
-            );
-            if (decision === "accept") {
-                await groupApi.post(
-                    "/add-user",
-                    { event_id: id, user_id: userId },
-                    { withCredentials: true }
-                );
-            }
-            alert(
-                `You have ${
-                    decision === "accept" ? "accepted" : "declined"
-                } the request.`
-            );
-            fetchRequests(); // Refresh the requests list after RSVP change
-        } catch (err) {
-            console.error("Error updating RSVP:", err);
+      try {
+        // Step 1: Update request status
+        await requestsApi.patch(
+          `/${requestId}/${decision}`,
+          {},
+          { withCredentials: true }
+        );
+    
+        // Step 2: If accepted, add the user to the group
+        if (decision === "accept") {
+          await groupApi.post(
+            "/add-user",
+            { event_id: id, user_id: userId },
+            { withCredentials: true }
+          );
         }
-    };
+    
+        // Step 3: Send notification to the attendee
+        const notificationPayload = {
+          title: "Join Request Update",
+          description:
+            decision === "accept"
+              ? `Your request to join the event has been accepted!`
+              : `Your request to join the event has been declined.`,
+          receiverId: userId,
+          event: id,
+        };
+    
+        const notificationRes = await notificationApi.post(
+          "/general",
+          notificationPayload,
+          { withCredentials: true }
+        );
+    
+        console.log(
+          `RSVP notification sent to user (${userId}):`,
+          notificationRes.status
+        );
+    
+        // Step 4: UI feedback and refresh
+        alert(
+          `You have ${
+            decision === "accept" ? "accepted" : "declined"
+          } the request.`
+        );
+        fetchRequests();
+      } catch (err) {
+        console.error("Error updating RSVP or sending notification:", err);
+        alert("Failed to update RSVP status.");
+      }
+    };    
 
     return (
         <section className="event-details-container">

@@ -1,48 +1,93 @@
-import React, { useEffect, useState } from 'react';
-import { EventCard } from '@/components/event/MyEvent/EventCard';
-import WelcomeBanner from '@/components/layout/WelcomeBanner';
-import { Event } from '@/types/event.type';
-import { eventsApi } from '@/constants/api';
-import { useAppSelector } from '@/hooks/useAuth';
-import pageRibbon from '@/assets/Page_Ribbon.png';
-import HomepageButtons from '@/pages/dashboard/HomepageButtons';
-import DatePicker from '@/pages/dashboard/DatePicker';
-import { parseISO, isSameDay } from 'date-fns';
+import React, { useEffect, useState } from "react";
+import { EventCard } from "@/components/event/MyEvent/EventCard";
+import WelcomeBanner from "@/components/layout/WelcomeBanner";
+import InvitationCard from "./InvitationCard";
+// import { Invitation } from '@/types/invitationTypes';
+import { groupApi, invitationsApi } from "@/constants/api";
+import { useAppSelector } from "@/hooks/useAuth";
+import pageRibbon from "@/assets/Page_Ribbon.png";
+import HomepageButtons from "@/pages/dashboard/HomepageButtons";
+import DatePicker from "@/pages/dashboard/DatePicker";
+import { parseISO, isSameDay } from "date-fns";
 
-const CARD_WIDTH = 320; // Adjust this based on your card's actual width (including margin/padding)
+type Event = {
+  _id: string;
+  title: string;
+  location: string;
+  description: string;
+  date: string;
+  start_time: string;
+  end_time: string;
+  theme: string;
+  type: "Public" | "Private";
+  status: string;
+  image_url?: string;
+  organizer_id: string;
+  createdAt: string;
+  updatedAt: string;
+  __v: number;
+};
+
+type Invitation = {
+  _id: string;
+  title: string;
+  description: string;
+  senderId: string;
+  event: {
+    _id: string;
+    title: string;
+    date: string;
+    type: string;
+    image_url: string;
+  } | null; // <- mark event as possibly null
+  receiverId: string;
+  rsvpStatus: string;
+};
 
 const Homepage: React.FC = () => {
   const [events, setEvents] = useState<Event[]>([]);
-  const [visibleEvents, setVisibleEvents] = useState<Event[]>([]);
   const [loading, setLoading] = useState<boolean>(true);
   const [error, setError] = useState<string | null>(null);
   const { user } = useAppSelector((state) => state.auth);
+  const [limit] = useState(6);
   const [selectedDate, setSelectedDate] = useState(new Date());
   const [calendarEvents, setCalendarEvents] = useState<Event[]>([]);
 
+  const [invitations, setInvitations] = useState<Invitation[]>([]);
+  const [loadingInvitations, setLoadingInvitations] = useState(true);
+  const receiverId1 = String(user?._id);
   const userId = user?._id;
 
-  useEffect(() => {
-    if (!userId) return;
-    eventsApi
-      .get<Event[]>(`/organizer/${userId}`, { withCredentials: true })
-      .then((res) => setEvents(res.data))
-      .catch((err) => setError(err.message))
-      .finally(() => setLoading(false));
-  }, [userId]);
-
-  const calculateVisibleEvents = () => {
-    const screenWidth = window.innerWidth;
-    const cardsPerRow = Math.floor(screenWidth / CARD_WIDTH);
-    setVisibleEvents(events.slice(0, cardsPerRow));
+  const fetchInvitations = async () => {
+    try {
+      const res = await invitationsApi.get(`/userId/${receiverId1}`, {
+        withCredentials: true,
+      });
+      console.log("Fetched data:", res.data, Array.isArray(res.data));
+      setInvitations(res.data);
+    } catch (error) {
+      console.error("Failed to fetch invitations", error);
+    } finally {
+      setLoadingInvitations(false);
+    }
   };
 
   useEffect(() => {
-    if (events.length === 0) return;
-    calculateVisibleEvents();
-    window.addEventListener('resize', calculateVisibleEvents);
-    return () => window.removeEventListener('resize', calculateVisibleEvents);
-  }, [events]);
+    fetchInvitations();
+  }, [user]);
+
+  useEffect(() => {
+    if (!userId) return;
+    groupApi
+      .get(`/users/${userId}/events-from-groups`, {
+        withCredentials: true,
+      })
+      .then((res) => {
+        setEvents(res.data.events);
+      })
+      .catch((err) => setError(err.message))
+      .finally(() => setLoading(false));
+  }, [userId]);
 
   // Filter on client side when date or events change
   useEffect(() => {
@@ -55,6 +100,25 @@ const Homepage: React.FC = () => {
 
     setCalendarEvents(filtered);
   }, [selectedDate, events]);
+
+  const handleRSVP = async (invitationId, decision, userId) => {
+    try {
+      await invitationsApi.patch(
+        `/${invitationId}/${decision}`,
+        {},
+        { withCredentials: true }
+      );
+      alert(
+        `You have ${
+          decision === "accept" ? "accepted" : "declined"
+        } the invitation.`
+      );
+      fetchInvitations();
+    } catch (error) {
+      console.error("RSVP failed:", error);
+      alert("Something went wrong while submitting your RSVP.");
+    }
+  };
 
   if (loading) return <div>Loading events...</div>;
   if (error) return <div className="text-red-500">Error: {error}</div>;
@@ -73,12 +137,14 @@ const Homepage: React.FC = () => {
             src={pageRibbon}
             alt="Decorative ribbon"
             className="absolute z-0 -top-10 w-full pointer-events-none select-none"
-            style={{ height: '100%', objectFit: 'cover' }}
+            style={{ height: "100%", objectFit: "cover" }}
           />
-          <div className="flex gap-5 lg:gap-10 flex-wrap justify-center z-10">
-            {visibleEvents.map((event) => (
-              <EventCard key={event._id} event={event} />
-            ))}
+          <div className="w-full overflow-x-auto">
+            <div className="grid grid-flow-col auto-cols-max gap-6 px-3 lg:px-10 pb-4">
+              {events.slice(0, 10).map((event) => (
+                <EventCard key={event._id} event={event} />
+              ))}
+            </div>
           </div>
         </div>
         <HomepageButtons label="View All Events" />
@@ -89,10 +155,31 @@ const Homepage: React.FC = () => {
         <div className="text-center text-cyan-500 text-xl lg:text-4xl font-bold">
           My Invitations
         </div>
+        <div className="w-full overflow-x-auto">
+          <div className="grid grid-flow-col auto-cols-max gap-6 px-3 lg:px-10 pb-4">
+            {loadingInvitations ? (
+              <div className="p-8 text-center">Loading invitations...</div>
+            ) : Array.isArray(invitations) ? (
+              invitations
+                .slice(0, 10)
+                .map((invitation) => (
+                  <InvitationCard
+                    key={invitation._id}
+                    invitation={invitation}
+                    onRSVPStatusChange={handleRSVP}
+                  />
+                ))
+            ) : (
+              <p className="text-red-500">Invalid invitation data.</p>
+            )}
+          </div>
+        </div>
+
+        <HomepageButtons label="View All Invitations" />
       </div>
 
       {/* Events Calendar */}
-      <div className="flex flex-col justify-center items-center space-y-5 py-5 lg:space-y-10 lg:py-10">
+      <div className="flex flex-col justify-center items-center space-y-5 pt-5 lg:space-y-10 lg:pt-10">
         <div className="text-center text-cyan-500 text-xl lg:text-4xl font-bold">
           Events Calendar
         </div>
@@ -101,15 +188,34 @@ const Homepage: React.FC = () => {
           onDateChange={setSelectedDate}
           calendarEvents={calendarEvents}
         />
-        {/* <div className="mt-4 flex gap-5 lg:gap-10 flex-wrap justify-center z-10">
-          {calendarEvents.length > 0 ? (
-            calendarEvents.map((event) => (
-              <EventCard key={event._id} event={event} />
-            ))
-          ) : (
-            <p className="text-gray-500 mt-2">No events found on this day.</p>
-          )}
-        </div> */}
+      </div>
+
+      {/* Event Analytics */}
+      <div className="flex flex-col justify-center items-center space-y-5 py-5 lg:space-y-10 lg:py-10">
+        <div className="text-center text-cyan-500 text-xl lg:text-4xl font-bold">
+          Events Analytics
+        </div>
+        <div className="w-[95vw] h-96 bg-cyan-200 rounded-[20px] flex justify-around items-center">
+  {/* Card 1: Total Events Created */}
+  <div className="w-80 h-44 bg-cyan-500 rounded-[20px] flex flex-col justify-center items-center relative">
+    <div className="text-white text-8xl font-bold font-['SF_Pro'] tracking-wide text-shadow-custom">55</div>
+    <div className="text-white text-2xl font-normal font-['SF_Pro'] leading-tight tracking-tight text-center">Total Events Created</div>
+  </div>
+
+  {/* Card 2: Total Invitations Sent */}
+  <div className="w-80 h-44 bg-cyan-500 rounded-[20px] flex flex-col justify-center items-center relative">
+    <div className="text-white text-8xl font-bold font-['SF_Pro'] tracking-wide text-shadow-custom">45</div>
+    <div className="text-white text-2xl font-normal font-['SF_Pro'] leading-tight tracking-tight text-center">Total Invitations Sent</div>
+  </div>
+
+  {/* Card 3: Accepted */}
+  <div className="w-80 h-44 bg-cyan-500 rounded-[20px] flex flex-col justify-center items-center relative">
+    <div className="text-white text-8xl font-bold font-['SF_Pro'] tracking-wide text-shadow-custom">50%</div>
+    <div className="text-white text-2xl font-normal font-['SF_Pro'] leading-tight tracking-tight text-center">Accepted</div>
+  </div>
+</div>
+
+        
       </div>
     </section>
   );

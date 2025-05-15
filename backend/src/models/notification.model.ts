@@ -21,7 +21,7 @@ const notificationSchema = new Schema<INotification>({
     },
     type: {
         type: String,
-        enum: ["update", "general", "reminder"],
+        enum: ["update", "general", "reminder", "cancel"],
         required: true,
     },
 });

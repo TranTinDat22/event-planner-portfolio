@@ -1,8 +1,26 @@
 import React from 'react';
 import { useNavigate } from 'react-router-dom';
-import { Event } from '@/types/event.type';
-import { RoutePath } from '@/constants/route.constants';
-import { generatePath } from 'react-router-dom';
+import { RoutePath } from "@/constants/route.constants";
+import { generatePath } from "react-router-dom";
+
+type Event = {
+  _id: string;
+  title: string;
+  location: string;
+  description: string;
+  date: string;
+  start_time: string;
+  end_time: string;
+  theme: string;
+  type: 'Public' | 'Private';
+  status: string;
+  image_url?: string;
+  organizer_id: string; 
+  createdAt: string;
+  updatedAt: string;
+  __v: number;
+}
+
 interface EventCalendarCardProps {
   event: Event;
 }

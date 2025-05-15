@@ -16,6 +16,7 @@ import EventDetails from "@/pages/events/EventDetails";
 import InvitationTestPage from "@/components/invitation and notification/testInvitationPage";
 import NotificationPage from "./components/invitation and notification/NotificationPage";
 import Homepage from "@/pages/dashboard/Homepage";
+import EditEventPage from "./pages/events/EditEventPage";
 import { setNavigate } from "@/helpers/navigate";
 // import InvitationCard from "@/pages/dashboard/InvitationCard";
 // import WelcomeBanner from "@/components/layout/WelcomeBanner";
@@ -62,6 +63,7 @@ function App() {
             path={RoutePath.EVENT_INVITATIONS}
             element={<InviteAttendeeForm />}
           ></Route>
+          <Route path={RoutePath.EVENT_EDIT} element={<EditEventPage/>}></Route>
 
           {/* --- ADMIN ROUTES --- */}
           <Route
