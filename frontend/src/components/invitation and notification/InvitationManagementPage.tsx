@@ -35,9 +35,11 @@ export default function InvitationListPage() {
               ]);
               return {
                 ...inv,
-                senderName: senderRes.data.username,
-                receiverName: receiverRes.data.username,
+                senderName: senderRes.data.name,
+                receiverName: receiverRes.data.name,
               };
+      
+
             } catch (err) {
               console.error("Failed to fetch user info for invitation:", inv._id, err);
               return {
