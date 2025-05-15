@@ -4,7 +4,8 @@ import {
     createNotificationForReminder,
     createNotificationForGeneral,
     getNotificationByUser,
-    markreadNotification
+    markreadNotification,
+    getAllNotification
 } from "../controllers/notification.controller"
 import authenticate from "@/middleware/authenticate";
 
@@ -24,5 +25,8 @@ router.post("/reminder/", authenticate, createNotificationForReminder)
 router.get("/:userId", authenticate, getNotificationByUser);
 
 // Mark as read function 
-router.patch("/mark-as-read/:id", markreadNotification)
+router.patch("/mark-as-read/:id", markreadNotification);
+
+// Get all Notification
+router.get("/", getAllNotification)
 export default router;

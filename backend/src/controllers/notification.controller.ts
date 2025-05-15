@@ -143,4 +143,18 @@ export const markreadNotification = async (
     res.status(500).json({ error: error.message });
   }
 
+};
+
+//Get all notification (for management)
+
+export const getAllNotification = async(
+  req: Request,
+  res: Response
+): Promise<void> => {
+  try {
+    const notifications = await Notification.find({}).sort({ createdAt: -1 });
+    res.status(200).json(notifications);
+  } catch (error: any) {
+    res.status(500).json({ error: error.message });
+  }
 }
