@@ -5,11 +5,15 @@ import { FORBIDDEN, NOT_FOUND } from '@/constants/http';
 import AppErrorCode from '@/constants/appErrorCode';
 import appAssert from '@/utils/appAssert';
 
+/**
+ * Middleware to authorize user access to a discussion.
+ * Allows access if the user is the event organizer or an attendee.
+ */
 const authorizeDiscussionAccess: RequestHandler = async (req, res, next) => {
   const userId = req.userId;
   const discussionId = req.params.discussionId || req.body.discussionId;
 
-  // 1. Find the discussion
+  // Find the discussion by ID
   const discussion = await DiscussionModel.findOne({ _id: discussionId });
   appAssert(
     discussion,
@@ -18,26 +22,30 @@ const authorizeDiscussionAccess: RequestHandler = async (req, res, next) => {
     AppErrorCode.ResourceNotFound
   );
 
-  // 2. Get the event from the discussion
+  // Retrieve the associated event
   const event = await EventModel.findById(discussion.event_id);
-  appAssert(event, NOT_FOUND, 'Event not found', AppErrorCode.ResourceNotFound);
+  appAssert(
+    event,
+    NOT_FOUND,
+    'Event not found',
+    AppErrorCode.ResourceNotFound
+  );
 
-  // 3. Check if the user is an organizer or not? If not then continue to the checking if they"re an attendee or not
+  // Allow if user is the organizer
   if (event.organizer_id.toString() === userId.toString()) {
     return next();
   }
 
-  // 4. Check if user is a member of the event
-  // const isMember = event.attendees?.includes(userId); // This works as well but it"s not type safe
-  // const isMember = event.attendees?.some( // Ensures type safety between attendeeId and userId
-  //   (attendeeId) => attendeeId.toString() === userId.toString()
-  // );
-  // appAssert(
-  //   isMember,
-  //   FORBIDDEN,
-  //   "You do not have access to this discussion",
-  //   AppErrorCode.Forbidden
-  // );
+  // Allow if user is an attendee
+  const isAttendee = event.attendees?.some(
+    (attendeeId) => attendeeId.toString() === userId.toString()
+  );
+  appAssert(
+    isAttendee,
+    FORBIDDEN,
+    'You do not have access to this discussion',
+    AppErrorCode.Forbidden
+  );
 
   next();
 };

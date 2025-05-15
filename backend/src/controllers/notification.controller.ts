@@ -1,7 +1,7 @@
 import { Request, Response } from "express";
 import mongoose from "mongoose";
 import UserModel from "@/models/users.model";
-import { BAD_REQUEST, CONFLICT, CREATED, NOT_FOUND } from "@/constants/http";
+import { OK, BAD_REQUEST, CREATED, NOT_FOUND } from "@/constants/http";
 import appAssert from "@/utils/appAssert";
 import Notification, { INotification } from "@/models/notification.model";
 import {
@@ -9,18 +9,19 @@ import {
     NotificationType,
 } from "@/enums/notification.enums";
 import { validateNotificationBody } from "@/helpers/notification.validator";
+import catchErrors from "@/utils/catchErrors";
 
-// create an notification for cancel type
-export const createNotificationForCancel = async (
-    req: Request,
-    res: Response
-): Promise<void> => {
-    const { title, description, receiverId } = req.body;
-    if (!validateNotificationBody(req.body, res)) return;
+/**
+ * Create a notification of type CANCEL.
+ */
+export const createCancelNotification = catchErrors(
+    async (req: Request, res: Response): Promise<void> => {
+        const { title, description, receiverId } = req.body;
+        if (!validateNotificationBody(req.body, res)) return;
 
-    try {
         const sender = await UserModel.findById(req.userId);
         appAssert(sender, BAD_REQUEST, "Missing sender ID");
+
         const notification: INotification = await Notification.create({
             title,
             description,
@@ -29,23 +30,22 @@ export const createNotificationForCancel = async (
             status: NotificationStatus.UNREAD,
             type: NotificationType.CANCEL,
         });
+
         res.status(CREATED).json(notification);
-    } catch (error: any) {
-        res.status(500).json({ error: error.message });
     }
-};
+);
 
-// create an notification for update type
-export const createNotificationForUpdate = async (
-    req: Request,
-    res: Response
-): Promise<void> => {
-    const { title, description, receiverId } = req.body;
-    if (!validateNotificationBody(req.body, res)) return;
+/**
+ * Create a notification of type UPDATE.
+ */
+export const createUpdateNotification = catchErrors(
+    async (req: Request, res: Response): Promise<void> => {
+        const { title, description, receiverId } = req.body;
+        if (!validateNotificationBody(req.body, res)) return;
 
-    try {
         const sender = await UserModel.findById(req.userId);
         appAssert(sender, BAD_REQUEST, "Missing sender ID");
+
         const notification: INotification = await Notification.create({
             title,
             description,
@@ -54,22 +54,22 @@ export const createNotificationForUpdate = async (
             status: NotificationStatus.UNREAD,
             type: NotificationType.UPDATE,
         });
+
         res.status(CREATED).json(notification);
-    } catch (error: any) {
-        res.status(500).json({ error: error.message });
     }
-};
+);
 
-export const createNotificationForGeneral = async (
-    req: Request,
-    res: Response
-): Promise<void> => {
-    const { title, description, receiverId } = req.body;
-    if (!validateNotificationBody(req.body, res)) return;
+/**
+ * Create a notification of type GENERAL.
+ */
+export const createGeneralNotification = catchErrors(
+    async (req: Request, res: Response): Promise<void> => {
+        const { title, description, receiverId } = req.body;
+        if (!validateNotificationBody(req.body, res)) return;
 
-    try {
         const sender = await UserModel.findById(req.userId);
         appAssert(sender, BAD_REQUEST, "Missing sender ID");
+
         const notification: INotification = await Notification.create({
             title,
             description,
@@ -78,22 +78,22 @@ export const createNotificationForGeneral = async (
             status: NotificationStatus.UNREAD,
             type: NotificationType.GENERAL,
         });
+
         res.status(CREATED).json(notification);
-    } catch (error: any) {
-        res.status(500).json({ error: error.message });
     }
-};
+);
 
-export const createNotificationForReminder = async (
-    req: Request,
-    res: Response
-): Promise<void> => {
-    const { title, description, receiverId } = req.body;
-    if (!validateNotificationBody(req.body, res)) return;
+/**
+ * Create a notification of type REMINDER.
+ */
+export const createReminderNotification = catchErrors(
+    async (req: Request, res: Response): Promise<void> => {
+        const { title, description, receiverId } = req.body;
+        if (!validateNotificationBody(req.body, res)) return;
 
-    try {
         const sender = await UserModel.findById(req.userId);
         appAssert(sender, BAD_REQUEST, "Missing sender ID");
+
         const notification: INotification = await Notification.create({
             title,
             description,
@@ -102,74 +102,68 @@ export const createNotificationForReminder = async (
             status: NotificationStatus.UNREAD,
             type: NotificationType.REMINDER,
         });
-        res.status(CREATED).json(notification);
-    } catch (error: any) {
-        res.status(500).json({ error: error.message });
-    }
-};
 
-export const getNotificationByUser = async (
-    req: Request,
-    res: Response
-): Promise<void> => {
-    const { userId } = req.params;
-    if (!mongoose.Types.ObjectId.isValid(userId)) {
-        res.status(NOT_FOUND).json({ error: "id is invalid" });
+        res.status(CREATED).json(notification);
     }
-    try {
-        const notificationsSenders = await Notification.find({
+);
+
+/**
+ * Get all notifications for a specific user.
+ */
+export const getNotificationsByUser = catchErrors(
+    async (req: Request, res: Response): Promise<void> => {
+        const { userId } = req.params;
+        if (!mongoose.Types.ObjectId.isValid(userId)) {
+            res.status(NOT_FOUND).json({ error: "Invalid user ID" });
+            return;
+        }
+
+        const notifications = await Notification.find({
             receiverId: new mongoose.Types.ObjectId(userId),
         }).sort({ createdAt: -1 });
-        res.status(200).json(notificationsSenders);
-        return;
-    } catch (error: any) {
-        res.status(500).json({ error: error.error.message });
+
+        res.status(OK).json(notifications);
     }
-};
+);
 
-export const markreadNotification = async (
-    req: Request,
-    res: Response
-): Promise<void> => {
-    const { id } = req.params;
+/**
+ * Mark a notification as read.
+ */
+export const markNotificationAsRead = catchErrors(
+    async (req: Request, res: Response): Promise<void> => {
+        const { id } = req.params;
 
-    // Validate input
-    if (!mongoose.Types.ObjectId.isValid(id)) {
-        res.status(BAD_REQUEST).json({ error: "Invalid invitaiton ID" });
-        return;
-    }
+        if (!mongoose.Types.ObjectId.isValid(id)) {
+            res.status(BAD_REQUEST).json({ error: "Invalid notification ID" });
+            return;
+        }
 
-    const notificationObj = await Notification.findById(id);
-    appAssert(notificationObj, BAD_REQUEST, "notification not found");
-    try {
-        const updatedNotification = await Notification.findOneAndUpdate(
-            {
-                _id: id,
-            },
-            { status: NotificationStatus.READ }
+        const notification = await Notification.findById(id);
+        appAssert(notification, BAD_REQUEST, "Notification not found");
+
+        const updatedNotification = await Notification.findByIdAndUpdate(
+            id,
+            { status: NotificationStatus.READ },
+            { new: true }
         );
 
         if (!updatedNotification) {
-            res.status(404).json({ error: "Notification not found" });
+            res.status(NOT_FOUND).json({ error: "Notification not found" });
             return;
         }
-    } catch (error: any) {
-        res.status(500).json({ error: error.message });
+
+        res.status(OK).json(updatedNotification);
     }
-};
+);
 
-//Get all notification (for management)
-
-export const getAllNotification = async (
-    req: Request,
-    res: Response
-): Promise<void> => {
-    try {
+/**
+ * Get all notifications (for management).
+ */
+export const getAllNotifications = catchErrors(
+    async (req: Request, res: Response): Promise<void> => {
         const notifications = await Notification.find({}).sort({
             createdAt: -1,
         });
-        res.status(200).json(notifications);
-    } catch (error: any) {
-        res.status(500).json({ error: error.message });
+        res.status(OK).json(notifications);
     }
-};
+);
