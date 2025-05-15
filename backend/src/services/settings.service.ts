@@ -50,7 +50,7 @@ export default class SettingService {
   static async enableAccount(userId: string) {
     const setting = await this.getSettings();
     setting.disabledAccounts = setting.disabledAccounts.filter(
-      (id) => id !== userId
+      (id: string) => id !== userId
     );
     setting.updatedAt = new Date();
     return await setting.save();
