@@ -1,5 +1,5 @@
 export enum InvitationStatus {
     PENDING = "pending",
     ACCEPTED = "accepted",
-    REJECTED = "rejected",
+    DECLINED = "declined",
 }

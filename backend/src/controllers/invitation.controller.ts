@@ -1,285 +1,287 @@
 import { Request, Response } from "express";
 import mongoose from "mongoose";
-import Invitation, { IInvitation } from "@/models/invitation.model";
-import UserModel from "@/models/users.model";
-import { BAD_REQUEST, CONFLICT, CREATED } from "@/constants/http";
-import appAssert from "@/utils/appAssert";
-import { request } from "http";
-import EventModel from "@/models/events.model";
-import SettingService from "@/services/setting.service";
+import Invitation from "@/models/invitation.model";
+import {
+    OK,
+    NOT_FOUND,
+    BAD_REQUEST,
+    CREATED,
+    CONFLICT,
+} from "@/constants/http";
+import catchErrors from "@/utils/catchErrors";
 import { InvitationStatus } from "@/enums/invitation.enums";
+import UserModel from "@/models/users.model";
+import SettingService from "@/services/setting.service";
+import appAssert from "@/utils/appAssert";
 
-// GET all Invitations
-export const getAllInvitation = async (
-  req: Request,
-  res: Response
-): Promise<void> => {
-  try {
-    const invitations = await Invitation.find({}).sort({ createdAt: -1 });
-    res.status(200).json(invitations);
-  } catch (error: any) {
-    res.status(500).json({ error: error.message });
-  }
-};
+/**
+ * Get all invitations, sorted by creation date (newest first)
+ */
+export const getAllInvitations = catchErrors(
+    async (req: Request, res: Response): Promise<void> => {
+        const invitations = await Invitation.find({}).sort({ createdAt: -1 });
+        res.status(OK).json(invitations);
+    }
+);
 
-//GET a Invitation by EventIdID
-export const getInvitationByEventId = async (
-  req: Request,
-  res: Response
-): Promise<void> => {
-  const { eventId } = req.params;
-  if (!mongoose.Types.ObjectId.isValid(eventId)) {
-    res.status(400).json({ error: "Event ID is invalid" });
-    return;
-  }
-  try {
-    const notificationsEventId = await Invitation.find({
-      event: new mongoose.Types.ObjectId(eventId),
-      rsvpStatus: { $ne: "notification" }, // Exclude this RSVP type
-    })
-      .sort({ createdAt: -1 })
-      .populate([
-        { path: "event", select: "title" },
-        {
-          path: "receiverId",
-          select: "-password",
-        },
-      ]);
-    res.status(200).json(notificationsEventId);
-    return;
-  } catch (error: any) {
-    res.status(500).json({ error: error.error.message });
-  }
-};
+/**
+ * Get invitations by event ID, excluding RSVP status "notification"
+ */
+export const getInvitationsByEventId = catchErrors(
+    async (req: Request, res: Response): Promise<void> => {
+        const { eventId } = req.params;
 
-// GET Invitations by receiver ID (excluding RSVP "notification")
-export const getInvitationByReceiver = async (
-  req: Request,
-  res: Response
-): Promise<void> => {
-  const { receiverId1 } = req.params;
+        if (!mongoose.Types.ObjectId.isValid(eventId)) {
+            res.status(BAD_REQUEST).json({ error: "Event ID is invalid" });
+            return;
+        }
 
-  if (!mongoose.Types.ObjectId.isValid(receiverId1)) {
-    res.status(400).json({ error: "id is invalid" });
-    return;
-  }
+        const invitations = await Invitation.find({
+            event: new mongoose.Types.ObjectId(eventId),
+        })
+            .sort({ createdAt: -1 })
+            .populate([
+                { path: "event", select: "title" },
+                { path: "receiverId", select: "-password" },
+            ]);
+        res.status(OK).json(invitations);
+    }
+);
 
-  try {
-    const notificationsReceivers = await Invitation.find({
-      receiverId: new mongoose.Types.ObjectId(receiverId1),
-      rsvpStatus: { $ne: "notification" }, // Exclude this RSVP type
-    });
-    res.status(200).json(notificationsReceivers);
-  } catch (error: any) {
-    res.status(500).json({ error: error.message });
-  }
-};
+/**
+ * Get invitations by receiver ID, excluding RSVP status "notification"
+ */
+export const getInvitationsByReceiver = catchErrors(
+    async (req: Request, res: Response): Promise<void> => {
+        const { receiverId } = req.params;
 
-//GET a Invitation by SenderID
-export const getInvitationBySender = async (
-  req: Request,
-  res: Response
-): Promise<void> => {
-  const { SenderID1 } = req.params;
-  if (!mongoose.Types.ObjectId.isValid(SenderID1)) {
-    res.status(400).json({ error: "id is invalid" });
-  }
-  try {
-    const notificationsSenders = await Invitation.find({ senderId: SenderID1 });
-    res.status(200).json(notificationsSenders);
-    return;
-  } catch (error: any) {
-    res.status(500).json({ error: error.error.message });
-  }
-};
+        if (!mongoose.Types.ObjectId.isValid(receiverId)) {
+            res.status(BAD_REQUEST).json({ error: "Receiver ID is invalid" });
+            return;
+        }
 
-//Get a Invitation by both the sender and the receiver (to be added)
-export const getInvitationByUser = async (
-  req: Request,
-  res: Response
-): Promise<void> => {
-  const { userId } = req.params;
+        const invitations = await Invitation.find({
+            receiverId: new mongoose.Types.ObjectId(receiverId),
+        });
+        res.status(OK).json(invitations);
+    }
+);
 
-  if (!mongoose.Types.ObjectId.isValid(userId)) {
-    res.status(400).json({ error: "id is invalid" });
-    return;
-  }
+/**
+ * Get invitations by sender ID
+ */
+export const getInvitationsBySender = catchErrors(
+    async (req: Request, res: Response): Promise<void> => {
+        const { senderId } = req.params;
 
-  try {
-    const invitations = await Invitation.aggregate([
-      {
-        $match: {
-          $or: [
-            { senderId: new mongoose.Types.ObjectId(userId) },
-            { receiverId: new mongoose.Types.ObjectId(userId) },
-          ],
-        },
-      },
-      {
-        $addFields: {
-          sortOrder: {
-            $switch: {
-              branches: [
-                { case: { $eq: ["$rsvpStatus", "pending"] }, then: 0 },
-                { case: { $eq: ["$rsvpStatus", "accepted"] }, then: 1 },
-                { case: { $eq: ["$rsvpStatus", "rejected"] }, then: 2 },
-              ],
-              default: 3,
+        if (!mongoose.Types.ObjectId.isValid(senderId)) {
+            res.status(BAD_REQUEST).json({ error: "Sender ID is invalid" });
+            return;
+        }
+
+        const invitations = await Invitation.find({
+            senderId: new mongoose.Types.ObjectId(senderId),
+        });
+        res.status(OK).json(invitations);
+    }
+);
+
+/**
+ * Get invitations where the user is either the sender or receiver,
+ * sorted by RSVP status and creation date
+ */
+export const getInvitationsByUser = catchErrors(
+    async (req: Request, res: Response): Promise<void> => {
+        const { userId } = req.params;
+
+        if (!mongoose.Types.ObjectId.isValid(userId)) {
+            res.status(BAD_REQUEST).json({ error: "User ID is invalid" });
+            return;
+        }
+
+        const invitations = await Invitation.aggregate([
+            {
+                $match: {
+                    $or: [
+                        { senderId: new mongoose.Types.ObjectId(userId) },
+                        { receiverId: new mongoose.Types.ObjectId(userId) },
+                    ],
+                },
             },
-          },
-        },
-      },
-      {
-        $sort: {
-          sortOrder: 1,        // sort by RSVP priority
-          createdAt: -1,       // newest first within the same status
-        },
-      },
-      {
-        $lookup: {
-          from: "events",
-          localField: "event",
-          foreignField: "_id",
-          as: "event",
-        },
-      },
-      {
-        $unwind: {
-          path: "$event",
-          preserveNullAndEmptyArrays: true,
-        },
-      },
-    ]);
+            {
+                $addFields: {
+                    sortOrder: {
+                        $switch: {
+                            branches: [
+                                {
+                                    case: {
+                                        $eq: [
+                                            "$rsvpStatus",
+                                            InvitationStatus.PENDING,
+                                        ],
+                                    },
+                                    then: 0,
+                                },
+                                {
+                                    case: {
+                                        $eq: [
+                                            "$rsvpStatus",
+                                            InvitationStatus.ACCEPTED,
+                                        ],
+                                    },
+                                    then: 1,
+                                },
+                                {
+                                    case: {
+                                        $eq: [
+                                            "$rsvpStatus",
+                                            InvitationStatus.DECLINED,
+                                        ],
+                                    },
+                                    then: 2,
+                                },
+                            ],
+                            default: 3,
+                        },
+                    },
+                },
+            },
+            { $sort: { sortOrder: 1, createdAt: -1 } },
+            {
+                $lookup: {
+                    from: "events",
+                    localField: "event",
+                    foreignField: "_id",
+                    as: "event",
+                },
+            },
+            {
+                $unwind: {
+                    path: "$event",
+                    preserveNullAndEmptyArrays: true,
+                },
+            },
+        ]);
 
-    res.status(200).json(invitations);
-  } catch (error: any) {
-    res.status(500).json({ error: error.message || "Server error" });
-  }
-};
-
-
-// GET a single Invitation by ID
-export const getInvitationByID = async (
-  req: Request,
-  res: Response
-): Promise<void> => {
-  const { id } = req.params;
-
-  if (!mongoose.Types.ObjectId.isValid(id)) {
-    res.status(400).json({ error: "Invalid invitation ID" });
-    return;
-  }
-
-  try {
-    const invitation = await Invitation.findById(id).populate("event");
-    if (!invitation) {
-      res.status(404).json({ error: "Invitation not found" });
-      return;
+        res.status(OK).json(invitations);
     }
-    res.status(200).json(invitation);
-  } catch (error: any) {
-    res.status(500).json({ error: error.message });
-  }
-};
+);
 
-// POST a new Invitation
-export const createInvitation = async (
-  req: Request,
-  res: Response
-): Promise<void> => {
-  const { title, description, receiverId, event } = req.body;
-  if (!title || !description || !receiverId) {
-    res.status(400).json({
-      error: "Title and description and the receiver id are required",
-    });
-    return;
-  }
-  try {
-    const sender = await UserModel.findById(req.userId);
-    appAssert(sender, BAD_REQUEST, "Missing sender ID");
-    // Get the maximum number of invitations allowed per event
-    const settings = await SettingService.getSettings();
-    const maxInvitations = settings.maxInvitationsPerEvent;
+/**
+ * Get a single invitation by its ID
+ */
+export const getInvitationById = catchErrors(
+    async (req: Request, res: Response): Promise<void> => {
+        const { id } = req.params;
 
-    // Count existing invitations for the event
-    const currentInvitationsCount = await Invitation.countDocuments({ event });
+        if (!mongoose.Types.ObjectId.isValid(id)) {
+            res.status(BAD_REQUEST).json({ error: "Invalid invitation ID" });
+            return;
+        }
 
-    if (currentInvitationsCount >= maxInvitations) {
-      res.status(400).json({
-        error: `Cannot send more invitations. Max allowed per event is ${maxInvitations}`,
-      });
-      return;
+        const invitation = await Invitation.findById(id).populate("event");
+        if (!invitation) {
+            res.status(NOT_FOUND).json({ error: "Invitation not found" });
+            return;
+        }
+
+        res.status(OK).json(invitation);
     }
-    const invitation: IInvitation = await Invitation.create({
-      title,
-      description,
-      senderId: sender._id,
-      receiverId,
-      rsvpStatus: "pending",
-      event: event,
-    });
-    res.status(CREATED).json(invitation);
-  } catch (error: any) {
-    res.status(500).json({ error: error.message });
-  }
-};
+);
 
-//Response to the invitation function (for private event)
+/**
+ * Create a new invitation
+ */
+export const createInvitation = catchErrors(
+    async (req: Request, res: Response): Promise<void> => {
+        const { title, description, receiverId, event } = req.body;
 
-export const responseToInvitation = async (
-  req: Request,
-  res: Response
-): Promise<void> => {
-  const { invitationId, decision } = req.params;
+        if (!title || !description || !receiverId) {
+            res.status(BAD_REQUEST).json({
+                error: "Title, description, and receiver ID are required",
+            });
+            return;
+        }
 
-  // Validate input
-  if (!mongoose.Types.ObjectId.isValid(invitationId)) {
-    res.status(BAD_REQUEST).json({ error: "Invalid invitaiton ID" });
-    return;
-  }
+        const sender = await UserModel.findById(req.userId);
+        appAssert(sender, BAD_REQUEST, "Missing sender ID");
 
-  // Confirm user making the request is the actual receiver
-  const invitationObj = await Invitation.findById(invitationId);
-  appAssert(invitationObj, BAD_REQUEST, "Receiver not found");
+        const settings = await SettingService.getSettings();
+        const maxInvitations = settings.maxInvitationsPerEvent;
 
-  if (String(req.userId) !== String(invitationObj.receiverId)) {
-    res.status(CONFLICT).json({
-      error: "You must be the receiver of the invitation to respond to it.",
-    });
-    return;
-  }
+        const currentInvitationsCount = await Invitation.countDocuments({
+            event,
+        });
 
-  // Validate decision
-  const acceptedDecisions = ["accept", "deny"];
-  const rsvpStatus = decision === "accept" ? "accepted" : "declined";
-  if (!acceptedDecisions.includes(decision)) {
-    res
-      .status(BAD_REQUEST)
-      .json({ error: "Decision must be 'accept' or 'deny'" });
-    return;
-  }
+        if (currentInvitationsCount >= maxInvitations) {
+            res.status(BAD_REQUEST).json({
+                error: `Cannot send more invitations. Max allowed per event is ${maxInvitations}`,
+            });
+            return;
+        }
 
-  try {
-    const updatedInvitation = await Invitation.findOneAndUpdate(
-      {
-        _id: invitationId,
-      },
-      { rsvpStatus: rsvpStatus },
-      { new: true }
-    );
+        const invitation = await Invitation.create({
+            title,
+            description,
+            senderId: sender._id,
+            receiverId,
+            rsvpStatus: InvitationStatus.PENDING,
+            event,
+        });
 
-    if (!updatedInvitation) {
-      res.status(404).json({ error: "Invitation not found" });
-      return;
+        res.status(CREATED).json(invitation);
     }
+);
 
-    res.status(200).json({
-      message: `Invitation ${
-        decision === "accept" ? "accepted" : "declined"
-      } successfully`,
-      invitation: updatedInvitation,
-    });
-  } catch (error: any) {
-    res.status(500).json({ error: error.message });
-  }
-};
+/**
+ * Respond to an invitation (accept or deny)
+ */
+export const respondToInvitation = catchErrors(
+    async (req: Request, res: Response): Promise<void> => {
+        const { invitationId, decision } = req.params;
+
+        if (!mongoose.Types.ObjectId.isValid(invitationId)) {
+            res.status(BAD_REQUEST).json({ error: "Invalid invitation ID" });
+            return;
+        }
+
+        const invitation = await Invitation.findById(invitationId);
+        appAssert(invitation, BAD_REQUEST, "Invitation not found");
+
+        if (String(req.userId) !== String(invitation.receiverId)) {
+            res.status(CONFLICT).json({
+                error: "You must be the receiver of the invitation to respond to it.",
+            });
+            return;
+        }
+
+        const validDecisions = ["accept", "deny"];
+        if (!validDecisions.includes(decision)) {
+            res.status(BAD_REQUEST).json({
+                error: "Decision must be 'accept' or 'deny'",
+            });
+            return;
+        }
+
+        const rsvpStatus =
+            decision === "accept"
+                ? InvitationStatus.ACCEPTED
+                : InvitationStatus.DECLINED;
+
+        const updatedInvitation = await Invitation.findOneAndUpdate(
+            { _id: invitationId },
+            { rsvpStatus },
+            { new: true }
+        );
+
+        if (!updatedInvitation) {
+            res.status(NOT_FOUND).json({ error: "Invitation not found" });
+            return;
+        }
+
+        res.status(OK).json({
+            message: `Invitation ${rsvpStatus} successfully`,
+            invitation: updatedInvitation,
+        });
+    }
+);

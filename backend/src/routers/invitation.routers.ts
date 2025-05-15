@@ -1,13 +1,13 @@
 import express from "express";
 import {
-    getAllInvitation,
-    getInvitationByID,
+    getAllInvitations,
+    getInvitationById,
     createInvitation,
-    responseToInvitation,
-    getInvitationBySender,
-    getInvitationByReceiver,
-    getInvitationByUser,
-    getInvitationByEventId,
+    respondToInvitation,
+    getInvitationsBySender,
+    getInvitationsByReceiver,
+    getInvitationsByUser,
+    getInvitationsByEventId,
 } from "@/controllers/invitation.controller";
 import model from "@/models/invitation.model"; // Optional if used elsewhere
 import authenticate from "@/middleware/authenticate";
@@ -15,27 +15,27 @@ import authenticate from "@/middleware/authenticate";
 const router = express.Router();
 
 // Get all invitations
-router.get("/", getAllInvitation);
+router.get("/", getAllInvitations);
 
 // Get a single invitation by ID
-router.get("/:id", getInvitationByID);
+router.get("/:id", getInvitationById);
 
 // Create an invitation
 router.post("/", authenticate, createInvitation);
 
 // Get all invitation by the userId
-router.get("/userId/:userId", getInvitationByUser);
+router.get("/userId/:userId", getInvitationsByUser);
 
 // Get all invitation by the senderID
-router.get("/sender/:senderID1", getInvitationBySender);
+router.get("/sender/:senderID1", getInvitationsBySender);
 
 // Get all Invitation by the recieverID
-router.get("/receiver/:receiverId1", getInvitationByReceiver);
+router.get("/receiver/:receiverId1", getInvitationsByReceiver);
 
 // Get all Invitations by eventId
-router.get("/event/:eventId", getInvitationByEventId);
+router.get("/event/:eventId", getInvitationsByEventId);
 
-// Response to an Invitaion (Update the RSVP status)
-router.patch("/:invitationId/:decision", authenticate, responseToInvitation);
+// Response to an Invitation (Update the RSVP status)
+router.patch("/:invitationId/:decision", authenticate, respondToInvitation);
 
 export default router;
