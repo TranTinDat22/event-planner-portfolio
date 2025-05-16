@@ -19,7 +19,7 @@ export const getEventImage = catchError(async(req: Request, res: Response) => {
   const event = await EventModel.findById(req.params.id);
 
   if(!event || !event.imageUrl || !event.imageUrl.data) {
-    res.status(404).json({ message: 'Image not found' });
+    return;
   }
 
   res.set('Content-Type', event?.imageUrl?.contentType.toString());

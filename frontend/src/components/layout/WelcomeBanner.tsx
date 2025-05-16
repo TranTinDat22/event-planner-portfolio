@@ -12,7 +12,7 @@ const WelcomeBanner: React.FC = () => {
 
     const avatarFilename = user?.avatar;
     const avatarURL = avatarFilename
-        ? `http://localhost:4000/uploads/avatars/${avatarFilename}`
+        ? `http://localhost:4000/api/users/${user._id}/avatar`
         : defaultAvatar;
 
     const handleCreateNewEvent = () => {

@@ -1,7 +1,7 @@
-import React, { useEffect, useState } from "react";
-import InvitationModal from "@/components/invitation and notification/invitationDetailModal";
-import { userApi } from "@/constants/api";
-import { useAppSelector } from "@/hooks/useAuth";
+import React, { useEffect, useState } from 'react';
+import InvitationModal from '@/components/invitation and notification/invitationDetailModal';
+import { userApi } from '@/constants/api';
+import { useAppSelector } from '@/hooks/useAuth';
 
 type Invitation = {
   _id: string;
@@ -23,7 +23,7 @@ type Props = {
   invitation: Invitation;
   onRSVPStatusChange?: (
     invitationId: string,
-    decision: "accept" | "deny",
+    decision: 'accept' | 'deny',
     userId: string
   ) => void;
 };
@@ -50,7 +50,7 @@ const InvitationCard: React.FC<Props> = ({
         });
         setSender(res.data);
       } catch (err) {
-        console.error("Failed to fetch sender info:", err);
+        console.error('Failed to fetch sender info:', err);
       }
     };
 
@@ -63,7 +63,7 @@ const InvitationCard: React.FC<Props> = ({
   if (!invitation) return <div>Loading invitation...</div>;
 
   const isSender = invitation.senderId === user?._id;
-  const isPublic = invitation.event?.type === "Public";
+  const isPublic = invitation.event?.type === 'Public';
 
   return (
     <div className="w-48 h-40 lg:w-96 lg:h-80 relative shadow-md rounded-lg overflow-hidden bg-cyan-500/50">
@@ -94,10 +94,10 @@ const InvitationCard: React.FC<Props> = ({
 
       <div
         className={`absolute top-2 right-2 lg:top-4 lg:right-4 text-white text-[10px] lg:text-sm px-2 py-0.5 lg:px-3 lg:py-1 rounded z-10 ${
-          isPublic ? "bg-green-500" : "bg-red-500"
+          isPublic ? 'bg-green-500' : 'bg-red-500'
         }`}
       >
-        {isPublic ? "Public" : "Private"}
+        {isPublic ? 'Public' : 'Private'}
       </div>
 
       {/* Center Content */}
@@ -109,7 +109,7 @@ const InvitationCard: React.FC<Props> = ({
           <div className="flex items-center gap-1 lg:gap-2 mt-1 lg:mt-2">
             {sender?.avatar && (
               <img
-                src={`http://localhost:4000/uploads/avatars/${sender.avatar}`}
+                src={`http://localhost:4000/uploads/avatar/${sender.avatar}`}
                 alt="Sender"
                 className="w-5 h-5 lg:w-9 lg:h-9 outline-1 outline-white rounded-full object-cover"
               />
@@ -126,13 +126,13 @@ const InvitationCard: React.FC<Props> = ({
 
       <div className="absolute bottom-3 left-2 right-2 lg:bottom-5 lg:left-6 lg:right-6 z-10 flex justify-between items-center">
         {!isSender &&
-        invitation.rsvpStatus === "pending" &&
+        invitation.rsvpStatus === 'pending' &&
         onRSVPStatusChange &&
         user ? (
           <div className="flex items-center gap-2 lg:gap-3">
             <button
               onClick={() =>
-                onRSVPStatusChange(invitation._id, "accept", user._id)
+                onRSVPStatusChange(invitation._id, 'accept', user._id)
               }
               title="Accept"
               className="w-5 h-5 lg:w-10 lg:h-10 bg-white rounded-full flex items-center justify-center"
@@ -154,7 +154,7 @@ const InvitationCard: React.FC<Props> = ({
             </button>
             <button
               onClick={() =>
-                onRSVPStatusChange(invitation._id, "deny", user._id)
+                onRSVPStatusChange(invitation._id, 'deny', user._id)
               }
               title="Deny"
               className="w-5 h-5 lg:w-10 lg:h-10 bg-white rounded-full flex items-center justify-center"
@@ -176,10 +176,10 @@ const InvitationCard: React.FC<Props> = ({
             </button>
           </div>
         ) : (
-          invitation.rsvpStatus !== "pending" && (
+          invitation.rsvpStatus !== 'pending' && (
             <div className="h-6 lg:h-10 bg-white rounded-full px-1 lg:px-4 flex items-center gap-0.25 lg:gap-2">
               <div className="w-4 h-4 lg:w-6 lg:h-6 relative">
-                {invitation.rsvpStatus === "accepted" ? (
+                {invitation.rsvpStatus === 'accepted' ? (
                   <svg
                     xmlns="http://www.w3.org/2000/svg"
                     fill="none"
@@ -212,7 +212,7 @@ const InvitationCard: React.FC<Props> = ({
                 )}
               </div>
               <div className="text-cyan-500 text-xs lg:text-sm font-bold">
-                {invitation.rsvpStatus === "accepted" ? "Accepted" : "Declined"}
+                {invitation.rsvpStatus === 'accepted' ? 'Accepted' : 'Declined'}
               </div>
             </div>
           )

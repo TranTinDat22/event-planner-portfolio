@@ -11,6 +11,7 @@ import {
     joinEvent,
     leaveEvent,
     changeUserPassword,
+    getUserImage,
 } from "@/controllers/users.controller";
 
 const router = express.Router();
@@ -19,6 +20,9 @@ const router = express.Router();
 
 // Get the currently authenticated user
 router.get("/me", getCurrentUser);
+
+// Get user avatar
+router.get("/:id/avatar", getUserImage);
 
 // Get user by ID
 router.get("/id/:id", getUserById);

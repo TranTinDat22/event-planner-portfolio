@@ -78,24 +78,6 @@ app.use("/api/stats", statisticsRouter); // Statistics routes
 
 app.use("/api/setting", authenticate, settingRoutes); // admin/setting routes
 
-// This serves everything under /uploads
-// // Conditionally attach multer middleware only on POST /api/events
-// app.use(
-//   "/api/events",
-//   authenticate,
-//   (req, res, next) => {
-//     if (req.method === "POST") {
-//       return upload.single("events")(req, res, next);
-//     }
-//     next();
-//   },
-//   eventRoutes
-// );
-app.use(
-    "/uploads/avatars",
-    express.static(path.join(__dirname, "../uploads/avatars"))
-);
-
 // Middleware to handle errors
 app.use(errorHandler);
 

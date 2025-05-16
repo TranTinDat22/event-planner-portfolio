@@ -115,7 +115,7 @@ export const EventCard: React.FC<EventCardProps> = ({ event }) => {
                 <div className="relative w-full">
                     <img
                         className="w-full h-24 lg:h-60 object-cover rounded-md"
-                        src={`http://localhost:4000/uploads/events/${event.imageUrl}`}
+                        src={`http://localhost:4000/api/events/${event._id}/image`}
                         alt={event.title}
                     />
 

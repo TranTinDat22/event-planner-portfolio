@@ -16,7 +16,7 @@ const Navbar = () => {
     const [isOpen, setIsOpen] = useState(false);
 
     const avatarURL = user?.avatar
-        ? `http://localhost:4000/uploads/avatars/${user?.avatar}`
+        ? `http://localhost:4000/api/users/${userId}/avatar`
         : defaultAvatar;
 
     return (
