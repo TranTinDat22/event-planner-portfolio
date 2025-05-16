@@ -68,12 +68,12 @@ export const createAccount = async (data: CreateAccountParams) => {
         avatar: data.avatar,
     });
 
-    // Create verification code for email verification
-    await VerificationCodeModel.create({
-        userId: user._id,
-        type: VerificationCodeType.EmailVerification,
-        expiresAt: getOneYearFromNow(),
-    });
+    // // Create verification code for email verification
+    // await VerificationCodeModel.create({
+    //     userId: user._id,
+    //     type: VerificationCodeType.EmailVerification,
+    //     expiresAt: getOneYearFromNow(),
+    // });
 
     // Create a session
     const session = await SessionModel.create({
