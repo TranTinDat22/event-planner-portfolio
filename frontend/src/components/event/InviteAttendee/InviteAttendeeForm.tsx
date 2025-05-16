@@ -111,7 +111,6 @@ const AddUserToEvent = () => {
           return;
         }
       }
-
       // 3. Send new invitation
       const response = await axios.post(
         "http://localhost:4000/api/invitation/",

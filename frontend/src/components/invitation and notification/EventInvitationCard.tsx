@@ -153,7 +153,7 @@ const EventInvitationCard: React.FC<Props> = ({
         >
           {isPublic ? "public" : "private"}
         </span>
-        <span className="text-gray-400 text-xs">
+        <span className="text-gray-400 text-xs"> Event time: 
           {invitation.event?.date
             ? new Date(invitation.event.date).toLocaleString()
             : "No date"}
