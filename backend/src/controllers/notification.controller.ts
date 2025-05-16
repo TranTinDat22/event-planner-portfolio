@@ -9,12 +9,12 @@ import {
     NotificationType,
 } from "@/enums/notification.enums";
 import { validateNotificationBody } from "@/helpers/notification.validator";
-import catchErrors from "@/utils/catchErrors";
+import catchError from "@/utils/catchErrors";
 
 /**
  * Create a notification of type CANCEL.
  */
-export const createCancelNotification = catchErrors(
+export const createCancelNotification = catchError(
     async (req: Request, res: Response): Promise<void> => {
         const { title, description, receiverId } = req.body;
         if (!validateNotificationBody(req.body, res)) return;
@@ -38,7 +38,7 @@ export const createCancelNotification = catchErrors(
 /**
  * Create a notification of type UPDATE.
  */
-export const createUpdateNotification = catchErrors(
+export const createUpdateNotification = catchError(
     async (req: Request, res: Response): Promise<void> => {
         const { title, description, receiverId } = req.body;
         if (!validateNotificationBody(req.body, res)) return;
@@ -62,7 +62,7 @@ export const createUpdateNotification = catchErrors(
 /**
  * Create a notification of type GENERAL.
  */
-export const createGeneralNotification = catchErrors(
+export const createGeneralNotification = catchError(
     async (req: Request, res: Response): Promise<void> => {
         const { title, description, receiverId } = req.body;
         if (!validateNotificationBody(req.body, res)) return;
@@ -86,7 +86,7 @@ export const createGeneralNotification = catchErrors(
 /**
  * Create a notification of type REMINDER.
  */
-export const createReminderNotification = catchErrors(
+export const createReminderNotification = catchError(
     async (req: Request, res: Response): Promise<void> => {
         const { title, description, receiverId } = req.body;
         if (!validateNotificationBody(req.body, res)) return;
@@ -110,7 +110,7 @@ export const createReminderNotification = catchErrors(
 /**
  * Get all notifications for a specific user.
  */
-export const getNotificationsByUser = catchErrors(
+export const getNotificationsByUser = catchError(
     async (req: Request, res: Response): Promise<void> => {
         const { userId } = req.params;
         if (!mongoose.Types.ObjectId.isValid(userId)) {
@@ -129,7 +129,7 @@ export const getNotificationsByUser = catchErrors(
 /**
  * Mark a notification as read.
  */
-export const markNotificationAsRead = catchErrors(
+export const markNotificationAsRead = catchError(
     async (req: Request, res: Response): Promise<void> => {
         const { id } = req.params;
 
@@ -159,7 +159,7 @@ export const markNotificationAsRead = catchErrors(
 /**
  * Get all notifications (for management).
  */
-export const getAllNotifications = catchErrors(
+export const getAllNotifications = catchError(
     async (req: Request, res: Response): Promise<void> => {
         const notifications = await Notification.find({}).sort({
             createdAt: -1,

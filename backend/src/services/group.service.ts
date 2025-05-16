@@ -14,8 +14,8 @@ export default class GroupService {
      */
     static async createGroup(eventId: string, userIds: string[]) {
         return GroupModel.create({
-            event_id: new Types.ObjectId(eventId),
-            user_ids: userIds.map((id) => new Types.ObjectId(id)),
+            eventId: new Types.ObjectId(eventId),
+            userIds: userIds.map((id) => new Types.ObjectId(id)),
         });
     }
 
@@ -32,7 +32,7 @@ export default class GroupService {
             userId
         );
         const updatedGroup = await GroupModel.findOneAndUpdate(
-            { event_id: new Types.ObjectId(eventId) },
+            { eventd: new Types.ObjectId(eventId) },
             { $addToSet: { user_ids: new Types.ObjectId(userId) } },
             { new: true }
         );

@@ -48,7 +48,7 @@ export const getEventsByAttendeesId = catchError(
 export const createEvent = catchError(async (req: Request, res: Response) => {
     const eventData = {
         ...req.body,
-        image_url: req.file?.filename || undefined,
+        imageUrl: req.file?.filename || undefined,
     };
     const newEvent = await EventService.createEvent(eventData);
     res.status(CREATED).json(newEvent);

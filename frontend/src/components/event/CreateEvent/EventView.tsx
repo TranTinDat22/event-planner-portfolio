@@ -34,15 +34,15 @@ const EventView = () => {
         <strong>Location:</strong> {event.location}
       </p>
       <p className="text-gray-600 mb-2">
-        <strong>Date:</strong> {event.date}
+        <strong>Date:</strong> {new Date(event.date).toLocaleDateString()}
       </p>
       <p className="text-gray-600 mb-2">
-        <strong>Time:</strong> {event.start_time} - {event.end_time}
+        <strong>Time:</strong> {event.startTime} - {event.endTime}
       </p>
       <p className="text-gray-700 mt-4">{event.description}</p>
-      {event.image_url && (
+      {event.imageUrl && (
         <img
-          src={`http://localhost:4000/uploads/events/${event.image_url}`}
+          src={`http://localhost:4000/uploads/events/${event.imageUrl}`}
           alt="Event"
           className="mt-6 rounded-lg"
         />

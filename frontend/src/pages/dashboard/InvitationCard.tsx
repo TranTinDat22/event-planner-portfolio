@@ -13,7 +13,7 @@ type Invitation = {
     title: string;
     date: string;
     type: string;
-    image_url: string;
+    imageUrl: string;
   } | null; // <- mark event as possibly null
   receiverId: string;
   rsvpStatus: string;
@@ -40,23 +40,6 @@ const InvitationCard: React.FC<Props> = ({
   const [error, setError] = useState<string | null>(null);
   const [isModalOpen, setIsModalOpen] = useState(false);
 
-  // useEffect(() => {
-  //   const fetchInvitation = async () => {
-  //     try {
-  //       const res = await invitationsApi.get(
-  //         `/${invitationId}`,
-  //         { withCredentials: true }
-  //       );
-  //       setInvitation(res.data);
-  //     } catch (err) {
-  //       console.error("Failed to fetch invitation:", err);
-  //       setError("Failed to load invitation");
-  //     }
-  //   };
-
-  //   fetchInvitation();
-  // }, [invitationId]);
-
   useEffect(() => {
     const fetchSender = async () => {
       if (!invitation?.senderId) return;
@@ -75,26 +58,6 @@ const InvitationCard: React.FC<Props> = ({
   }, [invitation?.senderId]);
 
   const viewDetail = () => setIsModalOpen(true);
-
-  // const handleRSVP = async (decision: "accept" | "deny") => {
-  //   if (!invitation) return;
-
-  //   try {
-  //     await invitationsApi.patch(
-  //       `/${invitation._id}/${decision}`,
-  //       {},
-  //       { withCredentials: true }
-  //     );
-  //     refreshInvitations();
-  //     setInvitation({
-  //       ...invitation,
-  //       rsvpStatus: decision === "accept" ? "accepted" : "declined",
-  //     });
-  //   } catch (error) {
-  //     console.error("RSVP failed:", error);
-  //     alert("Something went wrong while submitting your RSVP.");
-  //   }
-  // };
 
   if (error) return <div>{error}</div>;
   if (!invitation) return <div>Loading invitation...</div>;

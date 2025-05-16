@@ -5,30 +5,13 @@ import { SearchBar } from "@/components/event/MyEvent/SearchBar";
 import Banner from "@/components/layout/Banner";
 import { useAppSelector } from "@/hooks/useAuth";
 import { groupApi } from "@/constants/api";
-
-type Event = {
-  _id: string;
-  title: string;
-  location: string;
-  description: string;
-  date: string;
-  start_time: string;
-  end_time: string;
-  theme: string;
-  type: "Public" | "Private";
-  status: string;
-  image_url?: string;
-  organizer_id: string;
-  createdAt: string;
-  updatedAt: string;
-  __v: number;
-};
+import { EventType } from "@/types/event.type";
 
 const MyEventsPage: React.FC = () => {
   const { user } = useAppSelector((state) => state.auth);
   const userId = user?._id;
 
-  const [events, setEvents] = useState<Event[]>([]);
+  const [events, setEvents] = useState<EventType[]>([]);
   const [page, setPage] = useState(1);
   const [limit] = useState(6);
   const [totalPages, setTotalPages] = useState(1);
@@ -73,7 +56,7 @@ const MyEventsPage: React.FC = () => {
     for (const [key, value] of Object.entries(filters)) {
       if (
         value &&
-        (ev[key.toLowerCase() as keyof Event] as string) !== value
+        (ev[key.toLowerCase() as keyof EventType] as string) !== value
       ) {
         return false;
       }

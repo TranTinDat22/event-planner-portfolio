@@ -1,6 +1,4 @@
 import { useState } from "react";
-import { loginFailure, loginStart, loginSuccess } from "@/redux/slices/authSlice";
-import { useAppDispatch } from "@/hooks/useAuth";
 import { authApi } from "@/constants/api";
 import { navigate } from "@/helpers/navigate";
 import handleAxiosError from "@/errors/axiosErrors";
@@ -16,7 +14,6 @@ export default function FormRegister() {
     const [avatar, setAvatar] = useState<File | null>(null);
     const [error, setError] = useState("");
     const [isLoading, setIsLoading] = useState(false);
-    const dispatch = useAppDispatch(); // Redux dispatch
 
     const handleAvatarChange = (e: React.ChangeEvent<HTMLInputElement>) => {
         // Handle avatar file input change
@@ -50,7 +47,6 @@ export default function FormRegister() {
             return;
         }
 
-        dispatch(loginStart()); // Begin Redux auth state update
         setIsLoading(true);
         setError("");
 
@@ -71,15 +67,10 @@ export default function FormRegister() {
                 withCredentials: true,
             });
 
-            console.log(response.data);
             const user = response.data;
+            console.log(user);
 
-            localStorage.setItem("user", JSON.stringify(user));
-
-            console.log("Data being dispatched: ", user);
-
-            dispatch(loginSuccess(user)); // Dispatch User and set isLoading to false
-            navigate("/");
+            navigate("/login");
 
             // Clear form fields
             setUsername("");
@@ -92,7 +83,6 @@ export default function FormRegister() {
         } catch (err: any) {
             const { message } = handleAxiosError(err);
             setError(message);
-            dispatch(loginFailure(message));
         } finally {
             setIsLoading(false);
         }

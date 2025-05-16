@@ -126,11 +126,11 @@ export default function FormLogin() {
             </form>
 
             {/* Links */}
-            <div className="flex justify-between text-sm text-blue-500 mt-4">
+            {/* <div className="flex justify-between text-sm text-blue-500 mt-4">
                 <a href="#" className="hover:underline">
                     Forgot password?
                 </a>
-            </div>
+            </div> */}
 
             {/* Register line */}
             <p className="text-center text-sm text-gray-600 mt-6">

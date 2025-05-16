@@ -15,7 +15,7 @@ interface Discussion {
   title: string;
   content?: string;
   event_id: string;
-  organizer_id: Organizer;
+  organizerId: Organizer;
   createdAt: Date;
   is_locked?: boolean;
 }
@@ -125,7 +125,7 @@ export function useDiscussionData(userId: string) {
       const roots = messages.filter(
         (m) =>
           !m.parentMessageId &&
-          m.authorId === selectedDiscussion.organizer_id._id
+          m.authorId === selectedDiscussion.organizerId._id
       );
 
       const replies: { [key: string]: Message[] } = {};
@@ -144,7 +144,7 @@ export function useDiscussionData(userId: string) {
         messages.forEach((m) => {
           if (
             m.parentMessageId ||
-            m.authorId !== selectedDiscussion.organizer_id._id
+            m.authorId !== selectedDiscussion.organizerId._id
           ) {
             const parentId = m.parentMessageId || roots[0]?.messageId;
             if (parentId) {

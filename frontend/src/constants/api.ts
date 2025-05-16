@@ -1,4 +1,4 @@
-import axios, { AxiosInstance } from "axios";
+import axios from "axios";
 import { navigate } from "@/helpers/navigate"; // Adjust path as needed
 import { store } from "@/redux/store";
 import { setToast } from "@/redux/slices/toastSlice";
@@ -24,7 +24,7 @@ export const requestsApi = createApiClient("/requests");
 export const invitationsApi = createApiClient("/invitation");
 export const groupApi = createApiClient("/groups");
 export const settingsApi = createApiClient("/setting");
-export const statApi = createApiClient("/admin/statistics");
+export const statApi = createApiClient("/stats");
 export const notificationApi = createApiClient("/notification");
 
 // Separate client for token refresh
@@ -45,7 +45,9 @@ const notDisplayErrorToast: number[] = [6005, 8009];
  * Attaches a response interceptor to handle errors and token refresh logic.
  * @param apiInstance Axios instance to attach the interceptor to.
  */
-const attachResponseInterceptor = (apiInstance: ReturnType<typeof createApiClient>): void => {
+const attachResponseInterceptor = (
+    apiInstance: ReturnType<typeof createApiClient>
+): void => {
     apiInstance.interceptors.response.use(
         (response) => response,
         async (error) => {

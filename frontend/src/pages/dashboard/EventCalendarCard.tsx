@@ -1,28 +1,11 @@
 import React from 'react';
 import { useNavigate } from 'react-router-dom';
-import { RoutePath } from "@/constants/route.constants";
-import { generatePath } from "react-router-dom";
-
-type Event = {
-  _id: string;
-  title: string;
-  location: string;
-  description: string;
-  date: string;
-  start_time: string;
-  end_time: string;
-  theme: string;
-  type: 'Public' | 'Private';
-  status: string;
-  image_url?: string;
-  organizer_id: string; 
-  createdAt: string;
-  updatedAt: string;
-  __v: number;
-}
+import { RoutePath } from '@/constants/route.constants';
+import { generatePath } from 'react-router-dom';
+import { EventType } from '@/types/event.type';
 
 interface EventCalendarCardProps {
-  event: Event;
+  event: EventType;
 }
 
 export const EventCalendarCard: React.FC<EventCalendarCardProps> = ({
@@ -48,7 +31,7 @@ export const EventCalendarCard: React.FC<EventCalendarCardProps> = ({
           {/* Row 1: Start time + Title */}
           <div className="flex items-center px-4 lg:gap-4">
             <span className="text-zinc-500 text-sm whitespace-nowrap w-16">
-              {event.start_time}
+              {event.startTime}
             </span>
             <span className="font-bold text-base truncate">{event.title}</span>
           </div>
@@ -56,7 +39,7 @@ export const EventCalendarCard: React.FC<EventCalendarCardProps> = ({
           {/* Row 2: End time + Location */}
           <div className="flex items-center px-4 lg:gap-4">
             <span className="text-zinc-500 text-sm whitespace-nowrap w-16">
-              {event.end_time}
+              {event.endTime}
             </span>
             <span className="text-sm text-gray-600 truncate">
               Location: {event.location}
