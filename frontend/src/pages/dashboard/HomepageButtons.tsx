@@ -2,6 +2,7 @@ import React from "react";
 import { navigate } from "@/helpers/navigate";
 import { RoutePath } from "@/constants/route.constants";
 import { generatePath } from "react-router-dom";
+
 type HomepageButtonsProps = {
     label: string;
 };

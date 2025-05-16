@@ -208,7 +208,7 @@ const EventDetails = () => {
                                 <div>
                                     <span className="font-bold">Time:</span>
                                     <span className="ml-1 font-normal">
-                                        {event.start_time} - {event.end_time}
+                                        {event.startTime} - {event.endTime}
                                     </span>
                                 </div>
                             </div>

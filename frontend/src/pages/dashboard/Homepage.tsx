@@ -9,24 +9,7 @@ import pageRibbon from "@/assets/Page_Ribbon.png";
 import HomepageButtons from "@/pages/dashboard/HomepageButtons";
 import DatePicker from "@/pages/dashboard/DatePicker";
 import { parseISO, isSameDay } from "date-fns";
-
-type Event = {
-  _id: string;
-  title: string;
-  location: string;
-  description: string;
-  date: string;
-  start_time: string;
-  end_time: string;
-  theme: string;
-  type: "Public" | "Private";
-  status: string;
-  image_url?: string;
-  organizer_id: string;
-  createdAt: string;
-  updatedAt: string;
-  __v: number;
-};
+import { EventType } from "@/types/event.type";
 
 type Invitation = {
   _id: string;
@@ -38,20 +21,20 @@ type Invitation = {
     title: string;
     date: string;
     type: string;
-    image_url: string;
+    imageUrl: string;
   } | null; // <- mark event as possibly null
   receiverId: string;
   rsvpStatus: string;
 };
 
 const Homepage: React.FC = () => {
-  const [events, setEvents] = useState<Event[]>([]);
+  const [events, setEvents] = useState<EventType[]>([]);
   const [loading, setLoading] = useState<boolean>(true);
   const [error, setError] = useState<string | null>(null);
   const { user } = useAppSelector((state) => state.auth);
   const [limit] = useState(6);
   const [selectedDate, setSelectedDate] = useState(new Date());
-  const [calendarEvents, setCalendarEvents] = useState<Event[]>([]);
+  const [calendarEvents, setCalendarEvents] = useState<EventType[]>([]);
 
   const [invitations, setInvitations] = useState<Invitation[]>([]);
   const [loadingInvitations, setLoadingInvitations] = useState(true);

@@ -15,9 +15,8 @@ export interface EventData {
     theme?: string;
     type: "Public" | "Private";
     status?: string;
-    image_url?: string;
+    imageUrl?: string;
     imageFile?: File;
-    attendees?: string[];
     organizerId: string;
 }
 

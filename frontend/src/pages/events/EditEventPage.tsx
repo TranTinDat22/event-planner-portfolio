@@ -38,8 +38,8 @@ export default function EditEventPage() {
     location: string;
     description: string;
     date: string;
-    start_time: string;
-    end_time: string;
+    startTime: string;
+    endTime: string;
     theme: string;
     type: string;
     status: string;
@@ -48,8 +48,8 @@ export default function EditEventPage() {
     location: "",
     description: "",
     date: "",
-    start_time: "",
-    end_time: "",
+    startTime: "",
+    endTime: "",
     theme: "",
     type: "",
     status: "",
@@ -70,8 +70,8 @@ export default function EditEventPage() {
           location: e.location,
           description: e.description,
           date: e.date.split("T")[0],
-          start_time: e.start_time,
-          end_time: e.end_time,
+          startTime: e.startTime,
+          endTime: e.endTime,
           theme: e.theme,
           type: e.type,
           status: e.status,
@@ -194,8 +194,8 @@ export default function EditEventPage() {
             <label className="block font-medium">Start Time</label>
             <input
               type="time"
-              name="start_time"
-              value={form.start_time}
+              name="startTime"
+              value={form.startTime}
               onChange={handleChange}
               className="w-full border px-3 py-2 rounded"
               required
@@ -205,8 +205,8 @@ export default function EditEventPage() {
             <label className="block font-medium">End Time</label>
             <input
               type="time"
-              name="end_time"
-              value={form.end_time}
+              name="endTime"
+              value={form.endTime}
               onChange={handleChange}
               className="w-full border px-3 py-2 rounded"
               required

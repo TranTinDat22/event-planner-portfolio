@@ -3,29 +3,12 @@ import 'react-date-range/dist/styles.css';
 import 'react-date-range/dist/theme/default.css';
 import { Calendar } from 'react-date-range';
 import { EventCalendarCard } from '@/pages/dashboard/EventCalendarCard';
-
-type Event = {
-  _id: string;
-  title: string;
-  location: string;
-  description: string;
-  date: string;
-  start_time: string;
-  end_time: string;
-  theme: string;
-  type: 'Public' | 'Private';
-  status: string;
-  image_url?: string;
-  organizer_id: string; 
-  createdAt: string;
-  updatedAt: string;
-  __v: number;
-}
+import { EventType } from '@/types/event.type';
 
 type DatePickerProps = {
   selectedDate: Date;
   onDateChange: (date: Date) => void;
-  calendarEvents: Event[];
+  calendarEvents: EventType[];
 };
 
 const DatePicker: React.FC<DatePickerProps> = ({
