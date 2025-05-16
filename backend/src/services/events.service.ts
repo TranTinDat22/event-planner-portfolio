@@ -108,6 +108,7 @@ export default class EventService {
      * @param eventData Event data
      */
     static async createEvent(eventData: CreateEventData) {
+        eventData.organizer_id = new Types.ObjectId(eventData.organizer_id);
         appAssert(
             Types.ObjectId.isValid(eventData.organizer_id),
             BAD_REQUEST,

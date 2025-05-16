@@ -120,12 +120,12 @@ export function useEventForm({ organizerId, onSuccess }: UseEventFormOptions) {
     form.append("location", location);
     form.append("description", description);
     form.append("date", date);
-    form.append("start_time", startTime);
-    form.append("end_time", endTime);
+    form.append("startTime", startTime);
+    form.append("endTime", endTime);
     form.append("type", type);
     form.append("theme", theme || "");
     form.append("status", status || "");
-    form.append("organizer_id", organizerId);
+    form.append("organizerId", organizerId);
     if (imageFile) form.append("events", imageFile);
 
     try {
@@ -140,9 +140,6 @@ export function useEventForm({ organizerId, onSuccess }: UseEventFormOptions) {
       }
 
       const created = res.data as CreatedEventResponse;
-
-      console.log("title: ", title);
-      console.log("eventId: ", created._id);
 
       await discussionApi.post(
         "/",
