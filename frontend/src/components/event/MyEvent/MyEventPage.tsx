@@ -5,7 +5,7 @@ import { SearchBar } from "@/components/event/MyEvent/SearchBar";
 import Banner from "@/components/layout/Banner";
 import { useAppSelector } from "@/hooks/useAuth";
 import { groupApi } from "@/constants/api";
-import { EventType } from "@/types/event.type";
+import { EventType } from "@/types/eventTypes";
 
 const MyEventsPage: React.FC = () => {
   const { user } = useAppSelector((state) => state.auth);
@@ -96,7 +96,9 @@ const MyEventsPage: React.FC = () => {
                 </span>
                 <button
                   className="px-4 py-2 bg-gray-200 rounded disabled:opacity-50"
-                  onClick={() => setPage((prev) => Math.min(prev + 1, totalPages))}
+                  onClick={() =>
+                    setPage((prev) => Math.min(prev + 1, totalPages))
+                  }
                   disabled={page === totalPages}
                 >
                   Next

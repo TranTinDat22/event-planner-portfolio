@@ -1,8 +1,8 @@
-import { useEffect, useState, useRef } from 'react';
-import { discussionApi, messageApi } from '../constants/api';
-import axios, { isAxiosError } from 'axios';
-import handleAxiosError from '../errors/axiosErrors';
-import { groupApi, userApi } from '../constants/api';
+import { useEffect, useState, useRef } from "react";
+import { discussionApi, messageApi } from "../constants/api";
+import axios, { isAxiosError } from "axios";
+import handleAxiosError from "../errors/axiosErrors";
+import { groupApi, userApi } from "../constants/api";
 
 interface Organizer {
   _id: string;
@@ -14,8 +14,8 @@ interface Discussion {
   _id: string;
   title: string;
   content?: string;
-  event_id: string;
-  organizer_id: Organizer;
+  eventId: string;
+  organizerId: Organizer;
   createdAt: Date;
   is_locked?: boolean;
 }
@@ -31,12 +31,12 @@ interface Message {
 
 export function useDiscussionData(userId: string) {
   const [discussions, setDiscussions] = useState<Discussion[]>([]);
-  const [selectedDiscussionId, setSelectedDiscussionId] = useState<string>('');
+  const [selectedDiscussionId, setSelectedDiscussionId] = useState<string>("");
   const [rootMessages, setRootMessages] = useState<Message[]>([]);
   const [repliesMap, setRepliesMap] = useState<{ [key: string]: Message[] }>(
     {}
   );
-  const [error, setError] = useState('');
+  const [error, setError] = useState("");
   const [loading, setLoading] = useState(false);
 
   const selectedDiscussion = discussions.find(
@@ -69,7 +69,7 @@ export function useDiscussionData(userId: string) {
       const attendeeDiscussions: Discussion[] = attendeeDiscussionsRes
         .filter(
           (res): res is PromiseFulfilledResult<any> =>
-            res.status === 'fulfilled'
+            res.status === "fulfilled"
         )
         .flatMap((res) => res.value.data);
 
@@ -125,7 +125,7 @@ export function useDiscussionData(userId: string) {
       const roots = messages.filter(
         (m) =>
           !m.parentMessageId &&
-          m.authorId === selectedDiscussion.organizer_id._id
+          m.authorId === selectedDiscussion.organizerId._id
       );
 
       const replies: { [key: string]: Message[] } = {};
@@ -134,7 +134,7 @@ export function useDiscussionData(userId: string) {
       let rootIdToUse: string | undefined = roots[0]?.messageId;
       if (!rootIdToUse && messages.length > 0) {
         // Create a synthetic root using the first message"s ID
-        rootIdToUse = '__synthetic_root__';
+        rootIdToUse = "__synthetic_root__";
         replies[rootIdToUse] = messages.map((m) => ({
           ...m,
           parentMessageId: rootIdToUse,
@@ -144,7 +144,7 @@ export function useDiscussionData(userId: string) {
         messages.forEach((m) => {
           if (
             m.parentMessageId ||
-            m.authorId !== selectedDiscussion.organizer_id._id
+            m.authorId !== selectedDiscussion.organizerId._id
           ) {
             const parentId = m.parentMessageId || roots[0]?.messageId;
             if (parentId) {
@@ -162,9 +162,9 @@ export function useDiscussionData(userId: string) {
               {
                 messageId: rootIdToUse!,
                 discussionId: discussionId,
-                content: 'This thread has no messages from the organizer.',
-                authorId: 'system',
-                authorName: 'System',
+                content: "This thread has no messages from the organizer.",
+                authorId: "system",
+                authorName: "System",
                 createdAt: new Date(),
               },
             ]

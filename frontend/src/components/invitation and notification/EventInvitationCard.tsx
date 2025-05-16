@@ -43,9 +43,7 @@ const EventInvitationCard: React.FC<Props> = ({
   useEffect(() => {
     const fetchInvitation = async () => {
       try {
-        const res = await invitationsApi.get(
-          `/${invitationId}`
-        );
+        const res = await invitationsApi.get(`/${invitationId}`);
         console.log("Fetched invitation:", res.data);
         setInvitation(res.data);
       } catch (err) {
@@ -63,9 +61,7 @@ const EventInvitationCard: React.FC<Props> = ({
       if (!invitation?.senderId) return;
 
       try {
-        const res = await userApi.get(
-          `/id/${invitation.senderId}`
-        );
+        const res = await userApi.get(`/id/${invitation.senderId}`);
         setSender(res.data);
       } catch (err) {
         console.error("Failed to fetch sender info:", err);
@@ -80,9 +76,7 @@ const EventInvitationCard: React.FC<Props> = ({
       if (!invitation?.receiverId) return;
 
       try {
-        const res = await userApi.get(
-          `/id/${invitation.receiverId}`
-        );
+        const res = await userApi.get(`/id/${invitation.receiverId}`);
         setReceiver(res.data);
       } catch (err) {
         console.error("Failed to fetch receiver info:", err);
@@ -119,8 +113,8 @@ const EventInvitationCard: React.FC<Props> = ({
           const response = await groupApi.post(
             "/add-user",
             {
-              event_id: invitation.event?._id,
-              user_id: user?._id,
+              eventId: invitation.event?._id,
+              userId: user?._id,
             },
             { withCredentials: true }
           );

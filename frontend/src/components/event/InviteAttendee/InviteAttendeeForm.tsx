@@ -13,6 +13,7 @@ const AddUserToEvent = () => {
   const [loading, setLoading] = useState(false);
   const user = useSelector((state: RootState) => state.auth.user);
   const [event, setEvent] = useState<any>(null);
+  const [isSuccess, setIsSuccess] = useState(false);
 
   useEffect(() => {
     const fetchEvent = async () => {
@@ -69,38 +70,38 @@ const AddUserToEvent = () => {
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-  
+
     if (!userId) {
       setMessage("Please select a valid user");
       return;
     }
-  
+
     try {
       // 1. Check if the user is already in the group
       const groupRes = await axios.get(
         `http://localhost:4000/api/groups/${eventId}`,
         { withCredentials: true }
       );
-  
-      const isAlreadyAttendee = groupRes.data.user_ids.some(
+
+      const isAlreadyAttendee = groupRes.data.userIds.some(
         (u: any) => u._id === userId
       );
-  
+
       if (isAlreadyAttendee) {
         setMessage("This user is already an attendee of the event.");
         return;
       }
-  
+
       // 2. Check if an invitation already exists
       const existingInvitesRes = await axios.get(
         `http://localhost:4000/api/invitation/event/${eventId}`,
         { withCredentials: true }
       );
-  
+
       const existingInvite = existingInvitesRes.data.find(
         (invitation: any) => invitation.receiverId._id === userId
       );
-  
+
       if (existingInvite) {
         if (existingInvite.rsvpStatus !== "pending") {
           setMessage("This user has already responded to the invitation.");
@@ -110,7 +111,7 @@ const AddUserToEvent = () => {
           return;
         }
       }
-  
+
       // 3. Send new invitation
       const response = await axios.post(
         "http://localhost:4000/api/invitation/",
@@ -122,7 +123,7 @@ const AddUserToEvent = () => {
         },
         { withCredentials: true }
       );
-  
+      setIsSuccess(true);
       setMessage("User successfully invited to the event.");
       console.log("Updated Group:", response.data);
     } catch (err: any) {
@@ -131,7 +132,7 @@ const AddUserToEvent = () => {
           (err.response?.data?.error || `${err.response?.data?.error}`)
       );
     }
-  };  
+  };
 
   return (
     <div className="flex flex-col items-center bg-gray-50 min-h-screen">
@@ -161,11 +162,15 @@ const AddUserToEvent = () => {
           {loading && (
             <p className="text-sm text-blue-500 animate-pulse">Searching...</p>
           )}
-          {message && (
+          {message && isSuccess ? (
+            <p className="text-sm text-center text-green-600 font-medium">
+              {message}
+            </p>
+          ) : message && (
             <p className="text-sm text-center text-red-600 font-medium">
               {message}
             </p>
-          )}
+          ) }
 
           <button
             type="submit"

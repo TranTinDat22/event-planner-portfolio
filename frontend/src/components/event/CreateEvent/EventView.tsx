@@ -1,6 +1,6 @@
-import { useEffect, useState } from 'react';
-import { useParams } from 'react-router-dom';
-import { eventsApi } from '@/constants/api';
+import { useEffect, useState } from "react";
+import { useParams } from "react-router-dom";
+import { eventsApi } from "@/constants/api";
 
 const EventView = () => {
   const { id } = useParams(); // Grab the event ID from URL
@@ -9,7 +9,7 @@ const EventView = () => {
   console.log(id);
 
   const fetchEvent = async () => {
-    console.log('fetch event reached');
+    console.log("fetch event reached");
     try {
       const response = await eventsApi.get(`/${id}`, { withCredentials: true });
       console.log(response);
@@ -37,12 +37,12 @@ const EventView = () => {
         <strong>Date:</strong> {event.date}
       </p>
       <p className="text-gray-600 mb-2">
-        <strong>Time:</strong> {event.start_time} - {event.end_time}
+        <strong>Time:</strong> {event.startTime} - {event.endTime}
       </p>
       <p className="text-gray-700 mt-4">{event.description}</p>
-      {event.image_url && (
+      {event.imageUrl && (
         <img
-          src={`http://localhost:4000/uploads/events/${event.image_url}`}
+          src={`http://localhost:4000/uploads/events/${event.imageUrl}`}
           alt="Event"
           className="mt-6 rounded-lg"
         />

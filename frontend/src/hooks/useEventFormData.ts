@@ -23,7 +23,7 @@ export interface EventData {
   theme: EventTheme;
   type: "Public" | "Private";
   status?: "Ongoing" | "Completed" | "Coming Soon";
-  image_url?: string;
+  imageUrl?: string;
   imageFile?: File;
   attendees?: string[];
 }
@@ -49,7 +49,7 @@ export function useEventForm({ organizerId, onSuccess }: UseEventFormOptions) {
     theme: EventTheme.Other,
     type: "Public",
     status: "Coming Soon",
-    image_url: "",
+    imageUrl: "",
     imageFile: undefined,
     attendees: [],
   });
@@ -120,12 +120,12 @@ export function useEventForm({ organizerId, onSuccess }: UseEventFormOptions) {
     form.append("location", location);
     form.append("description", description);
     form.append("date", date);
-    form.append("start_time", startTime);
-    form.append("end_time", endTime);
+    form.append("startTime", startTime);
+    form.append("endTime", endTime);
     form.append("type", type);
     form.append("theme", theme || "");
     form.append("status", status || "");
-    form.append("organizer_id", organizerId);
+    form.append("organizerId", organizerId);
     if (imageFile) form.append("events", imageFile);
 
     try {
@@ -136,7 +136,7 @@ export function useEventForm({ organizerId, onSuccess }: UseEventFormOptions) {
 
       interface CreatedEventResponse {
         _id: string;
-        image_url: string;
+        imageUrl: string;
       }
 
       const created = res.data as CreatedEventResponse;
@@ -148,7 +148,7 @@ export function useEventForm({ organizerId, onSuccess }: UseEventFormOptions) {
         "/",
         {
           title: title,
-          event_id: created._id,
+          eventId: created._id,
           content: description,
         },
         {
@@ -160,15 +160,15 @@ export function useEventForm({ organizerId, onSuccess }: UseEventFormOptions) {
 
       setData((prev) => ({
         ...prev,
-        image_url: created.image_url,
+        imageUrl: created.imageUrl,
         imageFile: undefined,
       }));
 
       await axios.post(
         "http://localhost:4000/api/groups/",
         {
-          event_id: created._id, // Event ID
-          user_ids: [organizerId], // Include organizer and attendees
+          eventId: created._id, // Event ID
+          userIds: [organizerId], // Include organizer and attendees
         },
         { withCredentials: true }
       );
@@ -176,7 +176,7 @@ export function useEventForm({ organizerId, onSuccess }: UseEventFormOptions) {
       await discussionApi.post(
         "/",
         {
-          event_id: created._id,
+          eventId: created._id,
           title: title,
           content: description,
         },

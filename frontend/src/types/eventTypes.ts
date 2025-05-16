@@ -13,8 +13,8 @@ export interface Event {
   theme: string;
   type: "Public" | "Private";
   status: string;
-  image_url?: string;
-  organizer_id: User;
+  imageUrl?: string;
+  organizerId: User;
   createdAt: string;
   updatedAt: string;
   __v: number;

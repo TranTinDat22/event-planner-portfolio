@@ -7,7 +7,7 @@ import {
   requestsApi,
   groupApi,
 } from "@/constants/api";
-import { Event } from "@/types/event.type";
+import { Event } from "@/types/eventTypes";
 import { RoutePath } from "@/constants/route.constants";
 import { generatePath } from "react-router-dom";
 
@@ -95,20 +95,20 @@ export default function EditEventPage() {
     e.preventDefault();
     setSaving(true);
     setError(null);
-  
+
     try {
       // 1. Update the event
       await eventsApi.patch(`/${id}`, form, { withCredentials: true });
-  
+
       // 2. Get group info to find attendees
       const groupResponse = await groupApi.get(`/${id}`, {
         withCredentials: true,
       });
       const group = groupResponse.data;
-      const attendees = (group.user_ids || []).filter(
-        (user: any) => user._id !== event?.organizer_id
+      const attendees = (group.userIds || []).filter(
+        (user: any) => user._id !== event?.organizerId
       );
-  
+
       // 3. Send notifications to attendees (via /api/notification/update/)
       const notifications = attendees.map((user: any) => {
         const payload = {
@@ -117,7 +117,7 @@ export default function EditEventPage() {
           receiverId: user._id,
           event: id, // Link the event ID
         };
-  
+
         return notificationApi
           .post(`/update/`, payload, { withCredentials: true })
           .then((res) => {
@@ -130,9 +130,9 @@ export default function EditEventPage() {
             );
           });
       });
-  
+
       await Promise.all(notifications);
-  
+
       alert("Event updated and attendees notified.");
       navigate(generatePath(RoutePath.EVENT_DETAILS, { id }));
     } catch (err: any) {
@@ -142,7 +142,7 @@ export default function EditEventPage() {
       setSaving(false);
     }
   };
-  
+
   if (loading) return <p>Loading event…</p>;
   if (error) return <p className="text-red-600">{error}</p>;
 

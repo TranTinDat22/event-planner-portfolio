@@ -9,7 +9,7 @@ import pageRibbon from "@/assets/Page_Ribbon.png";
 import HomepageButtons from "@/pages/dashboard/HomepageButtons";
 import DatePicker from "@/pages/dashboard/DatePicker";
 import { parseISO, isSameDay } from "date-fns";
-import { EventType } from "@/types/event.type";
+import { EventType } from "@/types/eventTypes";
 
 type Invitation = {
   _id: string;
@@ -179,26 +179,36 @@ const Homepage: React.FC = () => {
           Events Analytics
         </div>
         <div className="w-[95vw] h-96 bg-cyan-200 rounded-[20px] flex justify-around items-center">
-  {/* Card 1: Total Events Created */}
-  <div className="w-80 h-44 bg-cyan-500 rounded-[20px] flex flex-col justify-center items-center relative">
-    <div className="text-white text-8xl font-bold font-['SF_Pro'] tracking-wide text-shadow-custom">55</div>
-    <div className="text-white text-2xl font-normal font-['SF_Pro'] leading-tight tracking-tight text-center">Total Events Created</div>
-  </div>
+          {/* Card 1: Total Events Created */}
+          <div className="w-80 h-44 bg-cyan-500 rounded-[20px] flex flex-col justify-center items-center relative">
+            <div className="text-white text-8xl font-bold font-['SF_Pro'] tracking-wide text-shadow-custom">
+              55
+            </div>
+            <div className="text-white text-2xl font-normal font-['SF_Pro'] leading-tight tracking-tight text-center">
+              Total Events Created
+            </div>
+          </div>
 
-  {/* Card 2: Total Invitations Sent */}
-  <div className="w-80 h-44 bg-cyan-500 rounded-[20px] flex flex-col justify-center items-center relative">
-    <div className="text-white text-8xl font-bold font-['SF_Pro'] tracking-wide text-shadow-custom">45</div>
-    <div className="text-white text-2xl font-normal font-['SF_Pro'] leading-tight tracking-tight text-center">Total Invitations Sent</div>
-  </div>
+          {/* Card 2: Total Invitations Sent */}
+          <div className="w-80 h-44 bg-cyan-500 rounded-[20px] flex flex-col justify-center items-center relative">
+            <div className="text-white text-8xl font-bold font-['SF_Pro'] tracking-wide text-shadow-custom">
+              45
+            </div>
+            <div className="text-white text-2xl font-normal font-['SF_Pro'] leading-tight tracking-tight text-center">
+              Total Invitations Sent
+            </div>
+          </div>
 
-  {/* Card 3: Accepted */}
-  <div className="w-80 h-44 bg-cyan-500 rounded-[20px] flex flex-col justify-center items-center relative">
-    <div className="text-white text-8xl font-bold font-['SF_Pro'] tracking-wide text-shadow-custom">50%</div>
-    <div className="text-white text-2xl font-normal font-['SF_Pro'] leading-tight tracking-tight text-center">Accepted</div>
-  </div>
-</div>
-
-        
+          {/* Card 3: Accepted */}
+          <div className="w-80 h-44 bg-cyan-500 rounded-[20px] flex flex-col justify-center items-center relative">
+            <div className="text-white text-8xl font-bold font-['SF_Pro'] tracking-wide text-shadow-custom">
+              50%
+            </div>
+            <div className="text-white text-2xl font-normal font-['SF_Pro'] leading-tight tracking-tight text-center">
+              Accepted
+            </div>
+          </div>
+        </div>
       </div>
     </section>
   );

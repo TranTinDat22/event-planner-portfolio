@@ -4,8 +4,8 @@ import { User } from "./userTypes";
 
 export interface RequestType {
   _id: string;
-  event_id: string;
-  attendee_id: User;
+  eventId: string;
+  attendeeId: User;
   status: string; // Add more if needed
   createdAt: string;
   updatedAt?: string;

@@ -1,7 +1,7 @@
 import React from "react";
 import { navigate } from "@/helpers/navigate";
 import { useAppSelector } from "@/hooks/useAuth";
-import { Event } from "@/types/event.type";
+import { Event } from "@/types/eventTypes";
 import {
   eventsApi,
   userApi,
@@ -47,44 +47,46 @@ const EventDetailButtons: React.FC<ButtonProps> = ({ type, event }) => {
       "Are you sure you want to delete this event?"
     );
     if (!confirmDelete) return;
-  
+
     try {
       console.log("Starting deletion for event:", event);
-  
+
       // Step 1: Get the group and list of attendees
       const groupResponse = await groupApi.get(`/${event._id}`, {
         withCredentials: true,
       });
       const group = groupResponse.data;
-      const attendees = (group.user_ids || []).filter(
-        (user: any) => user._id !== event.organizer_id
+      const attendees = (group.userIds || []).filter(
+        (user: any) => user._id !== event.organizerId
       );
-  
+
       console.log("Attendees to notify (excluding organizer):", attendees);
-  
+
       // Step 2: Delete the event
       const eventDeleteRes = await eventsApi.delete(`/${event._id}`, {
         withCredentials: true,
       });
       console.log("Event delete response:", eventDeleteRes.status);
-  
+
       // Step 3: Delete the group associated with the event
       const groupDeleteRes = await groupApi.delete(`/event/${event._id}`, {
         withCredentials: true,
       });
       console.log("Group delete response:", groupDeleteRes.status);
-  
+
       // Step 4: Notify each attendee (excluding organizer) using CANCEL notification
       const notifications = attendees.map((user: any, index: number) => {
         const payload = {
           title: "Event Cancelled",
-          description: `The event "${event.title || "you were attending"}" has been cancelled.`,
+          description: `The event "${
+            event.title || "you were attending"
+          }" has been cancelled.`,
           receiverId: user._id,
           event: event._id,
         };
-  
+
         console.log(`Sending CANCEL notification to user[${index}]:`, payload);
-  
+
         return notificationApi
           .post(`/cancel`, payload, { withCredentials: true })
           .then((res) => {
@@ -97,9 +99,9 @@ const EventDetailButtons: React.FC<ButtonProps> = ({ type, event }) => {
             );
           });
       });
-  
+
       await Promise.all(notifications);
-  
+
       alert("Event and group deleted. Attendees have been notified.");
       navigate(RoutePath.EVENTS);
     } catch (error: any) {
@@ -109,53 +111,53 @@ const EventDetailButtons: React.FC<ButtonProps> = ({ type, event }) => {
       );
       alert("Failed to delete the event and notify users.");
     }
-  };  
+  };
 
   const handleRequestToJoin = async (e: React.MouseEvent) => {
     e.stopPropagation();
     if (!event || !user?._id) return;
-  
+
     try {
       // Step 1: Send the join request
       const response = await requestsApi.post(
         "/",
         {
-          event_id: event._id,
-          attendee_id: user._id,
+          eventId: event._id,
+          attendeeId: user._id,
         },
         { withCredentials: true }
       );
       alert("Request sent successfully!");
       console.log("Join Request:", response.data);
-  
+
       // Step 2: Notify the event organizer
       const notificationPayload = {
         title: "New Join Request",
         description: `${user.username} has requested to join your event "${event.title}".`,
-        receiverId: event.organizer_id,
+        receiverId: event.organizerId,
         event: event._id,
       };
-  
+
       const notificationRes = await notificationApi.post(
         "/general",
         notificationPayload,
         { withCredentials: true }
       );
-  
+
       console.log(
-        `Notification sent to organizer (${event.organizer_id}):`,
+        `Notification sent to organizer (${event.organizerId}):`,
         notificationRes.status
       );
     } catch (error: any) {
       console.error("Failed to send join request or notification:", error);
-  
+
       const message =
         error?.response?.data?.message ||
         error?.response?.data?.error ||
         "Failed to send join request.";
       alert(message);
     }
-  };  
+  };
 
   return (
     <>

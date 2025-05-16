@@ -1,6 +1,6 @@
-import { useState } from 'react';
-import { faker } from '@faker-js/faker';
-import { formatDistanceToNow } from 'date-fns';
+import { useState } from "react";
+import { faker } from "@faker-js/faker";
+import { formatDistanceToNow } from "date-fns";
 
 // Generate fake data for mock frontend application
 interface Message {
@@ -16,8 +16,8 @@ interface Discussion {
   _id: string;
   title: string;
   content?: string;
-  event_id: string;
-  organizer_id: string;
+  eventId: string;
+  organizerId: string;
   created_at: Date;
   is_locked: boolean;
 }
@@ -29,8 +29,8 @@ const generateFakeData = () => {
       _id: id,
       title: faker.lorem.sentence(5),
       content: faker.lorem.sentences(2),
-      event_id: faker.database.mongodbObjectId(),
-      organizer_id: faker.database.mongodbObjectId(),
+      eventId: faker.database.mongodbObjectId(),
+      organizerId: faker.database.mongodbObjectId(),
       created_at: faker.date.recent({ days: 10 }),
       is_locked: faker.datatype.boolean(),
     };
@@ -73,10 +73,10 @@ const { discussions, messages } = generateFakeData();
 
 const MockDiscussion = () => {
   const [showInput, setShowInput] = useState(false);
-  const [newMessage, setNewMessage] = useState('');
+  const [newMessage, setNewMessage] = useState("");
   // Set state for selected discussion
   const [selectedDiscussionId, setSelectedDiscussionId] = useState<string>(
-    discussions[0]?._id ?? ''
+    discussions[0]?._id ?? ""
   );
 
   // From the selected discussion, get the messages that belong to it
@@ -104,8 +104,8 @@ const MockDiscussion = () => {
             onClick={() => setSelectedDiscussionId(d._id)}
             className={`cursor-pointer border p-3 rounded mb-2 ${
               selectedDiscussionId === d._id
-                ? 'bg-[#d0f0ff]'
-                : 'hover:bg-[#f0faff]'
+                ? "bg-[#d0f0ff]"
+                : "hover:bg-[#f0faff]"
             }`}
           >
             <p className="font-medium">{d.title}</p>
@@ -182,7 +182,7 @@ const MockDiscussion = () => {
             <button
               onClick={() => {
                 setShowInput(false);
-                setNewMessage('');
+                setNewMessage("");
               }}
               className="text-gray-500 hover:text-red-500"
             >

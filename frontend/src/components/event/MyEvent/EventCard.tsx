@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from "react";
 import { useNavigate } from "react-router-dom";
-import { EventType } from "@/types/event.type";
+import { EventType } from "@/types/eventTypes";
 import { useAppSelector } from "@/hooks/useAuth";
 import { requestsApi, groupApi, notificationApi } from "@/constants/api";
 import { generatePath } from "react-router-dom";
@@ -26,13 +26,13 @@ export const EventCard: React.FC<EventCardProps> = ({ event }) => {
       try {
         const groupRes = await groupApi.get(`/${event._id}`);
 
-        if (!groupRes.data || !Array.isArray(groupRes.data.user_ids)) {
+        if (!groupRes.data || !Array.isArray(groupRes.data.userIds)) {
           console.warn("Group data is missing or malformed:", groupRes.data);
           setIsAttendee(false); // Or handle differently depending on your logic
           return;
         }
 
-        const userIds = groupRes.data.user_ids;
+        const userIds = groupRes.data.userIds;
         const isAttendee = userIds.some((u: any) => u._id === user?._id);
         setIsAttendee(isAttendee);
       } catch (err) {
@@ -61,8 +61,8 @@ export const EventCard: React.FC<EventCardProps> = ({ event }) => {
       const response = await requestsApi.post(
         "/",
         {
-          event_id: event._id,
-          attendee_id: user._id,
+          eventId: event._id,
+          attendeeId: user._id,
         },
         { withCredentials: true }
       );
