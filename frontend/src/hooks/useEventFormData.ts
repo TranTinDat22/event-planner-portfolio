@@ -185,9 +185,9 @@ export function useEventForm({ organizerId, onSuccess }: UseEventFormOptions) {
 
       onSuccess?.(created._id);
     } catch (err: any) {
-      const msg = err.response?.data?.message || err.message;
-      setError(msg);
-      alert(msg);
+      const { message } = handleAxiosError(err);
+      setError(message);
+      alert(message);
     } finally {
       setLoading(false);
     }

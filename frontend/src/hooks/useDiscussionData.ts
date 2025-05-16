@@ -45,6 +45,8 @@ export function useDiscussionData(userId: string) {
 
   const fetchDiscussions = async () => {
     setLoading(true);
+    // Get the discussions associated with the user
+    // 1. Get organizer's discussions
     try {
       const organizerDiscussionsRes = await discussionApi.get(
         `/organizer/${userId}`,
@@ -53,14 +55,17 @@ export function useDiscussionData(userId: string) {
         }
       );
 
-      const eventsAttended: string[] = await getAttendeeEvents();
+      // 2. Get attendee's discussions
+      const eventsAttended: any[] = await getAttendeeEvents();
+      const eventIds = eventsAttended.map((event) => event._id); // Pass the event objects ID returned into a new array
 
       const attendeeDiscussionsRes = await Promise.allSettled(
-        eventsAttended.map((id) =>
+        eventIds.map((id) =>
           discussionApi.get(`/event/${id}`, { withCredentials: true })
         )
       );
 
+      // 3. Combine and deduplicate
       const attendeeDiscussions: Discussion[] = attendeeDiscussionsRes
         .filter(
           (res): res is PromiseFulfilledResult<any> =>
@@ -74,17 +79,21 @@ export function useDiscussionData(userId: string) {
         ...attendeeDiscussions,
       ];
 
+      // Remove duplicates
       const uniqueDiscussionsMap = new Map<string, Discussion>();
-      for (const d of allDiscussionsRaw) {
-        uniqueDiscussionsMap.set(d._id, d);
-      }
+      // for (const d of allDiscussionsRaw) {
+      //   uniqueDiscussionsMap.set(d._id, d);
+      // }
+      allDiscussionsRaw
+        .filter((item, index) => allDiscussionsRaw.indexOf(item) == index)
+        .forEach((d) => uniqueDiscussionsMap.set(d._id, d));
       const allDiscussions = Array.from(uniqueDiscussionsMap.values());
 
       setDiscussions(allDiscussions);
 
-      if (allDiscussions.length > 0) {
-        setSelectedDiscussionId(allDiscussions[0]._id);
-      }
+      // if (allDiscussions.length > 0) {
+      //   setSelectedDiscussionId(allDiscussions[0]._id);
+      // }
     } catch (err: any) {
       const { message } = handleAxiosError(err);
       setError(message);
@@ -169,14 +178,13 @@ export function useDiscussionData(userId: string) {
 
   const getAttendeeEvents = async (): Promise<string[]> => {
     try {
-      const res = await groupApi.get(`/attendees/${userId}`);
+      const res = await groupApi.get(`/users/${userId}/events-from-groups`);
 
-      const eventsGroup = res.data;
+      const eventsGroup = res.data.events;
+      console.log(eventsGroup);
 
       return eventsGroup;
     } catch (err: any) {
-      const { message } = handleAxiosError(err);
-      setError(message);
       return [];
     }
   };
