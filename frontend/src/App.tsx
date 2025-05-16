@@ -10,7 +10,6 @@ import ProfilePage from "@/components/user/ProfilePage";
 import Layout from "@/pages/layout";
 import InviteAttendeeForm from "@/components/event/InviteAttendee/InviteAttendeeForm";
 import LayoutWithoutFooter from "@/pages/LayoutWithoutFooter";
-import MockDiscussion from "@/pages/discussions/mockDiscussion";
 import Discussion from "@/pages/discussions/discussion";
 import EventDetails from "@/pages/events/EventDetails";
 import InvitationTestPage from "@/components/invitation and notification/testInvitationPage";
@@ -88,10 +87,6 @@ function App() {
         {/* Pages without footer (shared layout without footer) */}
         <Route element={<LayoutWithoutFooter />}>
           <Route path={RoutePath.DISCUSSIONS} element={<Discussion />} />
-          <Route
-            path={RoutePath.MOCK_DISCUSSION}
-            element={<MockDiscussion />}
-          />
         </Route>
       </Routes>
     </Provider>
