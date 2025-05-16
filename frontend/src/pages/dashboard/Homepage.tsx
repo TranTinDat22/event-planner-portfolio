@@ -12,41 +12,34 @@ import { parseISO, isSameDay } from "date-fns";
 import { EventType } from "@/types/event.type";
 
 type Invitation = {
+  _id: string;
+  title: string;
+  description: string;
+  senderId: string;
+  event: {
     _id: string;
     title: string;
-    description: string;
-    senderId: string;
-    event: {
-        _id: string;
-        title: string;
-        date: string;
-        type: string;
-        imageUrl: string;
-    } | null; // <- mark event as possibly null
-    receiverId: string;
-    rsvpStatus: string;
+    date: string;
+    type: string;
+    image_url: string;
+  } | null; // <- mark event as possibly null
+  receiverId: string;
+  rsvpStatus: string;
 };
 
 const Homepage: React.FC = () => {
-    const [events, setEvents] = useState<EventType[]>([]);
-    const [loading, setLoading] = useState<boolean>(true);
-    const [error, setError] = useState<string | null>(null);
-    const { user } = useAppSelector((state) => state.auth);
-    const [limit] = useState(6);
-    const [selectedDate, setSelectedDate] = useState(new Date());
-    const [calendarEvents, setCalendarEvents] = useState<EventType[]>([]);
-    const [stats, setStats] = useState<{
-        totalEventsCreated: number;
-        totalInvitationsSent: number;
-        declinedRate: number;
-        acceptedRate: number;
-    } | null>(null);
-    const [loadingStats, setLoadingStats] = useState<boolean>(true);
-    const [errorStats, setErrorStats] = useState<string | null>(null);
-    const [invitations, setInvitations] = useState<Invitation[]>([]);
-    const [loadingInvitations, setLoadingInvitations] = useState(true);
-    const receiverId1 = String(user?._id);
-    const userId = user?._id;
+  const [events, setEvents] = useState<Event[]>([]);
+  const [loading, setLoading] = useState<boolean>(true);
+  const [error, setError] = useState<string | null>(null);
+  const { user } = useAppSelector((state) => state.auth);
+  const [limit] = useState(6);
+  const [selectedDate, setSelectedDate] = useState(new Date());
+  const [calendarEvents, setCalendarEvents] = useState<Event[]>([]);
+
+  const [invitations, setInvitations] = useState<Invitation[]>([]);
+  const [loadingInvitations, setLoadingInvitations] = useState(true);
+  const receiverId1 = String(user?._id);
+  const userId = user?._id;
 
     const fetchInvitations = async () => {
         try {
