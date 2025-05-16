@@ -64,7 +64,7 @@ const EventDetails = () => {
                 setEvent(eventRes.data);
 
                 const organizerRes = await userApi.get(
-                    `/id/${eventRes.data.organizer_id}`
+                    `/id/${eventRes.data.organizerId}`
                 );
                 setOrganizer(organizerRes.data);
             } catch (err) {
@@ -98,7 +98,7 @@ const EventDetails = () => {
     const isPublic = event.type === "Public";
     const isOrganizer = user?._id === organizer._id;
 
-    const handleRSVPStatusChange = async (requestId, decision, userId) => {
+    const handleRSVPStatusChange = async (requestId: any, decision: any, userId: any) => {
       try {
         // Step 1: Update request status
         await requestsApi.patch(
