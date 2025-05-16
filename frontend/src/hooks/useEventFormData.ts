@@ -1,6 +1,6 @@
 import { useState, ChangeEvent } from 'react';
 import axios from 'axios';
-import { discussionApi } from '../constants/api';
+import { discussionApi, eventsApi, groupApi } from '../constants/api';
 import handleAxiosError from '../errors/axiosErrors';
 
 // Define a Theme enum
@@ -131,7 +131,7 @@ export function useEventForm({ organizerId, onSuccess }: UseEventFormOptions) {
     if (imageFile) form.append("events", imageFile);
 
     try {
-      const res = await axios.post('http://localhost:4000/api/events/', form, {
+      const res = await eventsApi.post('/', form, {
         headers: { 'Content-Type': 'multipart/form-data' },
         withCredentials: true,
       });
@@ -161,8 +161,8 @@ export function useEventForm({ organizerId, onSuccess }: UseEventFormOptions) {
         imageFile: undefined,
       }));
 
-      await axios.post(
-        'http://localhost:4000/api/groups/',
+      await groupApi.post(
+        '/',
         {
           eventId: created._id, // Event ID
           userIds: [organizerId], // Include organizer and attendees

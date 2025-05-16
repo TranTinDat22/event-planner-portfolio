@@ -8,26 +8,29 @@ const UPLOAD_DIRS = {
     others: "uploads/others",
 };
 
-// Configure storage settings for multer
-const storage = multer.diskStorage({
-    destination: (req, file, cb) => {
-        // Determine the upload folder based on the field name
-        let folder = UPLOAD_DIRS.others;
+// // Configure storage settings for multer to store locally
+// const storage = multer.diskStorage({
+//     destination: (req, file, cb) => {
+//         // Determine the upload folder based on the field name
+//         let folder = UPLOAD_DIRS.others;
 
-        if (file.fieldname === "avatars") {
-            folder = UPLOAD_DIRS.avatars;
-        } else if (file.fieldname === "events") {
-            folder = UPLOAD_DIRS.events;
-        }
+//         if (file.fieldname === "avatars") {
+//             folder = UPLOAD_DIRS.avatars;
+//         } else if (file.fieldname === "events") {
+//             folder = UPLOAD_DIRS.events;
+//         }
 
-        cb(null, folder);
-    },
-    filename: (req, file, cb) => {
-        // Generate a unique filename using the current timestamp
-        const uniqueName = `${Date.now()}-${file.originalname}`;
-        cb(null, uniqueName);
-    },
-});
+//         cb(null, folder);
+//     },
+//     filename: (req, file, cb) => {
+//         // Generate a unique filename using the current timestamp
+//         const uniqueName = `${Date.now()}-${file.originalname}`;
+//         cb(null, uniqueName);
+//     },
+// });
+
+// multer to store buffer images:
+const storage = multer.memoryStorage();
 
 // Configure multer middleware
 const upload = multer({

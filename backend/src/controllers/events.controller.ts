@@ -1,7 +1,8 @@
-import { Request, Response } from "express";
-import catchError from "@/utils/catchErrors";
-import EventService from "@/services/events.service";
-import { OK, CREATED } from "@/constants/http";
+import { Request, Response } from 'express';
+import catchError from '@/utils/catchErrors';
+import EventService from '@/services/events.service';
+import { OK, CREATED } from '@/constants/http';
+import EventModel from '@/models/events.model';
 
 /**
  * Controller to get all events.
@@ -9,6 +10,20 @@ import { OK, CREATED } from "@/constants/http";
 export const getAllEvents = catchError(async (req: Request, res: Response) => {
   const events = await EventService.getAllEvents();
   res.status(OK).json(events);
+});
+
+/**
+ * Controller to get an event's image by it's id.
+ */
+export const getEventImage = catchError(async(req: Request, res: Response) => {
+  const event = await EventModel.findById(req.params.id);
+
+  if(!event || !event.imageUrl || !event.imageUrl.data) {
+    res.status(404).json({ message: 'Image not found' });
+  }
+
+  res.set('Content-Type', event?.imageUrl?.contentType.toString());
+  res.send(event?.imageUrl?.data);
 });
 
 /**
@@ -46,12 +61,31 @@ export const getEventsByAttendeesId = catchError(
  * Controller to create a new event.
  */
 export const createEvent = catchError(async (req: Request, res: Response) => {
-  const eventData = {
-    ...req.body,
-    imageUrl: req.file?.filename || undefined,
-  };
+  // 1. Start with everything that came in the body:
+  const eventData: any = { ...req.body };
+
+  // 2. If multer found a file, stash it as a Buffer + contentType
+  if (req.file) {
+    eventData.imageUrl = {
+      data: req.file.buffer,        // the raw bytes
+      contentType: req.file.mimetype // e.g. "image/png"
+    };
+  }
+
+  // 3. Delegate to the service, create new event
   const newEvent = await EventService.createEvent(eventData);
-  res.status(CREATED).json(newEvent);
+
+  // 4. Construct a public URL for the client to fetch that image later
+  //    (we'll wire up GET /api/events/:id/image in your router/controller)
+  const imageUrl = req.file
+    ? `${req.protocol}://${req.get('host')}/api/events/${newEvent._id}/image`
+    : undefined;
+
+  // 5. Return the saved document *plus* the imageUrl
+  res.status(CREATED).json({
+    ...newEvent.toObject(),  // spread your full document
+    imageUrl                // override/add this helper field
+  });
 });
 
 /**

@@ -113,6 +113,7 @@ export default class EventService {
       BAD_REQUEST,
       "Invalid organizer ID"
     );
+
     return await EventModel.create(eventData);
   }
 
