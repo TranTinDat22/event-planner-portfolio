@@ -9,37 +9,78 @@ import pageRibbon from "@/assets/Page_Ribbon.png";
 import HomepageButtons from "@/pages/dashboard/HomepageButtons";
 import DatePicker from "@/pages/dashboard/DatePicker";
 import { parseISO, isSameDay } from "date-fns";
-import { EventType } from "@/types/event.type";
+import { EventType } from "@/types/eventTypes";
 
 type Invitation = {
-  _id: string;
-  title: string;
-  description: string;
-  senderId: string;
-  event: {
     _id: string;
     title: string;
-    date: string;
-    type: string;
-    image_url: string;
-  } | null; // <- mark event as possibly null
-  receiverId: string;
-  rsvpStatus: string;
+    description: string;
+    senderId: string;
+    event: {
+        _id: string;
+        title: string;
+        date: string;
+        type: string;
+        imageUrl: string;
+    } | null; // <- mark event as possibly null
+    receiverId: string;
+    rsvpStatus: string;
 };
 
 const Homepage: React.FC = () => {
-  const [events, setEvents] = useState<Event[]>([]);
-  const [loading, setLoading] = useState<boolean>(true);
-  const [error, setError] = useState<string | null>(null);
-  const { user } = useAppSelector((state) => state.auth);
-  const [limit] = useState(6);
-  const [selectedDate, setSelectedDate] = useState(new Date());
-  const [calendarEvents, setCalendarEvents] = useState<Event[]>([]);
+    const [events, setEvents] = useState<EventType[]>([]);
+    const [loading, setLoading] = useState<boolean>(true);
+    const [error, setError] = useState<string | null>(null);
+    const { user } = useAppSelector((state) => state.auth);
+    const [limit] = useState(6);
+    const [selectedDate, setSelectedDate] = useState(new Date());
+    const [calendarEvents, setCalendarEvents] = useState<EventType[]>([]);
 
-  const [invitations, setInvitations] = useState<Invitation[]>([]);
-  const [loadingInvitations, setLoadingInvitations] = useState(true);
-  const receiverId1 = String(user?._id);
-  const userId = user?._id;
+    const [invitations, setInvitations] = useState<Invitation[]>([]);
+    const [loadingInvitations, setLoadingInvitations] = useState(true);
+    const receiverId1 = String(user?._id);
+    const userId = user?._id;
+
+    const [stats, setStats] = useState<{
+        totalEventsCreated: number;
+        totalInvitationsSent: number;
+        declinedRate: number;
+        acceptedRate: number;
+    } | null>(null);
+    const [loadingStats, setLoadingStats] = useState<boolean>(true);
+    const [errorStats, setErrorStats] = useState<string | null>(null);
+
+    const fetchStats = async () => {
+        try {
+            setLoadingStats(true);
+            setErrorStats(null);
+
+            const res = await statApi.get("/all", { withCredentials: true });
+
+            const newStats = {
+                totalEventsCreated:
+                    res.data.events?.total ?? res.data.events?.length ?? 0,
+                totalInvitationsSent: res.data.invitations?.total ?? 0,
+                declinedRate: res.data.invitations?.declined ?? 0,
+                acceptedRate:
+                    res.data.invitations && res.data.invitations.total
+                        ? res.data.invitations.accepted /
+                          res.data.invitations.total
+                        : 0,
+            };
+
+            setStats(newStats);
+            console.log("Fetched stats:", newStats);
+        } catch (error: any) {
+            setErrorStats(error.message || "Failed to load stats");
+        } finally {
+            setLoadingStats(false);
+        }
+    };
+
+    useEffect(() => {
+        fetchStats();
+    }, []);
 
     const fetchInvitations = async () => {
         try {
@@ -102,38 +143,6 @@ const Homepage: React.FC = () => {
             alert("Something went wrong while submitting your RSVP.");
         }
     };
-
-    const fetchStats = async () => {
-        try {
-            setLoadingStats(true);
-            setErrorStats(null);
-
-            const res = await statApi.get("/all", { withCredentials: true });
-
-            const newStats = {
-                totalEventsCreated:
-                    res.data.events?.total ?? res.data.events?.length ?? 0,
-                totalInvitationsSent: res.data.invitations?.total ?? 0,
-                declinedRate: res.data.invitations?.declined ?? 0,
-                acceptedRate:
-                    res.data.invitations && res.data.invitations.total
-                        ? res.data.invitations.accepted /
-                          res.data.invitations.total
-                        : 0,
-            };
-
-            setStats(newStats);
-            console.log("Fetched stats:", newStats);
-        } catch (error: any) {
-            setErrorStats(error.message || "Failed to load stats");
-        } finally {
-            setLoadingStats(false);
-        }
-    };
-
-    useEffect(() => {
-        fetchStats();
-    }, []);
 
     if (loading) return <div>Loading events...</div>;
     if (error) return <div className="text-red-500">Error: {error}</div>;

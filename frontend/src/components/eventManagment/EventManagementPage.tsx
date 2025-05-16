@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from "react";
-import { Event } from "@/types/event.type";
+import { Event } from "@/types/eventTypes";
 import { eventsApi } from "@/constants/api";
 import { useNavigate } from "react-router-dom";
 import { generatePath } from "react-router-dom";
@@ -254,7 +254,14 @@ export default function EventManagementPage() {
 
                                     <td className="px-4 py-3 border-b">
                                         <button
-                                            onClick={() => navigate(generatePath(RoutePath.EVENT_DETAILS, { id: event._id }))}
+                                            onClick={() =>
+                                                navigate(
+                                                    generatePath(
+                                                        RoutePath.EVENT_DETAILS,
+                                                        { id: event._id }
+                                                    )
+                                                )
+                                            }
                                             className="bg-blue-500 hover:bg-blue-600 text-white px-3 py-1 rounded-md text-sm shadow-sm transition duration-200"
                                         >
                                             View
