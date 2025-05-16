@@ -18,7 +18,7 @@ const InvitationTestPage: React.FC = () => {
   const [notifications, setNotifications] = useState<Invitation[]>([]);
   const [loading, setLoading] = useState(true);
   const user = useSelector((state: RootState) => state.auth.user);
-  const receiverId1 = String(user?._id);
+  const currentUserId = String(user?._id);
   useEffect(() => {
     if (user) {
       console.log(user._id);
@@ -32,7 +32,7 @@ const InvitationTestPage: React.FC = () => {
 
     const fetchNotifications = async () => {
       try {
-        const res = await invitationsApi.get(`/userId/${receiverId1}`, {
+        const res = await invitationsApi.get(`/user/${currentUserId}`, {
           withCredentials: true
         }); 
         console.log('Fetched data:', res.data, Array.isArray(res.data)); 
@@ -60,7 +60,7 @@ const InvitationTestPage: React.FC = () => {
             <EventInvitationCard
               key={invitation._id}
               invitationId={invitation._id}
-              currentUserId={receiverId1}
+              currentUserId={currentUserId}
             />
           ))
         ) : (
