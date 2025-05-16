@@ -13,9 +13,9 @@ import {
   invitationsApi,
   groupApi,
   notificationApi,
-} from "@/constants/api";
-import { Event } from "@/types/eventTypes";
-import AttendeeTable from "./AttendeeTable";
+} from '@/constants/api';
+import { Event } from '@/types/eventTypes';
+import AttendeeTable from './AttendeeTable';
 
 const EventDetails = () => {
   const { id } = useParams();
@@ -32,10 +32,10 @@ const EventDetails = () => {
         withCredentials: true,
       });
 
-      console.log("Fetched invitations:", invitationsRes.data);
+      console.log('Fetched invitations:', invitationsRes.data);
       setInvitations(invitationsRes.data);
     } catch (err) {
-      console.error("Failed to fetch invitations:", err);
+      console.error('Failed to fetch invitations:', err);
       setInvitations([]);
     }
   };
@@ -46,10 +46,10 @@ const EventDetails = () => {
         withCredentials: true,
       });
 
-      console.log("Fetched requests:", requestsRes.data);
+      console.log('Fetched requests:', requestsRes.data);
       setRequests(requestsRes.data);
     } catch (err) {
-      console.error("Failed to fetch requests:", err);
+      console.error('Failed to fetch requests:', err);
       setRequests([]);
     }
   };
@@ -60,6 +60,7 @@ const EventDetails = () => {
     const getEventAndOrganizer = async () => {
       try {
         const eventRes = await eventsApi.get(`/${id}`);
+        console.log(eventRes.data);
         setEvent(eventRes.data);
 
         const organizerRes = await userApi.get(
@@ -78,7 +79,7 @@ const EventDetails = () => {
         const isAttendee = userIds.some((u: any) => u._id === user?._id);
         setIsAttendee(isAttendee);
       } catch (err) {
-        console.error("Error checking attendee status:", err);
+        console.error('Error checking attendee status:', err);
       }
     };
 
@@ -92,7 +93,7 @@ const EventDetails = () => {
   if (!organizer)
     return <div className="text-center mt-8">Loading organizer...</div>;
 
-  const isPublic = event.type === "Public";
+  const isPublic = event.type === 'Public';
   const isOrganizer = user?._id === organizer._id;
 
   const handleRSVPStatusChange = async (requestId, decision, userId) => {
@@ -105,9 +106,9 @@ const EventDetails = () => {
       );
 
       // Step 2: If accepted, add the user to the group
-      if (decision === "accept") {
+      if (decision === 'accept') {
         await groupApi.post(
-          "/add-user",
+          '/add-user',
           { eventId: id, userId: userId },
           { withCredentials: true }
         );
@@ -115,9 +116,9 @@ const EventDetails = () => {
 
       // Step 3: Send notification to the attendee
       const notificationPayload = {
-        title: "Join Request Update",
+        title: 'Join Request Update',
         description:
-          decision === "accept"
+          decision === 'accept'
             ? `Your request to join the event has been accepted!`
             : `Your request to join the event has been declined.`,
         receiverId: userId,
@@ -125,7 +126,7 @@ const EventDetails = () => {
       };
 
       const notificationRes = await notificationApi.post(
-        "/general",
+        '/general',
         notificationPayload,
         { withCredentials: true }
       );
@@ -138,13 +139,13 @@ const EventDetails = () => {
       // Step 4: UI feedback and refresh
       alert(
         `You have ${
-          decision === "accept" ? "accepted" : "declined"
+          decision === 'accept' ? 'accepted' : 'declined'
         } the request.`
       );
       fetchRequests();
     } catch (err) {
-      console.error("Error updating RSVP or sending notification:", err);
-      alert("Failed to update RSVP status.");
+      console.error('Error updating RSVP or sending notification:', err);
+      alert('Failed to update RSVP status.');
     }
   };
 
@@ -167,7 +168,7 @@ const EventDetails = () => {
 
           {/* User Role */}
           <div className="user-role text-center">
-            {isOrganizer ? "(Organizer)" : "(Attendee)"}
+            {isOrganizer ? '(Organizer)' : '(Attendee)'}
           </div>
 
           {/* Date & Time */}
@@ -219,11 +220,11 @@ const EventDetails = () => {
           {/* Tag on top-left */}
           <div
             className={`absolute lg:top-7 lg:left-7 lg:px-5 lg:py-2.5 top-4 left-4 px-3 py-1.5 rounded-xl inline-flex items-center gap-1 ${
-              isPublic ? "bg-green-500" : "bg-red-500"
+              isPublic ? 'bg-green-500' : 'bg-red-500'
             }`}
           >
             <span className="text-white lg:text-xl font-bold leading-snug">
-              {isPublic ? "Public" : "Private"}
+              {isPublic ? 'Public' : 'Private'}
             </span>
           </div>
 
@@ -235,7 +236,6 @@ const EventDetails = () => {
                 src={`http://localhost:4000/api/events/${event._id}/image`}
                 alt={event.title}
                 className="w-full aspect-[2.2] object-cover rounded-[20px]"
-                crossOrigin="anonymous"
               />
             )}
           </div>
@@ -265,7 +265,7 @@ const EventDetails = () => {
             <div className="flex items-center gap-2">
               {organizer.avatar && (
                 <img
-                  src={`http://localhost:4000/uploads/avatars/${organizer.avatar}`}
+                  src={`http://localhost:4000/api/users/${organizer._id}/avatar`}
                   alt="Organizer's Avatar"
                   className="w-6 h-6 rounded-full object-cover"
                 />
@@ -273,7 +273,7 @@ const EventDetails = () => {
 
               <div className="text-black lg:text-xl leading-tight">
                 {isOrganizer
-                  ? organizer.username + " (Me)"
+                  ? organizer.username + ' (Me)'
                   : organizer.username}
               </div>
             </div>
@@ -285,14 +285,14 @@ const EventDetails = () => {
                 Full name:
               </span>
               <span className="text-black lg:text-xl font-normal">
-                {" "}
+                {' '}
                 {organizer.name}
               </span>
             </p>
             <p>
               <span className="text-black lg:text-xl font-bold">Email:</span>
               <span className="text-black lg:text-xl font-normal">
-                {" "}
+                {' '}
                 {organizer.email}
               </span>
             </p>
