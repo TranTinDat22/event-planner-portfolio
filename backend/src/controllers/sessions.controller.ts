@@ -1,14 +1,14 @@
 import { z } from "zod";
 import { NOT_FOUND, OK } from "@/constants/http";
 import SessionModel from "@/models/session.model";
-import catchErrors from "@/utils/catchErrors";
+import catchError from "@/utils/catchErrors";
 import appAssert from "@/utils/appAssert";
 
 /**
  * Retrieves all active sessions for the logged-in user.
  * Only sessions that have not expired are returned.
  */
-export const getSessionsHandler = catchErrors(async (req, res) => {
+export const getSessionsHandler = catchError(async (req, res) => {
     // Debug: Log user and session IDs
     console.log(req.userId, req.sessionId);
 
@@ -40,7 +40,7 @@ export const getSessionsHandler = catchErrors(async (req, res) => {
  * Deletes a session by its ID for the logged-in user.
  * Returns a message if the session was removed, or NOT_FOUND if not found.
  */
-export const deleteSessionHandler = catchErrors(async (req, res) => {
+export const deleteSessionHandler = catchError(async (req, res) => {
     // Validate and parse the session ID from request parameters
     const sessionId = z.string().parse(req.params.id);
 

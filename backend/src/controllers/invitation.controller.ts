@@ -8,7 +8,7 @@ import {
   CREATED,
   CONFLICT,
 } from "@/constants/http";
-import catchErrors from "@/utils/catchErrors";
+import catchError from "@/utils/catchErrors";
 import { InvitationStatus } from "@/enums/invitation.enums";
 import UserModel from "@/models/users.model";
 import SettingService from "@/services/settings.service";
@@ -17,19 +17,19 @@ import appAssert from "@/utils/appAssert";
 /**
  * Get all invitations, sorted by creation date (newest first)
  */
-export const getAllInvitations = catchErrors(
-  async (req: Request, res: Response): Promise<void> => {
-    const invitations = await Invitation.find({}).sort({ createdAt: -1 });
-    res.status(OK).json(invitations);
-  }
+export const getAllInvitations = catchError(
+    async (req: Request, res: Response): Promise<void> => {
+        const invitations = await Invitation.find({}).sort({ createdAt: -1 });
+        res.status(OK).json(invitations);
+    }
 );
 
 /**
  * Get invitations by event ID, excluding RSVP status "notification"
  */
-export const getInvitationsByEventId = catchErrors(
-  async (req: Request, res: Response): Promise<void> => {
-    const { eventId } = req.params;
+export const getInvitationsByEventId = catchError(
+    async (req: Request, res: Response): Promise<void> => {
+        const { eventId } = req.params;
 
     if (!mongoose.Types.ObjectId.isValid(eventId)) {
       res.status(BAD_REQUEST).json({ error: "Event ID is invalid" });
@@ -51,9 +51,9 @@ export const getInvitationsByEventId = catchErrors(
 /**
  * Get invitations by receiver ID, excluding RSVP status "notification"
  */
-export const getInvitationsByReceiver = catchErrors(
-  async (req: Request, res: Response): Promise<void> => {
-    const { receiverId } = req.params;
+export const getInvitationsByReceiver = catchError(
+    async (req: Request, res: Response): Promise<void> => {
+        const { receiverId } = req.params;
 
     if (!mongoose.Types.ObjectId.isValid(receiverId)) {
       res.status(BAD_REQUEST).json({ error: "Receiver ID is invalid" });
@@ -70,9 +70,9 @@ export const getInvitationsByReceiver = catchErrors(
 /**
  * Get invitations by sender ID
  */
-export const getInvitationsBySender = catchErrors(
-  async (req: Request, res: Response): Promise<void> => {
-    const { senderId } = req.params;
+export const getInvitationsBySender = catchError(
+    async (req: Request, res: Response): Promise<void> => {
+        const { senderId } = req.params;
 
     if (!mongoose.Types.ObjectId.isValid(senderId)) {
       res.status(BAD_REQUEST).json({ error: "Sender ID is invalid" });
@@ -90,9 +90,9 @@ export const getInvitationsBySender = catchErrors(
  * Get invitations where the user is either the sender or receiver,
  * sorted by RSVP status and creation date
  */
-export const getInvitationsByUser = catchErrors(
-  async (req: Request, res: Response): Promise<void> => {
-    const { userId } = req.params;
+export const getInvitationsByUser = catchError(
+    async (req: Request, res: Response): Promise<void> => {
+        const { userId } = req.params;
 
     if (!mongoose.Types.ObjectId.isValid(userId)) {
       res.status(BAD_REQUEST).json({ error: "User ID is invalid" });
@@ -155,9 +155,9 @@ export const getInvitationsByUser = catchErrors(
 /**
  * Get a single invitation by its ID
  */
-export const getInvitationById = catchErrors(
-  async (req: Request, res: Response): Promise<void> => {
-    const { id } = req.params;
+export const getInvitationById = catchError(
+    async (req: Request, res: Response): Promise<void> => {
+        const { id } = req.params;
 
     if (!mongoose.Types.ObjectId.isValid(id)) {
       res.status(BAD_REQUEST).json({ error: "Invalid invitation ID" });
@@ -177,9 +177,9 @@ export const getInvitationById = catchErrors(
 /**
  * Create a new invitation
  */
-export const createInvitation = catchErrors(
-  async (req: Request, res: Response): Promise<void> => {
-    const { title, description, receiverId, event } = req.body;
+export const createInvitation = catchError(
+    async (req: Request, res: Response): Promise<void> => {
+        const { title, description, receiverId, event } = req.body;
 
     if (!title || !description || !receiverId) {
       res.status(BAD_REQUEST).json({
@@ -221,9 +221,9 @@ export const createInvitation = catchErrors(
 /**
  * Respond to an invitation (accept or deny)
  */
-export const respondToInvitation = catchErrors(
-  async (req: Request, res: Response): Promise<void> => {
-    const { invitationId, decision } = req.params;
+export const respondToInvitation = catchError(
+    async (req: Request, res: Response): Promise<void> => {
+        const { invitationId, decision } = req.params;
 
     if (!mongoose.Types.ObjectId.isValid(invitationId)) {
       res.status(BAD_REQUEST).json({ error: "Invalid invitation ID" });

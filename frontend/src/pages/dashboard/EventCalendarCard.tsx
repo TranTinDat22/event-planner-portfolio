@@ -1,7 +1,7 @@
 import React from 'react';
 import { useNavigate } from 'react-router-dom';
-import { RoutePath } from "@/constants/route.constants";
-import { generatePath } from "react-router-dom";
+import { RoutePath } from '@/constants/route.constants';
+import { generatePath } from 'react-router-dom';
 import { EventType } from '@/types/event.type';
 
 interface EventCalendarCardProps {

@@ -1,7 +1,9 @@
-import { Request, Response } from "express";
-import catchError from "@/utils/catchErrors";
-import DiscussionService from "@/services/discussion.service";
-import { OK, CREATED } from "@/constants/http";
+import { Request, Response } from 'express';
+import catchError from '@/utils/catchErrors';
+import DiscussionService from '@/services/discussion.service';
+import { OK, CREATED, BAD_REQUEST } from '@/constants/http';
+import DiscussionModel from '@/models/discussion.model';
+import appAssert from '@/utils/appAssert';
 
 /**
  * Get all discussions.

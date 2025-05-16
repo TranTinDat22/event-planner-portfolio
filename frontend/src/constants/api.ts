@@ -1,4 +1,4 @@
-import axios, { AxiosInstance } from "axios";
+import axios from "axios";
 import { navigate } from "@/helpers/navigate"; // Adjust path as needed
 import { store } from "@/redux/store";
 import { setToast } from "@/redux/slices/toastSlice";

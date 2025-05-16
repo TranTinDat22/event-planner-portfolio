@@ -1,11 +1,11 @@
-import "@/pages/events/event.css";
-import { navigate } from "@/helpers/navigate";
-import { useLocation } from "react-router-dom";
-import { useEffect, useState } from "react";
-import { useNavigate, useParams } from "react-router-dom";
-import { useAppSelector } from "@/hooks/useAuth";
-import Banner from "@/components/layout/Banner";
-import EventDetailButtons from "./EventDetailButtons";
+import '@/pages/events/event.css';
+import { navigate } from '@/helpers/navigate';
+import { useLocation } from 'react-router-dom';
+import { useEffect, useState } from 'react';
+import { useNavigate, useParams } from 'react-router-dom';
+import { useAppSelector } from '@/hooks/useAuth';
+import Banner from '@/components/layout/Banner';
+import EventDetailButtons from './EventDetailButtons';
 import {
   eventsApi,
   userApi,

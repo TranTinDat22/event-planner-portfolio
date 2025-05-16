@@ -1,8 +1,8 @@
-import mongoose, { Types } from "mongoose";
-import EventModel from "@/models/events.model";
-import appAssert from "@/utils/appAssert";
-import { NOT_FOUND, BAD_REQUEST } from "@/constants/http";
-import { EventStatus } from "@/enums/event.enums";
+import mongoose, { Types } from 'mongoose';
+import EventModel from '@/models/events.model';
+import appAssert from '@/utils/appAssert';
+import { NOT_FOUND, BAD_REQUEST } from '@/constants/http';
+import { EventStatus } from '@/enums/event.enums';
 
 /**
  * Interface for creating a new event.

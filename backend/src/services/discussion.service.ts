@@ -1,9 +1,9 @@
-import { Types } from "mongoose";
-import DiscussionModel from "@/models/discussion.model";
-import UserModel from "@/models/users.model";
-import EventModel from "@/models/events.model";
-import appAssert from "@/utils/appAssert";
-import { NOT_FOUND, BAD_REQUEST } from "@/constants/http";
+import { Types } from 'mongoose';
+import DiscussionModel from '@/models/discussion.model';
+import UserModel from '@/models/users.model';
+import EventModel from '@/models/events.model';
+import appAssert from '@/utils/appAssert';
+import { NOT_FOUND, BAD_REQUEST } from '@/constants/http';
 
 /**
  * Data required to create a new discussion.
