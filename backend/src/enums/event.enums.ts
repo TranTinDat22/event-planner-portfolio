@@ -5,6 +5,7 @@ export enum EventStatus {
     COMPLETED = "Completed",
     COMINGSOON = "Coming Soon",
     ONGOING = "Ongoing",
+    CANCELLED = "Cancelled",
 }
 
 /**

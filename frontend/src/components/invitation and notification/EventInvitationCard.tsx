@@ -1,6 +1,5 @@
 import React, { useEffect, useState } from "react";
 import InvitationModal from "@/components/invitation and notification/invitationDetailModal";
-import axios from "axios";
 import { RootState } from "@/redux/store";
 import { useSelector } from "react-redux";
 import { invitationsApi, userApi, groupApi } from "@/constants/api";
@@ -34,7 +33,7 @@ const EventInvitationCard: React.FC<Props> = ({
   const [sender, setSender] = useState<{ name: string } | null>(null);
   const [error, setError] = useState<string | null>(null);
   const [isModalOpen, setIsModalOpen] = useState(false);
-  const [reciever, setReciever] = useState<{ name: string } | null>(null);
+  const [reciever, setReceiver] = useState<{ name: string } | null>(null);
 
   const [message, setMessage] = useState("");
   const user = useSelector((state: RootState) => state.auth.user);
@@ -77,20 +76,20 @@ const EventInvitationCard: React.FC<Props> = ({
   }, [invitation?.senderId]);
 
   useEffect(() => {
-    const fetchReciever = async () => {
-      if (!invitation?.senderId) return;
+    const fetchReceiver = async () => {
+      if (!invitation?.receiverId) return;
 
       try {
         const res = await userApi.get(
           `/id/${invitation.receiverId}`
         );
-        setReciever(res.data);
+        setReceiver(res.data);
       } catch (err) {
-        console.error("Failed to fetch reciever info:", err);
+        console.error("Failed to fetch receiver info:", err);
       }
     };
 
-    fetchReciever();
+    fetchReceiver();
   }, [invitation?.receiverId]);
 
   const viewDetail = () => {
