@@ -2,8 +2,8 @@
  * Enum representing the status of a notification.
  */
 export enum NotificationStatus {
-    UNREAD = "Unread",
-    READ = "Read",
+    UNREAD = "unread",
+    READ = "read",
 }
 
 /**

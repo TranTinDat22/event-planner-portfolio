@@ -44,6 +44,8 @@ const NotificationPage: React.FC = () => {
     return <div className="p-8 text-center text-gray-600">Loading notifications...</div>;
   }
 
+  console.log(notifications)
+
   return (
     <div className="p-6 bg-[#f5fcff] min-h-screen">
       <h2 className="text-3xl font-bold text-sky-600 text-center mb-8">Notifications</h2>
