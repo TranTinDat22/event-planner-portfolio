@@ -30,8 +30,6 @@ const PageNavigation: React.FC<PageNavigationProps> = ({
         role === UserRole.ADMIN
             ? Object.values(AdminNavigation)
             : Object.values(UserNavigation);
-            console.log (role);
-            console.log (navItems)
 
     const [openIndex, setOpenIndex] = useState<number | null>(null);
     const [timeoutId, setTimeoutId] = useState<NodeJS.Timeout | null>(null);
@@ -55,7 +53,7 @@ const PageNavigation: React.FC<PageNavigationProps> = ({
                     <li
                         key={index}
                         className="relative cursor-pointer"
-                        onMouseEnter={() => handleMouseEnter(index)}
+                        onMouseEnter={() => handleMouseEnter(index)}    
                         onMouseLeave={handleMouseLeave}
                     >
                         <span className="text-black hover:text-[#00B4D8] text-sm sm:text-base md:text-lg lg:text-xl font-medium font-['SF_Pro']">
