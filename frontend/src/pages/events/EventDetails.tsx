@@ -231,13 +231,11 @@ const EventDetails = () => {
           {/* Event Image */}
           <div className="w-full aspect-[2.2] object-cover rounded-[20px]">
             {/* Event Image */}
-            {event.imageUrl && (
               <img
                 src={`http://localhost:4000/api/events/${event._id}/image`}
                 alt={event.title}
                 className="w-full aspect-[2.2] object-cover rounded-[20px]"
               />
-            )}
           </div>
         </div>
       </div>

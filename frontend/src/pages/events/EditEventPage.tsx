@@ -1,15 +1,16 @@
 // src/pages/events/EditEventPage.tsx
-import React, { useEffect, useState, ChangeEvent, FormEvent } from "react";
-import { useParams, useNavigate } from "react-router-dom";
+import React, { useEffect, useState, ChangeEvent, FormEvent } from 'react';
+import { useParams, useNavigate } from 'react-router-dom';
 import {
   eventsApi,
   notificationApi,
   requestsApi,
   groupApi,
-} from "@/constants/api";
-import { Event } from "@/types/eventTypes";
-import { RoutePath } from "@/constants/route.constants";
-import { generatePath } from "react-router-dom";
+  discussionApi,
+} from '@/constants/api';
+import { Event } from '@/types/eventTypes';
+import { RoutePath } from '@/constants/route.constants';
+import { generatePath } from 'react-router-dom';
 
 export default function EditEventPage() {
   const { id } = useParams<{ id: string }>();
@@ -44,15 +45,15 @@ export default function EditEventPage() {
     type: string;
     status: string;
   }>({
-    title: "",
-    location: "",
-    description: "",
-    date: "",
-    startTime: "",
-    endTime: "",
-    theme: "",
-    type: "",
-    status: "",
+    title: '',
+    location: '',
+    description: '',
+    date: '',
+    startTime: '',
+    endTime: '',
+    theme: '',
+    type: '',
+    status: '',
   });
 
   const [loading, setLoading] = useState(true);
@@ -69,7 +70,7 @@ export default function EditEventPage() {
           title: e.title,
           location: e.location,
           description: e.description,
-          date: e.date.split("T")[0],
+          date: e.date.split('T')[0],
           startTime: e.startTime,
           endTime: e.endTime,
           theme: e.theme,
@@ -79,7 +80,7 @@ export default function EditEventPage() {
       })
       .catch((err) => {
         console.error(err);
-        setError("Failed to load event.");
+        setError('Failed to load event.');
       })
       .finally(() => setLoading(false));
   }, [id]);
@@ -100,6 +101,15 @@ export default function EditEventPage() {
       // 1. Update the event
       await eventsApi.patch(`/${id}`, form, { withCredentials: true });
 
+      await discussionApi.patch(
+        `/${id}`,
+        {
+          title: form.title,
+          content: form.description,
+        },
+        { withCredentials: true }
+      );
+
       // 2. Get group info to find attendees
       const groupResponse = await groupApi.get(`/${id}`, {
         withCredentials: true,
@@ -112,7 +122,7 @@ export default function EditEventPage() {
       // 3. Send notifications to attendees (via /api/notification/update/)
       const notifications = attendees.map((user: any) => {
         const payload = {
-          title: "Event Updated",
+          title: 'Event Updated',
           description: `The event "${form.title}" has been updated. Please check the new details.`,
           receiverId: user._id,
           event: id, // Link the event ID
@@ -133,11 +143,11 @@ export default function EditEventPage() {
 
       await Promise.all(notifications);
 
-      alert("Event updated and attendees notified.");
+      alert('Event updated and attendees notified.');
       navigate(generatePath(RoutePath.EVENT_DETAILS, { id }));
     } catch (err: any) {
       console.error(err);
-      setError(err.response?.data?.message || "Failed to save.");
+      setError(err.response?.data?.message || 'Failed to save.');
     } finally {
       setSaving(false);
     }
@@ -269,10 +279,10 @@ export default function EditEventPage() {
           type="submit"
           disabled={saving}
           className={`w-full py-2 rounded text-white ${
-            saving ? "bg-gray-400" : "bg-blue-600 hover:bg-blue-700"
+            saving ? 'bg-gray-400' : 'bg-blue-600 hover:bg-blue-700'
           }`}
         >
-          {saving ? "Saving…" : "Save Changes"}
+          {saving ? 'Saving…' : 'Save Changes'}
         </button>
       </form>
     </div>

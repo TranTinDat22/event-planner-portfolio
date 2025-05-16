@@ -1,8 +1,7 @@
-import { useEffect, useState, useRef } from "react";
-import { discussionApi, messageApi } from "../constants/api";
-import axios, { isAxiosError } from "axios";
-import handleAxiosError from "../errors/axiosErrors";
-import { groupApi, userApi } from "../constants/api";
+import { useEffect, useState } from 'react';
+import { discussionApi, messageApi } from '../constants/api';
+import handleAxiosError from '../errors/axiosErrors';
+import { groupApi, userApi } from '../constants/api';
 
 interface Organizer {
   _id: string;
@@ -31,12 +30,12 @@ interface Message {
 
 export function useDiscussionData(userId: string) {
   const [discussions, setDiscussions] = useState<Discussion[]>([]);
-  const [selectedDiscussionId, setSelectedDiscussionId] = useState<string>("");
+  const [selectedDiscussionId, setSelectedDiscussionId] = useState<string>('');
   const [rootMessages, setRootMessages] = useState<Message[]>([]);
   const [repliesMap, setRepliesMap] = useState<{ [key: string]: Message[] }>(
     {}
   );
-  const [error, setError] = useState("");
+  const [error, setError] = useState('');
   const [loading, setLoading] = useState(false);
 
   const selectedDiscussion = discussions.find(
@@ -45,19 +44,25 @@ export function useDiscussionData(userId: string) {
 
   const fetchDiscussions = async () => {
     setLoading(true);
-    // Get the discussions associated with the user
-    // 1. Get organizer's discussions
-    try {
-      const organizerDiscussionsRes = await discussionApi.get(
-        `/organizer/${userId}`,
-        {
-          withCredentials: true,
-        }
-      );
+    let organizerDiscussions: Discussion[] = [];
+    let attendeeDiscussions: Discussion[] = [];
 
-      // 2. Get attendee's discussions
+    try {
+      // Try to get organizer's discussions
+      const res = await discussionApi.get(`/organizer/${userId}`, {
+        withCredentials: true,
+      });
+      organizerDiscussions = res.data;
+    } catch (err: any) {
+      const { message } = handleAxiosError(err);
+      console.warn('Failed to fetch organizer discussions:', message);
+      // Don't setError here — you want to continue fetching attendee discussions
+    }
+
+    try {
+      // Try to get attendee's discussions
       const eventsAttended: any[] = await getAttendeeEvents();
-      const eventIds = eventsAttended.map((event) => event._id); // Pass the event objects ID returned into a new array
+      const eventIds = eventsAttended.map((event) => event._id);
 
       const attendeeDiscussionsRes = await Promise.allSettled(
         eventIds.map((id) =>
@@ -65,38 +70,32 @@ export function useDiscussionData(userId: string) {
         )
       );
 
-      // 3. Combine and deduplicate
-      const attendeeDiscussions: Discussion[] = attendeeDiscussionsRes
+      attendeeDiscussions = attendeeDiscussionsRes
         .filter(
           (res): res is PromiseFulfilledResult<any> =>
-            res.status === "fulfilled"
+            res.status === 'fulfilled'
         )
         .flatMap((res) => res.value.data);
+    } catch (err: any) {
+      const { message } = handleAxiosError(err);
+      console.warn('Failed to fetch attendee discussions:', message);
+      // Again, don't interrupt entire function — just skip attendee part
+    }
 
-      // Combine and deduplicate by _id
+    try {
+      // Combine and deduplicate
       const allDiscussionsRaw = [
-        ...organizerDiscussionsRes.data,
+        ...organizerDiscussions,
         ...attendeeDiscussions,
       ];
 
-      // Remove duplicates
       const uniqueDiscussionsMap = new Map<string, Discussion>();
-      // for (const d of allDiscussionsRaw) {
-      //   uniqueDiscussionsMap.set(d._id, d);
-      // }
-      allDiscussionsRaw
-        .filter((item, index) => allDiscussionsRaw.indexOf(item) == index)
-        .forEach((d) => uniqueDiscussionsMap.set(d._id, d));
+      allDiscussionsRaw.forEach((d) => uniqueDiscussionsMap.set(d._id, d));
       const allDiscussions = Array.from(uniqueDiscussionsMap.values());
 
       setDiscussions(allDiscussions);
-
-      // if (allDiscussions.length > 0) {
-      //   setSelectedDiscussionId(allDiscussions[0]._id);
-      // }
     } catch (err: any) {
-      const { message } = handleAxiosError(err);
-      setError(message);
+      setError('Failed to process discussions.');
     } finally {
       setLoading(false);
     }
@@ -134,7 +133,7 @@ export function useDiscussionData(userId: string) {
       let rootIdToUse: string | undefined = roots[0]?.messageId;
       if (!rootIdToUse && messages.length > 0) {
         // Create a synthetic root using the first message"s ID
-        rootIdToUse = "__synthetic_root__";
+        rootIdToUse = '__synthetic_root__';
         replies[rootIdToUse] = messages.map((m) => ({
           ...m,
           parentMessageId: rootIdToUse,
@@ -162,9 +161,9 @@ export function useDiscussionData(userId: string) {
               {
                 messageId: rootIdToUse!,
                 discussionId: discussionId,
-                content: "This thread has no messages from the organizer.",
-                authorId: "system",
-                authorName: "System",
+                content: 'This thread has no messages from the organizer.',
+                authorId: 'system',
+                authorName: 'System',
                 createdAt: new Date(),
               },
             ]

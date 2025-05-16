@@ -60,7 +60,7 @@ const InvitationModal: React.FC<ModalProps> = ({
                   {invitation.event.type === "Public" ? "Public" : "Private"}
                 </p>
                 <img
-                  src={`http://localhost:4000/uploads/events/${invitation.event.imageUrl}`}
+                  src={`http://localhost:4000/api/events/${invitation.event._id}/image`}
                   alt="Event"
                   className="mt-6 rounded-lg"
                 />

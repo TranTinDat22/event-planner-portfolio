@@ -78,13 +78,13 @@ export const createDiscussion = catchError(
 );
 
 /**
- * Update an existing discussion.
+ * Update an existing discussion from eventID
  */
 export const updateDiscussion = catchError(
   async (req: Request, res: Response) => {
-    const { id } = req.params;
+    const { eventId } = req.params;
     const updatedDiscussion = await DiscussionService.updateDiscussion(
-      id,
+      eventId,
       req.body
     );
     res.status(OK).json(updatedDiscussion);

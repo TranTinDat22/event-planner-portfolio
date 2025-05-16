@@ -1,4 +1,4 @@
-import { Types } from 'mongoose';
+import { ObjectId, Types } from 'mongoose';
 import DiscussionModel from '@/models/discussion.model';
 import UserModel from '@/models/users.model';
 import EventModel from '@/models/events.model';
@@ -138,17 +138,17 @@ export default class DiscussionService {
    * @param updateData Data to update
    */
   static async updateDiscussion(
-    discussionId: string,
+    eventId: string,
     updateData: UpdateDiscussionData
   ) {
     appAssert(
-      Types.ObjectId.isValid(discussionId),
+      Types.ObjectId.isValid(eventId),
       BAD_REQUEST,
       "Invalid discussion ID"
     );
 
-    const updatedDiscussion = await DiscussionModel.findByIdAndUpdate(
-      discussionId,
+    const updatedDiscussion = await DiscussionModel.findOneAndUpdate(
+      {eventId: new Types.ObjectId(eventId)},
       updateData,
       { new: true }
     );

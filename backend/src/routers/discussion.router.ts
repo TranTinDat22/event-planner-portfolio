@@ -55,6 +55,6 @@ router.post("/", createDiscussion);
  * @desc    Update a discussion
  * @access  Public
  */
-router.patch("/:id", updateDiscussion);
+router.patch("/:eventId", updateDiscussion);
 
 export default router;

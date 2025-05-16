@@ -116,7 +116,7 @@ const EventInvitationCard: React.FC<Props> = ({
               eventId: invitation.event?._id,
               userId: user?._id,
             },
-            { withCredentials: true }
+            { withCredentials: true } 
           );
 
           setMessage("User successfully added to the event.");
