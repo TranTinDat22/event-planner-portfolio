@@ -8,7 +8,6 @@ import {
     getNotificationStatistics
 } from "@/controllers/statistics.controller";
 
-const router = express.Router();
 
 // Prefix all statistics routes with '/stats'
 const statsRouter = express.Router();
@@ -51,6 +50,6 @@ statsRouter.get("/user", getUserStatistics);
 statsRouter.get("/notification", getNotificationStatistics);
 
 // Mount the statsRouter under '/stats' prefix
-router.use("/stats", statsRouter);
+// router.use("/stats", statsRouter);
 
-export default router;
+export default statsRouter;

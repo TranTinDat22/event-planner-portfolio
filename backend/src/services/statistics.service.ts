@@ -8,6 +8,7 @@ import {
     NotificationStatus,
     NotificationType,
 } from "@/enums/notification.enums";
+import { InvitationStatus } from "@/enums/invitation.enums";
 
 export const getAllStat = async () => {
     // Retrieve all statistics simultaneously
@@ -46,9 +47,30 @@ export const getEventStats = async () => {
 
     // Retrieve most attended events and top event organizers (example assumes attendance model)
     const mostAttendedEvents = await Event.aggregate([
-        { $project: { name: 1, participantCount: { $size: "$participants" } } },
-        { $sort: { participantCount: -1 } }, // Sort events by participant count in descending order
-        { $limit: 5 }, // Limit to top 5 events
+        {
+            $lookup: {
+                from: "groups",
+                localField: "_id",
+                foreignField: "eventId",
+                as: "groups",
+            },
+        },
+        {
+            $addFields: {
+                participantCount: {
+                    $sum: {
+                        $map: {
+                            input: "$groups",
+                            as: "group",
+                            in: { $size: "$$group.userIds" },
+                        },
+                    },
+                },
+            },
+        },
+        { $project: { name: 1, participantCount: 1 } },
+        { $sort: { participantCount: -1 } },
+        { $limit: 5 },
     ]);
 
     const topEventOrganizers = await Event.aggregate([
@@ -73,13 +95,13 @@ export const getEventStats = async () => {
  */
 export const getInvitationStats = async () => {
     const totalInvitations = await Invitation.countDocuments();
-    const accepted = await Invitation.countDocuments({ status: "accepted" });
-    const declined = await Invitation.countDocuments({ status: "declined" });
+    const accepted = await Invitation.countDocuments({ rsvpStatus: InvitationStatus.ACCEPTED });
+    const declined = await Invitation.countDocuments({ rsvpStatus: InvitationStatus.DECLINED });
     const pending = totalInvitations - accepted - declined;
 
     // Calculate average response time (assuming invitations have a 'createdAt' and 'updatedAt' field)
     const responseTimes = await Invitation.aggregate([
-        { $match: { status: "accepted" } },
+        { $match: { rsvpStatus: InvitationStatus.ACCEPTED } },
         {
             $project: {
                 responseTime: { $subtract: ["$updatedAt", "$createdAt"] },
