@@ -26,7 +26,7 @@ export const EventCard: React.FC<EventCardProps> = ({ event }) => {
             try {
                 const groupRes = await groupApi.get(`/${event._id}`);
 
-                if (!groupRes.data || !Array.isArray(groupRes.data.user_ids)) {
+                if (!groupRes.data || !Array.isArray(groupRes.data.userIds)) {
                     console.warn(
                         "Group data is missing or malformed:",
                         groupRes.data
@@ -35,7 +35,7 @@ export const EventCard: React.FC<EventCardProps> = ({ event }) => {
                     return;
                 }
 
-                const userIds = groupRes.data.user_ids;
+                const userIds = groupRes.data.userIds;
                 const isAttendee = userIds.some(
                     (u: any) => u._id === user?._id
                 );
@@ -58,65 +58,51 @@ export const EventCard: React.FC<EventCardProps> = ({ event }) => {
     };
 
     const handleRequestToJoin = async (e: React.MouseEvent) => {
-        e.stopPropagation();
-        if (!event || !user?._id) return;
-
-        try {
-            // Step 1: Send the join request
-            const response = await requestsApi.post(
-                "/",
-                {
-                    event_id: event._id,
-                    attendee_id: user._id,
-                },
-                { withCredentials: true }
-            );
-            alert("Request sent successfully!");
-            console.log("Join Request:", response.data);
-
-    try {
-      // Step 1: Send the join request
-      const response = await requestsApi.post(
-        "/",
-        {
-          eventId: event._id,
-          attendeeId: user._id,
-        },
-        { withCredentials: true }
-      );
-      alert("Request sent successfully!");
-      console.log("Join Request:", response.data);
-            // Step 2: Notify the event organizer
-            const notificationPayload = {
-                title: "New Join Request",
-                description: `${user.username} has requested to join your event "${event.title}".`,
-                receiverId: event.organizerId,
-                event: event._id,
-            };
-
-            const notificationRes = await notificationApi.post(
-                "/general",
-                notificationPayload,
-                { withCredentials: true }
-            );
-
-            console.log(
-                `Notification sent to organizer (${event.organizerId}):`,
-                notificationRes.status
-            );
-        } catch (error: any) {
-            console.error(
-                "Failed to send join request or notification:",
-                error
-            );
-
-            const message =
-                error?.response?.data?.message ||
-                error?.response?.data?.error ||
-                "Failed to send join request.";
-            alert(message);
-        }
-    };
+      e.stopPropagation();
+      if (!event || !user?._id) return;
+  
+      try {
+          // Step 1: Send the join request
+          const response = await requestsApi.post(
+              "/",
+              {
+                  eventId: event._id,
+                  attendeeId: user._id,
+              },
+              { withCredentials: true }
+          );
+          alert("Request sent successfully!");
+          console.log("Join Request:", response.data);
+  
+          // Step 2: Notify the event organizer
+          const notificationPayload = {
+              title: "New Join Request",
+              description: `${user.username} has requested to join your event "${event.title}".`,
+              receiverId: event.organizerId,
+              event: event._id,
+          };
+  
+          const notificationRes = await notificationApi.post(
+              "/general",
+              notificationPayload,
+              { withCredentials: true }
+          );
+  
+          console.log(
+              `Notification sent to organizer (${event.organizerId}):`,
+              notificationRes.status
+          );
+      } catch (error: any) {
+          console.error("Failed to send join request or notification:", error);
+  
+          const message =
+              error?.response?.data?.message ||
+              error?.response?.data?.error ||
+              "Failed to send join request.";
+          alert(message);
+      }
+  };
+  
 
     return (
         <div

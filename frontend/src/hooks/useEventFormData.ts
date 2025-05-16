@@ -170,16 +170,6 @@ export function useEventForm({ organizerId, onSuccess }: UseEventFormOptions) {
         { withCredentials: true }
       );
 
-      await discussionApi.post(
-        "/",
-        {
-          eventId: created._id,
-          title: title,
-          content: description,
-        },
-        { withCredentials: true }
-      );
-
       onSuccess?.(created._id);
     } catch (err: any) {
       const { message } = handleAxiosError(err);

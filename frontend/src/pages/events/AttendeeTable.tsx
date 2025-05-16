@@ -54,7 +54,6 @@ const AttendeeTable: React.FC<AttendeeProps> = ({
         title: "Event RSVP Reminder",
         description: `You're invited to "${eventTitle}". Please respond to the invitation.`,
         receiverId: userId,
-        event: eventId,
       };
 
       console.log("Sending payload:", payload);

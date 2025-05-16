@@ -249,7 +249,7 @@ export const respondToInvitation = catchError(
     }
 
     const rsvpStatus =
-      decision === InvitationStatus.ACCEPTED
+      decision === "accept"
         ? InvitationStatus.ACCEPTED
         : InvitationStatus.DECLINED;
 

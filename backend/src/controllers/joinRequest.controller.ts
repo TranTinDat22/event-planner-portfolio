@@ -3,6 +3,7 @@ import catchError from "@/utils/catchErrors";
 import JoinRequestService from "@/services/joinRequest.service";
 import { OK, CREATED, BAD_REQUEST } from "@/constants/http";
 import { InvitationStatus } from "@/enums/invitation.enums";
+import { RequestStatus } from "@/enums/request.enums";
 
 /**
  * Get all join requests
@@ -58,7 +59,7 @@ export const createJoinRequest = catchError(
     const newJoinRequest = await JoinRequestService.createRequest({
       eventId,
       attendeeId,
-      status: InvitationStatus.PENDING,
+      status: RequestStatus.PENDING,
     });
     res.status(CREATED).json(newJoinRequest);
   }
@@ -79,9 +80,9 @@ export const respondToJoinRequest = catchError(
     }
 
     const status =
-      decision === InvitationStatus.ACCEPTED
-        ? InvitationStatus.ACCEPTED
-        : InvitationStatus.DECLINED;
+      decision === "accept"
+        ? RequestStatus.ACCEPTED
+        : RequestStatus.DECLINED;
     const updatedJoinRequest = await JoinRequestService.updateRequest(
       requestId,
       { status }
