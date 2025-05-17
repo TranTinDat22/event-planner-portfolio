@@ -33,7 +33,7 @@ const InvitationCard: React.FC<Props> = ({
   onRSVPStatusChange,
 }) => {
   // const [invitation, setInvitation] = useState<Invitation | null>(null);
-  const [sender, setSender] = useState<{ name: string; avatar: string } | null>(
+  const [sender, setSender] = useState<{ _id: string; name: string; } | null>(
     null
   );
   const { user } = useAppSelector((state) => state.auth);
@@ -107,14 +107,6 @@ const InvitationCard: React.FC<Props> = ({
             {invitation.title}
           </h2>
           <div className="flex items-center gap-1 lg:gap-2 mt-1 lg:mt-2">
-            {sender?.avatar && (
-              <img
-                src={`http://localhost:4000/uploads/avatar/${sender.avatar}`}
-                loading="lazy"
-                alt="Sender"
-                className="w-5 h-5 lg:w-9 lg:h-9 outline-1 outline-white rounded-full object-cover"
-              />
-            )}
             <span className="text-xs lg:text-lg truncate">
               {sender?.name ?? invitation.senderId} (Sender)
             </span>

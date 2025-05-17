@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import axios from "axios";
 import { useAppSelector } from "@/hooks/useAuth";
+import { userApi } from "@/constants/api";
 
 const ProfilePage = () => {
   const { user } = useAppSelector((state) => state.auth);
@@ -29,8 +30,8 @@ const ProfilePage = () => {
   useEffect(() => {
     const fetchData = async () => {
       try {
-        const res = await axios.get(
-          `http://localhost:4000/api/users/id/${userId}`,
+        const res = await userApi.get(
+          `/id/${userId}`,
           { withCredentials: true }
         );
         const data = res.data;
@@ -82,9 +83,9 @@ const ProfilePage = () => {
 
     // Update personal info
     if (isInfoEditable) {
-      axios
+      userApi
         .patch(
-          `http://localhost:4000/api/users/update/${userId}`,
+          `/update/${userId}`,
           personalInfo,
           { withCredentials: true }
         )
@@ -100,9 +101,9 @@ const ProfilePage = () => {
 
     // Update password
     if (isPasswordEditable && passwordInfo.newPassword) {
-      axios
+      userApi
         .patch(
-          `http://localhost:4000/api/users/password/${userId}`,
+          `/password/${userId}`,
           passwordInfo,
           { withCredentials: true }
         )
