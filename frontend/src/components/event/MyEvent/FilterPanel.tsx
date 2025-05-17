@@ -5,12 +5,11 @@ export const FiltersPanel: React.FC<{
   onChange: (filterKey: string, option: string, checked: boolean) => void;
 }> = ({ filters, onChange }) => {
   const sections: Record<string, string[]> = {
-    Theme: ['Party', 'Competition', 'Anniversary', 'Wedding'],
+    Theme: ['Party', 'Competition', 'Anniversary', 'Meeting', 'Conference', 'Webinar', 'Other'],
     Type: ['Public', 'Private'],
-    Location: ['Ho Chi Minh', 'Melbourne Hub'],
-    Role: ['Organizer', 'Attendee'],
-    Status: ['Upcoming', 'Completed'],
-  };
+    Location: ['Ho Chi Minh', 'Ha Noi'],
+    Status: ['Coming Soon', 'Completed', 'Ongoing'],
+  };  
 
   return (
     <div className="w-64 p-4 bg-cyan-500/5 rounded-2xl shadow">

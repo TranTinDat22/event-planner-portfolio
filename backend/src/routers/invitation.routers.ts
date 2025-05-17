@@ -1,37 +1,66 @@
 import express from "express";
 import {
-    getAllInvitation,
-    getInvitationByID,
+    getAllInvitations,
+    getInvitationById,
     createInvitation,
-    responseToInvitation,
-    getInvitationBySender,
-    getInvitationByReceiver,
-    getInvitationByUser,
+    respondToInvitation,
+    getInvitationsBySender,
+    getInvitationsByReceiver,
+    getInvitationsByUser,
+    getInvitationsByEventId,
 } from "@/controllers/invitation.controller";
-import model from "@/models/invitation.model"; // Optional if used elsewhere
 import authenticate from "@/middleware/authenticate";
 
 const router = express.Router();
 
-// Get all invitations
-router.get("/", getAllInvitation);
+/**
+ * @route   GET /invitations
+ * @desc    Get all invitations
+ */
+router.get("/", getAllInvitations);
 
-// Get a single invitation by ID
-router.get("/:id", getInvitationByID);
+/**
+ * @route   GET /invitations/:id
+ * @desc    Get a single invitation by ID
+ */
+router.get("/:id", getInvitationById);
 
-// Create all invitation
+/**
+ * @route   POST /invitations
+ * @desc    Create a new invitation
+ * @access  Protected
+ */
 router.post("/", authenticate, createInvitation);
 
-// Get all invitation by the userId
-router.get("/userId/:userId", getInvitationByUser);
+/**
+ * @route   GET /invitations/user/:userId
+ * @desc    Get all invitations for a user by userId
+ */
+router.get("/user/:userId", getInvitationsByUser);
 
-// Get all invitation by the senderID
-router.get("/sender/:senderID1", getInvitationBySender);
+/**
+ * @route   GET /invitations/sender/:senderId
+ * @desc    Get all invitations sent by a sender
+ */
+router.get("/sender/:senderId", getInvitationsBySender);
 
-// Get all Invitation by the recieverID
-router.get("/receiver/:receiverId1", getInvitationByReceiver);
+/**
+ * @route   GET /invitations/receiver/:receiverId
+ * @desc    Get all invitations received by a receiver
+ */
+router.get("/receiver/:receiverId", getInvitationsByReceiver);
 
-// Response to an Invitaion (Update the RSVP status)
-router.patch("/:invitationId/:decision", authenticate, responseToInvitation);
+/**
+ * @route   GET /invitations/event/:eventId
+ * @desc    Get all invitations for an event
+ */
+router.get("/event/:eventId", getInvitationsByEventId);
+
+/**
+ * @route   PATCH /invitations/:invitationId/:decision
+ * @desc    Respond to an invitation (update RSVP status)
+ * @access  Protected
+ */
+router.patch("/:invitationId/:decision", authenticate, respondToInvitation);
 
 export default router;

@@ -1,39 +1,53 @@
-import mongoose from 'mongoose';
-import { thirtyDaysFromNow } from '@/utils/date';
+import mongoose, { Document, Schema, Model } from "mongoose";
+import { getThirtyDaysFromNow } from "@/utils/date";
+import { get } from "http";
 
-// Define the session model interface
-export interface sessionModel extends mongoose.Document {
-  userId: mongoose.Types.ObjectId;
-  userAgent?: string;
-  createdAt: Date;
-  expiresAt: Date;
+/**
+ * Interface representing a Session document in MongoDB.
+ */
+export interface SessionDocument extends Document {
+    userId: mongoose.Types.ObjectId;
+    userAgent?: string;
+    createdAt: Date;
+    expiresAt: Date;
 }
 
-// Define the session schema controlling the session data
-const sessionSchema = new mongoose.Schema(
-  {
-    userId: {
-      ref: 'User',
-      type: mongoose.Schema.Types.ObjectId,
-      index: true,
+/**
+ * Mongoose schema for the Session model.
+ */
+const sessionSchema: Schema<SessionDocument> = new Schema(
+    {
+        userId: {
+            type: Schema.Types.ObjectId,
+            ref: "User",
+            index: true,
+            required: true,
+        },
+        userAgent: {
+            type: String,
+        },
+        createdAt: {
+            type: Date,
+            required: true,
+            default: Date.now,
+        },
+        expiresAt: {
+            type: Date,
+            required: true,
+            default: getThirtyDaysFromNow,
+        },
     },
-    userAgent: {
-      type: String,
-    },
-    createdAt: {
-      type: Date,
-      required: true,
-      default: Date.now,
-    },
-    expiresAt: {
-      type: Date,
-      required: true,
-      default: thirtyDaysFromNow,
-    },
-  },
-  { timestamps: true }
+    {
+        timestamps: true, // Adds createdAt and updatedAt fields automatically
+    }
 );
 
-const SessionModel = mongoose.model<sessionModel>('Session', sessionSchema);
+/**
+ * Session model.
+ */
+const SessionModel: Model<SessionDocument> = mongoose.model<SessionDocument>(
+    "Session",
+    sessionSchema
+);
 
 export default SessionModel;

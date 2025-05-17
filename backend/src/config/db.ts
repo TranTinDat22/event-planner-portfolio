@@ -1,15 +1,21 @@
 import dotenv from "dotenv";
+
+// Load environment variables from .env file
 dotenv.config();
+
 import mongoose from "mongoose";
 import { MONGO_URI } from "@/constants/env";
 
-const connectDB = async () => {
-    const uri = MONGO_URI; // Fetch MONGO_URI from environment variables
-    if (!uri) throw new Error("MONGODB_URI is undefined in .env"); // Check if the URI is defined
+/**
+ * Connects to the MongoDB database using Mongoose.
+ * Throws an error if the MONGO_URI is not defined.
+ */
+const connectDB = async (): Promise<void> => {
+    if (!MONGO_URI) throw new Error("MONGODB_URI is undefined in .env"); // Check if the URI is defined
 
-    // Connect to MongoDB using MOngoose, passing the URI and options
+    // Connect to MongoDB using Mongoose, passing the URI and options
     try {
-        await mongoose.connect(uri);
+        await mongoose.connect(MONGO_URI);
         console.log("MongoDB connected successfully");
     } catch (error) {
         console.error("MongoDB connection failed:", error);

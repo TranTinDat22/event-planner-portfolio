@@ -1,63 +1,86 @@
-import { Types } from 'mongoose';
+import mongoose, { Types } from 'mongoose';
 import EventModel from '@/models/events.model';
 import appAssert from '@/utils/appAssert';
 import { NOT_FOUND, BAD_REQUEST } from '@/constants/http';
+import { EventStatus } from '@/enums/event.enums';
 
+/**
+ * Interface for creating a new event.
+ */
 interface CreateEventData {
   title: string;
-  start_time: Date;
-  end_time: Date;
+  startTime: Date;
+  endTime: Date;
   type: string;
   theme: string;
   location: string;
   description: string;
-  image_url?: string;
-  organizer_id: Types.ObjectId;
+  imageUrl?: string;
+  organizerId: Types.ObjectId;
   date: Date;
   status?: string;
   createdAt: Date;
   updatedAt: Date;
-  attendees?: Types.ObjectId[];
 }
 
+/**
+ * Interface for updating an event.
+ */
 interface UpdateEventData {
   title?: string;
-  start_time?: Date;
-  end_time?: Date;
+  startTime?: Date;
+  endTime?: Date;
   type?: boolean;
   theme?: string;
   location?: string;
   description?: string;
   date: Date;
-  image_url?: string;
+  imageUrl?: string;
   status?: string;
   createdAt: Date;
   updatedAt: Date;
-  attendees?: Types.ObjectId[];
 }
 
+/**
+ * Service class for managing events.
+ */
 export default class EventService {
-  // Get all events
+  /**
+   * Get all events, sorted by creation date (descending).
+   */
   static async getAllEvents() {
-    return await EventModel.find({}).sort({ createdAt: -1 });
+    return await EventModel.find({})
+      .sort({ createdAt: -1 })
+      .select('-imageUrl');
   }
 
-  // Get event by ID
+  /**
+   * Get an event by its ID.
+   * @param id Event ID
+   */
   static async getEventById(id: string) {
     appAssert(Types.ObjectId.isValid(id), BAD_REQUEST, 'Invalid event ID');
-    const event = await EventModel.findById(id);
+
+    // Omit the entire imageUrl field (both data and contentType)
+    const event = await EventModel.findById(id).select('-imageUrl');
+
     appAssert(event, NOT_FOUND, 'Event not found');
     return event;
   }
 
-  // Get events by organizer ID
+  /**
+   * Get all events for a specific organizer.
+   * @param organizerId Organizer's user ID
+   */
   static async getEventsByOrganizer(organizerId: string) {
     appAssert(
       Types.ObjectId.isValid(organizerId),
       BAD_REQUEST,
       'Invalid organizer ID'
     );
-    const events = await EventModel.find({ organizer_id: organizerId });
+    const events = await EventModel
+      .find({ organizerId: organizerId })
+      .select('-imageUrl');
     appAssert(
       events.length > 0,
       NOT_FOUND,
@@ -66,16 +89,19 @@ export default class EventService {
     return events;
   }
 
-  // Get events by attendee ID
+  /**
+   * Get all events for a specific attendee.
+   * @param attendeeId Attendee's user ID
+   */
   static async getEventsByAttendee(attendeeId: string) {
     appAssert(
       Types.ObjectId.isValid(attendeeId),
       BAD_REQUEST,
       'Invalid attendee ID'
     );
-    const events = await EventModel.find({
-      attendees: new Types.ObjectId(attendeeId),
-    });
+    const events = await EventModel
+      .find({attendees: new Types.ObjectId(attendeeId),})
+      .select('-imageUrl');
     appAssert(
       events.length > 0,
       NOT_FOUND,
@@ -84,10 +110,13 @@ export default class EventService {
     return events;
   }
 
-  // Create new event
+  /**
+   * Create a new event.
+   * @param eventData Event data
+   */
   static async createEvent(eventData: CreateEventData) {
     appAssert(
-      Types.ObjectId.isValid(eventData.organizer_id),
+      Types.ObjectId.isValid(eventData.organizerId),
       BAD_REQUEST,
       'Invalid organizer ID'
     );
@@ -95,7 +124,11 @@ export default class EventService {
     return await EventModel.create(eventData);
   }
 
-  // Add attendee to event
+  /**
+   * Add an attendee to an event.
+   * @param eventId Event ID
+   * @param userId User ID of the attendee
+   */
   static async addAttendee(eventId: string, userId: string) {
     appAssert(Types.ObjectId.isValid(eventId), NOT_FOUND, 'Event not found');
     appAssert(Types.ObjectId.isValid(userId), NOT_FOUND, 'User not found');
@@ -109,7 +142,10 @@ export default class EventService {
     return updatedEvent;
   }
 
-  // Delete event
+  /**
+   * Delete an event by its ID.
+   * @param eventId Event ID
+   */
   static async deleteEvent(eventId: string) {
     appAssert(Types.ObjectId.isValid(eventId), NOT_FOUND, 'Event not found');
     const deletedEvent = await EventModel.findByIdAndDelete(eventId);
@@ -117,7 +153,11 @@ export default class EventService {
     return deletedEvent;
   }
 
-  // Delete event by organizer
+  /**
+   * Delete an event by its ID and organizer ID.
+   * @param eventId Event ID
+   * @param organizerId Organizer's user ID
+   */
   static async deleteEventByOrganizer(eventId: string, organizerId: string) {
     appAssert(Types.ObjectId.isValid(eventId), NOT_FOUND, 'Event not found');
     appAssert(
@@ -128,7 +168,7 @@ export default class EventService {
 
     const deletedEvent = await EventModel.findOneAndDelete({
       _id: eventId,
-      organizer_id: organizerId,
+      organizerId: organizerId,
     });
     appAssert(
       deletedEvent,
@@ -138,7 +178,11 @@ export default class EventService {
     return deletedEvent;
   }
 
-  // Remove attendee from event
+  /**
+   * Remove an attendee from an event.
+   * @param eventId Event ID
+   * @param userId User ID of the attendee
+   */
   static async removeAttendee(eventId: string, userId: string) {
     appAssert(Types.ObjectId.isValid(eventId), NOT_FOUND, 'Event not found');
     const updatedEvent = await EventModel.findByIdAndUpdate(
@@ -150,17 +194,60 @@ export default class EventService {
     return updatedEvent;
   }
 
-  // Update event
+  /**
+   * Update an event by its ID.
+   * @param eventId Event ID
+   * @param updateData Data to update
+   */
   static async updateEvent(eventId: string, updateData: UpdateEventData) {
     appAssert(Types.ObjectId.isValid(eventId), NOT_FOUND, 'Event not found');
     const event = await EventModel.findOneAndUpdate(
       { _id: eventId },
       updateData,
-      {
-        new: true,
-      }
+      { new: true }
     );
     appAssert(event, NOT_FOUND, 'Event not found');
     return event;
+  }
+
+  /**
+   * Update event status based on the event date.
+   * - If 24 hours or more have passed since the event date, set status to "Completed".
+   * - If the event is ongoing (within 24 hours), set status to "Ongoing".
+   * Returns the list of updated events.
+   */
+  static async updateEventStatusBasedOnDate() {
+    const now = new Date();
+
+    // Find events that are not already completed
+    const events = await EventModel
+      .find({status: { $ne: EventStatus.COMPLETED },})
+      .select('-imageUrl');
+
+    // Update status for each event as needed
+    const updatedEvents = await Promise.all(
+      events.map(async (event) => {
+        const eventDate = new Date(event.date);
+        const diffInTime = now.getTime() - eventDate.getTime();
+        const diffInHours = diffInTime / (1000 * 3600);
+
+        if (diffInHours >= 24) {
+          event.status = EventStatus.COMPLETED;
+          await event.save();
+          return event;
+        }
+
+        if (diffInHours >= 0 && diffInHours < 24) {
+          event.status = EventStatus.ONGOING;
+          await event.save();
+          return event;
+        }
+
+        return null;
+      })
+    );
+
+    // Return only the events that were updated
+    return updatedEvents.filter(Boolean);
   }
 }

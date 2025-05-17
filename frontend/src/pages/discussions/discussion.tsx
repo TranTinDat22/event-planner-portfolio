@@ -3,6 +3,7 @@ import { formatDistanceToNow } from "date-fns";
 import { useDiscussionData } from "@/hooks/useDiscussionData";
 import { useEffect, useState } from "react";
 import { navigate } from "@/helpers/navigate";
+import { RoutePath } from "@/constants/route.constants";
 
 export default function Discussion() {
     const user = useAppSelector((state) => state.auth.user);
@@ -29,7 +30,7 @@ export default function Discussion() {
     }, [error]);
 
     if (!userId) {
-        navigate("/login");
+        navigate(RoutePath.LOGIN);
         return null;
     }
 

@@ -24,29 +24,52 @@ import {
   setAuthCookies,
 } from '@/utils/cookies';
 import SessionModel from '@/models/session.model';
-import UserService from '@/services/user.service';
-import mongoose from 'mongoose';
 import AppErrorCode from '@/constants/appErrorCode';
-// Validate Login function
 
-// Register function
+/**
+ * Register a new user account.
+ */
 export const registerHandler = catchErrors(async (req, res) => {
+  // 1. Create a temporary info object to construct the user's data
+  const registerInfo: any = { ...req.body };
+
+  // 2. If multer detects an image file added, then reconstruct it
+  if (req.file) {
+    registerInfo.avatar = {
+      data: req.file.buffer, // the raw bytes
+      contentType: req.file.mimetype, // e.g. "image/png"
+    };
+  }
+  console.log(registerInfo);
+  console.log('File received:', req.file);
+
+  // 3. Save it into a request
   const request = registerSchema.parse({
-    ...req.body,
+    ...registerInfo,
     userAgent: req.headers['user-agent'],
   });
 
+  // 4. Pass it into the service body and create a fully populated user
   const { user, accessToken, refreshToken } = await createAccount({
     ...request,
-    avatar: req.body.file?.filename || undefined,
   });
 
+  const avatarURL = req.file
+    ? `${req.protocol}://${req.get('host')}/api/users/${user._id}/avatar`
+    : undefined;
+
+  // 5. Return the user with avatar URL
   return setAuthCookies({ res, accessToken, refreshToken })
     .status(CREATED)
-    .json(user);
+    .json({
+      user,
+      avatarURL,
+    });
 });
 
-// Login function
+/**
+ * Log in a user and set authentication cookies.
+ */
 export const loginHandler = catchErrors(async (req, res) => {
   const request = loginSchema.parse({
     ...req.body,
@@ -55,25 +78,29 @@ export const loginHandler = catchErrors(async (req, res) => {
 
   const { user, accessToken, refreshToken } = await loginUser(request);
 
-  // set cookies
   return setAuthCookies({ res, accessToken, refreshToken })
     .status(OK)
     .json(user);
 });
 
-// Logout the user
+/**
+ * Log out the user and clear authentication cookies.
+ */
 export const logoutHandler = catchErrors(async (req, res) => {
   const accessToken = req.cookies.accessToken as string | undefined;
   const { payload } = verifyToken(accessToken || '');
 
   if (payload) {
-    await SessionModel.findByIdAndDelete(payload.sessionId); // Determine the payload is actually the access token not the refresh token
+    // Remove session from database
+    await SessionModel.findByIdAndDelete(payload.sessionId);
   }
 
   return clearAuthCookies(res);
 });
 
-// Refresh Tokens
+/**
+ * Refresh access and refresh tokens.
+ */
 export const refreshHandler = catchErrors(async (req, res) => {
   const refreshToken = req.cookies.refreshToken as string | undefined;
   appAssert(
@@ -97,18 +124,21 @@ export const refreshHandler = catchErrors(async (req, res) => {
     .json({ message: 'Access token refreshed' });
 });
 
-// Get a verify email
+/**
+ * Verify user email using verification code.
+ */
 export const verifyEmailHandler = catchErrors(async (req, res) => {
-  const verificationCode = verificationCodeSchema.parse(req.params); // Get the user ID from the code
+  const verificationCode = verificationCodeSchema.parse(req.params);
 
   await verifyEmail(verificationCode);
 
   return res.status(OK).json({ message: 'Email verified' });
 });
 
-// Forgot password handler
+/**
+ * Send a password reset email to the user.
+ */
 export const forgotPasswordHandler = catchErrors(async (req, res) => {
-  // Extract email in the schema format
   const { email } = forgotPasswordSchema.parse(req.body);
 
   await sendResetPasswordEmailToUser(email);
@@ -119,17 +149,18 @@ export const forgotPasswordHandler = catchErrors(async (req, res) => {
   });
 });
 
-// Reset password handler
+/**
+ * Reset user password using verification code.
+ */
 export const resetPasswordHandler = catchErrors(async (req, res) => {
-  // 1. Get the new password and jwt token (must be verified) and update the user
   const { password, verificationCode } = resetPasswordSchema.parse(req.body);
+
   // Verify token and get the user ID
   const userId = await verifyResetTokenPayload(verificationCode);
   appAssert(userId, UNAUTHORIZED, 'Invalid or expired reset token');
 
-  // 2. Save the password
+  // Update the user's password
   await updateUserPassword(userId, password);
 
-  // 3. Send the message
   return res.status(OK).json({ message: 'Password updated successfully' });
 });

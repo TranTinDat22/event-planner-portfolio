@@ -52,7 +52,7 @@ const PageNavigation: React.FC<PageNavigationProps> = ({
                     <li
                         key={index}
                         className="relative cursor-pointer"
-                        onMouseEnter={() => handleMouseEnter(index)}
+                        onMouseEnter={() => handleMouseEnter(index)}    
                         onMouseLeave={handleMouseLeave}
                     >
                         <span className="text-black hover:text-[#00B4D8] text-sm sm:text-base md:text-lg lg:text-xl font-medium font-['SF_Pro']">

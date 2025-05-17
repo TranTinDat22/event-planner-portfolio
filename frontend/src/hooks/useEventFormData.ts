@@ -1,6 +1,6 @@
 import { useState, ChangeEvent } from 'react';
 import axios from 'axios';
-import { discussionApi } from '../constants/api';
+import { discussionApi, eventsApi, groupApi } from '../constants/api';
 import handleAxiosError from '../errors/axiosErrors';
 
 // Define a Theme enum
@@ -9,8 +9,10 @@ export enum EventTheme {
   Meeting = 'Meeting',
   Conference = 'Conference',
   Webinar = 'Webinar',
-  Other = 'Other',
-}
+  Other = 'Other', 
+  Anniversary = 'Anniversary', 
+  Competition = 'Competition'
+} 
 
 // Type definitions included here
 export interface EventData {
@@ -21,9 +23,9 @@ export interface EventData {
   endTime: string;
   date: string;
   theme: EventTheme;
-  type: 'Public' | 'Private';
-  status?: 'Ongoing' | 'Completed' | 'Coming Soon';
-  image_url?: string;
+  type: "Public" | "Private";
+  status?: "Ongoing" | "Completed" | "Coming Soon";
+  imageUrl?: string;
   imageFile?: File;
   attendees?: string[];
 }
@@ -47,9 +49,9 @@ export function useEventForm({ organizerId, onSuccess }: UseEventFormOptions) {
     startTime: '',
     endTime: '',
     theme: EventTheme.Other,
-    type: 'Public',
-    status: 'Coming Soon',
-    image_url: '',
+    type: "Public",
+    status: "Coming Soon",
+    imageUrl: "",
     imageFile: undefined,
     attendees: [],
   });
@@ -116,39 +118,36 @@ export function useEventForm({ organizerId, onSuccess }: UseEventFormOptions) {
       imageFile,
     } = data;
 
-    form.append('title', title);
-    form.append('location', location);
-    form.append('description', description);
-    form.append('date', date);
-    form.append('start_time', startTime);
-    form.append('end_time', endTime);
-    form.append('type', type);
-    form.append('theme', theme || '');
-    form.append('status', status || '');
-    form.append('organizer_id', organizerId);
-    if (imageFile) form.append('events', imageFile);
+    form.append("title", title);
+    form.append("location", location);
+    form.append("description", description);
+    form.append("date", date);
+    form.append("startTime", startTime);
+    form.append("endTime", endTime);
+    form.append("type", type);
+    form.append("theme", theme || "");
+    form.append("status", status || "");
+    form.append("organizerId", organizerId);
+    if (imageFile) form.append("events", imageFile);
 
     try {
-      const res = await axios.post('http://localhost:5000/api/events/', form, {
+      const res = await eventsApi.post('/', form, {
         headers: { 'Content-Type': 'multipart/form-data' },
         withCredentials: true,
       });
 
       interface CreatedEventResponse {
         _id: string;
-        image_url: string;
+        imageUrl: string;
       }
 
       const created = res.data as CreatedEventResponse;
-
-      console.log('title: ', title);
-      console.log('eventId: ', created._id);
 
       await discussionApi.post(
         '/',
         {
           title: title,
-          event_id: created._id,
+          eventId: created._id,
           content: description,
         },
         {
@@ -156,18 +155,26 @@ export function useEventForm({ organizerId, onSuccess }: UseEventFormOptions) {
         }
       );
 
-      console.log('Created discussion: \n', res);
-
       setData((prev) => ({
         ...prev,
-        image_url: created.image_url,
+        imageUrl: created.imageUrl,
         imageFile: undefined,
       }));
 
+      await groupApi.post(
+        '/',
+        {
+          eventId: created._id, // Event ID
+          userIds: [organizerId], // Include organizer and attendees
+        },
+        { withCredentials: true }
+      );
+
       onSuccess?.(created._id);
     } catch (err: any) {
-      const errorMessage = handleAxiosError(err).message;
-      setError(errorMessage);
+      const { message } = handleAxiosError(err);
+      setError(message);
+      alert(message);
     } finally {
       setLoading(false);
     }

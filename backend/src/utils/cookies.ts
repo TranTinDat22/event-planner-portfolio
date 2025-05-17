@@ -1,50 +1,64 @@
-import { CookieOptions, Response } from 'express';
-import { fifteenMinutesFromNow, thirtyDaysFromNow } from '@/utils/date';
-import { OK } from '@/constants/http';
-import { NODE_ENV } from '@/constants/env';
+import { CookieOptions, Response } from "express";
+import { getFifteenMinutesFromNow, getThirtyDaysFromNow } from "@/utils/date";
+import { OK } from "@/constants/http";
+import { NODE_ENV } from "@/constants/env";
 
-export const REFRESH_PATH = '/api/auth/refresh';
-const secure = NODE_ENV !== 'development';
+// Path for refresh token cookie
+export const REFRESH_TOKEN_PATH = "/api/auth/refresh";
 
-const defaults: CookieOptions = {
-  httpOnly: true,
-  secure,
-  sameSite: 'strict', // or "strict" if frontend/backend are same origin
+// Use secure cookies unless in development
+const isSecure = NODE_ENV !== "development";
+
+// Default cookie options for authentication cookies
+const defaultCookieOptions: CookieOptions = {
+    httpOnly: true,
+    secure: isSecure,
+    sameSite: "strict", // Use 'strict' if frontend/backend are same origin
 };
 
+/**
+ * Returns cookie options for the access token.
+ */
 export const getAccessTokenCookieOptions = (): CookieOptions => ({
-  ...defaults,
-  expires: fifteenMinutesFromNow(),
+    ...defaultCookieOptions,
+    expires: getFifteenMinutesFromNow(),
 });
 
+/**
+ * Returns cookie options for the refresh token.
+ */
 export const getRefreshTokenCookieOptions = (): CookieOptions => ({
-  ...defaults,
-  expires: thirtyDaysFromNow(),
-  path: REFRESH_PATH,
+    ...defaultCookieOptions,
+    expires: getThirtyDaysFromNow(),
+    path: REFRESH_TOKEN_PATH,
 });
 
-type setCookiesParams = {
-  res: Response;
-  accessToken: string;
-  refreshToken: string;
-};
+interface SetAuthCookiesParams {
+    res: Response;
+    accessToken: string;
+    refreshToken: string;
+}
 
+/**
+ * Sets the access and refresh token cookies on the response.
+ */
 export const setAuthCookies = ({
-  res,
-  accessToken,
-  refreshToken,
-}: setCookiesParams) => {
-  return res
-    .cookie('accessToken', accessToken, getAccessTokenCookieOptions())
-    .cookie('refreshToken', refreshToken, getRefreshTokenCookieOptions());
+    res,
+    accessToken,
+    refreshToken,
+}: SetAuthCookiesParams): Response => {
+    return res
+        .cookie("accessToken", accessToken, getAccessTokenCookieOptions())
+        .cookie("refreshToken", refreshToken, getRefreshTokenCookieOptions());
 };
 
-export const clearAuthCookies = (res: Response) => {
-  return res
-    .clearCookie('accessToken')
-    .clearCookie('refreshToken', {
-      path: REFRESH_PATH,
-    })
-    .status(OK)
-    .json({ message: 'Logout successful' });
+/**
+ * Clears the authentication cookies and sends a logout response.
+ */
+export const clearAuthCookies = (res: Response): Response => {
+    return res
+        .clearCookie("accessToken")
+        .clearCookie("refreshToken", { path: REFRESH_TOKEN_PATH })
+        .status(OK)
+        .json({ message: "Logout successful" });
 };

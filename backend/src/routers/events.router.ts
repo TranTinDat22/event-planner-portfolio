@@ -10,38 +10,81 @@ import {
     deleteAttendee,
     addAttendee,
     deleteEventByOrganizerId,
-} from "@/controllers/events.controller"; // Make sure this path and file exist
+    getEventImage,
+} from "@/controllers/events.controller";
 import upload from "@/utils/multer";
+import authenticate from "@/middleware/authenticate";
 
 const router: Router = express.Router();
 
-// Route definitions
-// Get all events
-router.get("/", getAllEvents); 
+/**
+ * @route   GET /events
+ * @desc    Get all events
+ */
+router.get("/", getAllEvents);
 
-// Get event by ID
-router.get("/:id", getEventById); 
+/**
+ * @route   GET /events/:id/image
+ * @desc    Get event image by fetching on the event's ID in the database
+ */
+router.get("/:id/image", getEventImage);
 
-// Get events by organizer ID
-router.get("/organizer/:organizer_id", getEventsByOrganizerId); 
+/**
+ * @route   GET /events/:id
+ * @desc    Get event by ID
+ */
+router.get("/:id", getEventById);
 
-// Get events by attendee ID
-router.get("/attendees/:attendee_id", getEventsByAttendeesId); 
+/**
+ * @route   GET /events/organizer/:organizerId
+ * @desc    Get events by organizer ID
+ */
+router.get("/organizer/:organizerId", getEventsByOrganizerId);
 
-// create an event
-router.post("/", upload.single("events"), createEvent); 
+/**
+ * @route   GET /events/attendees/:attendeeId
+ * @desc    Get events by attendee ID
+ */
+router.get("/attendees/:attendeeId", getEventsByAttendeesId);
 
-// Add attendee to event
-router.post("/:event_id/attendees/:user_id", addAttendee); 
+/**
+ * @route   POST /events
+ * @desc    Create a new event
+ */
+router.post("/", authenticate, upload.single("events"), createEvent);
 
-// delete event by ID
-router.delete("/:id", deleteEvent); 
-router.delete("/:event_id/organizer/:organizer_id", deleteEventByOrganizerId); // Delete event by organizer ID
+/**
+ * @route   POST /events/:eventId/attendees/:userId
+ * @desc    Add attendee to event
+ */
+router.post("/:eventId/attendees/:userId", authenticate, addAttendee);
 
-// Remove attendee from event
-router.patch("/:event_id/attendees/:user_id", deleteAttendee); 
+/**
+ * @route   PATCH /events/:eventId/attendees/:userId
+ * @desc    Remove attendee from event
+ */
+router.patch("/:eventId/attendees/:userId", authenticate, deleteAttendee);
 
-// Update event by ID
-router.patch("/:id", updateEvent); 
+/**
+ * @route   PATCH /events/:id
+ * @desc    Update event by ID
+ */
+router.patch("/:id", authenticate, updateEvent);
+
+/**
+ * @route   DELETE /events/:id
+ * @desc    Delete event by ID
+ */
+router.delete("/:id", authenticate, deleteEvent);
+
+/**
+ * @route   DELETE /events/:eventId/organizer/:organizerId
+ * @desc    Delete event by organizer ID
+ */
+router.delete(
+  "/:eventId/organizer/:organizerId",
+  authenticate,
+  deleteEventByOrganizerId
+);
 
 export default router;

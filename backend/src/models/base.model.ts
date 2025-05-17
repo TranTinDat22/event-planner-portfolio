@@ -1,5 +1,9 @@
 import { Schema } from "mongoose";
 
+/**
+ * Common schema fields for base models.
+ * Includes metadata and user references.
+ */
 export const baseSchemaFields = {
     title: {
         type: String,

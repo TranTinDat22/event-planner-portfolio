@@ -1,40 +1,129 @@
-import { GroupModel } from '@/models/group.model';
-import { Types } from 'mongoose';
+import GroupModel from "@/models/group.model";
+import EventModel from "@/models/events.model";
+import { Types } from "mongoose";
+import { EventType } from "@/enums/event.enums";
 
-export const createGroup = async (event_id: string, user_ids: string[]) => {
-  return GroupModel.create({
-    event_id: new Types.ObjectId(event_id),
-    user_ids: user_ids.map((id) => new Types.ObjectId(id)),
-  });
-};
+/**
+ * Service class for managing groups and related operations.
+ */
+export default class GroupService {
+  /**
+   * Creates a new group for a given event with specified user IDs.
+   * @param eventId - The ID of the event.
+   * @param userIds - Array of user IDs to add to the group.
+   */
+  static async createGroup(eventId: string, userIds: string[]) {
+    return GroupModel.create({
+      eventId: new Types.ObjectId(eventId),
+      userIds: userIds.map((id) => new Types.ObjectId(id)),
+    });
+  }
 
-export const addUserToGroup = async (event_id: string, user_id: string) => {
-  return GroupModel.findOneAndUpdate(
-    { event_id: new Types.ObjectId(event_id) },
-    { $addToSet: { user_ids: new Types.ObjectId(user_id) } },
-    { new: true }
-  );
-};
+  /**
+   * Adds a user to a group associated with a specific event.
+   * @param eventId - The ID of the event.
+   * @param userId - The ID of the user to add.
+   */
+  static async addUserToGroup(eventId: string, userId: string) {
+    console.log(
+      "Adding user to group with eventId:",
+      eventId,
+      "userId:",
+      userId
+    );
+    const updatedGroup = await GroupModel.findOneAndUpdate(
+      { eventId: new Types.ObjectId(eventId) },
+      { $addToSet: { userIds: new Types.ObjectId(userId) } },
+      { new: true }
+    );
+    console.log("Updated Group:", updatedGroup);
+    return updatedGroup;
+  }
 
-export const getUsersByEvent = async (event_id: string) => {
-  return GroupModel.findOne({ event_id: new Types.ObjectId(event_id) })
-    .populate('user_ids', '-password') // không lấy password
-    .lean();
-};
+  /**
+   * Retrieves a group by its associated event ID.
+   * @param eventId - The ID of the event.
+   */
+  static async getGroupByEventId(eventId: string) {
+    return GroupModel.findOne({ eventId: new Types.ObjectId(eventId) })
+      .populate("userIds", "-password") // Exclude password field
+      .lean();
+  }
 
-export const removeUserFromGroup = async (
-  event_id: string,
-  user_id: string
-) => {
-  return GroupModel.findOneAndUpdate(
-    { event_id: new Types.ObjectId(event_id) },
-    { $pull: { user_ids: new Types.ObjectId(user_id) } },
-    { new: true }
-  );
-};
+  /**
+   * Removes a user from a group associated with a specific event.
+   * @param eventId - The ID of the event.
+   * @param userId - The ID of the user to remove.
+   */
+  static async removeUserFromGroup(eventId: string, userId: string) {
+    return GroupModel.findOneAndUpdate(
+      { eventId: new Types.ObjectId(eventId) },
+      { $pull: { userIds: new Types.ObjectId(userId) } },
+      { new: true }
+    );
+  }
 
-export const deleteGroup = async (event_id: string) => {
-  return GroupModel.findOneAndDelete({
-    event_id: new Types.ObjectId(event_id),
-  });
-};
+  /**
+   * Deletes a group associated with a specific event.
+   * @param eventId - The ID of the event.
+   */
+  static async deleteGroup(eventId: string) {
+    return GroupModel.findOneAndDelete({
+      eventId: new Types.ObjectId(eventId),
+    });
+  }
+
+  /**
+   * Finds all groups that a user is a member of.
+   * @param userId - The ID of the user.
+   */
+  static async findGroupsByUserId(userId: string) {
+    return GroupModel.find({ userIds: new Types.ObjectId(userId) });
+  }
+
+  /**
+   * Retrieves paginated events for a user, including public events,
+   * private events organized by the user, and private events the user is a member of.
+   * @param userId - The ID of the user.
+   * @param page - The page number for pagination.
+   * @param limit - The number of events per page.
+   */
+  static async getEventsForUserService(
+    userId: string,
+    page: number = 1,
+    limit: number = 6
+  ) {
+    if (!Types.ObjectId.isValid(userId)) {
+      throw new Error("Invalid user ID");
+    }
+
+    const skip = (page - 1) * limit;
+    const userObjectId = new Types.ObjectId(userId);
+
+    // Find all groups the user is a member of
+    const groups = await GroupModel.find({ userIds: userObjectId });
+    const eventIdsFromGroups = groups.map((group) => group.eventId);
+
+    // Build filter for events
+    const eventFilter = {
+      $or: [
+        { type: EventType.PUBLIC },
+        { type: EventType.PRIVATE, organizerId: userObjectId },
+        { type: EventType.PRIVATE, _id: { $in: eventIdsFromGroups } },
+      ],
+    };
+
+    // Fetch events and total count in parallel
+    const [events, total] = await Promise.all([
+      EventModel.find(eventFilter).sort({ date: -1 }).skip(skip).limit(limit),
+      EventModel.countDocuments(eventFilter),
+    ]);
+
+    return {
+      events,
+      total,
+      currentPage: page,
+      totalPages: Math.ceil(total / limit),
+    };
+  }
+}

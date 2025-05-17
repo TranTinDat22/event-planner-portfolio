@@ -1,11 +1,14 @@
 import { Request, Response } from 'express';
-import catchError from '@/utils/catchErrors';
-import { BAD_REQUEST, NOT_FOUND, OK } from '@/constants/http';
 import mongoose from 'mongoose';
+import catchError from '@/utils/catchErrors';
 import appAssert from '@/utils/appAssert';
 import UserService from '@/services/user.service';
+import { BAD_REQUEST, NOT_FOUND, OK } from '@/constants/http';
+import UserModel from '@/models/users.model';
 
-// GET: logged in user
+/**
+ * Get the currently logged-in user.
+ */
 export const getCurrentUser = catchError(
   async (req: Request, res: Response): Promise<void> => {
     const user = await UserService.getCurrentUser(req.userId);
@@ -14,7 +17,33 @@ export const getCurrentUser = catchError(
   }
 );
 
-// GET: user by ID
+/**
+ * Get all users.
+ */
+export const getAllUsers = catchError(
+  async (_req: Request, res: Response): Promise<void> => {
+    const users = await UserService.getAllUsers();
+    res.status(OK).json(users);
+  }
+);
+
+/**
+ * Get the user by image id
+ */
+export const getUserImage = catchError(async (req: Request, res: Response) => {
+  const user = await UserModel.findById(req.params.id);
+
+  if (!user || !user.avatar || !user.avatar.data) {
+    return;
+  }
+
+  res.set('Content-Type', user?.avatar?.contentType.toString());
+  res.send(user?.avatar?.data);
+});
+
+/**
+ * Get a user by their ID.
+ */
 export const getUserById = catchError(
   async (req: Request, res: Response): Promise<void> => {
     const { id } = req.params;
@@ -30,7 +59,9 @@ export const getUserById = catchError(
   }
 );
 
-// GET: user by name
+/**
+ * Get users by their name.
+ */
 export const getUserByName = catchError(
   async (req: Request, res: Response): Promise<void> => {
     const { name } = req.params;
@@ -42,7 +73,26 @@ export const getUserByName = catchError(
   }
 );
 
-// UPDATE: user"s account details
+/**
+ * Get a user by their username.
+ */
+export const getUserByUsername = catchError(
+  async (req: Request, res: Response): Promise<void> => {
+    const encodedUsername = req.params.username;
+    const decodedUsername = decodeURIComponent(encodedUsername);
+
+    appAssert(decodedUsername, BAD_REQUEST, 'Username parameter is required');
+
+    const user = await UserService.findUserByUsername(decodedUsername);
+    appAssert(user, NOT_FOUND, 'User not found');
+
+    res.status(OK).json(user);
+  }
+);
+
+/**
+ * Update a user's account details.
+ */
 export const updateUser = catchError(
   async (req: Request, res: Response): Promise<void> => {
     const { id } = req.params;
@@ -58,7 +108,9 @@ export const updateUser = catchError(
   }
 );
 
-// ADMIN: DELETE user
+/**
+ * Delete a user (admin only).
+ */
 export const deleteUser = catchError(
   async (req: Request, res: Response): Promise<void> => {
     const { id } = req.params;
@@ -74,7 +126,9 @@ export const deleteUser = catchError(
   }
 );
 
-// ADMIN: CREATE USER
+/**
+ * Create a new user (admin only).
+ */
 export const createUser = catchError(
   async (req: Request, res: Response): Promise<void> => {
     const newUser = await UserService.createUser(req.body);
@@ -82,7 +136,9 @@ export const createUser = catchError(
   }
 );
 
-// USER: JOIN EVENT
+/**
+ * Add the current user to an event.
+ */
 export const joinEvent = catchError(
   async (req: Request, res: Response): Promise<void> => {
     const { eventId } = req.params;
@@ -98,7 +154,9 @@ export const joinEvent = catchError(
   }
 );
 
-// USER: LEAVE EVENT
+/**
+ * Remove the current user from an event.
+ */
 export const leaveEvent = catchError(
   async (req: Request, res: Response): Promise<void> => {
     const { eventId } = req.params;
@@ -114,21 +172,19 @@ export const leaveEvent = catchError(
   }
 );
 
+/**
+ * Change a user's password.
+ */
 export const changeUserPassword = catchError(
   async (req: Request, res: Response): Promise<void> => {
     const { id } = req.params;
     const { currentPassword, newPassword } = req.body;
 
-    try {
-      const result = await UserService.changePassword(
-        id,
-        currentPassword,
-        newPassword
-      );
-      res.status(200).json(result);
-    } catch (error: any) {
-      console.error('Password update error:', error);
-      res.status(400).json({ error: error.message });
-    }
+    const result = await UserService.changePassword(
+      id,
+      currentPassword,
+      newPassword
+    );
+    res.status(OK).json(result);
   }
 );

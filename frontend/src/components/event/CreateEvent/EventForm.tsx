@@ -1,11 +1,28 @@
 import axios from 'axios';
 import React, { useState, ChangeEvent, FormEvent, useEffect } from 'react';
 import { useNavigate } from 'react-router-dom'; // Import navigate hook
-import { useAppSelector } from '../../../hooks/useAuth';
-import { useEventForm, EventTheme } from '../../../hooks/useEventFormData';
+import { useAppSelector } from '@/hooks/useAuth';
+import { EventTheme, useEventForm } from '@/hooks/useEventFormData';
+import { generatePath } from 'react-router-dom';
+import { RoutePath } from '@/constants/route.constants';
+export interface EventData {
+  title: string;
+  location: 'Ho Chi Minh' | 'Ha Noi';
+  description: string;
+  startTime: string;
+  endTime: string;
+  date: string;
+  theme?: string;
+  type: 'Public' | 'Private';
+  status?: string;
+  imageUrl?: string;
+  imageFile?: File;
+  organizerId: string;
+}
 
 const EventForm: React.FC = () => {
   const { user } = useAppSelector((s) => s.auth);
+
   const navigate = useNavigate();
 
   const today = new Date().toISOString().split('T')[0];
@@ -24,7 +41,8 @@ const EventForm: React.FC = () => {
     submit,
   } = useEventForm({
     organizerId: user?._id || '',
-    onSuccess: (id: string) => navigate(`/EventForm/EventView/${id}`),
+    onSuccess: (id: string) =>
+      navigate(generatePath(RoutePath.EVENT_VIEW, { id })),
   });
 
   const handleSubmit = (e: FormEvent) => {
@@ -43,7 +61,7 @@ const EventForm: React.FC = () => {
               <span
                 className={`w-8 h-8 flex items-center justify-center rounded-full border-2 ${
                   step === 1
-                    ? 'border-white bg-white text-blue-700'
+                    ? 'border-white bg-white text-blue-400'
                     : 'border-white'
                 } font-bold`}
               >
@@ -55,7 +73,7 @@ const EventForm: React.FC = () => {
               <span
                 className={`w-8 h-8 flex items-center justify-center rounded-full border-2 ${
                   step === 2
-                    ? 'border-white bg-white text-blue-700'
+                    ? 'border-white bg-white text-blue-400'
                     : 'border-white'
                 } font-bold`}
               >
@@ -93,23 +111,20 @@ const EventForm: React.FC = () => {
                     <label className="block text-gray-700">
                       Event Location
                     </label>
-                    <input
-                      type="text"
+                    <select
                       name="location"
                       value={data.location}
                       onChange={handleChange}
-                      placeholder="Enter event location"
                       className={`mt-1 w-full border rounded-md px-3 py-2 focus:outline-none ${
                         errors.location
                           ? 'border-red-500'
                           : 'focus:ring-2 focus:ring-blue-400'
                       }`}
-                    />
-                    {errors.location && (
-                      <p className="text-red-500 text-sm mt-1">
-                        {errors.location}
-                      </p>
-                    )}
+                    >
+                      <option value="">Select a location</option>
+                      <option value="Ho Chi Minh">Ho Chi Minh</option>
+                      <option value="Ha Noi">Ha Noi</option>
+                    </select>
                   </div>
 
                   <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
@@ -257,7 +272,6 @@ const EventForm: React.FC = () => {
                     >
                       <option>Coming Soon</option>
                       <option>Ongoing</option>
-                      <option>Completed</option>
                     </select>{' '}
                     {errors.status && (
                       <p className="text-red-500 text-sm mt-1">
@@ -299,6 +313,73 @@ const EventForm: React.FC = () => {
           </div>
         </div>
       </main>
+
+      {/* Footer */}
+      <footer className="bg-blue-300 py-6 mt-auto">
+        <div className="max-w-7xl mx-auto text-gray-800 grid grid-cols-2 md:grid-cols-6 gap-4 px-6">
+          <div className="col-span-2">
+            <h3 className="font-bold text-xl text-white">PlanBro?</h3>
+            <p className="text-white text-sm">
+              Event Planning & Management System
+            </p>
+          </div>
+          <div>
+            <h4 className="font-semibold text-white">Main</h4>
+            <ul className="space-y-1 text-white text-sm">
+              <li>
+                <a href="#">Home</a>
+              </li>
+              <li>
+                <a href="#">Manage Events</a>
+              </li>
+              <li>
+                <a href="#">Invitations</a>
+              </li>
+              <li>
+                <a href="#">Discussion Board</a>
+              </li>
+              <li>
+                <a href="#">Notifications</a>
+              </li>
+            </ul>
+          </div>
+          <div>
+            <h4 className="font-semibold text-white">Pages</h4>
+            <ul className="space-y-1 text-white text-sm">
+              <li>
+                <a href="#">Contact</a>
+              </li>
+              <li>
+                <a href="#">Terms & Conditions</a>
+              </li>
+              <li>
+                <a href="#">Privacy Policy</a>
+              </li>
+            </ul>
+          </div>
+          <div>
+            <h4 className="font-semibold text-white">Utilities</h4>
+            <ul className="space-y-1 text-white text-sm">
+              <li>
+                <a href="#">Style Guide</a>
+              </li>
+              <li>
+                <a href="#">Instructions</a>
+              </li>
+              <li>
+                <a href="#">Licenses</a>
+              </li>
+              <li>
+                <a href="#">Changelog</a>
+              </li>
+            </ul>
+          </div>
+        </div>
+        <div className="mt-4 text-center text-white text-xs">
+          © 2024 Cleaners, All Rights Reserved. Powered By Webflow Built By Rick
+          Mummery
+        </div>
+      </footer>
     </div>
   );
 };

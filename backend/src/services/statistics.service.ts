@@ -1,27 +1,36 @@
 import Event from "@/models/events.model";
 import Invitation from "@/models/invitation.model";
 import Discussion from "@/models/discussion.model";
-// import Notification from "@/models/no";
+import Notification from "@/models/notification.model";
 import User from "@/models/users.model";
 import { formatResponseTime } from "@/helpers/time.helpers";
+import {
+    NotificationStatus,
+    NotificationType,
+} from "@/enums/notification.enums";
+import { InvitationStatus } from "@/enums/invitation.enums";
 
 export const getAllStat = async () => {
     // Retrieve all statistics simultaneously
-    // const [eventStats, invitationStats, discussionStats, notificationStats, userStats] = await Promise.all([
-    const [eventStats, invitationStats, discussionStats, userStats] =
-        await Promise.all([
-            getEventStats(),
-            getInvitationStats(),
-            getDiscussionStats(),
-            // getNotificationStats(),
-            getUserStats(),
-        ]);
+    const [
+        eventStats,
+        invitationStats,
+        discussionStats,
+        notificationStats,
+        userStats,
+    ] = await Promise.all([
+        getEventStats(),
+        getInvitationStats(),
+        getDiscussionStats(),
+        getNotificationStats(),
+        getUserStats(),
+    ]);
 
     return {
         events: eventStats,
         invitations: invitationStats,
         discussions: discussionStats,
-        // notifications: notificationStats,
+        notifications: notificationStats,
         users: userStats,
     };
 };
@@ -38,9 +47,30 @@ export const getEventStats = async () => {
 
     // Retrieve most attended events and top event organizers (example assumes attendance model)
     const mostAttendedEvents = await Event.aggregate([
-        { $project: { name: 1, participantCount: { $size: "$participants" } } },
-        { $sort: { participantCount: -1 } }, // Sort events by participant count in descending order
-        { $limit: 5 }, // Limit to top 5 events
+        {
+            $lookup: {
+                from: "groups",
+                localField: "_id",
+                foreignField: "eventId",
+                as: "groups",
+            },
+        },
+        {
+            $addFields: {
+                participantCount: {
+                    $sum: {
+                        $map: {
+                            input: "$groups",
+                            as: "group",
+                            in: { $size: "$$group.userIds" },
+                        },
+                    },
+                },
+            },
+        },
+        { $project: { name: 1, participantCount: 1 } },
+        { $sort: { participantCount: -1 } },
+        { $limit: 5 },
     ]);
 
     const topEventOrganizers = await Event.aggregate([
@@ -65,13 +95,13 @@ export const getEventStats = async () => {
  */
 export const getInvitationStats = async () => {
     const totalInvitations = await Invitation.countDocuments();
-    const accepted = await Invitation.countDocuments({ status: "accepted" });
-    const declined = await Invitation.countDocuments({ status: "declined" });
+    const accepted = await Invitation.countDocuments({ rsvpStatus: InvitationStatus.ACCEPTED });
+    const declined = await Invitation.countDocuments({ rsvpStatus: InvitationStatus.DECLINED });
     const pending = totalInvitations - accepted - declined;
 
     // Calculate average response time (assuming invitations have a 'createdAt' and 'updatedAt' field)
     const responseTimes = await Invitation.aggregate([
-        { $match: { status: "accepted" } },
+        { $match: { rsvpStatus: InvitationStatus.ACCEPTED } },
         {
             $project: {
                 responseTime: { $subtract: ["$updatedAt", "$createdAt"] },
@@ -133,17 +163,34 @@ export const getDiscussionStats = async () => {
 /**
  * Retrieve notification statistics
  */
-// export const getNotificationStats = async () => {
-//     const totalNotifications = await Notification.countDocuments();
-//     const sent = await Notification.countDocuments({ status: "sent" });
-//     const failed = await Notification.countDocuments({ status: "failed" });
+export const getNotificationStats = async () => {
+    const totalNotifications = await Notification.countDocuments();
+    const unread = await Notification.countDocuments({
+        status: NotificationStatus.UNREAD,
+    });
 
-//     return {
-//         total: totalNotifications,
-//         sent,
-//         failed,
-//     };
-// };
+    const reminder = await Notification.countDocuments({
+        type: NotificationType.REMINDER,
+    });
+    const updated = await Notification.countDocuments({
+        type: NotificationType.UPDATE,
+    });
+    const cancelled = await Notification.countDocuments({
+        type: NotificationType.CANCEL,
+    });
+    const general = await Notification.countDocuments({
+        type: NotificationType.GENERAL,
+    });
+
+    return {
+        total: totalNotifications,
+        unread,
+        reminder,
+        updated,
+        cancelled,
+        general,
+    };
+};
 
 /**
  * Retrieve user statistics including active users and new users per period

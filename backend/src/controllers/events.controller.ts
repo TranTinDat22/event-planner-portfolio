@@ -2,87 +2,140 @@ import { Request, Response } from 'express';
 import catchError from '@/utils/catchErrors';
 import EventService from '@/services/events.service';
 import { OK, CREATED } from '@/constants/http';
-import { eventSchema } from '@/models/events.model';
+import EventModel from '@/models/events.model';
 
-// Get all events
+/**
+ * Controller to get all events.
+ */
 export const getAllEvents = catchError(async (req: Request, res: Response) => {
   const events = await EventService.getAllEvents();
   res.status(OK).json(events);
 });
 
-// Get event by ID
+/**
+ * Controller to get an event's image by it's id.
+ */
+export const getEventImage = catchError(async(req: Request, res: Response) => {
+  const event = await EventModel.findById(req.params.id);
+
+  if(!event || !event.imageUrl || !event.imageUrl.data) {
+    return;
+  }
+
+  res.set('Content-Type', event?.imageUrl?.contentType.toString());
+  res.send(event?.imageUrl?.data);
+});
+
+/**
+ * Controller to get an event by its ID.
+ */
 export const getEventById = catchError(async (req: Request, res: Response) => {
-  const event = await EventService.getEventById(req.params.id);
+  const { id } = req.params;
+  const event = await EventService.getEventById(id);
   res.status(OK).json(event);
 });
 
-// Get events by organizer
+/**
+ * Controller to get events by organizer ID.
+ */
 export const getEventsByOrganizerId = catchError(
   async (req: Request, res: Response) => {
-    const events = await EventService.getEventsByOrganizer(
-      req.params.organizer_id
-    );
+    const { organizerId } = req.params;
+    const events = await EventService.getEventsByOrganizer(organizerId);
     res.status(OK).json(events);
   }
 );
 
-// Get events by attendee
+/**
+ * Controller to get events by attendee ID.
+ */
 export const getEventsByAttendeesId = catchError(
   async (req: Request, res: Response) => {
-    const events = await EventService.getEventsByAttendee(
-      req.params.attendee_id
-    );
+    const { attendeeId } = req.params;
+    const events = await EventService.getEventsByAttendee(attendeeId);
     res.status(OK).json(events);
   }
 );
 
-// Create new event
+/**
+ * Controller to create a new event.
+ */
 export const createEvent = catchError(async (req: Request, res: Response) => {
-  const eventData = {
-    ...req.body,
-    image_url: req.file?.filename || undefined, // Add this line
-  };
+  // 1. Start with everything that came in the body:
+  const eventData: any = { ...req.body };
 
+  // 2. If multer found a file, stash it as a Buffer + contentType
+  if (req.file) {
+    eventData.imageUrl = {
+      data: req.file.buffer,        // the raw bytes
+      contentType: req.file.mimetype // e.g. "image/png"
+    };
+  }
+
+  // 3. Delegate to the service, create new event
   const newEvent = await EventService.createEvent(eventData);
-  res.status(CREATED).json(newEvent);
+
+  // 4. Construct a public URL for the client to fetch that image later
+  //    (we'll wire up GET /api/events/:id/image in your router/controller)
+  const imageUrl = req.file
+    ? `${req.protocol}://${req.get('host')}/api/events/${newEvent._id}/image`
+    : undefined;
+
+  // 5. Return the saved document *plus* the imageUrl
+  res.status(CREATED).json({
+    ...newEvent.toObject(),  // spread your full document
+    imageUrl                // override/add this helper field
+  });
 });
 
-// Add attendee to event
+/**
+ * Controller to add an attendee to an event.
+ */
 export const addAttendee = catchError(async (req: Request, res: Response) => {
-  const { event_id, user_id } = req.params;
-  const updatedEvent = await EventService.addAttendee(event_id, user_id);
+  const { eventId, userId } = req.params;
+  const updatedEvent = await EventService.addAttendee(eventId, userId);
   res.status(OK).json(updatedEvent);
 });
 
-// Delete event
+/**
+ * Controller to delete an event by its ID.
+ */
 export const deleteEvent = catchError(async (req: Request, res: Response) => {
-  await EventService.deleteEvent(req.params.id);
-  res.status(OK).json({ message: 'Successfully deleted your event' });
+  const { id } = req.params;
+  await EventService.deleteEvent(id);
+  res.status(OK).json({ message: "Successfully deleted your event" });
 });
 
-// Delete event by organizer
+/**
+ * Controller to delete an event by organizer ID and event ID.
+ */
 export const deleteEventByOrganizerId = catchError(
   async (req: Request, res: Response) => {
-    const { organizer_id, event_id } = req.params;
+    const { organizerId, eventId } = req.params;
     const deletedEvent = await EventService.deleteEventByOrganizer(
-      event_id,
-      organizer_id
+      eventId,
+      organizerId
     );
     res.status(OK).json(deletedEvent);
   }
 );
 
-// Remove attendee from event
+/**
+ * Controller to remove an attendee from an event.
+ */
 export const deleteAttendee = catchError(
   async (req: Request, res: Response) => {
-    const { event_id, user_id } = req.params;
-    const updatedEvent = await EventService.removeAttendee(event_id, user_id);
+    const { eventId, userId } = req.params;
+    const updatedEvent = await EventService.removeAttendee(eventId, userId);
     res.status(OK).json(updatedEvent);
   }
 );
 
-// Update event
+/**
+ * Controller to update an event by its ID.
+ */
 export const updateEvent = catchError(async (req: Request, res: Response) => {
-  const event = await EventService.updateEvent(req.params.id, req.body);
+  const { id } = req.params;
+  const event = await EventService.updateEvent(id, req.body);
   res.status(OK).json(event);
 });

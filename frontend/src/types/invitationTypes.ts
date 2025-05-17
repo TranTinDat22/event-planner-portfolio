@@ -1,8 +1,20 @@
-export interface Invitation extends Document {
-  _id: string;
-  title: string;
-  date?: Date;
-  description: string;
-  createdAt?: Date;
-  rsvpStatus: boolean;
-}
+import { User } from "./userTypes";
+  
+  export interface Invitation {
+    _id: string;
+    title: string;
+    description: string;
+    senderId: string;
+    receiverId: User;
+    rsvpStatus: string; // Add more if needed
+    event: {
+        _id: string,
+        title: string,
+    },
+    date: string;
+    createdAt: string;
+    updatedAt?: string;
+    __v: number;
+    expiresAt?: string;
+  }
+  

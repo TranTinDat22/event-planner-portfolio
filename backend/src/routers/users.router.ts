@@ -1,44 +1,59 @@
-import express from 'express';
-
+import express from "express";
 import {
-  getCurrentUser,
-  getUserById,
-  getUserByName,
-  createUser,
-  deleteUser,
-  updateUser,
-  joinEvent,
-  leaveEvent,
-  changeUserPassword,
-} from '@/controllers/users.controller';
+    getCurrentUser,
+    getUserById,
+    getUserByName,
+    getUserByUsername,
+    getAllUsers,
+    createUser,
+    deleteUser,
+    updateUser,
+    joinEvent,
+    leaveEvent,
+    changeUserPassword,
+    getUserImage,
+} from "@/controllers/users.controller";
 
 const router = express.Router();
 
-// Let the controller handle the response
+// ==================== User Routes ====================
 
-// Get current user
-router.get('/me', getCurrentUser);
+// Get the currently authenticated user
+router.get("/me", getCurrentUser);
+
+// Get user avatar
+router.get("/:id/avatar", getUserImage);
 
 // Get user by ID
-router.get('/id/:id', getUserById);
+router.get("/id/:id", getUserById);
 
 // Get user by name
-router.get('/name/:name', getUserByName);
+router.get("/name/:name", getUserByName);
 
-// Create user
-router.post('/create', createUser);
+// Get user by username
+router.get("/username/:username", getUserByUsername);
 
-// Delete user
-router.delete('/delete/:id', deleteUser);
+// Get all users
+router.get("/all", getAllUsers);
 
-// Update user
-router.patch('/update/:id', updateUser);
+// Create a new user
+router.post("/create", createUser);
 
-// Join and Leave events routes
-router.post('/join/:eventId', joinEvent);
-router.post('/leave/:eventId', leaveEvent);
+// Delete a user by ID
+router.delete("/delete/:id", deleteUser);
 
-//Update password
-router.patch('/password/:id', changeUserPassword);
+// Update a user by ID
+router.patch("/update/:id", updateUser);
+
+// Change user password by ID
+router.patch("/password/:id", changeUserPassword);
+
+// ==================== Event Participation Routes ====================
+
+// Join an event
+router.post("/join/:eventId", joinEvent);
+
+// Leave an event
+router.post("/leave/:eventId", leaveEvent);
 
 export default router;

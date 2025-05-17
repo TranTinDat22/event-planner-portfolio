@@ -1,102 +1,163 @@
 import '@/pages/events/event.css';
-import { useNavigate } from 'react-router-dom';
+import { navigate } from '@/helpers/navigate';
+import { useLocation } from 'react-router-dom';
 import { useEffect, useState } from 'react';
-import { useParams } from 'react-router-dom';
+import { useNavigate, useParams } from 'react-router-dom';
 import { useAppSelector } from '@/hooks/useAuth';
 import Banner from '@/components/layout/Banner';
-import axios from 'axios';
+import EventDetailButtons from './EventDetailButtons';
+import {
+  eventsApi,
+  userApi,
+  requestsApi,
+  invitationsApi,
+  groupApi,
+  notificationApi,
+} from '@/constants/api';
+import { Event } from '@/types/eventTypes';
+import AttendeeTable from './AttendeeTable';
 
 const EventDetails = () => {
-  const navigate = useNavigate();
-
-  const { id } = useParams(); // Grab the event ID from URL
+  const { id } = useParams();
   const { user } = useAppSelector((state) => state.auth);
-
-  const [event, setEvent] = useState<any>(null);
+  const [event, setEvent] = useState<Event | null>(null);
   const [organizer, setOrganizer] = useState<any>(null);
+  const [isAttendee, setIsAttendee] = useState<boolean>(false);
+  const [invitations, setInvitations] = useState<any[]>([]);
+  const [requests, setRequests] = useState<any[]>([]);
 
-  console.log(id);
-
-  const fetchEvent = async () => {
-    console.log('fetch event reached');
+  const fetchInvitations = async () => {
     try {
-      const response = await axios.get(
-        `http://localhost:4000/api/events/${id}`,
-        { withCredentials: true }
-      );
-      console.log(response);
-      setEvent(response.data);
-    } catch (error) {
-      console.error(error);
+      const invitationsRes = await invitationsApi.get(`/event/${id}`, {
+        withCredentials: true,
+      });
+
+      console.log('Fetched invitations:', invitationsRes.data);
+      setInvitations(invitationsRes.data);
+    } catch (err) {
+      console.error('Failed to fetch invitations:', err);
+      setInvitations([]);
     }
   };
 
-  const fetchOrganizer = async () => {
-    console.log('fetch organizer reached');
+  const fetchRequests = async () => {
     try {
-      const response = await axios.get(
-        `http://localhost:4000/api/users/id/${event.organizer_id}`,
-        { withCredentials: true }
-      );
-      console.log(response);
-      setOrganizer(response.data);
-    } catch (error) {
-      console.error(error);
+      const requestsRes = await requestsApi.get(`/event/${id}`, {
+        withCredentials: true,
+      });
+
+      console.log('Fetched requests:', requestsRes.data);
+      setRequests(requestsRes.data);
+    } catch (err) {
+      console.error('Failed to fetch requests:', err);
+      setRequests([]);
     }
   };
 
   useEffect(() => {
-    if (id) {
-      fetchEvent();
-    }
-  }, [id]);
+    if (!id) return;
 
-  useEffect(() => {
-    if (event && event.organizer_id) {
-      fetchOrganizer();
-    }
-  }, [event]); // Only run when 'event' has been fetched
+    const getEventAndOrganizer = async () => {
+      try {
+        const eventRes = await eventsApi.get(`/${id}`);
+        console.log(eventRes.data);
+        setEvent(eventRes.data);
+
+        const organizerRes = await userApi.get(
+          `/id/${eventRes.data.organizerId}`
+        );
+        setOrganizer(organizerRes.data);
+      } catch (err) {
+        console.error(err);
+      }
+    };
+
+    const checkIfUserIsAttendee = async () => {
+      try {
+        const groupRes = await groupApi.get(`/${id}`);
+        const userIds = groupRes.data.userIds;
+        const isAttendee = userIds.some((u: any) => u._id === user?._id);
+        setIsAttendee(isAttendee);
+      } catch (err) {
+        console.error('Error checking attendee status:', err);
+      }
+    };
+
+    fetchInvitations();
+    fetchRequests();
+    getEventAndOrganizer();
+    checkIfUserIsAttendee();
+  }, [id, user?._id]);
 
   if (!event) return <div className="text-center mt-8">Loading event...</div>;
   if (!organizer)
     return <div className="text-center mt-8">Loading organizer...</div>;
 
-  console.log(event.organizer_id);
-
-  // Check the Event Type is Public/Private
   const isPublic = event.type === 'Public';
-  // Check the current user is organizer or not
   const isOrganizer = user?._id === organizer._id;
 
-  const handleReturn = () => {
-    // Navigate to My Events Page
-    navigate('/MyEvent');
+  const handleRSVPStatusChange = async (requestId: any, decision: any, userId: any) => {
+    try {
+      // Step 1: Update request status
+      await requestsApi.patch(
+        `/${requestId}/${decision}`,
+        {},
+        { withCredentials: true }
+      );
+
+      // Step 2: If accepted, add the user to the group
+      if (decision === 'accept') {
+        await groupApi.post(
+          '/add-user',
+          { eventId: id, userId: userId },
+          { withCredentials: true }
+        );
+      }
+
+      // Step 3: Send notification to the attendee
+      const notificationPayload = {
+        title: 'Join Request Update',
+        description:
+          decision === 'accept'
+            ? `Your request to join the event has been accepted!`
+            : `Your request to join the event has been declined.`,
+        receiverId: userId,
+        event: id,
+      };
+
+      const notificationRes = await notificationApi.post(
+        '/general',
+        notificationPayload,
+        { withCredentials: true }
+      );
+
+      console.log(
+        `RSVP notification sent to user (${userId}):`,
+        notificationRes.status
+      );
+
+      // Step 4: UI feedback and refresh
+      alert(
+        `You have ${
+          decision === 'accept' ? 'accepted' : 'declined'
+        } the request.`
+      );
+      fetchRequests();
+    } catch (err) {
+      console.error('Error updating RSVP or sending notification:', err);
+      alert('Failed to update RSVP status.');
+    }
   };
 
   return (
     <section className="event-details-container">
       <Banner title="View Event Details" />
+      {/* Edit Event Button */}
+      {isOrganizer && <EventDetailButtons type="Edit Event" event={event} />}
+
       <div className="event-detail-header">
         {/* Back Button */}
-        <button
-          onClick={handleReturn}
-          className="lg:ml-10 py-1 hover:bg-black/5 rounded-[100px] hover:cursor-pointer"
-        >
-          <svg
-            xmlns="http://www.w3.org/2000/svg"
-            fill="none"
-            viewBox="0 0 24 24"
-            strokeWidth={1.5}
-            stroke="#3999BF"
-            className="size-6"
-          >
-            <path
-              strokeLinecap="round"
-              strokeLinejoin="round"
-              d="M15.75 19.5 8.25 12l7.5-7.5"
-            />
-          </svg>
-        </button>
+        <EventDetailButtons type="Back Button" />
 
         <div className="flex flex-col items-center space-y-1">
           {/* Title and Tag Grouped */}
@@ -107,7 +168,7 @@ const EventDetails = () => {
 
           {/* User Role */}
           <div className="user-role text-center">
-            {isOrganizer ? '(Organizer)' : 'Attendee'}
+            {isOrganizer ? '(Organizer)' : '(Attendee)'}
           </div>
 
           {/* Date & Time */}
@@ -141,7 +202,7 @@ const EventDetails = () => {
                 <div>
                   <span className="font-bold">Time:</span>
                   <span className="ml-1 font-normal">
-                    {event.start_time} - {event.end_time}
+                    {event.startTime} - {event.endTime}
                   </span>
                 </div>
               </div>
@@ -170,18 +231,20 @@ const EventDetails = () => {
           {/* Event Image */}
           <div className="w-full aspect-[2.2] object-cover rounded-[20px]">
             {/* Event Image */}
-            {event.image_url && (
               <img
-                src={`http://localhost:4000/uploads/events/${event.image_url}`}
+                src={`http://localhost:4000/api/events/${event._id}/image`}
+                loading="lazy"
                 alt={event.title}
                 className="w-full aspect-[2.2] object-cover rounded-[20px]"
               />
-            )}
           </div>
         </div>
       </div>
       <div className="w-[80vw] pt-5 mx-auto lg:text-xl text-justify space-y-5">
-        <p>{event.description}</p>
+        <p>
+          <span className="text-cyan-500 font-bold">Description:</span>
+          <span className="text-black font-normal"> {event.description}</span>
+        </p>
 
         <p>
           <span className="text-cyan-500 font-bold">Location:</span>
@@ -199,16 +262,13 @@ const EventDetails = () => {
         <div className="w-[80vw] bg-cyan-500/5 rounded-[10px] flex flex-col items-center gap-3 px-6 py-4">
           <div className="text-cyan-500 lg:text-xl font-bold">Organizer</div>
 
-          <div
-            data-state="Enabled"
-            data-style="Surface"
-            className="min-h-10 px-4 py-1 rounded-[40px] outline-1 outline-cyan-500/30 flex relative justify-center items-center gap-2"
-          >
+          <div className="min-h-10 px-4 py-1 rounded-[40px] outline-1 outline-cyan-500/30 flex relative justify-center items-center gap-2">
             {/* Organizer avatar + username */}
             <div className="flex items-center gap-2">
               {organizer.avatar && (
                 <img
-                  src={`http://localhost:4000/uploads/avatars/${organizer.avatar}`}
+                  src={`http://localhost:4000/api/users/${organizer._id}/avatar`}
+                  loading="lazy"
                   alt="Organizer's Avatar"
                   className="w-6 h-6 rounded-full object-cover"
                 />
@@ -241,6 +301,45 @@ const EventDetails = () => {
             </p>
           </div>
         </div>
+      </div>
+
+      {/* Attendee Table for Organizer */}
+      {isOrganizer && isPublic && (
+        <div className="w-[80vw] mx-auto mb-5">
+          <AttendeeTable
+            eventType="Public"
+            invitations={invitations}
+            requests={requests}
+            onRSVPStatusChange={handleRSVPStatusChange}
+          />
+        </div>
+      )}
+      {isOrganizer && !isPublic && (
+        <div className="w-[80vw] mx-auto mb-5">
+          <AttendeeTable eventType="Private" invitations={invitations} />
+        </div>
+      )}
+
+      {/* Buttons */}
+      <div className="w-[80vw] mx-auto space-y-5 mb-5">
+        {isOrganizer && (
+          <div className="flex flex-wrap gap-2 lg:flex-nowrap">
+            {/* Invite User Button */}
+            <EventDetailButtons type="Invite User" event={event} />
+
+            {/* Discussion Button */}
+            <EventDetailButtons type="Discussion" />
+
+            {/* Delete Event button */}
+            <EventDetailButtons type="Delete" event={event} />
+          </div>
+        )}
+        {/* Request to Join Event button */}
+        {!isOrganizer && isPublic && !isAttendee && (
+          <EventDetailButtons type="Request" event={event} />
+        )}
+        {/* Discussion Button for Official Attendee */}
+        {!isOrganizer && isAttendee && <EventDetailButtons type="Discussion" />}
       </div>
     </section>
   );

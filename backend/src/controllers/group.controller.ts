@@ -1,76 +1,92 @@
-import { Request, Response } from 'express';
-import * as groupService from '@/services/group.service';
-import catchError from '@/utils/catchErrors';
-import { GroupModel } from '@/models/group.model';
+import { Request, Response } from "express";
+import GroupService from "@/services/group.service";
+import GroupModel from "@/models/group.model";
+import catchError from "@/utils/catchErrors";
+import { OK, CREATED } from "@/constants/http";
 
+/**
+ * Controller to create a new group for an event.
+ */
 export const createGroupController = catchError(
   async (req: Request, res: Response) => {
-    try {
-      const { event_id, user_ids } = req.body;
-      const group = await groupService.createGroup(event_id, user_ids);
-      res.status(201).json(group);
-    } catch (error) {
-      res.status(500).json({ error: 'Failed to create group' });
-    }
+    const { eventId, userIds } = req.body;
+    const group = await GroupService.createGroup(eventId, userIds);
+    res.status(CREATED).json(group);
   }
 );
 
+/**
+ * Controller to add a user to an existing group.
+ */
 export const addUserToGroupController = catchError(
   async (req: Request, res: Response) => {
-    try {
-      const { event_id, user_id } = req.body;
-      const updatedGroup = await groupService.addUserToGroup(event_id, user_id);
-      res.status(200).json(updatedGroup);
-    } catch (error) {
-      res.status(500).json({ error: 'Failed to add user to group' });
-    }
+    const { eventId, userId } = req.body;
+    const updatedGroup = await GroupService.addUserToGroup(eventId, userId);
+    res.status(OK).json(updatedGroup);
   }
 );
 
+/**
+ * Controller to get users by event ID.
+ */
 export const getUsersByEventController = catchError(
   async (req: Request, res: Response) => {
-    try {
-      const { eventId } = req.params;
-      const group = await groupService.getUsersByEvent(eventId);
-      res.status(200).json(group);
-    } catch (error) {
-      res.status(500).json({ error: 'Failed to get users' });
-    }
+    const { eventId } = req.params;
+    const group = await GroupService.getGroupByEventId(eventId);
+    res.status(OK).json(group);
   }
 );
 
-export const getEventsByUsers = catchError(
+/**
+ * Controller to get event IDs for the current user.
+ */
+export const getEventsByUserController = catchError(
   async (req: Request, res: Response) => {
-    // 1. Get the groups of events based on the user"s ID
-    const eventGroups = await GroupModel.find({ user_ids: req.userId }).lean();
+    const eventGroups = await GroupModel.find({
+      userIds: req.userId,
+    }).lean();
 
-    // 2. Get the events ID of each group
-    const eventIds = eventGroups.map((group) => group.event_id);
-
-    return res.status(200).json(eventIds); // Return eventIds as the response
+    const eventIds = eventGroups.map((group) => group.eventId);
+    res.status(OK).json(eventIds);
   }
 );
 
+/**
+ * Controller to remove a user from a group.
+ */
 export const removeUserFromGroupController = catchError(
   async (req: Request, res: Response) => {
-    try {
-      const { event_id, user_id } = req.body;
-      const group = await groupService.removeUserFromGroup(event_id, user_id);
-      res.status(200).json(group);
-    } catch (error) {
-      res.status(500).json({ error: 'Failed to remove user' });
-    }
+    const { eventId, userId } = req.body;
+    const group = await GroupService.removeUserFromGroup(eventId, userId);
+    res.status(OK).json(group);
   }
 );
 
+/**
+ * Controller to get paginated events for a user.
+ */
+export const getEventsForUserController = catchError(
+  async (req: Request, res: Response) => {
+    const { userId } = req.params;
+    const page = parseInt(req.query.page as string, 10) || 1;
+    const limit = parseInt(req.query.limit as string, 10) || 6;
+
+    const result = await GroupService.getEventsForUserService(
+      userId,
+      page,
+      limit
+    );
+    res.status(OK).json(result);
+  }
+);
+
+/**
+ * Controller to delete a group by event ID.
+ */
 export const deleteGroupController = catchError(
   async (req: Request, res: Response) => {
-    try {
-      const { eventId } = req.params;
-      await groupService.deleteGroup(eventId);
-      res.status(200).json({ message: 'Group deleted' });
-    } catch (error) {
-      res.status(500).json({ error: 'Failed to delete group' });
-    }
+    const { eventId } = req.params;
+    await GroupService.deleteGroup(eventId);
+    res.status(OK).json({ message: "Group deleted" });
   }
 );

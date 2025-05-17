@@ -1,6 +1,6 @@
 import React from 'react';
 import { navigate } from '@/helpers/navigate';
-
+import { RoutePath } from '@/constants/route.constants';
 type Props = {
   src: string;
   userId: string;
@@ -8,7 +8,7 @@ type Props = {
 
 const UserSection: React.FC<Props> = ({ src, userId }) => {
   const handleClick = (userId: string) => {
-    navigate(`/profile`); // Navigate to the user's personal UserDetail page
+    navigate(RoutePath.PROFILE); // Navigate to the user's personal UserDetail page
   };
 
   return (
