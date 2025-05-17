@@ -52,7 +52,7 @@ const [errorStats, setErrorStats] = useState<string | null>(null);
 
     const fetchInvitations = async () => {
         try {
-            const res = await invitationsApi.get(`/userId/${receiverId1}`, {
+            const res = await invitationsApi.get(`/user/${receiverId1}`, {
                 withCredentials: true,
             });
             console.log("Fetched data:", res.data, Array.isArray(res.data));
@@ -93,7 +93,9 @@ const [errorStats, setErrorStats] = useState<string | null>(null);
         setCalendarEvents(filtered);
     }, [selectedDate, events]);
 
-    const handleRSVP = async (invitationId, decision, userId) => {
+    const handleRSVP = async (invitationId: string,
+  decision: "accept" | "deny", // explicitly define allowed values
+  userId: string) => {
         try {
             await invitationsApi.patch(
                 `/${invitationId}/${decision}`,
