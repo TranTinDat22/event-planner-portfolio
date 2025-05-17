@@ -1,8 +1,9 @@
-import { Request, Response } from 'express';
-import catchError from '@/utils/catchErrors';
-import EventService from '@/services/events.service';
-import { OK, CREATED } from '@/constants/http';
-import EventModel from '@/models/events.model';
+import { Request, Response } from "express";
+import catchError from "@/utils/catchErrors";
+import EventService from "@/services/events.service";
+import { OK, CREATED } from "@/constants/http";
+import EventModel from "@/models/events.model";
+import SettingsService from "@/services/settings.service";
 
 /**
  * Controller to get all events.
@@ -15,14 +16,14 @@ export const getAllEvents = catchError(async (req: Request, res: Response) => {
 /**
  * Controller to get an event's image by it's id.
  */
-export const getEventImage = catchError(async(req: Request, res: Response) => {
+export const getEventImage = catchError(async (req: Request, res: Response) => {
   const event = await EventModel.findById(req.params.id);
 
-  if(!event || !event.imageUrl || !event.imageUrl.data) {
+  if (!event || !event.imageUrl || !event.imageUrl.data) {
     return;
   }
 
-  res.set('Content-Type', event?.imageUrl?.contentType.toString());
+  res.set("Content-Type", event?.imageUrl?.contentType.toString());
   res.send(event?.imageUrl?.data);
 });
 
@@ -64,12 +65,26 @@ export const createEvent = catchError(async (req: Request, res: Response) => {
   // 1. Start with everything that came in the body:
   const eventData: any = { ...req.body };
 
+  const organizerId = eventData.organizerId;
+  
   // 2. If multer found a file, stash it as a Buffer + contentType
   if (req.file) {
     eventData.imageUrl = {
-      data: req.file.buffer,        // the raw bytes
-      contentType: req.file.mimetype // e.g. "image/png"
+      data: req.file.buffer, // the raw bytes
+      contentType: req.file.mimetype, // e.g. "image/png"
     };
+  }
+
+  const settings = await SettingsService.getSettings();
+  const maxEventsPerUser = settings.maxEventsPerUser;
+
+  const currentEventsCount = await EventModel.countDocuments({ organizerId }); 
+
+   // 3. Check if the user has reached the limit
+  if (currentEventsCount >= maxEventsPerUser) {
+    return res.status(403).json({
+      message: `You have reached the max number of events (${maxEventsPerUser}).`,
+    });
   }
 
   // 3. Delegate to the service, create new event
@@ -78,13 +93,13 @@ export const createEvent = catchError(async (req: Request, res: Response) => {
   // 4. Construct a public URL for the client to fetch that image later
   //    (we'll wire up GET /api/events/:id/image in your router/controller)
   const imageUrl = req.file
-    ? `${req.protocol}://${req.get('host')}/api/events/${newEvent._id}/image`
+    ? `${req.protocol}://${req.get("host")}/api/events/${newEvent._id}/image`
     : undefined;
 
   // 5. Return the saved document *plus* the imageUrl
   res.status(CREATED).json({
-    ...newEvent.toObject(),  // spread your full document
-    imageUrl                // override/add this helper field
+    ...newEvent.toObject(), // spread your full document
+    imageUrl, // override/add this helper field
   });
 });
 
