@@ -49,7 +49,9 @@ export default class EventService {
    * Get all events, sorted by creation date (descending).
    */
   static async getAllEvents() {
-    return await EventModel.find({}).sort({ createdAt: -1 });
+    return await EventModel.find({})
+      .sort({ createdAt: -1 })
+      .select('-imageUrl');
   }
 
   /**
@@ -76,7 +78,9 @@ export default class EventService {
       BAD_REQUEST,
       'Invalid organizer ID'
     );
-    const events = await EventModel.find({ organizerId: organizerId });
+    const events = await EventModel
+      .find({ organizerId: organizerId })
+      .select('-imageUrl');
     appAssert(
       events.length > 0,
       NOT_FOUND,
@@ -95,9 +99,9 @@ export default class EventService {
       BAD_REQUEST,
       'Invalid attendee ID'
     );
-    const events = await EventModel.find({
-      attendees: new Types.ObjectId(attendeeId),
-    });
+    const events = await EventModel
+      .find({attendees: new Types.ObjectId(attendeeId),})
+      .select('-imageUrl');
     appAssert(
       events.length > 0,
       NOT_FOUND,
@@ -216,9 +220,9 @@ export default class EventService {
     const now = new Date();
 
     // Find events that are not already completed
-    const events = await EventModel.find({
-      status: { $ne: EventStatus.COMPLETED },
-    });
+    const events = await EventModel
+      .find({status: { $ne: EventStatus.COMPLETED },})
+      .select('-imageUrl');
 
     // Update status for each event as needed
     const updatedEvents = await Promise.all(

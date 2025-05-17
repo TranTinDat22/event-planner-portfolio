@@ -93,7 +93,7 @@ const [errorStats, setErrorStats] = useState<string | null>(null);
         setCalendarEvents(filtered);
     }, [selectedDate, events]);
 
-    const handleRSVP = async (invitationId, decision, userId) => {
+    const handleRSVP = async (invitationId: any, decision: any, userId: any) => {
         try {
             await invitationsApi.patch(
                 `/${invitationId}/${decision}`,

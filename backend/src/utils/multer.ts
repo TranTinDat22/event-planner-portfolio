@@ -1,27 +1,6 @@
 import multer from 'multer';
 import path from 'path';
 
-// // Configure storage settings for multer to store locally
-// const storage = multer.diskStorage({
-//     destination: (req, file, cb) => {
-//         // Determine the upload folder based on the field name
-//         let folder = UPLOAD_DIRS.others;
-
-//         if (file.fieldname === "avatar") {
-//             folder = UPLOAD_DIRS.avatar;
-//         } else if (file.fieldname === "events") {
-//             folder = UPLOAD_DIRS.events;
-//         }
-
-//         cb(null, folder);
-//     },
-//     filename: (req, file, cb) => {
-//         // Generate a unique filename using the current timestamp
-//         const uniqueName = `${Date.now()}-${file.originalname}`;
-//         cb(null, uniqueName);
-//     },
-// });
-
 // multer to store buffer images:
 const storage = multer.memoryStorage();
 
