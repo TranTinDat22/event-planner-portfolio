@@ -11,7 +11,6 @@ import {
     joinEvent,
     leaveEvent,
     changeUserPassword,
-    getUserImage,
 } from "@/controllers/users.controller";
 import multer from "@/utils/multer";
 
@@ -21,9 +20,6 @@ const router = express.Router();
 
 // Get the currently authenticated user
 router.get("/me", getCurrentUser);
-
-// Get user avatar
-router.get("/:id/avatar", getUserImage);
 
 // Get user by ID
 router.get("/id/:id", getUserById);

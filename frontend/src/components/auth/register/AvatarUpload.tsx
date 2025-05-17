@@ -2,17 +2,20 @@
 import React from "react";
 
 interface AvatarUploadProps {
-    avatar: File | null;
+    avatar: string | null;
     handleAvatarChange: (e: React.ChangeEvent<HTMLInputElement>) => void;
 }
 
-export default function AvatarUpload({ avatar, handleAvatarChange }: AvatarUploadProps) {
+export default function AvatarUpload({
+    avatar,
+    handleAvatarChange,
+}: AvatarUploadProps) {
     return (
         <div className="flex flex-col items-center mb-6">
             <div className="w-24 h-24 rounded-full bg-gray-200 mb-2 overflow-hidden">
                 {avatar ? (
                     <img
-                        src={URL.createObjectURL(avatar)}
+                        src={avatar}
                         alt="Avatar preview"
                         className="w-full h-full object-cover"
                     />

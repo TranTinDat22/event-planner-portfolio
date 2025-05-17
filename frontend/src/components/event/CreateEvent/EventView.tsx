@@ -49,7 +49,7 @@ const EventView = () => {
             <p className="text-gray-700 mt-4">{event.description}</p>
             {event.imageUrl && (
                 <img
-                    src={`http://localhost:4000/api/events/${event._id}/image`}
+                    src={event.imageUrl}
                     loading="lazy"
                     alt={event.title}
                     className="mt-6 rounded-lg"

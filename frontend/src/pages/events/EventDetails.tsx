@@ -232,7 +232,7 @@ const EventDetails = () => {
           <div className="w-full aspect-[2.2] object-cover rounded-[20px]">
             {/* Event Image */}
               <img
-                src={`http://localhost:4000/api/events/${event._id}/image`}
+                src={event.imageUrl}
                 loading="lazy"
                 alt={event.title}
                 className="w-full aspect-[2.2] object-cover rounded-[20px]"

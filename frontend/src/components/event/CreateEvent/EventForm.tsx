@@ -16,7 +16,6 @@ export interface EventData {
   type: 'Public' | 'Private';
   status?: string;
   imageUrl?: string;
-  imageFile?: File;
   organizerId: string;
 }
 

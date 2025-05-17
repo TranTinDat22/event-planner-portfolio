@@ -10,10 +10,7 @@ const WelcomeBanner: React.FC = () => {
   const { user } = useAppSelector((state) => state.auth);
   const displayName = user?.name || user?.username || 'User Name';
 
-  const avatarFilename = user?.avatar;
-  const avatarURL = avatarFilename
-    ? `http://localhost:4000/api/users/${user._id}/avatar`
-    : defaultAvatar;
+  const avatarFilename = user?.avatar ? user.avatar : defaultAvatar;
 
   const handleCreateNewEvent = () => {
     navigate(RoutePath.EVENT_FORM);
@@ -39,7 +36,7 @@ const WelcomeBanner: React.FC = () => {
         {/* Avatar */}
         <div className="w-20 h-20 sm:w-24 sm:h-24 rounded-full overflow-hidden border-2 border-sky-600 shadow-md">
           <img
-            src={avatarURL}
+            src={avatarFilename}
             loading="lazy"
             alt="User Avatar"
             className="w-full h-full object-cover"

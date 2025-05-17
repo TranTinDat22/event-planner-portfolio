@@ -28,20 +28,6 @@ export const getAllUsers = catchError(
 );
 
 /**
- * Get the user by image id
- */
-export const getUserImage = catchError(async (req: Request, res: Response) => {
-  const user = await UserModel.findById(req.params.id);
-
-  if (!user || !user.avatar || !user.avatar.data) {
-    return;
-  }
-
-  res.set('Content-Type', user?.avatar?.contentType.toString());
-  res.send(user?.avatar?.data);
-});
-
-/**
  * Get a user by their ID.
  */
 export const getUserById = catchError(

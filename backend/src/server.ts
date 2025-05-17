@@ -42,6 +42,10 @@ app.use(
 );
 app.use(cookieParser()); // Middleware to parse cookies
 
+// Middleware to serve static files
+app.use(express.json({ limit: "5mb" }));
+app.use(express.urlencoded({ extended: true, limit: "5mb" }));
+
 // Verify website status
 app.get(
     "/",

@@ -32,11 +32,7 @@ export type CreateAccountParams = {
   email: string;
   password: string;
   dateOfBirth: Date;
-  avatar?: {
-    data: Buffer;
-    contentType: string;
-  };
-
+  avatar?: string;
   userAgent?: string;
 };
 

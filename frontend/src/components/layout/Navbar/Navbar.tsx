@@ -15,9 +15,7 @@ const Navbar = () => {
     const userId = user?._id || "";
     const [isOpen, setIsOpen] = useState(false);
 
-    const avatarURL = user?.avatar
-        ? `http://localhost:4000/api/users/${userId}/avatar`
-        : defaultAvatar;
+    const avatarURL = user?.avatar ? user.avatar : defaultAvatar;
 
     return (
         <nav className="relative px-3 md:px-20">

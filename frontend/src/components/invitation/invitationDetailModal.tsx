@@ -11,6 +11,7 @@ type ModalProps = {
       title: string;
       date: string;
       type: string;
+      imageUrl?: string;
     } | null; // <- mark event as possibly null;
     sender?: {
       name: string;
@@ -57,7 +58,7 @@ const InvitationModal: React.FC<ModalProps> = ({
                   {invitation.event.type === 'Public' ? 'Public' : 'Private'}
                 </p>
                 <img
-                  src={`http://localhost:4000/api/events/${invitation.event._id}/image`}
+                  src={invitation.event.imageUrl}
                   loading="lazy"
                   alt="Event"
                   className="mt-6 rounded-lg"
