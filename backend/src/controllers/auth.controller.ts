@@ -40,8 +40,6 @@ export const registerHandler = catchErrors(async (req, res) => {
       contentType: req.file.mimetype, // e.g. "image/png"
     };
   }
-  console.log(registerInfo);
-  console.log('File received:', req.file);
 
   // 3. Save it into a request
   const request = registerSchema.parse({

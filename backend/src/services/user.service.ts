@@ -23,14 +23,14 @@ export default class UserService {
      * Get the current user's profile by ID.
      */
     static async getCurrentUser(userId: mongoose.Types.ObjectId) {
-        return await UserModel.findById(userId);
+        return await UserModel.findById(userId).select("-avatar");
     }
 
     /**
      * Get a user by their ID, excluding the password field.
      */
     static async getUserById(userId: string) {
-        return await UserModel.findById(userId).select("-password");
+        return await UserModel.findById(userId).select("-password -avatar");
     }
 
     /**
@@ -39,7 +39,7 @@ export default class UserService {
     static async getUserByName(name: string) {
         return await UserModel.find({
             name: new RegExp(name, "i"),
-        });
+        }).select("-password -avatar");
     }
 
     /**
@@ -48,7 +48,7 @@ export default class UserService {
     static async findUserByUsername(username: string) {
         return await UserModel.findOne({
             username: new RegExp(`^${username}$`, "i"),
-        });
+        }).select("-password -avatar");
     }
 
     /**
@@ -96,7 +96,7 @@ export default class UserService {
      * Get all users (admin only).
      */
     static async getAllUsers() {
-        return await UserModel.find({});
+        return await UserModel.find({}).select("-password -avatar");
     }
 
     /**
