@@ -42,6 +42,57 @@ export function useDiscussionData(userId: string) {
     (d) => d._id === selectedDiscussionId
   );
 
+  // Fetch discussions for both organizer and attendee
+  // A faster method to fetch all discussions by using Promise.all
+  const fetchAllDiscussions = async () => {
+    setLoading(true);
+    setError('');
+
+    try {
+      const [organizerRes, attendeeEventIds] = await Promise.all([
+        // Organizer's own discussions
+        discussionApi.get(`/organizer/${userId}`).catch((err) => {
+          console.warn('Failed to fetch organizer discussions:', err.message);
+          return { data: [] }; // fallback
+        }),
+
+        // Get event IDs for attendee
+        getAttendeeEvents().catch((err) => {
+          console.warn('Failed to get attendee events:', err.message);
+          return [];
+        }),
+      ]);
+
+      const attendeeDiscussionsResults = await Promise.allSettled(
+        attendeeEventIds.map((eventId) =>
+          discussionApi.get(`/event/${eventId}`)
+        )
+      );
+
+      const attendeeDiscussions = attendeeDiscussionsResults
+        .filter(
+          (res): res is PromiseFulfilledResult<any> =>
+            res.status === 'fulfilled'
+        )
+        .flatMap((res) => res.value.data);
+
+      const allDiscussionsRaw = [...organizerRes.data, ...attendeeDiscussions];
+
+      // Deduplicate using _id
+      const uniqueMap = new Map<string, Discussion>();
+      allDiscussionsRaw.forEach((d) => uniqueMap.set(d._id, d));
+      const allDiscussions = Array.from(uniqueMap.values());
+
+      setDiscussions(allDiscussions);
+    } catch (err: any) {
+      const { message } = handleAxiosError(err);
+      setError(message || 'Failed to fetch discussions');
+    } finally {
+      setLoading(false);
+    }
+  };
+
+  // A fallback method to fetch discussions if Promise.all fails
   const fetchDiscussions = async () => {
     setLoading(true);
     let organizerDiscussions: Discussion[] = [];
@@ -101,6 +152,7 @@ export function useDiscussionData(userId: string) {
     }
   };
 
+  // Fetch messages for the selected discussion
   const fetchMessages = async (discussionId: string) => {
     try {
       const res = await messageApi.get(`/${discussionId}`, {
@@ -120,6 +172,7 @@ export function useDiscussionData(userId: string) {
 
       if (!selectedDiscussion) return;
 
+      // Filter messages to get only those from the selected discussion
       // Organizer messages without parent → root messages
       const roots = messages.filter(
         (m) =>
@@ -175,15 +228,14 @@ export function useDiscussionData(userId: string) {
     }
   };
 
+  // Fetch events for the attendee
   const getAttendeeEvents = async (): Promise<string[]> => {
     try {
       const res = await groupApi.get(`/users/${userId}/events-from-groups`);
-
-      const eventsGroup = res.data.events;
-      console.log(eventsGroup);
-
-      return eventsGroup;
+      const eventIds = res.data?.events?.map((e: any) => e._id) || [];
+      return eventIds;
     } catch (err: any) {
+      console.warn('Failed to get attendee events:', err.message);
       return [];
     }
   };
@@ -198,6 +250,8 @@ export function useDiscussionData(userId: string) {
     }
   };
 
+  // Create a new message
+  // This function is used to create a new message in the discussion
   const createNewMessage = async (
     content: string,
     parentMessageId?: string
@@ -230,7 +284,7 @@ export function useDiscussionData(userId: string) {
   };
 
   useEffect(() => {
-    if (userId) fetchDiscussions();
+    if (userId) fetchAllDiscussions().catch(() => fetchDiscussions());
   }, [userId]);
 
   useEffect(() => {
