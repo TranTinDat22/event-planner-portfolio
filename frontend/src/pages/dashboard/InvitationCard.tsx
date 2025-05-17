@@ -127,15 +127,15 @@ const InvitationCard: React.FC<Props> = ({
           <h2 className="text-xs lg:text-xl font-bold truncate w-full lg:whitespace-normal ">
             {invitation.title}
           </h2>
-          <div className="flex items-center gap-1 lg:gap-2 mt-1 lg:mt-2">
-            {invitation.senderId && (
+          <div className="flex items-center mt-1 lg:mt-2">
+            {/* {invitation.senderId && (
               <img
                 src={`http://localhost:4000/api/users/${invitation.senderId}/avatar`}
                 loading="lazy"
                 alt="Sender"
                 className={` ${sender?.avatar && 'w-5 h-5 lg:w-9 lg:h-9 outline-1 outline-white rounded-full object-cover'}`}
               />
-            )}
+            )} */}
             <span className="text-xs lg:text-lg truncate">
               {sender?.name ?? invitation.senderId} (Sender)
             </span>
