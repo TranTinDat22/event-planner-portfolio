@@ -1,4 +1,4 @@
-import React from "react";
+import React from 'react';
 
 type ModalProps = {
   isOpen: boolean;
@@ -43,32 +43,33 @@ const InvitationModal: React.FC<ModalProps> = ({
         </div>
 
         <div className="space-y-4">
-
           <div>
             <h4 className="font-semibold">Event Details</h4>
             {invitation.event ? (
               <>
                 <p>Event: {invitation.event.title}</p>
                 <p>
-                  Date:{" "}
+                  Date:{' '}
                   {invitation.event.date
                     ? new Date(invitation.event.date).toLocaleString()
-                    : "No date"}
+                    : 'No date'}
                 </p>
                 <p>
-                  Status:{" "}
-                  {invitation.event.type === "Public" ? "Public" : "Private"}
+                  Status:{' '}
+                  {invitation.event.type === 'Public' ? 'Public' : 'Private'}
                 </p>
                 <img
                   src={`http://localhost:4000/api/events/${invitation.event._id}/image`}
+                  loading="lazy"
                   alt="Event"
                   className="mt-6 rounded-lg"
                 />
               </>
             ) : (
-              <p className="text-red-500">This event has been deleted or is no longer available.</p>
+              <p className="text-red-500">
+                This event has been deleted or is no longer available.
+              </p>
             )}
-
           </div>
 
           <div>
@@ -79,11 +80,11 @@ const InvitationModal: React.FC<ModalProps> = ({
         </div>
         {/* RSVP Status */}
         <div className="mt-6 flex justify-end">
-          {invitation.rsvpStatus === "pending" ? (
+          {invitation.rsvpStatus === 'pending' ? (
             <span className="text-yellow-500 font-semibold text-sm bg-yellow-100 px-3 py-1 rounded-full">
               RSVP Pending
             </span>
-          ) : invitation.rsvpStatus === "accepted" ? (
+          ) : invitation.rsvpStatus === 'accepted' ? (
             <span className="text-green-600 font-semibold text-sm bg-green-100 px-3 py-1 rounded-full">
               RSVP Accepted
             </span>
