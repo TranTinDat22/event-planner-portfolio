@@ -47,12 +47,12 @@ const PageNavigation: React.FC<PageNavigationProps> = ({
 
     return (
         <div className={`flex gap-2 ${className}`}>
-            <ul className="flex flex-col sm:flex-row list-none gap-3 sm:gap-6 md:gap-9">
+            <ul className="flex flex-wrap flex-col sm:flex-row list-none gap-3 sm:gap-6 md:gap-9">
                 {navItems.map((item: NavItem, index: number) => (
                     <li
                         key={index}
                         className="relative cursor-pointer"
-                        onMouseEnter={() => handleMouseEnter(index)}    
+                        onMouseEnter={() => handleMouseEnter(index)}
                         onMouseLeave={handleMouseLeave}
                     >
                         <span className="text-black hover:text-[#00B4D8] text-sm sm:text-base md:text-lg lg:text-xl font-medium font-['SF_Pro']">

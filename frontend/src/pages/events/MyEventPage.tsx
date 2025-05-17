@@ -1,11 +1,11 @@
 import React, { useEffect, useState } from "react";
-import { EventCard } from "@/components/event/MyEvent/EventCard";
-import { FiltersPanel } from "@/components/event/MyEvent/FilterPanel";
-import { SearchBar } from "@/components/event/MyEvent/SearchBar";
+import { EventCard } from "@/components/event/EventCard/EventCard";
+import { FiltersPanel } from "@/components/event/FilterPanel";
 import Banner from "@/components/layout/Banner";
 import { useAppSelector } from "@/hooks/useAuth";
 import { groupApi } from "@/constants/api";
 import { EventType } from "@/types/eventTypes";
+import SearchBar from "@/components/common/SearchBar";
 
 const MyEventsPage: React.FC = () => {
     const { user } = useAppSelector((state) => state.auth);
@@ -71,7 +71,10 @@ const MyEventsPage: React.FC = () => {
             <div className="flex w-full max-w-7xl mt-8 px-4 gap-6">
                 <FiltersPanel filters={filters} onChange={handleFilterChange} />
                 <div className="flex-1">
-                    <SearchBar value={searchTerm} onChange={setSearchTerm} />
+                    <SearchBar
+                        searchQuery={searchTerm}
+                        setSearchQuery={setSearchTerm}
+                    />
                     {loading ? (
                         <p>Loading events...</p>
                     ) : error ? (

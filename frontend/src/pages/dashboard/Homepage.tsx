@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from "react";
-import { EventCard } from "@/components/event/MyEvent/EventCard";
+import { EventCard } from "@/components/event/EventCard/EventCard";
 import WelcomeBanner from "@/components/layout/WelcomeBanner";
 import InvitationCard from "./InvitationCard";
 // import { Invitation } from '@/types/invitationTypes';
@@ -13,40 +13,44 @@ import { EventType } from "@/types/eventTypes";
 import { StatisticsType } from "@/types/statisticsType";
 
 interface Invitation {
-  _id: string;
-  title: string;
-  description: string;
-  createdAt: string;
+    _id: string;
+    title: string;
+    description: string;
+    createdAt: string;
 }
 
 const Homepage: React.FC = () => {
-  const [events, setEvents] = useState<EventType[]>([]);
-  const [loading, setLoading] = useState<boolean>(true);
-  const [error, setError] = useState<string | null>(null);
-  const { user } = useAppSelector((state) => state.auth);
-  const [limit] = useState(6);
-  const [selectedDate, setSelectedDate] = useState(new Date());
-  const [calendarEvents, setCalendarEvents] = useState<EventType[]>([]);
+    const [events, setEvents] = useState<EventType[]>([]);
+    const [loading, setLoading] = useState<boolean>(true);
+    const [error, setError] = useState<string | null>(null);
+    const { user } = useAppSelector((state) => state.auth);
+    const [limit] = useState(6);
+    const [selectedDate, setSelectedDate] = useState(new Date());
+    const [calendarEvents, setCalendarEvents] = useState<EventType[]>([]);
 
-  const [stats, setStats] = useState<{
-    totalEventsCreated: number;
-    totalInvitationsSent: number;
-    declinedRate: number;
-    acceptedRate: number;
-} | null>(null);
-const [loadingStats, setLoadingStats] = useState<boolean>(true);
-const [errorStats, setErrorStats] = useState<string | null>(null);
-  const [invitations, setInvitations] = useState<Invitation[]>([]);
-  const [loadingInvitations, setLoadingInvitations] = useState(true);
-  const receiverId1 = String(user?._id);
-  const userId = user?._id;
+    const [stats, setStats] = useState<{
+        totalEventsCreated: number;
+        totalInvitationsSent: number;
+        declinedRate: number;
+        acceptedRate: number;
+    } | null>(null);
+    const [loadingStats, setLoadingStats] = useState<boolean>(true);
+    const [errorStats, setErrorStats] = useState<string | null>(null);
+    const [invitations, setInvitations] = useState<Invitation[]>([]);
+    const [loadingInvitations, setLoadingInvitations] = useState(true);
+    const receiverId1 = String(user?._id);
+    const userId = user?._id;
 
     const fetchInvitations = async () => {
         try {
             const res = await invitationsApi.get(`/user/${receiverId1}`, {
                 withCredentials: true,
             });
-            console.log("Fetched invitation:", res.data, Array.isArray(res.data));
+            console.log(
+                "Fetched invitation:",
+                res.data,
+                Array.isArray(res.data)
+            );
             setInvitations(res.data);
         } catch (error) {
             console.error("Failed to fetch invitations", error);
@@ -84,9 +88,11 @@ const [errorStats, setErrorStats] = useState<string | null>(null);
         setCalendarEvents(filtered);
     }, [selectedDate, events]);
 
-    const handleRSVP = async (invitationId: string,
-  decision: "accept" | "deny", // explicitly define allowed values
-  userId: string) => {
+    const handleRSVP = async (
+        invitationId: string,
+        decision: "accept" | "deny", // explicitly define allowed values
+        userId: string
+    ) => {
         try {
             await invitationsApi.patch(
                 `/${invitationId}/${decision}`,
