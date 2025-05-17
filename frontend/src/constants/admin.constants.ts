@@ -2,6 +2,22 @@ import { RoutePath } from "@/constants/route.constants";
 
 export const AdminNavigation = {
     HOME: { label: "Home", path: RoutePath.DASHBOARD },
+
+    EVENT: {
+        label: "My Event",
+        path: RoutePath.EVENTS,
+    },
+
+    INVITATION: {
+        label: "Invitation Overview",
+        path: RoutePath.INVITATIONS,
+    },
+
+    NOTIFICATION: {
+        label: "Notification Center",
+        path: RoutePath.NOTIFICATIONS,
+    },
+
     MANAGEMENT: {
         label: "Management",
         path: RoutePath.STATISTICS,
@@ -18,21 +34,6 @@ export const AdminNavigation = {
             },
             { label: "Statistics", path: RoutePath.STATISTICS },
         ],
-    },
-
-    EVENT: {
-        label: "My Event",
-        path: RoutePath.EVENTS,
-    },
-
-    INVITATION: {
-        label: "Invitation Overview",
-        path: RoutePath.INVITATIONS,
-    },
-
-    NOTIFICATION: {
-        label: "Notification Center",
-        path: RoutePath.NOTIFICATIONS,
     },
 
     SETTINGS: {
