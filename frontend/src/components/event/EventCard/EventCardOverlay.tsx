@@ -1,7 +1,7 @@
 interface EventCardOverlayProps {
     isOrganizer: boolean;
     isPublic: boolean;
-    isAttendee: boolean;
+    isAttendee: boolean | undefined;
     handleInviteUsers: (e: React.MouseEvent) => void;
     handleRequestToJoin: (e: React.MouseEvent) => void;
     handleViewEventDetails: () => void;

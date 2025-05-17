@@ -1,9 +1,10 @@
-import { Request, Response } from "express";
-import catchError from "@/utils/catchErrors";
-import EventService from "@/services/events.service";
-import { OK, CREATED } from "@/constants/http";
-import EventModel from "@/models/events.model";
-import SettingsService from "@/services/settings.service";
+import { Request, Response } from 'express';
+import catchError from '@/utils/catchErrors';
+import EventService from '@/services/events.service';
+import { OK, CREATED } from '@/constants/http';
+import EventModel from '@/models/events.model';
+import SettingsService from '@/services/settings.service';
+import sharp from 'sharp';
 
 /**
  * Controller to get all events.
@@ -23,7 +24,7 @@ export const getEventImage = catchError(async (req: Request, res: Response) => {
     return;
   }
 
-  res.set("Content-Type", event?.imageUrl?.contentType.toString());
+  res.set('Content-Type', event?.imageUrl?.contentType.toString());
   res.send(event?.imageUrl?.data);
 });
 
@@ -66,21 +67,52 @@ export const createEvent = catchError(async (req: Request, res: Response) => {
   const eventData: any = { ...req.body };
 
   const organizerId = eventData.organizerId;
-  
+
   // 2. If multer found a file, stash it as a Buffer + contentType
   if (req.file) {
+    const compressedBuffer = await sharp(req.file.buffer)
+      .resize({ width: 800 }) // Resize to 800px width, maintain aspect ratio
+      .jpeg({ quality: 75 }) // Compress to 75% quality as JPEG
+      .toBuffer();
+
     eventData.imageUrl = {
-      data: req.file.buffer, // the raw bytes
-      contentType: req.file.mimetype, // e.g. "image/png"
+      data: compressedBuffer,
+      contentType: 'image/jpeg',
     };
   }
 
+  // Settings backend call to check if the user is allowed to create events
+  // as well as the server settings before creating an event
   const settings = await SettingsService.getSettings();
+
+  const disabledAccounts = settings.disabledAccounts;
+
+  const isPrivateAllowed = settings.allowPrivateEvents;
+  const isPublicAllowed = settings.allowPublicEvents;
+
+  if (eventData.type === 'Private' && !isPrivateAllowed) {
+    return res.status(403).json({
+      message: 'Private events are not allowed.',
+    });
+  }
+
+  if (eventData.type === 'Public' && !isPublicAllowed) {
+    return res.status(403).json({
+      message: 'Public events are not allowed.',
+    });
+  }
+
+  if (disabledAccounts.includes(organizerId)) {
+    return res.status(403).json({
+      message: 'Your account is disabled. Please contact support.',
+    });
+  }
+
   const maxEventsPerUser = settings.maxEventsPerUser;
 
-  const currentEventsCount = await EventModel.countDocuments({ organizerId }); 
+  const currentEventsCount = await EventModel.countDocuments({ organizerId });
 
-   // 3. Check if the user has reached the limit
+  // 3. Check if the user has reached the limit
   if (currentEventsCount >= maxEventsPerUser) {
     return res.status(403).json({
       message: `You have reached the max number of events (${maxEventsPerUser}).`,
@@ -93,7 +125,7 @@ export const createEvent = catchError(async (req: Request, res: Response) => {
   // 4. Construct a public URL for the client to fetch that image later
   //    (we'll wire up GET /api/events/:id/image in your router/controller)
   const imageUrl = req.file
-    ? `${req.protocol}://${req.get("host")}/api/events/${newEvent._id}/image`
+    ? `${req.protocol}://${req.get('host')}/api/events/${newEvent._id}/image`
     : undefined;
 
   // 5. Return the saved document *plus* the imageUrl
@@ -118,7 +150,7 @@ export const addAttendee = catchError(async (req: Request, res: Response) => {
 export const deleteEvent = catchError(async (req: Request, res: Response) => {
   const { id } = req.params;
   await EventService.deleteEvent(id);
-  res.status(OK).json({ message: "Successfully deleted your event" });
+  res.status(OK).json({ message: 'Successfully deleted your event' });
 });
 
 /**

@@ -33,10 +33,13 @@ const Homepage: React.FC = () => {
     const [loadingInvitations, setLoadingInvitations] = useState(true);
     const receiverId1 = String(user?._id);
     const userId = user?._id;
+    const [attendeeStatusMap, setAttendeeStatusMap] = useState<
+        Record<string, boolean>
+    >({});
 
     const fetchInvitations = async () => {
         try {
-            const res = await invitationsApi.get(`/user/${receiverId1}`, {
+            const res = await invitationsApi.get(`/user/${userId}`, {
                 withCredentials: true,
             });
             console.log(
@@ -83,8 +86,7 @@ const Homepage: React.FC = () => {
 
     const handleRSVP = async (
         invitationId: string,
-        decision: "accept" | "deny", // explicitly define allowed values
-        userId: string
+        decision: "accept" | "deny" // explicitly define allowed values
     ) => {
         try {
             await invitationsApi.patch(
@@ -144,6 +146,36 @@ const Homepage: React.FC = () => {
         dispatch(fetchStatistics());
     }, [dispatch]);
 
+    useEffect(() => {
+        if (!userId || events.length === 0) return;
+
+        const fetchAttendeeStatuses = async () => {
+            try {
+                // Assuming your API accepts multiple event IDs comma separated
+                const eventIds = events.map((e) => e._id).join(",");
+                const response = await groupApi.get(
+                    `/attendee-status?userId=${userId}&eventIds=${eventIds}`,
+                    { withCredentials: true }
+                );
+
+                // Assume API returns an array of attended event IDs
+                const attendedEventIds: string[] = response.data.attendedEvents;
+
+                // Map eventId -> true/false
+                const statusMap: Record<string, boolean> = {};
+                events.forEach((event) => {
+                    statusMap[event._id] = attendedEventIds.includes(event._id);
+                });
+
+                setAttendeeStatusMap(statusMap);
+            } catch (error) {
+                console.error("Failed to fetch attendee statuses", error);
+            }
+        };
+
+        fetchAttendeeStatuses();
+    }, [userId, events]);
+
     const acceptedRate =
         data.acceptedInvitations && data.totalInvitations
             ? data.acceptedInvitations / data.totalInvitations
@@ -169,8 +201,14 @@ const Homepage: React.FC = () => {
                     />
                     <div className="w-full overflow-x-auto">
                         <div className="grid grid-flow-col auto-cols-max gap-6 px-3 lg:px-10 pb-4">
-                            {events.slice(0, 10).map((event) => (
-                                <EventCard key={event._id} event={event} />
+                            {events.map((event) => (
+                                <EventCard
+                                    key={event._id}
+                                    event={event}
+                                    isAttendee={
+                                        attendeeStatusMap[event._id] || false
+                                    }
+                                />
                             ))}
                         </div>
                     </div>

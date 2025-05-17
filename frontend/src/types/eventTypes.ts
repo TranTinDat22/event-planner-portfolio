@@ -21,6 +21,7 @@ export interface Event {
 }
 
 export interface EventType {
+  length: number;
   _id: string;
   title: string;
   location: string;

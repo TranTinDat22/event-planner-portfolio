@@ -2,6 +2,9 @@ import GroupModel from "@/models/group.model";
 import EventModel from "@/models/events.model";
 import { Types } from "mongoose";
 import { EventType } from "@/enums/event.enums";
+import { BAD_REQUEST } from "@/constants/http";
+import appAssert from "@/utils/appAssert";
+import { group } from "console";
 
 /**
  * Service class for managing groups and related operations.
@@ -38,6 +41,20 @@ export default class GroupService {
     );
     console.log("Updated Group:", updatedGroup);
     return updatedGroup;
+  }
+
+  /**
+   * Get attendee status for a user based on event IDs.
+   * @param userId - The ID of the user.
+   * @param eventIdArray - Array of event IDs.
+   */
+  static async getAttendeeStatus(userId: string, eventIdArray: string[]) {
+    const groups = await GroupModel.find({
+      userIds: new Types.ObjectId(userId),
+      eventId: { $in: eventIdArray.map((id) => new Types.ObjectId(id)) },
+    }).select("eventId")
+    
+    return groups.map((group) => group.eventId.toString());
   }
 
   /**

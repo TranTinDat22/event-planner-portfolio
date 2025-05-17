@@ -5,7 +5,7 @@ import EventCardOverlay from "@/components/event/EventCard/EventCardOverlay";
 interface ImageBlockProps {
     event: EventType;
     userId: string | undefined;
-    isAttendee: boolean;
+    isAttendee: boolean | undefined;
     handleInviteUsers: (e: React.MouseEvent) => void;
     handleRequestToJoin: (e: React.MouseEvent) => void;
     handleViewEventDetails: () => void;

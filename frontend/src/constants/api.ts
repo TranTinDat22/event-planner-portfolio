@@ -12,6 +12,7 @@ const createApiClient = (path: string) =>
     axios.create({
         baseURL: `${BASE_URL}${path}`,
         withCredentials: true,
+        timeout: 10000, // 10 seconds timeout
     });
 
 // API client instances

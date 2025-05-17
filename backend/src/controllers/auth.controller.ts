@@ -25,6 +25,7 @@ import {
 } from '@/utils/cookies';
 import SessionModel from '@/models/session.model';
 import AppErrorCode from '@/constants/appErrorCode';
+import sharp from 'sharp';
 
 /**
  * Register a new user account.
@@ -35,8 +36,13 @@ export const registerHandler = catchErrors(async (req, res) => {
 
   // 2. If multer detects an image file added, then reconstruct it
   if (req.file) {
+    const compressedBuffer = await sharp(req.file.buffer)
+      .resize({ width: 800 }) // Resize to 800px width, maintain aspect ratio
+      .jpeg({ quality: 75 }) // Compress to 75% quality as JPEG
+      .toBuffer();
+
     registerInfo.avatar = {
-      data: req.file.buffer, // the raw bytes
+      data: compressedBuffer, // the raw bytes
       contentType: req.file.mimetype, // e.g. "image/png"
     };
   }
