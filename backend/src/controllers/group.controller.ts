@@ -1,8 +1,8 @@
-import { Request, Response } from "express";
-import GroupService from "@/services/group.service";
-import GroupModel from "@/models/group.model";
-import catchError from "@/utils/catchErrors";
-import { OK, CREATED } from "@/constants/http";
+import { Request, Response } from 'express';
+import GroupService from '@/services/group.service';
+import GroupModel from '@/models/group.model';
+import catchError from '@/utils/catchErrors';
+import { OK, CREATED } from '@/constants/http';
 
 /**
  * Controller to create a new group for an event.
@@ -23,6 +23,25 @@ export const addUserToGroupController = catchError(
     const { eventId, userId } = req.body;
     const updatedGroup = await GroupService.addUserToGroup(eventId, userId);
     res.status(OK).json(updatedGroup);
+  }
+);
+
+export const getAttendeeStatusController = catchError(
+  async (req: Request, res: Response) => {
+    const { userId, eventIds } = req.body;
+
+    if (!userId || !eventIds) {
+      return res.status(400).json({ error: 'userId and eventId are missing' });
+    }
+
+    const eventIdArray = (eventIds as string).split(',');
+
+    const attendedEvents = await GroupService.getAttendeeStatus(
+      userId as string,
+      eventIdArray
+    );
+
+    res.status(OK).json({ attendedEvents });
   }
 );
 
@@ -87,6 +106,6 @@ export const deleteGroupController = catchError(
   async (req: Request, res: Response) => {
     const { eventId } = req.params;
     await GroupService.deleteGroup(eventId);
-    res.status(OK).json({ message: "Group deleted" });
+    res.status(OK).json({ message: 'Group deleted' });
   }
 );

@@ -119,7 +119,7 @@ export const AdminSettings = () => {
             updateSetting('max-events', maxEventsPerUser);
             updateSetting('max-invitations', maxInvitationsPerEvent);
           }}
-          className="bg-blue-500 hover:bg-blue-600 text-white font-medium py-2 px-4 rounded"
+          className="bg-blue-500 hover:bg-blue-600 text-white font-medium py-2 px-4 rounded hover:cursor-pointer transition duration-200"
         >
           Save Settings
         </button>

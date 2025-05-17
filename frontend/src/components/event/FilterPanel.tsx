@@ -5,7 +5,7 @@ export const FiltersPanel: React.FC<{
   onChange: (filterKey: string, option: string, checked: boolean) => void;
 }> = ({ filters, onChange }) => {
   const sections: Record<string, string[]> = {
-    Theme: ['Party', 'Competition', 'Anniversary', 'Meeting', 'Conference', 'Webinar', 'Other'],
+    Theme: ['Party', 'Competition', 'Anniversary', 'Wedding', 'Webinar', 'Meeting', 'Conference' , 'Other'],
     Type: ['Public', 'Private'],
     Location: ['Ho Chi Minh', 'Ha Noi'],
     Status: ['Coming Soon', 'Completed', 'Ongoing'],
@@ -21,7 +21,7 @@ export const FiltersPanel: React.FC<{
             <label key={option} className="block text-sm mb-1">
               <input
                 type="checkbox"
-                className="mr-2"
+                className="mr-2 hover:cursor-pointer"
                 checked={filters[section] === option}
                 onChange={(e) => onChange(section, option, e.target.checked)}
               />

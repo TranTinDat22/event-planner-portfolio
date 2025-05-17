@@ -12,7 +12,7 @@ import InviteAttendeeForm from '@/components/event/InviteAttendeeForm';
 import LayoutWithoutFooter from '@/pages/LayoutWithoutFooter';
 import Discussion from '@/pages/discussions/discussion';
 import EventDetails from '@/pages/events/EventDetails';
-import InvitationTestPage from '@/components/invitation and notification/testInvitationPage';
+import InvitationTestPage from '@/components/invitation and notification/InvitationPage';
 import NotificationPage from './pages/NotificationPage';
 import Homepage from '@/pages/dashboard/Homepage';
 import EditEventPage from './pages/events/EditEventPage';
