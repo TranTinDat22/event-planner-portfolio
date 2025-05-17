@@ -1,9 +1,12 @@
 import React, { useEffect, useState } from 'react';
 import { useSelector } from 'react-redux';
 import { RootState } from '@/redux/store';
-import NotificationCard from './NotificationCard';
-import { notificationApi } from "@/constants/api";
-import {NotificationType, NotificationStatus} from "./notification.enums"
+import NotificationCard from '../components/invitation and notification/NotificationCard';
+import { notificationApi } from '@/constants/api';
+import {
+  NotificationType,
+  NotificationStatus,
+} from '../components/invitation and notification/notification.enums';
 
 type Notification = {
   _id: string;
@@ -41,14 +44,20 @@ const NotificationPage: React.FC = () => {
   }, [user]);
 
   if (loading) {
-    return <div className="p-8 text-center text-gray-600">Loading notifications...</div>;
+    return (
+      <div className="p-8 text-center text-gray-600">
+        Loading notifications...
+      </div>
+    );
   }
 
-  console.log(notifications)
+  console.log(notifications);
 
   return (
     <div className="p-6 bg-[#f5fcff] min-h-screen">
-      <h2 className="text-3xl font-bold text-sky-600 text-center mb-8">Notifications</h2>
+      <h2 className="text-3xl font-bold text-sky-600 text-center mb-8">
+        Notifications
+      </h2>
 
       <div className="max-w-4xl mx-auto flex flex-col gap-5">
         {Array.isArray(notifications) && notifications.length > 0 ? (
@@ -60,7 +69,9 @@ const NotificationPage: React.FC = () => {
             />
           ))
         ) : (
-          <p className="text-center text-gray-500">No notifications available.</p>
+          <p className="text-center text-gray-500">
+            No notifications available.
+          </p>
         )}
       </div>
     </div>

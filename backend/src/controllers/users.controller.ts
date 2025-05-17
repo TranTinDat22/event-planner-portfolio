@@ -95,6 +95,7 @@ export const getUserByUsername = catchError(
  */
 export const updateUser = catchError(
   async (req: Request, res: Response): Promise<void> => {
+    // 1. Check params id if it is a valid ObjectId
     const { id } = req.params;
     appAssert(
       mongoose.Types.ObjectId.isValid(id),
@@ -102,8 +103,20 @@ export const updateUser = catchError(
       'Invalid user ID'
     );
 
-    const updatedUser = await UserService.updateUser(id, req.body);
+    // 2. Check updateData and user's avatar
+    const updateData: any = { ...req.body };
+
+    if (req.file) {
+      updateData.avatar = {
+        data: req.file.buffer, // the raw bytes
+        contentType: req.file.mimetype, // e.g. "image/png"
+      };
+    }
+
+    // 3. Update user in service and check user's existence
+    const updatedUser = await UserService.updateUser(id, updateData);
     appAssert(updatedUser, NOT_FOUND, 'User not found');
+
     res.status(OK).json(updatedUser);
   }
 );

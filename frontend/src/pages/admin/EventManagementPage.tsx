@@ -1,34 +1,33 @@
-import React, { useEffect, useState } from "react";
-import { Event } from "@/types/eventTypes";
-import { eventsApi } from "@/constants/api";
-import { useNavigate } from "react-router-dom";
-import { generatePath } from "react-router-dom";
-import { RoutePath } from "@/constants/route.constants";
+import React, { useEffect, useState } from 'react';
+import { Event } from '@/types/eventTypes';
+import { eventsApi } from '@/constants/api';
+import { useNavigate } from 'react-router-dom';
+import { generatePath } from 'react-router-dom';
+import { RoutePath } from '@/constants/route.constants';
 
 export default function EventManagementPage() {
-  const [activeTab, setActiveTab] = useState("overview");
+  const [activeTab, setActiveTab] = useState('overview');
   const [events, setEvents] = useState<Event[]>([]);
   const [filteredEvents, setFilteredEvents] = useState<Event[]>([]);
-  const [searchQuery, setSearchQuery] = useState("");
-  const [themeFilter, setThemeFilter] = useState("");
-  const [typeFilter, setTypeFilter] = useState("");
-  const [locationFilter, setLocationFilter] = useState("");
-  const [statusFilter, setStatusFilter] = useState("");
+  const [searchQuery, setSearchQuery] = useState('');
+  const [themeFilter, setThemeFilter] = useState('');
+  const [typeFilter, setTypeFilter] = useState('');
+  const [locationFilter, setLocationFilter] = useState('');
+  const [statusFilter, setStatusFilter] = useState('');
   const [users, setUsers] = useState<{ [id: string]: string }>({});
   const navigate = useNavigate();
 
   useEffect(() => {
     // Fetch events from the API when the component mounts
     eventsApi
-      .get<Event[]>("/", { withCredentials: true })
+      .get<Event[]>('/', { withCredentials: true })
       .then((res) => {
-        console.log(res.data);
         setEvents(res.data);
         setFilteredEvents(res.data); // Set the fetched events as the initial filtered events
       })
 
       .catch((err) => {
-        console.error("Error fetching events", err);
+        console.error('Failed to fetch events:', err);
       });
   }, []); // Only run on mount, no dependency on `events`
 
@@ -77,16 +76,16 @@ export default function EventManagementPage() {
   ) => {
     const value = e.target.value;
     switch (filterType) {
-      case "theme":
+      case 'theme':
         setThemeFilter(value);
         break;
-      case "type":
+      case 'type':
         setTypeFilter(value);
         break;
-      case "location":
+      case 'location':
         setLocationFilter(value);
         break;
-      case "status":
+      case 'status':
         setStatusFilter(value);
         break;
       default:
@@ -107,14 +106,14 @@ export default function EventManagementPage() {
 
       {/* Tabs */}
       <div className="flex justify-center mb-8">
-        {["overview", "insights"].map((tab) => (
+        {['overview'].map((tab) => (
           <button
             key={tab}
             onClick={() => setActiveTab(tab)}
             className={`px-6 py-2 border-b-2 transition-all duration-200 ${
               activeTab === tab
-                ? "border-blue-600 text-blue-600 font-semibold"
-                : "border-transparent text-gray-500 hover:text-blue-600"
+                ? 'border-blue-600 text-blue-600 font-semibold'
+                : 'border-transparent text-gray-500 hover:text-blue-600'
             }`}
           >
             {tab.charAt(0).toUpperCase() + tab.slice(1)}
@@ -135,11 +134,11 @@ export default function EventManagementPage() {
           {/* Theme Filter */}
           <select
             value={themeFilter}
-            onChange={(e) => handleFilterChange(e, "theme")}
+            onChange={(e) => handleFilterChange(e, 'theme')}
             className="border border-gray-300 rounded-md px-3 py-2 text-sm bg-white shadow-sm focus:outline-none focus:ring-2 focus:ring-blue-200"
           >
             <option value="">Theme</option>
-            {["Party", "Competition", "Anniversary", "Wedding"].map((theme) => (
+            {['Party', 'Competition', 'Anniversary', 'Wedding', 'Webinar', 'Meeting', 'Conference' , 'Other'].map((theme) => (
               <option key={theme}>{theme}</option>
             ))}
           </select>
@@ -147,11 +146,11 @@ export default function EventManagementPage() {
           {/* Type Filter */}
           <select
             value={typeFilter}
-            onChange={(e) => handleFilterChange(e, "type")}
+            onChange={(e) => handleFilterChange(e, 'type')}
             className="border border-gray-300 rounded-md px-3 py-2 text-sm bg-white shadow-sm focus:outline-none focus:ring-2 focus:ring-blue-200"
           >
             <option value="">Type</option>
-            {["Public", "Private"].map((type) => (
+            {['Public', 'Private'].map((type) => (
               <option key={type}>{type}</option>
             ))}
           </select>
@@ -159,11 +158,11 @@ export default function EventManagementPage() {
           {/* Location Filter */}
           <select
             value={locationFilter}
-            onChange={(e) => handleFilterChange(e, "location")}
+            onChange={(e) => handleFilterChange(e, 'location')}
             className="border border-gray-300 rounded-md px-3 py-2 text-sm bg-white shadow-sm focus:outline-none focus:ring-2 focus:ring-blue-200"
           >
             <option value="">Location</option>
-            {["Ho Chi Minh", "Ha Noi"].map((location) => (
+            {['Ho Chi Minh', 'Ha Noi'].map((location) => (
               <option key={location}>{location}</option>
             ))}
           </select>
@@ -171,11 +170,11 @@ export default function EventManagementPage() {
           {/* Status Filter */}
           <select
             value={statusFilter}
-            onChange={(e) => handleFilterChange(e, "status")}
+            onChange={(e) => handleFilterChange(e, 'status')}
             className="border border-gray-300 rounded-md px-3 py-2 text-sm bg-white shadow-sm focus:outline-none focus:ring-2 focus:ring-blue-200"
           >
             <option value="">Status</option>
-            {["Coming Soon", "Completed", "Ongoing"].map((status) => (
+            {['Coming Soon', 'Completed', 'Ongoing'].map((status) => (
               <option key={status}>{status}</option>
             ))}
           </select>
@@ -188,14 +187,14 @@ export default function EventManagementPage() {
           <thead className="bg-gray-100 text-gray-700 font-medium">
             <tr>
               {[
-                "Event Name",
-                "Theme",
-                "Type",
-                "Start Time",
-                "Location",
-                "Organizer",
-                "Status",
-                "Action",
+                'Event Name',
+                'Theme',
+                'Type',
+                'Start Time',
+                'Location',
+                'Organizer',
+                'Status',
+                'Action',
               ].map((header) => (
                 <th key={header} className="px-4 py-3 border-b">
                   {header}
@@ -205,47 +204,51 @@ export default function EventManagementPage() {
           </thead>
           <tbody>
             {filteredEvents.length > 0 ? (
-              filteredEvents.map((event) => (
-                <tr key={event._id} className="hover:bg-gray-50 transition">
-                  <td className="px-4 py-3 border-b">{event.title}</td>
-                  <td className="px-4 py-3 border-b">{event.theme}</td>
-                  <td className="px-4 py-3 border-b">{event.type}</td>
-                  <td className="px-4 py-3 border-b">{event.date}</td>
-                  <td className="px-4 py-3 border-b">{event.location}</td>
-                  <td className="px-4 py-3 border-b">
-                    {" "}
-                    {event.organizerId && event.organizerId.username
-                      ? event.organizerId.username
-                      : "N/A"}
-                  </td>
-                  <td className="px-4 py-3 border-b">
-                    <span
-                      className={`inline-block px-2 py-1 text-xs font-medium ${
-                        event.status === "Active"
-                          ? "bg-green-100 text-green-700"
-                          : "bg-yellow-100 text-yellow-700"
-                      } rounded-full`}
-                    >
-                      {event.status}
-                    </span>
-                  </td>
+              filteredEvents.map((event) => {
+                const formattedDate = event.date
+                  ? new Date(event.date).toLocaleDateString()
+                  : 'N/A';
 
-                  <td className="px-4 py-3 border-b">
-                    <button
-                      onClick={() =>
-                        navigate(
-                          generatePath(RoutePath.EVENT_DETAILS, {
-                            id: event._id,
-                          })
-                        )
-                      }
-                      className="bg-blue-500 hover:bg-blue-600 text-white px-3 py-1 rounded-md text-sm shadow-sm transition duration-200"
-                    >
-                      View
-                    </button>
-                  </td>
-                </tr>
-              ))
+                return (
+                  <tr key={event._id} className="hover:bg-gray-50 transition">
+                    <td className="px-4 py-3 border-b">{event.title}</td>
+                    <td className="px-4 py-3 border-b">{event.theme}</td>
+                    <td className="px-4 py-3 border-b">{event.type}</td>
+                    <td className="px-4 py-3 border-b">{formattedDate}</td>
+                    <td className="px-4 py-3 border-b">{event.location}</td>
+                    <td className="px-4 py-3 border-b">
+                      {event.organizerId && event.organizerId.username
+                        ? event.organizerId.username
+                        : 'N/A'}
+                    </td>
+                    <td className="px-4 py-3 border-b">
+                      <span
+                        className={`inline-block px-2 py-1 text-xs font-medium ${
+                          event.status === 'Active'
+                            ? 'bg-green-100 text-green-700'
+                            : 'bg-yellow-100 text-yellow-700'
+                        } rounded-full`}
+                      >
+                        {event.status}
+                      </span>
+                    </td>
+                    <td className="px-4 py-3 border-b">
+                      <button
+                        onClick={() =>
+                          navigate(
+                            generatePath(RoutePath.EVENT_DETAILS, {
+                              id: event._id,
+                            })
+                          )
+                        }
+                        className="bg-blue-500 hover:bg-blue-600 text-white px-3 py-1 rounded-md text-sm shadow-sm transition duration-200"
+                      >
+                        View
+                      </button>
+                    </td>
+                  </tr>
+                );
+              })
             ) : (
               <tr>
                 <td colSpan={8} className="px-4 py-3 text-center text-gray-500">

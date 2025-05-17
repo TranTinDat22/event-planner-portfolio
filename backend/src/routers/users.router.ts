@@ -13,6 +13,7 @@ import {
     changeUserPassword,
     getUserImage,
 } from "@/controllers/users.controller";
+import multer from "@/utils/multer";
 
 const router = express.Router();
 
@@ -43,7 +44,7 @@ router.post("/create", createUser);
 router.delete("/delete/:id", deleteUser);
 
 // Update a user by ID
-router.patch("/update/:id", updateUser);
+router.patch("/update/:id", multer.single("avatar") , updateUser);
 
 // Change user password by ID
 router.patch("/password/:id", changeUserPassword);

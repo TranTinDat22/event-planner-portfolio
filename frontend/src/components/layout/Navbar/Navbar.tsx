@@ -35,7 +35,7 @@ const Navbar = () => {
 
                 {/* Avatar + Logout (right) */}
                 <div className="hidden min-[1000px]:flex items-center gap-3 flex-shrink-0">
-                    {user && <UserSection src={avatarURL}  userId={userId} />}
+                    {user && <UserSection src={avatarURL} userId={userId} />}
                     <LogoutButton />
                 </div>
 

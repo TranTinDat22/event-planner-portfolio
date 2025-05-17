@@ -1,30 +1,30 @@
-import { Route, Routes, useNavigate } from "react-router-dom";
-import Login from "@/pages/auth/Login";
-import Register from "@/pages/auth/Register";
-import { Provider } from "react-redux";
-import { store } from "@/redux/store";
-import EventForm from "@/components/event/CreateEvent/EventForm";
-import MyEventsPage from "@/components/event/MyEvent/MyEventPage";
-import EventView from "@/components/event/CreateEvent/EventView";
-import ProfilePage from "@/components/user/ProfilePage";
-import Layout from "@/pages/layout";
-import InviteAttendeeForm from "@/components/event/InviteAttendee/InviteAttendeeForm";
-import LayoutWithoutFooter from "@/pages/LayoutWithoutFooter";
-import Discussion from "@/pages/discussions/Discussion";
-import EventDetails from "@/pages/events/EventDetails";
-import InvitationTestPage from "@/components/invitation and notification/testInvitationPage";
-import NotificationPage from "./components/invitation and notification/NotificationPage";
-import Homepage from "@/pages/dashboard/Homepage";
-import EditEventPage from "./pages/events/EditEventPage";
-import { setNavigate } from "@/helpers/navigate";
+import { Route, Routes, useNavigate } from 'react-router-dom';
+import Login from '@/pages/auth/Login';
+import Register from '@/pages/auth/Register';
+import { Provider } from 'react-redux';
+import { store } from '@/redux/store';
+import EventForm from '@/components/event/CreateEvent/EventForm';
+import MyEventsPage from '@/components/event/MyEvent/MyEventPage';
+import EventView from '@/components/event/CreateEvent/EventView';
+import ProfilePage from '@/components/user/ProfilePage';
+import Layout from '@/pages/layout';
+import InviteAttendeeForm from '@/components/event/InviteAttendee/InviteAttendeeForm';
+import LayoutWithoutFooter from '@/pages/LayoutWithoutFooter';
+import Discussion from '@/pages/discussions/Discussion';
+import EventDetails from '@/pages/events/EventDetails';
+import InvitationTestPage from '@/components/invitation and notification/testInvitationPage';
+import NotificationPage from './pages/NotificationPage';
+import Homepage from '@/pages/dashboard/Homepage';
+import EditEventPage from './pages/events/EditEventPage';
+import { setNavigate } from '@/helpers/navigate';
 // import InvitationCard from "@/pages/dashboard/InvitationCard";
 // import WelcomeBanner from "@/components/layout/WelcomeBanner";
-import { AdminSettings } from "@/pages/admin/AdminSettings";
-import { RoutePath } from "@/constants/route.constants";
-import UserManagementPage from "@/components/user/UserManagementPage";
-import EventManagementPage from "@/components/eventManagment/EventManagementPage";
-import InvitationManagement from "@/components/invitation and notification/InvitationManagementPage";
-import NotificationManagement from "@/components/invitation and notification/NotificationManagementPage"
+import { AdminSettings } from '@/pages/admin/AdminSettings';
+import { RoutePath } from '@/constants/route.constants';
+import UserManagementPage from '@/pages/admin/UserManagementPage';
+import EventManagementPage from '@/pages/admin/EventManagementPage';
+import InvitationManagement from '@/pages/admin/InvitationManagementPage';
+import NotificationManagement from '@/pages/admin/NotificationManagementPage';
 // const AdminDashboard = () => <div>Admin Dashboard</div>;
 // const UserManagementPage = () => <div>User Management</div>;
 // const AdminEventManagementPage = () => <div>Event Management</div>;
@@ -62,7 +62,10 @@ function App() {
             path={RoutePath.EVENT_INVITATIONS}
             element={<InviteAttendeeForm />}
           ></Route>
-          <Route path={RoutePath.EVENT_EDIT} element={<EditEventPage/>}></Route>
+          <Route
+            path={RoutePath.EVENT_EDIT}
+            element={<EditEventPage />}
+          ></Route>
 
           {/* --- ADMIN ROUTES --- */}
           <Route

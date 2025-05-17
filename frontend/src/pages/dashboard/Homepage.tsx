@@ -12,21 +12,12 @@ import { parseISO, isSameDay } from "date-fns";
 import { EventType } from "@/types/eventTypes";
 import { StatisticsType } from "@/types/statisticsType";
 
-type Invitation = {
+interface Invitation {
   _id: string;
   title: string;
   description: string;
-  senderId: string;
-  event: {
-    _id: string;
-    title: string;
-    date: string;
-    type: string;
-    imageUrl: string;
-  } | null; // <- mark event as possibly null
-  receiverId: string;
-  rsvpStatus: string;
-};
+  createdAt: string;
+}
 
 const Homepage: React.FC = () => {
   const [events, setEvents] = useState<EventType[]>([]);
@@ -55,7 +46,7 @@ const [errorStats, setErrorStats] = useState<string | null>(null);
             const res = await invitationsApi.get(`/user/${receiverId1}`, {
                 withCredentials: true,
             });
-            console.log("Fetched data:", res.data, Array.isArray(res.data));
+            console.log("Fetched invitation:", res.data, Array.isArray(res.data));
             setInvitations(res.data);
         } catch (error) {
             console.error("Failed to fetch invitations", error);
@@ -193,7 +184,7 @@ const [errorStats, setErrorStats] = useState<string | null>(null);
                                 .map((invitation) => (
                                     <InvitationCard
                                         key={invitation._id}
-                                        invitation={invitation}
+                                        invitationId={invitation._id}
                                         onRSVPStatusChange={handleRSVP}
                                     />
                                 ))

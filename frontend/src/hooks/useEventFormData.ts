@@ -6,13 +6,14 @@ import handleAxiosError from '../errors/axiosErrors';
 // Define a Theme enum
 export enum EventTheme {
   Party = 'Party',
+  Competition = 'Competition',
+  Anniversary = 'Anniversary',
+  Wedding = 'Wedding',
+  Webinar = 'Webinar',
   Meeting = 'Meeting',
   Conference = 'Conference',
-  Webinar = 'Webinar',
-  Other = 'Other', 
-  Anniversary = 'Anniversary', 
-  Competition = 'Competition'
-} 
+  Other = 'Other',
+}
 
 // Type definitions included here
 export interface EventData {
@@ -23,8 +24,8 @@ export interface EventData {
   endTime: string;
   date: string;
   theme: EventTheme;
-  type: "Public" | "Private";
-  status?: "Ongoing" | "Completed" | "Coming Soon";
+  type: 'Public' | 'Private';
+  status?: 'Ongoing' | 'Completed' | 'Coming Soon';
   imageUrl?: string;
   imageFile?: File;
   attendees?: string[];
@@ -49,9 +50,9 @@ export function useEventForm({ organizerId, onSuccess }: UseEventFormOptions) {
     startTime: '',
     endTime: '',
     theme: EventTheme.Other,
-    type: "Public",
-    status: "Coming Soon",
-    imageUrl: "",
+    type: 'Public',
+    status: 'Coming Soon',
+    imageUrl: '',
     imageFile: undefined,
     attendees: [],
   });
@@ -118,17 +119,17 @@ export function useEventForm({ organizerId, onSuccess }: UseEventFormOptions) {
       imageFile,
     } = data;
 
-    form.append("title", title);
-    form.append("location", location);
-    form.append("description", description);
-    form.append("date", date);
-    form.append("startTime", startTime);
-    form.append("endTime", endTime);
-    form.append("type", type);
-    form.append("theme", theme || "");
-    form.append("status", status || "");
-    form.append("organizerId", organizerId);
-    if (imageFile) form.append("events", imageFile);
+    form.append('title', title);
+    form.append('location', location);
+    form.append('description', description);
+    form.append('date', date);
+    form.append('startTime', startTime);
+    form.append('endTime', endTime);
+    form.append('type', type);
+    form.append('theme', theme || '');
+    form.append('status', status || '');
+    form.append('organizerId', organizerId);
+    if (imageFile) form.append('events', imageFile);
 
     try {
       const res = await eventsApi.post('/', form, {
