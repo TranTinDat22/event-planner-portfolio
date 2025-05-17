@@ -104,7 +104,7 @@ export const EventCard: React.FC<EventCardProps> = ({ event }) => {
       onClick={handleViewEventDetails}
     >
       {/* Card Background Container */}
-      <div className="absolute inset-0 p-2 lg:p-4 bg-white/70 rounded-[10px] shadow-[5px_5px_10px_rgba(0,0,0,0.15)] outline outline-1 outline-offset-[-1px] outline-cyan-500/30 flex flex-col z-0">
+      <div className="absolute inset-0 p-2 lg:p-4 bg-white/70 rounded-[10px] shadow-[5px_5px_10px_rgba(0,0,0,0.15)] outline-1 outline-offset-[-1px] outline-cyan-500/30 flex flex-col z-0">
         {/* Image Block */}
         <div className="relative w-full">
           <img

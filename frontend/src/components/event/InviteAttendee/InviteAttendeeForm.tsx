@@ -4,6 +4,7 @@ import { useSelector } from "react-redux";
 import { RootState } from "@/redux/store";
 import axios from "axios";
 import Banner from "@/components/layout/Banner";
+import { eventsApi, groupApi, invitationsApi, userApi } from "@/constants/api";
 
 const AddUserToEvent = () => {
   const { id: eventId } = useParams();
@@ -18,8 +19,8 @@ const AddUserToEvent = () => {
   useEffect(() => {
     const fetchEvent = async () => {
       try {
-        const response = await axios.get(
-          `http://localhost:4000/api/events/${eventId}`,
+        const response = await eventsApi.get(
+          `/${eventId}`,
           {
             withCredentials: true,
           }
@@ -45,8 +46,8 @@ const AddUserToEvent = () => {
       setLoading(true);
       try {
         const encodedUsername = encodeURIComponent(inputUsername);
-        const response = await axios.get(
-          `http://localhost:4000/api/users/username/${encodedUsername}`,
+        const response = await userApi.get(
+          `/username/${encodedUsername}`,
           { withCredentials: true }
         );
 
@@ -78,9 +79,8 @@ const AddUserToEvent = () => {
 
     try {
       // 1. Check if the user is already in the group
-      const groupRes = await axios.get(
-        `http://localhost:4000/api/groups/${eventId}`,
-        { withCredentials: true }
+      const groupRes = await groupApi.get(
+        `/${eventId}`,
       );
 
       const isAlreadyAttendee = groupRes.data.userIds.some(
@@ -93,9 +93,8 @@ const AddUserToEvent = () => {
       }
 
       // 2. Check if an invitation already exists
-      const existingInvitesRes = await axios.get(
-        `http://localhost:4000/api/invitation/event/${eventId}`,
-        { withCredentials: true }
+      const existingInvitesRes = await invitationsApi.get(
+        `/event/${eventId}`,
       );
 
       const existingInvite = existingInvitesRes.data.find(
@@ -112,8 +111,8 @@ const AddUserToEvent = () => {
         }
       }
       // 3. Send new invitation
-      const response = await axios.post(
-        "http://localhost:4000/api/invitation/",
+      const response = await invitationsApi.post(
+        "/",
         {
           event: eventId,
           receiverId: userId,
