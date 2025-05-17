@@ -14,7 +14,6 @@ type Invitation = {
     title: string;
     date: string;
     type: string;
-    imageUrl: string;
   } | null; // <- mark event as possibly null
   receiverId: string;
   rsvpStatus: string;
