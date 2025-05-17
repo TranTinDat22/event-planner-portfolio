@@ -1,7 +1,8 @@
 import React, { useEffect, useState } from 'react';
 import InvitationModal from '@/components/invitation and notification/invitationDetailModal';
-import { userApi } from '@/constants/api';
+import { userApi, invitationsApi } from '@/constants/api';
 import { useAppSelector } from '@/hooks/useAuth';
+import { User } from '@/types/userTypes';
 
 type Invitation = {
   _id: string;
@@ -20,7 +21,7 @@ type Invitation = {
 };
 
 type Props = {
-  invitation: Invitation;
+  invitationId: string;
   onRSVPStatusChange?: (
     invitationId: string,
     decision: 'accept' | 'deny',
@@ -29,33 +30,53 @@ type Props = {
 };
 
 const InvitationCard: React.FC<Props> = ({
-  invitation,
+  invitationId,
   onRSVPStatusChange,
 }) => {
-  // const [invitation, setInvitation] = useState<Invitation | null>(null);
-  const [sender, setSender] = useState<{ _id: string; name: string; } | null>(
-    null
-  );
+  const [invitation, setInvitation] = useState<Invitation | null>(null);
+  const [sender, setSender] = useState<User | null>(null);
+
   const { user } = useAppSelector((state) => state.auth);
   const [error, setError] = useState<string | null>(null);
   const [isModalOpen, setIsModalOpen] = useState(false);
 
+  // Fetch invitation
   useEffect(() => {
-    const fetchSender = async () => {
-      if (!invitation?.senderId) return;
-
+    const fetchInvitation = async () => {
       try {
-        const res = await userApi.get(`/id/${invitation.senderId}`, {
-          withCredentials: true,
-        });
-        setSender(res.data);
+        const res = await invitationsApi.get(`/${invitationId}`);
+        console.log("Fetched invitation:", res.data);
+        setInvitation(res.data);
       } catch (err) {
-        console.error('Failed to fetch sender info:', err);
+        console.error("Failed to fetch invitation:", err);
+        setError("Failed to load invitation");
       }
     };
 
+    fetchInvitation();
+  }, [invitationId]);
+
+  useEffect(() => {
+    console.log("Attempting to fetch sender. Invitation:", invitation);
+  
+    const fetchSender = async () => {
+      if (!invitation?.senderId) {
+        console.warn("No senderId found!");
+        return;
+      }
+  
+      try {
+        const res = await userApi.get(`/id/${invitation.senderId}`);
+        console.log("Fetched sender:", res.data);
+        setSender(res.data);
+      } catch (err) {
+        console.error("Error fetching sender:", err);
+      }
+    };
+  
     fetchSender();
   }, [invitation?.senderId]);
+  
 
   const viewDetail = () => setIsModalOpen(true);
 
@@ -106,7 +127,15 @@ const InvitationCard: React.FC<Props> = ({
           <h2 className="text-xs lg:text-xl font-bold truncate w-full lg:whitespace-normal ">
             {invitation.title}
           </h2>
-          <div className="flex items-center gap-1 lg:gap-2 mt-1 lg:mt-2">
+          <div className="flex items-center mt-1 lg:mt-2">
+            {/* {invitation.senderId && (
+              <img
+                src={`http://localhost:4000/api/users/${invitation.senderId}/avatar`}
+                loading="lazy"
+                alt="Sender"
+                className={` ${sender?.avatar && 'w-5 h-5 lg:w-9 lg:h-9 outline-1 outline-white rounded-full object-cover'}`}
+              />
+            )} */}
             <span className="text-xs lg:text-lg truncate">
               {sender?.name ?? invitation.senderId} (Sender)
             </span>
