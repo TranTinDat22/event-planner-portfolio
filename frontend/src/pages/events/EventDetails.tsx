@@ -233,6 +233,7 @@ const EventDetails = () => {
             {/* Event Image */}
               <img
                 src={`http://localhost:4000/api/events/${event._id}/image`}
+                loading="lazy"
                 alt={event.title}
                 className="w-full aspect-[2.2] object-cover rounded-[20px]"
               />
@@ -240,7 +241,10 @@ const EventDetails = () => {
         </div>
       </div>
       <div className="w-[80vw] pt-5 mx-auto lg:text-xl text-justify space-y-5">
-        <p>{event.description}</p>
+        <p>
+          <span className="text-cyan-500 font-bold">Description:</span>
+          <span className="text-black font-normal"> {event.description}</span>
+        </p>
 
         <p>
           <span className="text-cyan-500 font-bold">Location:</span>
@@ -264,6 +268,7 @@ const EventDetails = () => {
               {organizer.avatar && (
                 <img
                   src={`http://localhost:4000/api/users/${organizer._id}/avatar`}
+                  loading="lazy"
                   alt="Organizer's Avatar"
                   className="w-6 h-6 rounded-full object-cover"
                 />

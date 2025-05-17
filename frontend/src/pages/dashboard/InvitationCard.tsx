@@ -110,6 +110,7 @@ const InvitationCard: React.FC<Props> = ({
             {sender?.avatar && (
               <img
                 src={`http://localhost:4000/uploads/avatar/${sender.avatar}`}
+                loading="lazy"
                 alt="Sender"
                 className="w-5 h-5 lg:w-9 lg:h-9 outline-1 outline-white rounded-full object-cover"
               />
