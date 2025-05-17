@@ -1,4 +1,4 @@
-import FormRegister from "@/components/auth/RegisterForm";
+import FormRegister from "@/components/auth/register/RegisterForm";
 import Page_Ribbon from "@/assets/Page_Ribbon.png";
 
 export default function Register() {

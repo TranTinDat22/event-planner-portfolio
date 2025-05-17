@@ -11,7 +11,9 @@ import DatePicker from "@/pages/dashboard/DatePicker";
 import { parseISO, isSameDay } from "date-fns";
 import { EventType } from "@/types/eventTypes";
 import { StatisticsType } from "@/types/statisticsType";
-
+import { useDispatch, useSelector } from "react-redux";
+import { fetchStatistics } from "@/redux/slices/statisticsSlice";
+import { RootState, AppDispatch } from "@/redux/store";
 interface Invitation {
     _id: string;
     title: string;
@@ -27,15 +29,6 @@ const Homepage: React.FC = () => {
     const [limit] = useState(6);
     const [selectedDate, setSelectedDate] = useState(new Date());
     const [calendarEvents, setCalendarEvents] = useState<EventType[]>([]);
-
-    const [stats, setStats] = useState<{
-        totalEventsCreated: number;
-        totalInvitationsSent: number;
-        declinedRate: number;
-        acceptedRate: number;
-    } | null>(null);
-    const [loadingStats, setLoadingStats] = useState<boolean>(true);
-    const [errorStats, setErrorStats] = useState<string | null>(null);
     const [invitations, setInvitations] = useState<Invitation[]>([]);
     const [loadingInvitations, setLoadingInvitations] = useState(true);
     const receiverId1 = String(user?._id);
@@ -111,38 +104,50 @@ const Homepage: React.FC = () => {
         }
     };
 
-    const fetchStats = async () => {
-        try {
-            setLoadingStats(true);
-            setErrorStats(null);
+    // const fetchStats = async () => {
+    //     try {
+    //         setLoadingStats(true);
+    //         setErrorStats(null);
 
-            const res = await statApi.get("/all", { withCredentials: true });
+    //         const res = await statApi.get("/all", { withCredentials: true });
 
-            const newStats = {
-                totalEventsCreated:
-                    res.data.events?.total ?? res.data.events?.length ?? 0,
-                totalInvitationsSent: res.data.invitations?.total ?? 0,
-                declinedRate: res.data.invitations?.declined ?? 0,
-                acceptedRate:
-                    res.data.invitations && res.data.invitations.total
-                        ? res.data.invitations.accepted /
-                          res.data.invitations.total
-                        : 0,
-            };
+    //         const newStats = {
+    //             totalEventsCreated:
+    //                 res.data.events?.total ?? res.data.events?.length ?? 0,
+    //             totalInvitationsSent: res.data.invitations?.total ?? 0,
+    //             declinedRate: res.data.invitations?.declined ?? 0,
+    //             acceptedRate:
+    //                 res.data.invitations && res.data.invitations.total
+    //                     ? res.data.invitations.accepted /
+    //                       res.data.invitations.total
+    //                     : 0,
+    //         };
 
-            setStats(newStats);
-            console.log("Fetched stats:", newStats);
-        } catch (error: any) {
-            setErrorStats(error.message || "Failed to load stats");
-        } finally {
-            setLoadingStats(false);
-        }
-    };
+    //         setStats(newStats);
+    //         console.log("Fetched stats:", newStats);
+    //     } catch (error: any) {
+    //         setErrorStats(error.message || "Failed to load stats");
+    //     } finally {
+    //         setLoadingStats(false);
+    //     }
+    // };
+
+    // useEffect(() => {
+    //     fetchStats();
+    // }, []);
+
+    const dispatch = useDispatch<AppDispatch>();
+
+    const { data } = useSelector((state: RootState) => state.statistics);
 
     useEffect(() => {
-        fetchStats();
-    }, []);
+        dispatch(fetchStatistics());
+    }, [dispatch]);
 
+    const acceptedRate =
+        data.acceptedInvitations && data.totalInvitations
+            ? data.acceptedInvitations / data.totalInvitations
+            : 0;
     if (loading) return <div>Loading events...</div>;
     if (error) return <div className="text-red-500">Error: {error}</div>;
 
@@ -226,7 +231,7 @@ const Homepage: React.FC = () => {
                     {/* Card 1: Total Events Created */}
                     <div className="w-80 h-44 bg-cyan-500 rounded-[20px] flex flex-col justify-center items-center relative">
                         <div className="text-white text-8xl font-bold font-['SF_Pro'] tracking-wide text-shadow-custom">
-                            {stats?.totalEventsCreated ?? 34}
+                            {data.totalEvents}
                         </div>
                         <div className="text-white text-2xl font-normal font-['SF_Pro'] leading-tight tracking-tight text-center">
                             Total Events Created
@@ -236,7 +241,7 @@ const Homepage: React.FC = () => {
                     {/* Card 2: Total Invitations Sent */}
                     <div className="w-80 h-44 bg-cyan-500 rounded-[20px] flex flex-col justify-center items-center relative">
                         <div className="text-white text-8xl font-bold font-['SF_Pro'] tracking-wide text-shadow-custom">
-                            {stats?.totalInvitationsSent ?? 45}
+                            {data.totalInvitations}
                         </div>
                         <div className="text-white text-2xl font-normal font-['SF_Pro'] leading-tight tracking-tight text-center">
                             Total Invitations Sent
@@ -246,8 +251,8 @@ const Homepage: React.FC = () => {
                     {/* Card 3: Accepted */}
                     <div className="w-80 h-44 bg-cyan-500 rounded-[20px] flex flex-col justify-center items-center relative">
                         <div className="text-white text-8xl font-bold font-['SF_Pro'] tracking-wide text-shadow-custom">
-                            {stats?.acceptedRate !== undefined
-                                ? Math.round(stats.acceptedRate * 100) + "%"
+                            {acceptedRate !== undefined
+                                ? Math.round(acceptedRate * 100) + "%"
                                 : "50%"}
                         </div>
                         <div className="text-white text-2xl font-normal font-['SF_Pro'] leading-tight tracking-tight text-center">

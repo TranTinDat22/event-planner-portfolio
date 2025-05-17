@@ -39,7 +39,7 @@ const initialState: {
 export const fetchStatistics = createAsyncThunk(
     "statistics/fetchStatistics",
     async () => {
-        const response = await statApi.get("/");
+        const response = await statApi.get("/all");
 
         const raw = response.data;
 

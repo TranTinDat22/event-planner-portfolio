@@ -1,4 +1,4 @@
-import FormLogin from "@/components/auth/LoginForm";
+import FormLogin from "@/components/auth/login/LoginForm";
 import Page_Ribbon from "@/assets/Page_Ribbon.png";
 export default function Login() {
     return (

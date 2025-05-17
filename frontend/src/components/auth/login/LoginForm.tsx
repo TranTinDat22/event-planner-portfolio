@@ -9,6 +9,7 @@ import { authApi } from "@/constants/api";
 import { navigate } from "@/helpers/navigate";
 import handleAxiosError from "@/errors/axiosErrors";
 import { RoutePath } from "@/constants/route.constants";
+import LoginMainForm from "@/components/auth/login/LoginMainForm";
 
 export default function FormLogin() {
     // State management for form fields and UI
@@ -55,7 +56,7 @@ export default function FormLogin() {
             dispatch(loginSuccess(user)); // Pass user data into redux auth slice for processing and usage throughout the app
 
             // Check the user's role and redirect accordingly
-            navigate(RoutePath.DASHBOARD)
+            navigate(RoutePath.DASHBOARD);
         } catch (err: any) {
             const { message } = handleAxiosError(err);
             setError(message);
@@ -78,59 +79,12 @@ export default function FormLogin() {
             )}
 
             {/* Form */}
-            <form
-                onSubmit={handleSubmit} // Handle form submission
-                className="space-y-6"
-            >
-                <div>
-                    <label htmlFor="email" className="block text-blue-500 mb-1">
-                        Email
-                    </label>
-                    <input
-                        id="email"
-                        type="text"
-                        placeholder="Enter your email"
-                        className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-300"
-                        onChange={(e) => setEmail(e.target.value)} // Update email state on input change
-                        required
-                    />
-                </div>
-
-                <div>
-                    <label
-                        htmlFor="password"
-                        className="block text-blue-500 mb-1"
-                    >
-                        Password
-                    </label>
-                    <input
-                        id="password"
-                        type="password"
-                        placeholder="Enter password"
-                        className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-300"
-                        onChange={(e) => setPassword(e.target.value)} // Update password state on input change
-                        required
-                    />
-                </div>
-
-                <button
-                    type="submit"
-                    disabled={isLoading} // Disable button if loading
-                    className={`w-full bg-blue-400 hover:bg-blue-500 text-white font-medium py-2 rounded-lg transition
-            ${
-                isLoading ? "opacity-50 cursor-not-allowed" : "" // Disable button if loading
-            }`}
-                >
-                    {isLoading ? "Signing in..." : "Sign in"}
-                </button>
-            </form>
-
-            {/* Links */}
-            {/* <div className="flex justify-between text-sm text-blue-500 mt-4">
-                <a href="#" className="hover:underline">
-                    Forgot password?
-                </a>
-            </div> */}
+            <LoginMainForm
+                isLoading={isLoading}
+                setEmail={setEmail}
+                setPassword={setPassword}
+                handleSubmit={handleSubmit}
+            />
 
             {/* Register line */}
             <p className="text-center text-sm text-gray-600 mt-6">
