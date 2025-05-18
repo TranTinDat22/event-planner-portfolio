@@ -6,6 +6,7 @@ import SystemSummary from "@/components/statistics/SystemSummary";
 import EventInsight from "@/components/statistics/EventInsight";
 import TopAttendedEvent from "@/components/statistics/TopAttendedEvent";
 import RoleDistribution from "@/components/statistics/RoleDistribution";
+import { InvitationInsights } from "./InvitationInsights";
 
 const StatisticManagementPage = () => {
   const dispatch = useDispatch<AppDispatch>();
@@ -41,6 +42,7 @@ const StatisticManagementPage = () => {
           <TopAttendedEvent />
 
           <RoleDistribution adminPercent={30} userPercent={70} />
+          <InvitationInsights/>
         </div>
       </section>
     </>
