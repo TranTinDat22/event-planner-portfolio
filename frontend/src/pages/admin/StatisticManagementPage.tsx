@@ -6,6 +6,8 @@ import SystemSummary from "@/components/statistics/SystemSummary";
 import EventInsight from "@/components/statistics/EventInsight";
 import TopAttendedEvent from "@/components/statistics/TopAttendedEvent";
 import RoleDistribution from "@/components/statistics/RoleDistribution";
+import InvitationInsights from "@/components/statistics/InvitationInsights";
+import NotificationInsight from "@/components/statistics/NotificationInsight";
 
 const StatisticManagementPage = () => {
   const dispatch = useDispatch<AppDispatch>();
@@ -42,6 +44,9 @@ const StatisticManagementPage = () => {
           />
 
           <TopAttendedEvent mostAttendedEvents={data.mostAttendedEvents} />
+
+          <InvitationInsights/>
+          <NotificationInsight/>
         </div>
       </section>
     </>
