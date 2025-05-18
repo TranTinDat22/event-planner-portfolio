@@ -62,9 +62,9 @@ const EventDetails = () => {
         const eventRes = await eventsApi.get(`/${id}`);
         console.log(eventRes.data);
         setEvent(eventRes.data);
-
+        console.log(eventRes);
         const organizerRes = await userApi.get(
-          `/id/${eventRes.data.organizerId}`
+          `/id/${eventRes.data.organizerId._id}`
         );
         setOrganizer(organizerRes.data);
       } catch (err) {
