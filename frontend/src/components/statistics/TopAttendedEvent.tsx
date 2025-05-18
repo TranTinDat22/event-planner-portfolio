@@ -1,6 +1,6 @@
 const TopAttendedEvent = () => {
   return (
-    <div className="w-full max-w-6xl mx-auto p-6 bg-white rounded-2xl shadow outline-1 outline-cyan-500">
+    <div className="w-[90vw] max-w-6xl mx-auto p-6 bg-white rounded-2xl shadow outline-1 outline-cyan-500">
       <div className="self-stretch min-h-20 bg-white flex items-center justify-center">
         <div className="text-cyan-500 text-3xl font-bold font-['SF_Pro'] leading-loose text-center">
           Top attended events
