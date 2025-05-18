@@ -25,7 +25,7 @@ const TopAttendedEvent: React.FC<TopAttendedEventProps> = ({
         }));
 
         setEvents(eventDetails);
-        console.log("Fetched event details with count:", eventDetails);
+        // console.log("Fetched event details with count:", eventDetails);
       } catch (err) {
         console.error("Error fetching events by name:", err);
       } finally {
@@ -38,7 +38,6 @@ const TopAttendedEvent: React.FC<TopAttendedEventProps> = ({
     }
   }, [mostAttendedEvents]);
 
-  console.log(events);
   return (
     <div className="w-[90vw] max-w-6xl mx-auto p-6 bg-white rounded-2xl shadow outline-1 outline-cyan-500">
       <div className="self-stretch min-h-20 bg-white flex items-center justify-center">

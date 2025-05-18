@@ -22,11 +22,14 @@ const initialState: {
     topBoards: [],
     topContributors: [],
     totalNotifications: 0,
-    notificationTypes: [],
-    notificationEngagement: {
-      opened: 0,
-      ignored: 0,
+    unreadNotifications: 0,
+    notificationTypes: {
+      reminder: 0,
+      update: 0,
+      cancel: 0,
+      general: 0,
     },
+
     totalUsers: 0,
     newUsersThisMonth: 0,
     roleDistribution: [],
@@ -50,10 +53,11 @@ export const fetchStatistics = createAsyncThunk(
       upcomingEvents: raw.events.upcoming,
       pastEvents: raw.events.past,
 
-      topEventOrganizers: raw.events.topEventOrganizers.map((org : any) => ({
-        count: org.count,
-        organizerId: org.name
-      })) ?? [], 
+      topEventOrganizers:
+        raw.events.topEventOrganizers.map((org: any) => ({
+          count: org.count,
+          organizerId: org.name,
+        })) ?? [],
 
       mostAttendedEvents: raw.events.mostAttendedEvents ?? [],
 
@@ -68,11 +72,14 @@ export const fetchStatistics = createAsyncThunk(
       topContributors: raw.discussions.topContributors ?? [],
 
       totalNotifications: raw.notifications.total ?? 0,
-      notificationTypes: raw.notifications.types ?? [],
-      notificationEngagement: {
-        opened: raw.notifications.opened ?? 0,
-        ignored: raw.notifications.ignored ?? 0,
+      notificationTypes: raw.notifications.type ?? {
+        reminder: 0,
+        update: 0,
+        cancel: 0,
+        general: 0,
       },
+
+      unreadNotifications: raw.notifications.unread ?? 0,
 
       totalUsers: raw.users.total,
       newUsersThisMonth: raw.users.newUsersThisMonth ?? 0,

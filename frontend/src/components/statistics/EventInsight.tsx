@@ -43,10 +43,10 @@ const EventInsight: React.FC<EventInsightProps> = ({
 
           {/* Top Organizers Table */}
           <div className="flex-1 bg-white p-6 rounded-2xl border border-cyan-500">
-            <div className="flex flex-col">
+            <div className="h-full flex flex-col">
               <h3 className="text-cyan-500 text-2xl font-bold mb-4">Top 3 Event Organizers</h3>
-              <div className="overflow-x-auto">
-                <table className="min-w-full text-left text-xl">
+              <div className="overflow-x-auto h-full">
+                <table className="h-full min-w-full text-left text-xl">
                   <thead className="bg-zinc-400/20 text-zinc-500 font-semibold">
                     <tr>
                       <th className="px-3 py-2.5">Number</th>

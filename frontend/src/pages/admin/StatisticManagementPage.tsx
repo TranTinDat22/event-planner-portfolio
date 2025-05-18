@@ -23,7 +23,11 @@ const StatisticManagementPage = () => {
   if (loading) return <p>Loading statistics...</p>;
   if (error) return <p>Error: {error}</p>;
 
-  console.log(data.mostAttendedEvents);
+  console.log(data.totalNotifications);
+  console.log(data.unreadNotifications);
+  console.log(data.notificationTypes);
+
+  
   return (
     <>
       <section className="homepage-container">
@@ -45,8 +49,18 @@ const StatisticManagementPage = () => {
 
           <TopAttendedEvent mostAttendedEvents={data.mostAttendedEvents} />
 
-          <InvitationInsights/>
-          <NotificationInsight/>
+          <InvitationInsights
+            totalInvitations={data.totalInvitations}
+            accepted={data.acceptedInvitations}
+            declined={data.declinedInvitations}
+            pending={data.pendingInvitations}
+            averageTime={data.averageResponseTime}
+          />
+          <NotificationInsight
+            totalNotifications={data.totalNotifications}
+            unreadNotifications={data.unreadNotifications}
+            notificationTypes={data.notificationTypes}
+          />
         </div>
       </section>
     </>

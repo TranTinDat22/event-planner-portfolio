@@ -186,26 +186,27 @@ export const getNotificationStats = async () => {
     status: NotificationStatus.UNREAD,
   });
 
-  const reminder = await Notification.countDocuments({
-    type: NotificationType.REMINDER,
-  });
-  const updated = await Notification.countDocuments({
-    type: NotificationType.UPDATE,
-  });
-  const cancelled = await Notification.countDocuments({
-    type: NotificationType.CANCEL,
-  });
-  const general = await Notification.countDocuments({
-    type: NotificationType.GENERAL,
-  });
+  const typeMap = [
+    { key: "reminder", value: NotificationType.REMINDER },
+    { key: "update", value: NotificationType.UPDATE },
+    { key: "cancel", value: NotificationType.CANCEL },
+    { key: "general", value: NotificationType.GENERAL },
+  ];
+
+  const typeCounts = await Promise.all(
+    typeMap.map(({ key, value }) =>
+      Notification.countDocuments({ type: value }).then((count) => ({
+        [key]: count,
+      }))
+    )
+  );
+
+  const typeStats = Object.assign({}, ...typeCounts);
 
   return {
     total: totalNotifications,
     unread,
-    reminder,
-    updated,
-    cancelled,
-    general,
+    type: typeStats, 
   };
 };
 

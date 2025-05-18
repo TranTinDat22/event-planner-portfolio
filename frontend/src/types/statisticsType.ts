@@ -21,14 +21,18 @@ export interface StatisticsType {
 
   // Notifications
   totalNotifications: number;
-  notificationTypes: { type: string; count: number }[];
-  notificationEngagement: {
-    opened: number;
-    ignored: number;
-  };
+  unreadNotifications: number;
+  notificationTypes: NotificationTypesObject;
 
   // Users
   totalUsers: number;
   newUsersThisMonth: number;
   roleDistribution: { _id: string; count: number }[];
+}
+
+export interface NotificationTypesObject {
+  reminder: number;
+  update: number;
+  cancel: number;
+  general: number;
 }

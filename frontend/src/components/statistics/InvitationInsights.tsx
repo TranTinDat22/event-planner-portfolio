@@ -2,16 +2,23 @@ import { useEffect, useState } from "react";
 import { settingsApi } from "@/constants/api";
 import handleAxiosError from "@/errors/axiosErrors";
 
-const InvitationInsights = () => {
+interface InvitationInsightsProps {
+  totalInvitations: number;
+  accepted: number;
+  declined: number;
+  pending: number;
+  averageTime: number;
+}
+
+const InvitationInsights : React.FC<InvitationInsightsProps> = ({ totalInvitations, accepted, declined, pending, averageTime }) => {
   // Max height for bars
   const maxHeight = 240;
 
-  const accepted = 800;
-  const declined = 300;
-  const pending = 700;
-  const averageTime = 200;
-  // Calculate bar heights proportionally (optional: normalize to totalInvitations)
-  const totalInvitations = accepted + declined + pending;
+  // const accepted = 800;
+  // const declined = 300;
+  // const pending = 700;
+  // const averageTime = 200;
+  // // Calculate bar heights proportionally (optional: normalize to totalInvitations)
   const acceptedHeight = (accepted / totalInvitations) * maxHeight;
   const declinedHeight = (declined / totalInvitations) * maxHeight;
   const pendingHeight = (pending / totalInvitations) * maxHeight;
@@ -48,7 +55,7 @@ const InvitationInsights = () => {
             <div className="absolute top-4 w-full text-center text-3xl font-bold text-black">
               {accepted}
             </div>
-            <div className="absolute bottom-4 w-full text-center text-3xl font-bold text-white">
+            <div className="absolute bottom-4 w-full text-center text-3xl font-bold text-blue-950">
               Accepted
             </div>
           </div>
@@ -63,7 +70,7 @@ const InvitationInsights = () => {
             <div className="absolute top-4 w-full text-center text-3xl font-bold text-black">
               {declined}
             </div>
-            <div className="absolute bottom-4 w-full text-center text-3xl font-bold text-white">
+            <div className="absolute bottom-4 w-full text-center text-3xl font-bold text-blue-950">
               Declined
             </div>
           </div>
@@ -78,7 +85,7 @@ const InvitationInsights = () => {
             <div className="absolute top-4 w-full text-center text-3xl font-bold text-black">
               {pending}
             </div>
-            <div className="absolute bottom-4 w-full text-center text-3xl font-bold text-white">
+            <div className="absolute bottom-4 w-full text-center text-3xl font-bold text-blue-950">
               Pending
             </div>
           </div>
