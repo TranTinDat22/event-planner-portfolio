@@ -48,7 +48,7 @@ const Navbar = () => {
 
             {/* Mobile navigation */}
             {isOpen && (
-                <div className="absolute z-20 top-[70px] left-0 w-full bg-[#F4F4F4] py-4 px-4 flex flex-col gap-4 max-[1000px]:flex min-[1000px]:hidden shadow-md mb-10">
+                <div className="absolute z-50 top-[70px] left-0 w-full bg-[#F4F4F4] py-4 px-4 flex flex-col gap-4 max-[1000px]:flex min-[1000px]:hidden shadow-md mb-10">
                     <PageNavigation role={user?.role ?? null} />
                     {user && <UserSection src={avatarURL} userId={userId} />}
                     <span className="cursor-pointer ml-5">
