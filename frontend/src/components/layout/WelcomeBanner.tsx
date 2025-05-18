@@ -56,7 +56,7 @@ const WelcomeBanner: React.FC = () => {
         {/* Button Create New Event */}
         <button
           onClick={handleCreateNewEvent}
-          className="cursor-pointer lg:h-14 bg-cyan-500 rounded-xl active:bg-cyan-600 active:scale-95 transition-all duration-10"
+          className="cursor-pointer lg:h-14 bg-cyan-500 rounded-xl active:bg-cyan-600 active:scale-95 transition-all duration-10 hover:shadow-lg hover:shadow-cyan-500/50 shadow-md shadow-cyan-500/30"
         >
           <div className="flex flex-row justify-center items-center px-4 py-2 lg:py-3 gap-1">
             <svg

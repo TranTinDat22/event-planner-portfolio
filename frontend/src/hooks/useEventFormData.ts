@@ -94,8 +94,8 @@ export function useEventForm({ organizerId, onSuccess }: UseEventFormOptions) {
                 const base64 = await convertToBase64(file);
                 setData((prev) => ({ ...prev, imageUrl: base64 as string }));
             } catch (error) {
-                alert("Failed to read file.");
-                console.error("File conversion error:", error);
+                const { message } = handleAxiosError(error);
+                alert("Failed to read from file" + message);
             }
         }
     };

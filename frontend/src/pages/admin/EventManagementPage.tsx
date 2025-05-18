@@ -1,7 +1,7 @@
 import React, { useEffect, useState } from 'react';
 import { Event } from '@/types/eventTypes';
 import { eventsApi } from '@/constants/api';
-import { useNavigate } from 'react-router-dom';
+import { navigate } from '@/helpers/navigate';
 import { generatePath } from 'react-router-dom';
 import { RoutePath } from '@/constants/route.constants';
 
@@ -15,7 +15,6 @@ export default function EventManagementPage() {
   const [locationFilter, setLocationFilter] = useState('');
   const [statusFilter, setStatusFilter] = useState('');
   const [users, setUsers] = useState<{ [id: string]: string }>({});
-  const navigate = useNavigate();
 
   useEffect(() => {
     // Fetch events from the API when the component mounts

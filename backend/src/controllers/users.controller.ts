@@ -92,13 +92,6 @@ export const updateUser = catchError(
     // 2. Check updateData and user's avatar
     const updateData: any = { ...req.body };
 
-    if (req.file) {
-      updateData.avatar = {
-        data: req.file.buffer, // the raw bytes
-        contentType: req.file.mimetype, // e.g. "image/png"
-      };
-    }
-
     // 3. Update user in service and check user's existence
     const updatedUser = await UserService.updateUser(id, updateData);
     appAssert(updatedUser, NOT_FOUND, 'User not found');

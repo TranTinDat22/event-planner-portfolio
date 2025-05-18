@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react';
 import { useAppSelector } from '@/hooks/useAuth';
 import { userApi } from '@/constants/api';
 import defaultAvatar from '@/assets/default-avatar.jpg';
+import handleAxiosError from '@/errors/axiosErrors';
 
 const ProfilePage = () => {
   const { user } = useAppSelector((state) => state.auth);
@@ -19,7 +20,7 @@ const ProfilePage = () => {
     newPassword: '',
   });
 
-  const [avatar, setAvatar] = useState<File | null>(null);
+  const [avatar, setAvatar] = useState<string | null>(null);
   const [previewUrl, setPreviewUrl] = useState<string | null>(null);
 
   const [showPassword, setShowPassword] = useState(false);
@@ -49,7 +50,8 @@ const ProfilePage = () => {
           dob: formattedDateOfBirth,
         });
       } catch (error) {
-        console.log('Error fetching profile:', error);
+        const { message } = handleAxiosError(error);
+        alert(message);
       }
     };
 
@@ -57,11 +59,35 @@ const ProfilePage = () => {
   }, [userId]);
 
   // Handle image file change
+  function convertToBase64(file: File): Promise<string | ArrayBuffer | null> {
+    return new Promise((resolve, reject) => {
+        const fileReader = new FileReader();
+        fileReader.readAsDataURL(file);
+        fileReader.onload = () => resolve(fileReader.result);
+        fileReader.onerror = (error) => reject(error);
+    });
+  }
+
+  // Handle image file change
   const handleImageChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     const file = e.target.files?.[0];
     if (file) {
-      setAvatar(file);
-      setPreviewUrl(URL.createObjectURL(file));
+      const maxSizeInMB = 5;
+      const maxSizeInBytes = maxSizeInMB * 1024 * 1024;
+      if (file.size > maxSizeInBytes) {
+        alert(`Image too large! Maximum size is ${maxSizeInMB}MB.`);
+        return;
+      }
+
+      convertToBase64(file)
+        .then((base64) => {
+          setAvatar(base64 as string);
+          setPreviewUrl(base64 as string);
+        })
+        .catch((err) => {
+          alert('Failed to read file.');
+          console.error('File conversion error:', err);
+        });
     }
   };
 
@@ -149,7 +175,7 @@ const ProfilePage = () => {
         <div className="flex flex-col items-center mb-4">
           <div className="relative w-32 h-32">
             <img
-              src={ previewUrl||`http://localhost:4000/api/users/${userId}/avatar` || defaultAvatar}
+              src={ previewUrl||user?.avatar || defaultAvatar}
               alt="Profile"
               className="w-32 h-32 object-cover rounded-full border border-gray-300"
             />

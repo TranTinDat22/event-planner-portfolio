@@ -10,7 +10,7 @@ import ProfilePage from "@/components/user/ProfilePage";
 import Layout from "@/pages/layout";
 import InviteAttendeeForm from "@/pages/events/InviteAttendeeForm";
 import LayoutWithoutFooter from "@/pages/LayoutWithoutFooter";
-import Discussion from "@/pages/discussions/discussion";
+import Discussion from "@/pages/discussions/Discussion";
 import EventDetails from "@/pages/events/EventDetails";
 import MyInvitation from "@/pages/MyInvitation";
 import NotificationPage from "./pages/NotificationPage";

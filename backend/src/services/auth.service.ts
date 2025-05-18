@@ -18,7 +18,6 @@ import {
 import {
   ONE_DAY_MS,
   getThirtyDaysFromNow,
-  getOneYearFromNow,
 } from '@/utils/date';
 import VerificationCodeModel from '@/models/verificationCode.model';
 import VerificationCodeType from '@/constants/verificationCodeTypes';

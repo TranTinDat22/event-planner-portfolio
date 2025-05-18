@@ -1,6 +1,7 @@
 // src/pages/events/EditEventPage.tsx
-import React, { useEffect, useState, ChangeEvent, FormEvent } from 'react';
-import { useParams, useNavigate } from 'react-router-dom';
+import { useEffect, useState, ChangeEvent, FormEvent } from 'react';
+import { useParams } from 'react-router-dom';
+import { navigate } from '@/helpers/navigate';
 import {
   eventsApi,
   notificationApi,
@@ -15,8 +16,6 @@ import { generatePath } from 'react-router-dom';
 export default function EditEventPage() {
   const { id } = useParams<{ id: string }>();
   const [event, setEvent] = useState<Event | null>(null);
-
-  const navigate = useNavigate();
 
   useEffect(() => {
     if (!id) return;

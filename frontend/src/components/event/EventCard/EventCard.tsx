@@ -150,13 +150,14 @@
 // };
 
 import React from 'react';
-import { useNavigate } from 'react-router-dom';
+import { navigate } from '@/helpers/navigate'
 import { EventType } from '@/types/eventTypes';
 import { useAppSelector } from '@/hooks/useAuth';
 import { requestsApi, notificationApi } from '@/constants/api';
 import { generatePath } from 'react-router-dom';
 import { RoutePath } from '@/constants/route.constants';
 import ImageBlock from './ImageBlock';
+import handleAxiosError from '@/errors/axiosErrors';
 
 interface EventCardProps {
   event: EventType;
@@ -164,7 +165,6 @@ interface EventCardProps {
 }
 
 export const EventCard: React.FC<EventCardProps> = ({ event, isAttendee }) => {
-  const navigate = useNavigate();
   const { user } = useAppSelector((state) => state.auth);
 
   const isPublic = event.type === 'Public';
@@ -208,20 +208,13 @@ export const EventCard: React.FC<EventCardProps> = ({ event, isAttendee }) => {
       const notificationRes = await notificationApi.post(
         '/general',
         notificationPayload,
-        { withCredentials: true }
       );
 
-      console.log(
-        `Notification sent to organizer (${event.organizerId}):`,
-        notificationRes.status
+      alert(
+        `Notification sent to organizer (${event.organizerId}):` + notificationRes.status
       );
     } catch (error: any) {
-      console.error('Failed to send join request or notification:', error);
-
-      const message =
-        error?.response?.data?.message ||
-        error?.response?.data?.error ||
-        'Failed to send join request.';
+      const { message } = handleAxiosError(error);
       alert(message);
     }
   };
@@ -249,7 +242,7 @@ export const EventCard: React.FC<EventCardProps> = ({ event, isAttendee }) => {
           <div className="text-xs lg:text-sm font-bold font-sans leading-snug text-neutral-900 truncate w-full">
             {event.title}
           </div>
-          <div className="text-[10px] lg:text-xs font-normal font-sans leading-tight text-gray-500 line-clamp-2">
+          <div className="text-[10px] lg:text-xs font-normal font-sans leading-tight text-gray-500 max-w-full overflow-hidden text-ellipsis">
             {event.description}
           </div>
         </div>

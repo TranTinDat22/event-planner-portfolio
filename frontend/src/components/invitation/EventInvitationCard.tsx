@@ -3,6 +3,7 @@ import InvitationModal from "@/components/invitation/invitationDetailModal";
 import { RootState } from "@/redux/store";
 import { useSelector } from "react-redux";
 import { invitationsApi, userApi, groupApi } from "@/constants/api";
+import handleAxiosError from "@/errors/axiosErrors";
 
 type Invitation = {
     _id: string;
@@ -128,8 +129,8 @@ const EventInvitationCard: React.FC<Props> = ({
                 }
             }
         } catch (error) {
-            console.error("RSVP failed:", error);
-            alert("Something went wrong while submitting your RSVP.");
+            const { message } = handleAxiosError(error);
+            alert(message);
         }
     };
 

@@ -7,6 +7,7 @@ import {
   NotificationType,
   NotificationStatus,
 } from '../components/notification/notification.enums';
+import handleAxiosError from '@/errors/axiosErrors';
 
 type Notification = {
   _id: string;
@@ -34,7 +35,8 @@ const NotificationPage: React.FC = () => {
         });
         setNotifications(res.data);
       } catch (error) {
-        console.error('Failed to fetch notifications', error);
+        const { message } = handleAxiosError(error);
+        alert(message);
       } finally {
         setLoading(false);
       }
@@ -51,15 +53,13 @@ const NotificationPage: React.FC = () => {
     );
   }
 
-  console.log(notifications);
-
   return (
-    <div className="p-6 bg-[#f5fcff] min-h-screen">
+    <div className="bg-[#f5fcff] min-h-screen p-4 sm:p-8">
       <h2 className="text-3xl font-bold text-sky-600 text-center mb-8">
         Notifications
       </h2>
 
-      <div className="max-w-4xl mx-auto flex flex-col gap-5">
+      <div className="max-w-4xl mx-auto flex justify-center gap-5">
         {Array.isArray(notifications) && notifications.length > 0 ? (
           notifications.map((notification) => (
             <NotificationCard

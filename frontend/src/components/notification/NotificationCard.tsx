@@ -2,6 +2,7 @@ import React, { useEffect, useState } from "react";
 import { userApi, notificationApi } from "@/constants/api";
 import NotificationModal from "./notificationDetailModal";
 import {NotificationType, NotificationStatus} from "./notification.enums"
+import handleAxiosError from "@/errors/axiosErrors";
 
 type Notification = {
   _id: string;
@@ -45,7 +46,8 @@ const NotificationCard: React.FC<Props> = ({ data }) => {
       await notificationApi.patch(`/mark-as-read/${data._id}`);
       setStatus(NotificationStatus.READ);
     } catch (error) {
-      console.error("Failed to mark as read:", error);
+      const { message } = handleAxiosError(error);
+        alert(message);
     }
   };
 

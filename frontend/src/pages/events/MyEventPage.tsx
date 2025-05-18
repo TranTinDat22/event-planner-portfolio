@@ -97,7 +97,7 @@ const MyEventsPage: React.FC = () => {
 
                             <div className="flex justify-center items-center gap-4 mt-12 mb-12">
                                 <button
-                                    className="px-4 py-2 bg-gray-200 rounded disabled:opacity-50"
+                                    className="px-4 py-2 bg-gray-200 rounded disabled:opacity-50 hover:bg-gray-300 cursor-pointer" 
                                     onClick={() =>
                                         setPage((prev) => Math.max(prev - 1, 1))
                                     }
@@ -111,7 +111,7 @@ const MyEventsPage: React.FC = () => {
                                 </span>
 
                                 <button
-                                    className="px-4 py-2 bg-gray-200 rounded disabled:opacity-50"
+                                    className="px-4 py-2 bg-gray-200 rounded disabled:opacity-50 hover:bg-gray-300 cursor-pointer"
                                     onClick={() =>
                                         setPage((prev) =>
                                             Math.min(prev + 1, totalPages)
