@@ -7,7 +7,7 @@ const storage = multer.memoryStorage();
 // Configure multer middleware
 const upload = multer({
   storage,
-  limits: { fileSize: 2 * 1024 * 1024 }, // 2 MB file size limit
+  limits: { fileSize: 5 * 1024 * 1024 }, // 2 MB file size limit
   fileFilter: (req, file, cb) => {
     // Allow only image files
     if (file.mimetype.startsWith('image/')) {

@@ -238,11 +238,11 @@ export const EventCard: React.FC<EventCardProps> = ({ event, isAttendee }) => {
         />
 
         {/* Title and Description */}
-        <div className="flex flex-col justify-start items-start gap-1 lg:gap-2 w-full flex-grow mt-1">
+        <div className="flex flex-col justify-start items-start gap-1 lg:gap-2 w-full flex-grow mt-1 overflow-y-hidden">
           <div className="text-xs lg:text-sm font-bold font-sans leading-snug text-neutral-900 truncate w-full">
             {event.title}
           </div>
-          <div className="text-[10px] lg:text-xs font-normal font-sans leading-tight text-gray-500 max-w-full overflow-hidden text-ellipsis">
+          <div className="text-[10px] lg:text-xs font-normal font-sans leading-tight text-gray-500 line-clamp-2">
             {event.description}
           </div>
         </div>
