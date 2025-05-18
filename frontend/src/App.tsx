@@ -10,7 +10,7 @@ import ProfilePage from "@/components/user/ProfilePage";
 import Layout from "@/pages/layout";
 import InviteAttendeeForm from "@/pages/events/InviteAttendeeForm";
 import LayoutWithoutFooter from "@/pages/LayoutWithoutFooter";
-import Discussion from "@/pages/discussions/Discussion";
+import Discussion from "@/pages/discussions/discussion";
 import EventDetails from "@/pages/events/EventDetails";
 import MyInvitation from "@/pages/MyInvitation";
 import NotificationPage from "./pages/NotificationPage";
@@ -23,7 +23,7 @@ import UserManagementPage from "@/pages/admin/UserManagementPage";
 import EventManagementPage from "@/pages/admin/EventManagementPage";
 import InvitationManagement from "@/pages/admin/InvitationManagementPage";
 import NotificationManagement from "@/pages/admin/NotificationManagementPage";
-import StatisticManagementPage from "@/pages/admin/statistics/StatisticManagementPage";
+import StatisticManagementPage from "@/pages/admin/StatisticManagementPage";
 
 function App() {
     const navigate = useNavigate();

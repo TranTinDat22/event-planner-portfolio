@@ -3,103 +3,106 @@ import { StatisticsType } from "@/types/statisticsType";
 import { statApi } from "@/constants/api";
 
 const initialState: {
-    data: StatisticsType;
-    loading: boolean;
-    error: string | null;
+  data: StatisticsType;
+  loading: boolean;
+  error: string | null;
 } = {
-    data: {
-        totalEvents: 0,
-        upcomingEvents: 0,
-        pastEvents: 0,
-        topEventOrganizers: [],
-        mostAttendedEvents: [],
-        totalInvitations: 0,
-        acceptedInvitations: 0,
-        declinedInvitations: 0,
-        pendingInvitations: 0,
-        averageResponseTime: 0,
-        totalThreads: 0,
-        topBoards: [],
-        topContributors: [],
-        totalNotifications: 0,
-        notificationTypes: [],
-        notificationEngagement: {
-            opened: 0,
-            ignored: 0,
-        },
-        totalUsers: 0,
-        newUsersThisMonth: 0,
-        roleDistribution: [],
+  data: {
+    totalEvents: 0,
+    upcomingEvents: 0,
+    pastEvents: 0,
+    topEventOrganizers: [],
+    mostAttendedEvents: [],
+    totalInvitations: 0,
+    acceptedInvitations: 0,
+    declinedInvitations: 0,
+    pendingInvitations: 0,
+    averageResponseTime: 0,
+    totalThreads: 0,
+    topBoards: [],
+    topContributors: [],
+    totalNotifications: 0,
+    notificationTypes: [],
+    notificationEngagement: {
+      opened: 0,
+      ignored: 0,
     },
-    loading: false,
-    error: null,
+    totalUsers: 0,
+    newUsersThisMonth: 0,
+    roleDistribution: [],
+  },
+  loading: false,
+  error: null,
 };
 
 // Thunk to fetch statistics data
 export const fetchStatistics = createAsyncThunk(
-    "statistics/fetchStatistics",
-    async () => {
-        const response = await statApi.get("/all");
+  "statistics/fetchStatistics",
+  async () => {
+    const response = await statApi.get("/all");
 
-        const raw = response.data;
+    const raw = response.data;
 
-        console.log("raw", raw);
+    console.log("raw", raw);
 
-        // Chuyển đổi dữ liệu về đúng dạng StatisticsType
-        const mapped: StatisticsType = {
-            totalEvents: raw.events.total,
-            upcomingEvents: raw.events.upcoming,
-            pastEvents: raw.events.past,
+    const mapped: StatisticsType = {
+      totalEvents: raw.events.total,
+      upcomingEvents: raw.events.upcoming,
+      pastEvents: raw.events.past,
 
-            topEventOrganizers: [],
-            mostAttendedEvents: [],
+      topEventOrganizers: raw.events.topEventOrganizers.map((org : any) => ({
+        count: org.count,
+        organizerId: org.name
+      })) ?? [], 
 
-            totalInvitations: raw.invitations.total,
-            acceptedInvitations: raw.invitations.accepted,
-            declinedInvitations: raw.invitations.declined,
-            pendingInvitations: raw.invitations.pending,
-            averageResponseTime: 0,
+      mostAttendedEvents: raw.events.mostAttendedEvents ?? [],
 
-            totalThreads: raw.discussions.totalThreads,
-            topBoards: [],
-            topContributors: [],
+      totalInvitations: raw.invitations.total,
+      acceptedInvitations: raw.invitations.accepted,
+      declinedInvitations: raw.invitations.declined,
+      pendingInvitations: raw.invitations.pending,
+      averageResponseTime: raw.invitations.averageResponseTime ?? 0,
 
-            totalNotifications: 0,
-            notificationTypes: [],
-            notificationEngagement: {
-                opened: 0,
-                ignored: 0,
-            },
+      totalThreads: raw.discussions.totalThreads,
+      topBoards: raw.discussions.topBoards ?? [],
+      topContributors: raw.discussions.topContributors ?? [],
 
-            totalUsers: raw.users.total,
-            newUsersThisMonth: 0,
-            roleDistribution: [],
-        };
+      totalNotifications: raw.notifications.total ?? 0,
+      notificationTypes: raw.notifications.types ?? [],
+      notificationEngagement: {
+        opened: raw.notifications.opened ?? 0,
+        ignored: raw.notifications.ignored ?? 0,
+      },
 
-        return mapped;
-    }
+      totalUsers: raw.users.total,
+      newUsersThisMonth: raw.users.newUsersThisMonth ?? 0,
+      roleDistribution: raw.users.roleDistribution ?? [],
+    };
+
+    return mapped;
+  }
 );
 
 // Slice to manage statistics state
 const statisticsSlice = createSlice({
-    name: "statistics",
-    initialState: initialState,
-    reducers: {},
-    extraReducers: (builder) => {
-        builder
-            .addCase(fetchStatistics.pending, (state) => {
-                state.loading = true;
-                state.error = null;
-            })
-            .addCase(fetchStatistics.fulfilled, (state, action) => {
-                state.loading = false;
-                state.data = action.payload;
-            })
-            .addCase(fetchStatistics.rejected, (state, action) => {
-                state.loading = false;
-                state.error = action.error.message || "Unknown error";
-            });
-    },
+  name: "statistics",
+  initialState: initialState,
+  reducers: {},
+  extraReducers: (builder) => {
+    builder
+      .addCase(fetchStatistics.pending, (state) => {
+        state.loading = true;
+        state.error = null;
+      })
+      .addCase(fetchStatistics.fulfilled, (state, action) => {
+        state.loading = false;
+        state.data = action.payload;
+      })
+      .addCase(fetchStatistics.rejected, (state, action) => {
+        state.loading = false;
+        state.error = action.error.message || "Unknown error";
+      });
+  },
 });
 
 export default statisticsSlice.reducer;

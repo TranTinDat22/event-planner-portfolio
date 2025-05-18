@@ -4,7 +4,7 @@ export interface StatisticsType {
   totalEvents: number;
   upcomingEvents: number;
   pastEvents: number;
-  topEventOrganizers: { name: string; count: number }[];
+  topEventOrganizers: { organizerId: string; count: number; }[];
   mostAttendedEvents: { name: string; participantCount: number }[];
 
   // Invitations

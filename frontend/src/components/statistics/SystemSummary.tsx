@@ -26,25 +26,25 @@ const SystemSummary: React.FC<SystemSummaryProps> = ({
                         </div>
                         <div className="self-stretch h-36 flex flex-col justify-start items-start gap-5">
                             <div className="self-stretch flex-1 inline-flex justify-center items-center gap-12">
-                                <div className="flex-1 self-stretch pt-7 pb-2.5 bg-blue-100 rounded-[20px] inline-flex flex-col justify-start items-center">
+                                <div className="flex-1 self-stretch pt-7 pb-2.5 bg-[#D0EBFF] rounded-[20px] inline-flex flex-col justify-start items-center">
                                     <SummaryCard
                                         data={totalEvents}
                                         label="Total Events"
                                     />
                                 </div>
-                                <div className="flex-1 self-stretch pt-7 pb-2.5 bg-cyan-200 rounded-[20px] inline-flex flex-col justify-center items-center gap-2.5">
+                                <div className="flex-1 self-stretch pt-7 pb-2.5 bg-[#B2F0E7] rounded-[20px] inline-flex flex-col justify-center items-center gap-2.5">
                                     <SummaryCard
                                         data={totalInvitations}
                                         label="Total Invitations"
                                     />
                                 </div>
-                                <div className="flex-1 self-stretch pt-7 pb-2.5 bg-purple-200 rounded-[20px] inline-flex flex-col justify-center items-center gap-2.5">
+                                <div className="flex-1 self-stretch pt-7 pb-2.5 bg-[#FFE7D9] rounded-[20px] inline-flex flex-col justify-center items-center gap-2.5">
                                     <SummaryCard
                                         data={totalNotifications}
                                         label="Total Notifications"
                                     />
                                 </div>
-                                <div className="flex-1 self-stretch pt-7 pb-2.5 bg-orange-100 rounded-[20px] inline-flex flex-col justify-center items-center gap-2.5">
+                                <div className="flex-1 self-stretch pt-7 pb-2.5 bg-[#FFF5D1] rounded-[20px] inline-flex flex-col justify-center items-center gap-2.5">
                                     <SummaryCard
                                         data={totalUsers}
                                         label="Total Users"

@@ -1,0 +1,50 @@
+import { useEffect } from "react";
+import { useDispatch, useSelector } from "react-redux";
+import { fetchStatistics } from "@/redux/slices/statisticsSlice";
+import { RootState, AppDispatch } from "@/redux/store";
+import SystemSummary from "@/components/statistics/SystemSummary";
+import EventInsight from "@/components/statistics/EventInsight";
+import TopAttendedEvent from "@/components/statistics/TopAttendedEvent";
+import RoleDistribution from "@/components/statistics/RoleDistribution";
+
+const StatisticManagementPage = () => {
+  const dispatch = useDispatch<AppDispatch>();
+
+  const { data, loading, error } = useSelector(
+    (state: RootState) => state.statistics
+  );
+
+  useEffect(() => {
+    dispatch(fetchStatistics());
+  }, [dispatch]);
+
+  if (loading) return <p>Loading statistics...</p>;
+  if (error) return <p>Error: {error}</p>;
+
+  console.log(data.topEventOrganizers);
+  return (
+    <>
+      <section className="homepage-container">
+        <div className="flex flex-col justify-center items-center space-y-5 py-5 lg:space-y-10 lg:py-10">
+          <SystemSummary
+            totalEvents={data.totalEvents}
+            totalInvitations={data.totalInvitations}
+            totalNotifications={data.totalNotifications}
+            totalUsers={data.totalUsers}
+          />
+          <EventInsight
+            upcomingEvents={data.upcomingEvents}
+            pastEvents={data.pastEvents}
+            topOrganizers={data.topEventOrganizers}
+          />
+
+          <TopAttendedEvent />
+
+          <RoleDistribution adminPercent={30} userPercent={70} />
+        </div>
+      </section>
+    </>
+  );
+};
+
+export default StatisticManagementPage;
