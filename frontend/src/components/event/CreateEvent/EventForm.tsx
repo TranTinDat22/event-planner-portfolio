@@ -1,6 +1,6 @@
 import axios from 'axios';
 import React, { useState, ChangeEvent, FormEvent, useEffect } from 'react';
-import { useNavigate } from 'react-router-dom'; // Import navigate hook
+import { navigate } from '@/helpers/navigate';
 import { useAppSelector } from '@/hooks/useAuth';
 import { EventTheme, useEventForm } from '@/hooks/useEventFormData';
 import { generatePath } from 'react-router-dom';
@@ -16,14 +16,11 @@ export interface EventData {
   type: 'Public' | 'Private';
   status?: string;
   imageUrl?: string;
-  imageFile?: File;
   organizerId: string;
 }
 
 const EventForm: React.FC = () => {
   const { user } = useAppSelector((s) => s.auth);
-
-  const navigate = useNavigate();
 
   const today = new Date().toISOString().split('T')[0];
   const nowTime = new Date().toTimeString().slice(0, 5);
@@ -51,17 +48,17 @@ const EventForm: React.FC = () => {
   };
 
   return (
-    <div className="min-h-screen bg-gray-50 flex flex-col">
+    <div className="max-h-screen bg-gray-50 flex flex-col">
       {/* Form section */}
       <main className="flex-1 py-8 px-6">
         <div className="max-w-5xl mx-auto bg-white rounded-2xl shadow-lg grid grid-cols-1 md:grid-cols-3">
           {/* Sidebar */}
-          <div className="bg-blue-400 dark:bg-blue-700 p-8 rounded-l-2xl text-white flex flex-col space-y-8">
+          <div className="bg-cyan-500 p-8 rounded-l-2xl text-white flex flex-col space-y-8">
             <div>
               <span
                 className={`w-8 h-8 flex items-center justify-center rounded-full border-2 ${
                   step === 1
-                    ? 'border-white bg-white text-blue-400'
+                    ? 'border-white bg-white text-cyan-500'
                     : 'border-white'
                 } font-bold`}
               >
@@ -73,7 +70,7 @@ const EventForm: React.FC = () => {
               <span
                 className={`w-8 h-8 flex items-center justify-center rounded-full border-2 ${
                   step === 2
-                    ? 'border-white bg-white text-blue-400'
+                    ? 'border-white bg-white text-cyan-500'
                     : 'border-white'
                 } font-bold`}
               >
@@ -200,7 +197,7 @@ const EventForm: React.FC = () => {
                     <button
                       type="button"
                       onClick={nextStep}
-                      className="px-6 py-2 bg-blue-400 text-white rounded hover:bg-blue-500"
+                      className="px-6 py-2 bg-cyan-500 text-white rounded hover:bg-cyan-700"
                     >
                       Next →
                     </button>
@@ -313,73 +310,6 @@ const EventForm: React.FC = () => {
           </div>
         </div>
       </main>
-
-      {/* Footer */}
-      <footer className="bg-blue-300 py-6 mt-auto">
-        <div className="max-w-7xl mx-auto text-gray-800 grid grid-cols-2 md:grid-cols-6 gap-4 px-6">
-          <div className="col-span-2">
-            <h3 className="font-bold text-xl text-white">PlanBro?</h3>
-            <p className="text-white text-sm">
-              Event Planning & Management System
-            </p>
-          </div>
-          <div>
-            <h4 className="font-semibold text-white">Main</h4>
-            <ul className="space-y-1 text-white text-sm">
-              <li>
-                <a href="#">Home</a>
-              </li>
-              <li>
-                <a href="#">Manage Events</a>
-              </li>
-              <li>
-                <a href="#">Invitations</a>
-              </li>
-              <li>
-                <a href="#">Discussion Board</a>
-              </li>
-              <li>
-                <a href="#">Notifications</a>
-              </li>
-            </ul>
-          </div>
-          <div>
-            <h4 className="font-semibold text-white">Pages</h4>
-            <ul className="space-y-1 text-white text-sm">
-              <li>
-                <a href="#">Contact</a>
-              </li>
-              <li>
-                <a href="#">Terms & Conditions</a>
-              </li>
-              <li>
-                <a href="#">Privacy Policy</a>
-              </li>
-            </ul>
-          </div>
-          <div>
-            <h4 className="font-semibold text-white">Utilities</h4>
-            <ul className="space-y-1 text-white text-sm">
-              <li>
-                <a href="#">Style Guide</a>
-              </li>
-              <li>
-                <a href="#">Instructions</a>
-              </li>
-              <li>
-                <a href="#">Licenses</a>
-              </li>
-              <li>
-                <a href="#">Changelog</a>
-              </li>
-            </ul>
-          </div>
-        </div>
-        <div className="mt-4 text-center text-white text-xs">
-          © 2024 Cleaners, All Rights Reserved. Powered By Webflow Built By Rick
-          Mummery
-        </div>
-      </footer>
     </div>
   );
 };

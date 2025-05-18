@@ -11,10 +11,7 @@ export interface IEvent extends Document {
   type: string;
   location: string;
   description: string;
-  imageUrl?: {
-    data: Buffer;
-    contentType: String;
-  };
+  imageUrl?: string;
   organizerId: mongoose.Types.ObjectId;
   date: Date;
   createdAt: Date;
@@ -35,12 +32,7 @@ const EventSchema: Schema<IEvent> = new Schema<IEvent>(
     type: { type: String, enum: Object.values(EventType), required: true },
     location: { type: String, required: true },
     description: { type: String, required: true },
-    // Buffered image URL and content type
-    imageUrl: {
-      data: Buffer,
-      contentType: String,
-    },
-    // Organizer's ID and references to the user model
+    imageUrl: String,
     organizerId: {
       type: mongoose.Schema.Types.ObjectId,
       ref: 'User',

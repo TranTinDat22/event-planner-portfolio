@@ -1,8 +1,6 @@
 import '@/pages/events/event.css';
-import { navigate } from '@/helpers/navigate';
-import { useLocation } from 'react-router-dom';
 import { useEffect, useState } from 'react';
-import { useNavigate, useParams } from 'react-router-dom';
+import { useParams } from 'react-router-dom';
 import { useAppSelector } from '@/hooks/useAuth';
 import Banner from '@/components/layout/Banner';
 import EventDetailButtons from './EventDetailButtons';
@@ -16,12 +14,14 @@ import {
 } from '@/constants/api';
 import { Event } from '@/types/eventTypes';
 import AttendeeTable from './AttendeeTable';
+import handleAxiosError from '@/errors/axiosErrors';
 
 const EventDetails = () => {
   const { id } = useParams();
   const { user } = useAppSelector((state) => state.auth);
   const [event, setEvent] = useState<Event | null>(null);
   const [organizer, setOrganizer] = useState<any>(null);
+  // const [avatar, setAvatar] = useState<string | null>(null);
   const [isAttendee, setIsAttendee] = useState<boolean>(false);
   const [invitations, setInvitations] = useState<any[]>([]);
   const [requests, setRequests] = useState<any[]>([]);
@@ -62,13 +62,14 @@ const EventDetails = () => {
         const eventRes = await eventsApi.get(`/${id}`);
         console.log(eventRes.data);
         setEvent(eventRes.data);
-
+        console.log(eventRes);
         const organizerRes = await userApi.get(
-          `/id/${eventRes.data.organizerId}`
+          `/id/${eventRes.data.organizerId._id}`
         );
         setOrganizer(organizerRes.data);
       } catch (err) {
-        console.error(err);
+        const { message } = handleAxiosError(err);
+        alert(message);
       }
     };
 
@@ -79,7 +80,8 @@ const EventDetails = () => {
         const isAttendee = userIds.some((u: any) => u._id === user?._id);
         setIsAttendee(isAttendee);
       } catch (err) {
-        console.error('Error checking attendee status:', err);
+        const { message } = handleAxiosError(err);
+        alert(message);
       }
     };
 
@@ -232,7 +234,7 @@ const EventDetails = () => {
           <div className="w-full aspect-[2.2] object-cover rounded-[20px]">
             {/* Event Image */}
               <img
-                src={`http://localhost:4000/api/events/${event._id}/image`}
+                src={event.imageUrl}
                 loading="lazy"
                 alt={event.title}
                 className="w-full aspect-[2.2] object-cover rounded-[20px]"
@@ -267,13 +269,12 @@ const EventDetails = () => {
             <div className="flex items-center gap-2">
               {organizer.avatar && (
                 <img
-                  src={`http://localhost:4000/api/users/${organizer._id}/avatar`}
+                  src={organizer.avatar}
                   loading="lazy"
                   alt="Organizer's Avatar"
                   className="w-6 h-6 rounded-full object-cover"
                 />
               )}
-
               <div className="text-black lg:text-xl leading-tight">
                 {isOrganizer
                   ? organizer.username + ' (Me)'

@@ -15,9 +15,7 @@ const Navbar = () => {
     const userId = user?._id || "";
     const [isOpen, setIsOpen] = useState(false);
 
-    const avatarURL = user?.avatar
-        ? `http://localhost:4000/api/users/${userId}/avatar`
-        : defaultAvatar;
+    const avatarURL = user?.avatar ? user.avatar : defaultAvatar;
 
     return (
         <nav className="relative px-3 md:px-20">
@@ -35,7 +33,7 @@ const Navbar = () => {
 
                 {/* Avatar + Logout (right) */}
                 <div className="hidden min-[1000px]:flex items-center gap-3 flex-shrink-0">
-                    {user && <UserSection src={avatarURL}  userId={userId} />}
+                    {user && <UserSection src={avatarURL} userId={userId} />}
                     <LogoutButton />
                 </div>
 
@@ -50,7 +48,7 @@ const Navbar = () => {
 
             {/* Mobile navigation */}
             {isOpen && (
-                <div className="absolute z-20 top-[70px] left-0 w-full bg-[#F4F4F4] py-4 px-4 flex flex-col gap-4 max-[1000px]:flex min-[1000px]:hidden shadow-md mb-10">
+                <div className="absolute z-50 top-[70px] left-0 w-full bg-[#F4F4F4] py-4 px-4 flex flex-col gap-4 max-[1000px]:flex min-[1000px]:hidden shadow-md mb-10">
                     <PageNavigation role={user?.role ?? null} />
                     {user && <UserSection src={avatarURL} userId={userId} />}
                     <span className="cursor-pointer ml-5">

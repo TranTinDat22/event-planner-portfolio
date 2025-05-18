@@ -10,7 +10,6 @@ import {
     deleteAttendee,
     addAttendee,
     deleteEventByOrganizerId,
-    getEventImage,
 } from "@/controllers/events.controller";
 import upload from "@/utils/multer";
 import authenticate from "@/middleware/authenticate";
@@ -22,12 +21,6 @@ const router: Router = express.Router();
  * @desc    Get all events
  */
 router.get("/", getAllEvents);
-
-/**
- * @route   GET /events/:id/image
- * @desc    Get event image by fetching on the event's ID in the database
- */
-router.get("/:id/image", getEventImage);
 
 /**
  * @route   GET /events/:id

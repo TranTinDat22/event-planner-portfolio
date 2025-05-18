@@ -32,6 +32,7 @@ router.get("/:id", getInvitationById);
  */
 router.post("/", authenticate, createInvitation);
 
+
 /**
  * @route   GET /invitations/user/:userId
  * @desc    Get all invitations for a user by userId

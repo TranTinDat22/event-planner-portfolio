@@ -12,6 +12,7 @@ const createApiClient = (path: string) =>
     axios.create({
         baseURL: `${BASE_URL}${path}`,
         withCredentials: true,
+        timeout: 10000, // 10 seconds timeout
     });
 
 // API client instances
@@ -23,6 +24,7 @@ export const eventsApi = createApiClient("/events");
 export const requestsApi = createApiClient("/requests");
 export const invitationsApi = createApiClient("/invitation");
 export const groupApi = createApiClient("/groups");
+export const sessionApi = createApiClient("/sessions");
 export const settingsApi = createApiClient("/setting");
 export const statApi = createApiClient("/stats");
 export const notificationApi = createApiClient("/notification");

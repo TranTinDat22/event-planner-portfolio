@@ -11,6 +11,7 @@ import {
 } from "@/constants/api";
 import { RoutePath } from "@/constants/route.constants";
 import { generatePath } from "react-router-dom";
+import handleAxiosError from "@/errors/axiosErrors";
 
 interface ButtonProps {
   type: string;
@@ -105,11 +106,8 @@ const EventDetailButtons: React.FC<ButtonProps> = ({ type, event }) => {
       alert("Event and group deleted. Attendees have been notified.");
       navigate(RoutePath.EVENTS);
     } catch (error: any) {
-      console.error(
-        "Error during event deletion:",
-        error.response?.data || error.message
-      );
-      alert("Failed to delete the event and notify users.");
+      const { message } = handleAxiosError(error);
+      alert("Failed to delete the event and notify users: " + message);
     }
   };
 
@@ -149,12 +147,7 @@ const EventDetailButtons: React.FC<ButtonProps> = ({ type, event }) => {
         notificationRes.status
       );
     } catch (error: any) {
-      console.error("Failed to send join request or notification:", error);
-
-      const message =
-        error?.response?.data?.message ||
-        error?.response?.data?.error ||
-        "Failed to send join request.";
+      const { message } = handleAxiosError(error);
       alert(message);
     }
   };
@@ -222,7 +215,7 @@ const EventDetailButtons: React.FC<ButtonProps> = ({ type, event }) => {
               <path d="M22.5 6.908V6.75a3 3 0 0 0-3-3h-15a3 3 0 0 0-3 3v.158l9.714 5.978a1.5 1.5 0 0 0 1.572 0L22.5 6.908Z" />
             </svg>
 
-            <span className="text-white text-lg lg:text-xl font-sans">
+            <span className="text-white text-lg lg:text-xl font-sans hover:cursor-pointer">
               Invite User
             </span>
           </div>
@@ -231,7 +224,7 @@ const EventDetailButtons: React.FC<ButtonProps> = ({ type, event }) => {
       {type === "Discussion" && (
         <button
           onClick={handleDiscussion}
-          className="cursor-pointer lg:h-14 bg-white rounded-xl active:bg-cyan-600 outline-1 outline-cyan-500 px-2 py-1 lg:px-4 lg:py-3 "
+          className="cursor-pointer lg:h-14 bg-white rounded-xl active:bg-cyan-600 outline-1 outline-cyan-500 px-2 py-1 lg:px-4 lg:py-3 hover:bg-cyan-50"
         >
           <div className="flex flex-row justify-center items-center gap-2">
             <svg
@@ -256,7 +249,7 @@ const EventDetailButtons: React.FC<ButtonProps> = ({ type, event }) => {
       {type === "Delete" && event && (
         <button
           onClick={() => handleDeleteEvent(event)}
-          className="cursor-pointer bg-white rounded-xl outline-1 outline-red-500 px-2 py-1 mt-3 lg:mt-0 lg:px-4 lg:py-3 w-full lg:w-auto lg:ml-auto lg:h-14"
+          className="cursor-pointer bg-white rounded-xl outline-1 outline-red-500 px-2 py-1 mt-3 lg:mt-0 lg:px-4 lg:py-3 w-full lg:w-auto lg:ml-auto lg:h-14 hover:bg-red-50"
         >
           <div className="text-red-500 text-lg lg:text-xl font-sans">
             Delete Event
@@ -266,7 +259,7 @@ const EventDetailButtons: React.FC<ButtonProps> = ({ type, event }) => {
       {type === "Request" && (
         <button
           onClick={handleRequestToJoin}
-          className="cursor-pointer lg:h-14 bg-cyan-500 rounded-xl active:bg-cyan-600 px-2 py-1 lg:px-4 lg:py-3"
+          className="cursor-pointer lg:h-14 bg-cyan-500 rounded-xl active:bg-cyan-600 px-2 py-1 lg:px-4 lg:py-3 hover:bg-cyan-600"
         >
           <div className="flex flex-row justify-center items-center  gap-2">
             <svg

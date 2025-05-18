@@ -49,7 +49,7 @@ export const AdminSettings = () => {
   return (
     <div className="flex-grow flex items-center justify-center bg-gray-50">
       <div className="p-6 max-w-4xl w-full space-y-8 border-2 border-gray-200 rounded-lg drop-shadow-md">
-        <h2 className="text-2xl font-bold text-gray-800">Settings</h2>
+        <h2 className="text-2xl font-bold text-gray-800">Global Settings</h2>
 
         {/* Max Events & Invitations */}
         <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
@@ -119,7 +119,7 @@ export const AdminSettings = () => {
             updateSetting('max-events', maxEventsPerUser);
             updateSetting('max-invitations', maxInvitationsPerEvent);
           }}
-          className="bg-blue-500 hover:bg-blue-600 text-white font-medium py-2 px-4 rounded"
+          className="bg-blue-500 hover:bg-blue-600 text-white font-medium py-2 px-4 rounded hover:cursor-pointer transition duration-200"
         >
           Save Settings
         </button>

@@ -23,6 +23,13 @@ router.post(
 );
 
 /**
+ * @route   GET /groups/attendee-status?userId=:userId&eventId=:eventIds
+ * @desc    Get attendee status for a user
+ * @access  Private
+ */
+router.post("/attendee-status", groupController.getAttendeeStatusController);
+
+/**
  * @route   GET /groups/:eventId
  * @desc    Get users by event ID
  * @access  Public

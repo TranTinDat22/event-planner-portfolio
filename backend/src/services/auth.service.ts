@@ -18,7 +18,6 @@ import {
 import {
   ONE_DAY_MS,
   getThirtyDaysFromNow,
-  getOneYearFromNow,
 } from '@/utils/date';
 import VerificationCodeModel from '@/models/verificationCode.model';
 import VerificationCodeType from '@/constants/verificationCodeTypes';
@@ -32,11 +31,7 @@ export type CreateAccountParams = {
   email: string;
   password: string;
   dateOfBirth: Date;
-  avatar?: {
-    data: Buffer;
-    contentType: string;
-  };
-
+  avatar?: string;
   userAgent?: string;
 };
 

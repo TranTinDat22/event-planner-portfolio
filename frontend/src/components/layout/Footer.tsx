@@ -4,7 +4,7 @@ const Footer = () => {
   return (
     <>
       {/* Footer */}
-      <footer className="bg-blue-400 py-6 mt-auto">
+      <footer className="bg-cyan-400 py-6 mt-auto">
         <div className="max-w-7xl mx-auto text-gray-800 grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 lg:grid-cols-5 gap-8 px-6 text-center">
           <div>
             <h3 className="font-bold text-xl text-white">PlanBro?</h3>

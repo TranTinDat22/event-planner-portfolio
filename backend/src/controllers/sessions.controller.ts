@@ -41,12 +41,9 @@ export const getSessionsHandler = catchError(async (req, res) => {
  * Returns a message if the session was removed, or NOT_FOUND if not found.
  */
 export const deleteSessionHandler = catchError(async (req, res) => {
-    // Validate and parse the session ID from request parameters
-    const sessionId = z.string().parse(req.params.id);
-
     // Attempt to delete the session belonging to the user
     const deletedSession = await SessionModel.findOneAndDelete({
-        _id: sessionId,
+        _id: req.sessionId,
         userId: req.userId,
     });
 

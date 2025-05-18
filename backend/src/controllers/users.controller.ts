@@ -1,10 +1,10 @@
-import { Request, Response } from 'express';
-import mongoose from 'mongoose';
-import catchError from '@/utils/catchErrors';
-import appAssert from '@/utils/appAssert';
-import UserService from '@/services/user.service';
-import { BAD_REQUEST, NOT_FOUND, OK } from '@/constants/http';
-import UserModel from '@/models/users.model';
+import { Request, Response } from "express";
+import mongoose from "mongoose";
+import catchError from "@/utils/catchErrors";
+import appAssert from "@/utils/appAssert";
+import UserService from "@/services/user.service";
+import { BAD_REQUEST, NOT_FOUND, OK } from "@/constants/http";
+import UserModel from "@/models/users.model";
 
 /**
  * Get the currently logged-in user.
@@ -12,7 +12,7 @@ import UserModel from '@/models/users.model';
 export const getCurrentUser = catchError(
   async (req: Request, res: Response): Promise<void> => {
     const user = await UserService.getCurrentUser(req.userId);
-    appAssert(user, NOT_FOUND, 'User not found');
+    appAssert(user, NOT_FOUND, "User not found");
     res.status(OK).json(user);
   }
 );
@@ -28,20 +28,6 @@ export const getAllUsers = catchError(
 );
 
 /**
- * Get the user by image id
- */
-export const getUserImage = catchError(async (req: Request, res: Response) => {
-  const user = await UserModel.findById(req.params.id);
-
-  if (!user || !user.avatar || !user.avatar.data) {
-    return;
-  }
-
-  res.set('Content-Type', user?.avatar?.contentType.toString());
-  res.send(user?.avatar?.data);
-});
-
-/**
  * Get a user by their ID.
  */
 export const getUserById = catchError(
@@ -50,11 +36,11 @@ export const getUserById = catchError(
     appAssert(
       mongoose.Types.ObjectId.isValid(id),
       BAD_REQUEST,
-      'Invalid user ID'
+      "Invalid user ID"
     );
 
     const user = await UserService.getUserById(id);
-    appAssert(user, NOT_FOUND, 'User not found');
+    appAssert(user, NOT_FOUND, "User not found");
     res.status(OK).json(user);
   }
 );
@@ -65,10 +51,10 @@ export const getUserById = catchError(
 export const getUserByName = catchError(
   async (req: Request, res: Response): Promise<void> => {
     const { name } = req.params;
-    appAssert(name, BAD_REQUEST, 'Name parameter is required');
+    appAssert(name, BAD_REQUEST, "Name parameter is required");
 
     const users = await UserService.getUserByName(name);
-    appAssert(users, NOT_FOUND, 'User not found');
+    appAssert(users, NOT_FOUND, "User not found");
     res.status(OK).json(users);
   }
 );
@@ -81,10 +67,10 @@ export const getUserByUsername = catchError(
     const encodedUsername = req.params.username;
     const decodedUsername = decodeURIComponent(encodedUsername);
 
-    appAssert(decodedUsername, BAD_REQUEST, 'Username parameter is required');
+    appAssert(decodedUsername, BAD_REQUEST, "Username parameter is required");
 
     const user = await UserService.findUserByUsername(decodedUsername);
-    appAssert(user, NOT_FOUND, 'User not found');
+    appAssert(user, NOT_FOUND, "User not found");
 
     res.status(OK).json(user);
   }
@@ -95,15 +81,21 @@ export const getUserByUsername = catchError(
  */
 export const updateUser = catchError(
   async (req: Request, res: Response): Promise<void> => {
+    // 1. Check params id if it is a valid ObjectId
     const { id } = req.params;
     appAssert(
       mongoose.Types.ObjectId.isValid(id),
       BAD_REQUEST,
-      'Invalid user ID'
+      "Invalid user ID"
     );
 
-    const updatedUser = await UserService.updateUser(id, req.body);
-    appAssert(updatedUser, NOT_FOUND, 'User not found');
+    // 2. Check updateData and user's avatar
+    const updateData: any = { ...req.body };
+
+    // 3. Update user in service and check user's existence
+    const updatedUser = await UserService.updateUser(id, updateData);
+    appAssert(updatedUser, NOT_FOUND, "User not found");
+
     res.status(OK).json(updatedUser);
   }
 );
@@ -117,11 +109,11 @@ export const deleteUser = catchError(
     appAssert(
       mongoose.Types.ObjectId.isValid(id),
       BAD_REQUEST,
-      'Invalid user ID'
+      "Invalid user ID"
     );
 
     const deletedUser = await UserService.deleteUser(id);
-    appAssert(deletedUser, NOT_FOUND, 'User not found');
+    appAssert(deletedUser, NOT_FOUND, "User not found");
     res.status(OK).json(deletedUser);
   }
 );
@@ -145,11 +137,11 @@ export const joinEvent = catchError(
     appAssert(
       mongoose.Types.ObjectId.isValid(eventId),
       BAD_REQUEST,
-      'Invalid event ID'
+      "Invalid event ID"
     );
 
     const updatedUser = await UserService.joinEvent(req.userId, eventId);
-    appAssert(updatedUser, NOT_FOUND, 'User not found');
+    appAssert(updatedUser, NOT_FOUND, "User not found");
     res.status(OK).json(updatedUser);
   }
 );
@@ -163,11 +155,11 @@ export const leaveEvent = catchError(
     appAssert(
       mongoose.Types.ObjectId.isValid(eventId),
       BAD_REQUEST,
-      'Invalid event ID'
+      "Invalid event ID"
     );
 
     const updatedUser = await UserService.leaveEvent(req.userId, eventId);
-    appAssert(updatedUser, NOT_FOUND, 'User not found');
+    appAssert(updatedUser, NOT_FOUND, "User not found");
     res.status(OK).json(updatedUser);
   }
 );

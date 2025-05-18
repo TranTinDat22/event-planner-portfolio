@@ -2,6 +2,7 @@ import React from "react";
 import { Invitation } from "@/types/invitationTypes";
 import { RequestType } from "@/types/requestTypes";
 import { notificationApi } from "@/constants/api";
+import handleAxiosError from "@/errors/axiosErrors";
 
 interface AttendeeProps {
   eventType: string;
@@ -65,12 +66,9 @@ const AttendeeTable: React.FC<AttendeeProps> = ({
 
       console.log(`Reminder sent to ${username}. Status:`, res.status);
       alert(`Reminder sent to ${username}`);
-    } catch (error: any) {
-      console.error(
-        `Failed to send reminder to ${username}:`,
-        error.response?.data || error.message
-      );
-      alert(`Failed to send reminder to ${username}`);
+    } catch (error) {
+      const { message } = handleAxiosError(error);
+      alert(`Failed to send reminder to ${username}: ` + message);
     }
   };
 
