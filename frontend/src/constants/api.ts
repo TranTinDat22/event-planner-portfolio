@@ -24,6 +24,7 @@ export const eventsApi = createApiClient("/events");
 export const requestsApi = createApiClient("/requests");
 export const invitationsApi = createApiClient("/invitation");
 export const groupApi = createApiClient("/groups");
+export const sessionApi = createApiClient("/sessions");
 export const settingsApi = createApiClient("/setting");
 export const statApi = createApiClient("/stats");
 export const notificationApi = createApiClient("/notification");
