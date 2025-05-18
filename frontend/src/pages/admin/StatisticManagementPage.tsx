@@ -21,7 +21,7 @@ const StatisticManagementPage = () => {
   if (loading) return <p>Loading statistics...</p>;
   if (error) return <p>Error: {error}</p>;
 
-  console.log(data.topEventOrganizers);
+  console.log(data.mostAttendedEvents);
   return (
     <>
       <section className="homepage-container">
@@ -32,15 +32,16 @@ const StatisticManagementPage = () => {
             totalNotifications={data.totalNotifications}
             totalUsers={data.totalUsers}
           />
+
+          <RoleDistribution roleDistribution={data.roleDistribution} />
+
           <EventInsight
             upcomingEvents={data.upcomingEvents}
             pastEvents={data.pastEvents}
             topOrganizers={data.topEventOrganizers}
           />
 
-          <TopAttendedEvent />
-
-          <RoleDistribution adminPercent={30} userPercent={70} />
+          <TopAttendedEvent mostAttendedEvents={data.mostAttendedEvents} />
         </div>
       </section>
     </>

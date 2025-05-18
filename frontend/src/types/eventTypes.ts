@@ -1,7 +1,7 @@
 // types/eventTypes.ts
 
 import { User } from './userTypes';
-
+import { EventType as EventTypeEnum } from '@/enums/event.enums';
 export interface Event {
   _id: string;
   title: string;
@@ -38,3 +38,14 @@ export interface EventType {
   updatedAt: string;
   __v: number;
 }
+
+export interface AttendedEvent {
+  title: string;
+  organizerId: { id: string; username: string };
+  type: EventTypeEnum;
+  date: string;
+}
+
+export type AttendedEventWithCount = AttendedEvent & {
+  participantCount: number;
+};

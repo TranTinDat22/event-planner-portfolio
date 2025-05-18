@@ -70,7 +70,7 @@ export const getEventStats = async () => {
     },
     { $project: { name: 1, participantCount: 1 } },
     { $sort: { participantCount: -1 } },
-    { $limit: 5 },
+    { $limit: 3 },
   ]);
 
   const topEventOrganizers = await Event.aggregate([

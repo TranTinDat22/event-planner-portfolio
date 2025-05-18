@@ -5,7 +5,7 @@ export interface StatisticsType {
   upcomingEvents: number;
   pastEvents: number;
   topEventOrganizers: { organizerId: string; count: number; }[];
-  mostAttendedEvents: { name: string; participantCount: number }[];
+  mostAttendedEvents: { _id: string; participantCount: number }[];
 
   // Invitations
   totalInvitations: number;
@@ -30,5 +30,5 @@ export interface StatisticsType {
   // Users
   totalUsers: number;
   newUsersThisMonth: number;
-  roleDistribution: { role: string; count: number }[];
+  roleDistribution: { _id: string; count: number }[];
 }
