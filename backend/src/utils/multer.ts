@@ -1,5 +1,4 @@
 import multer from 'multer';
-import path from 'path';
 
 // multer to store buffer images:
 const storage = multer.memoryStorage();

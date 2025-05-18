@@ -19,7 +19,7 @@ export const statisticsLabels: Record<keyof StatisticsType, string> = {
 
     totalNotifications: "Total notifications",
     notificationTypes: "Notification types",
-    notificationEngagement: "Notification engagement", // How many noti is read
+    unreadNotifications: "Unread notifications",
 
     totalUsers: "Total registered users",
     newUsersThisMonth: "New users this month",

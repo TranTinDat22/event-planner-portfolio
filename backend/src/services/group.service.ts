@@ -2,9 +2,6 @@ import GroupModel from "@/models/group.model";
 import EventModel from "@/models/events.model";
 import { Types } from "mongoose";
 import { EventType } from "@/enums/event.enums";
-import { BAD_REQUEST } from "@/constants/http";
-import appAssert from "@/utils/appAssert";
-import { group } from "console";
 
 /**
  * Service class for managing groups and related operations.

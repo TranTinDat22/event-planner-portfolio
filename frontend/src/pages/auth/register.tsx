@@ -3,7 +3,7 @@ import Page_Ribbon from "@/assets/Page_Ribbon.png";
 
 export default function Register() {
     return (
-        <div className="relative min-h-screen bg-blue-50 flex items-center justify-center overflow-hidden">
+        <div className="relative min-h-screen py-10 bg-blue-50 flex items-center justify-center overflow-hidden">
             {/* Centered login form */}
             <div className="flex justify-center items-center z-10 w-full">
                 <FormRegister />

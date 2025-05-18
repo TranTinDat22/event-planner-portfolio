@@ -110,21 +110,6 @@
 //         path: ["confirmPassword"],
 //     });
 
-// /**
-//  * Forgot password schema
-//  */
-// export const forgotPasswordSchema = z.object({
-//     email: emailSchema,
-// });
-
-// /**
-//  * Reset password schema
-//  */
-// export const resetPasswordSchema = z.object({
-//     password: passwordSchema,
-//     verificationCode: verificationCodeSchema,
-// });
-
 import z from "zod";
 
 export const emailSchema = z

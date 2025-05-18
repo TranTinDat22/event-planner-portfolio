@@ -1,6 +1,5 @@
 import mongoose, { Document, Schema, Model } from "mongoose";
 import { getThirtyDaysFromNow } from "@/utils/date";
-import { get } from "http";
 
 /**
  * Interface representing a Session document in MongoDB.

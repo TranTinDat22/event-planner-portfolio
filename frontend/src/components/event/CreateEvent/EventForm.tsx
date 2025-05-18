@@ -5,6 +5,9 @@ import { useAppSelector } from '@/hooks/useAuth';
 import { EventTheme, useEventForm } from '@/hooks/useEventFormData';
 import { generatePath } from 'react-router-dom';
 import { RoutePath } from '@/constants/route.constants';
+import SideBarEventForm from './SideBarEventForm';
+
+// Define the structure of the event data
 export interface EventData {
   title: string;
   location: 'Ho Chi Minh' | 'Ha Noi';
@@ -20,28 +23,32 @@ export interface EventData {
 }
 
 const EventForm: React.FC = () => {
+  // Get the authenticated user from the Redux store
   const { user } = useAppSelector((s) => s.auth);
 
+  // Get today's date and current time for validation
   const today = new Date().toISOString().split('T')[0];
   const nowTime = new Date().toTimeString().slice(0, 5);
 
+  // Use custom hook to manage form state and logic
   const {
-    step,
-    data,
-    errors,
-    loading,
-    error,
-    nextStep,
-    prevStep,
-    handleChange,
-    handleFileChange,
-    submit,
+    step, // Current step of the form
+    data, // Form data
+    errors, // Validation errors
+    loading, // Loading state
+    error, // Error state
+    nextStep, // Function to go to the next step
+    prevStep, // Function to go to the previous step
+    handleChange, // Function to handle input changes
+    handleFileChange, // Function to handle file input changes
+    submit, // Function to submit the form
   } = useEventForm({
-    organizerId: user?._id || '',
+    organizerId: user?._id || '', // Pass the organizer ID
     onSuccess: (id: string) =>
-      navigate(generatePath(RoutePath.EVENT_VIEW, { id })),
+      navigate(generatePath(RoutePath.EVENT_VIEW, { id })), // Navigate to the event view page on success
   });
 
+  // Handle form submission
   const handleSubmit = (e: FormEvent) => {
     e.preventDefault();
     submit();
@@ -52,37 +59,12 @@ const EventForm: React.FC = () => {
       {/* Form section */}
       <main className="flex-1 py-8 px-6">
         <div className="max-w-5xl mx-auto bg-white rounded-2xl shadow-lg grid grid-cols-1 md:grid-cols-3">
-          {/* Sidebar */}
-          <div className="bg-cyan-500 p-8 rounded-l-2xl text-white flex flex-col space-y-8">
-            <div>
-              <span
-                className={`w-8 h-8 flex items-center justify-center rounded-full border-2 ${
-                  step === 1
-                    ? 'border-white bg-white text-cyan-500'
-                    : 'border-white'
-                } font-bold`}
-              >
-                1
-              </span>
-              <p className="mt-2 uppercase tracking-wide">Basic Event Info</p>
-            </div>
-            <div>
-              <span
-                className={`w-8 h-8 flex items-center justify-center rounded-full border-2 ${
-                  step === 2
-                    ? 'border-white bg-white text-cyan-500'
-                    : 'border-white'
-                } font-bold`}
-              >
-                2
-              </span>
-              <p className="mt-2 uppercase tracking-wide">Finish Your Form</p>
-            </div>
-          </div>
+          <SideBarEventForm step={step} />
 
-          {/* Form */}
+          {/* Main form content */}
           <div className="col-span-2 p-8">
             <form onSubmit={handleSubmit} className="space-y-6">
+              {/* Step 1: Basic Event Info */}
               {step === 1 && (
                 <>
                   <div>
@@ -205,6 +187,7 @@ const EventForm: React.FC = () => {
                 </>
               )}
 
+              {/* Step 2: Finish Your Form */}
               {step === 2 && (
                 <>
                   <div className="grid grid-cols-1 md:grid-cols-2 gap-4">

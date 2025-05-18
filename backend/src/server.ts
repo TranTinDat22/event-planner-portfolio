@@ -2,7 +2,6 @@
 import express, { Application } from "express";
 import http from "http";
 import cors from "cors";
-import path from "path";
 import connectDB from "@/config/db"; // Import the database connection function
 import cookieParser from "cookie-parser";
 import dotenv from "dotenv";
