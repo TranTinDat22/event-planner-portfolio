@@ -4,8 +4,8 @@ export interface StatisticsType {
   totalEvents: number;
   upcomingEvents: number;
   pastEvents: number;
-  topEventOrganizers: { name: string; count: number }[];
-  mostAttendedEvents: { name: string; participantCount: number }[];
+  topEventOrganizers: { organizerId: string; count: number; }[];
+  mostAttendedEvents: { _id: string; participantCount: number }[];
 
   // Invitations
   totalInvitations: number;
@@ -21,14 +21,18 @@ export interface StatisticsType {
 
   // Notifications
   totalNotifications: number;
-  notificationTypes: { type: string; count: number }[];
-  notificationEngagement: {
-    opened: number;
-    ignored: number;
-  };
+  unreadNotifications: number;
+  notificationTypes: NotificationTypesObject;
 
   // Users
   totalUsers: number;
   newUsersThisMonth: number;
-  roleDistribution: { role: string; count: number }[];
+  roleDistribution: { _id: string; count: number }[];
+}
+
+export interface NotificationTypesObject {
+  reminder: number;
+  update: number;
+  cancel: number;
+  general: number;
 }
