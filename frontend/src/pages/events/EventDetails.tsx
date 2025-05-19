@@ -3,7 +3,7 @@ import { useEffect, useState } from 'react';
 import { useParams } from 'react-router-dom';
 import { useAppSelector } from '@/hooks/useAuth';
 import Banner from '@/components/layout/Banner';
-import EventDetailButtons from './EventDetailButtons';
+import EventDetailButtons from '@/pages/events/EventDetailButtons';
 import {
   eventsApi,
   userApi,
@@ -13,7 +13,7 @@ import {
   notificationApi,
 } from '@/constants/api';
 import { Event } from '@/types/eventTypes';
-import AttendeeTable from './AttendeeTable';
+import AttendeeTable from '@/pages/events/AttendeeTable';
 import handleAxiosError from '@/errors/axiosErrors';
 
 const EventDetails = () => {

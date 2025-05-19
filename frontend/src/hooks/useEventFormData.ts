@@ -1,7 +1,7 @@
 import { useState, ChangeEvent } from "react";
 import axios from "axios";
-import { discussionApi, eventsApi, groupApi } from "../constants/api";
-import handleAxiosError from "../errors/axiosErrors";
+import { discussionApi, eventsApi, groupApi } from "@/constants/api";
+import handleAxiosError from "@/errors/axiosErrors";
 import { convertToBase64 } from "@/helpers/base64";
 import { EventData } from "@/types/eventTypes";
 import { EventTheme } from "@/enums/event.enums";

@@ -1,6 +1,6 @@
 // types/eventTypes.ts
 
-import { User } from "./userTypes";
+import { User } from "@/types/userTypes";
 import { EventType as EventTypeEnum } from "@/enums/event.enums";
 import { EventTheme } from "@/enums/event.enums";
 export interface Event {

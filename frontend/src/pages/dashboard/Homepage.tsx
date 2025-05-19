@@ -1,7 +1,7 @@
 import React, { useEffect, useState } from "react";
 import { EventCard } from "@/components/event/EventCard/EventCard";
 import WelcomeBanner from "@/components/layout/WelcomeBanner";
-import InvitationCard from "./InvitationCard";
+import InvitationCard from "@/pages/dashboard/InvitationCard";
 // import { Invitation } from '@/types/invitationTypes';
 import { groupApi, invitationsApi } from "@/constants/api";
 import { useAppSelector } from "@/hooks/useAuth";

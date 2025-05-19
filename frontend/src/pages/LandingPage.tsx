@@ -1,8 +1,8 @@
 import React from "react";
 import Logo from "@/components/layout/Navbar/Logo";
-import landingpage1 from "../assets/landingpage1.jpg";
-import landingpage2 from "../assets/landingpage2.jpg";
-import landingpage3 from "../assets/landingpage3.jpeg";
+import landingpage1 from "@/assets/landingpage1.jpg";
+import landingpage2 from "@/assets/landingpage2.jpg";
+import landingpage3 from "@/assets/landingpage3.jpeg";
 import { navigate } from "@/helpers/navigate";
 import { RoutePath } from "@/constants/route.constants";
 

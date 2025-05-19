@@ -13,9 +13,9 @@ import LayoutWithoutFooter from "@/pages/LayoutWithoutFooter";
 import Discussion from "@/pages/discussions/discussion";
 import EventDetails from "@/pages/events/EventDetails";
 import MyInvitation from "@/pages/MyInvitation";
-import NotificationPage from "./pages/NotificationPage";
+import NotificationPage from "@/pages/NotificationPage";
 import Homepage from "@/pages/dashboard/Homepage";
-import EditEventPage from "./pages/events/EditEventPage";
+import EditEventPage from "@/pages/events/EditEventPage";
 import { setNavigate } from "@/helpers/navigate";
 import { AdminSettings } from "@/pages/admin/AdminSettings";
 import { RoutePath } from "@/constants/route.constants";
@@ -24,7 +24,7 @@ import EventManagementPage from "@/pages/admin/EventManagementPage";
 import InvitationManagement from "@/pages/admin/InvitationManagementPage";
 import NotificationManagement from "@/pages/admin/NotificationManagementPage";
 import StatisticManagementPage from "@/pages/admin/StatisticManagementPage";
-import LandingPage from "./pages/LandingPage";
+import LandingPage from "@/pages/LandingPage";
 
 function App() {
     const navigate = useNavigate();

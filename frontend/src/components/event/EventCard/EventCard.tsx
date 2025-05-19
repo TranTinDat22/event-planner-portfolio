@@ -5,7 +5,7 @@ import { useAppSelector } from '@/hooks/useAuth';
 import { requestsApi, notificationApi } from '@/constants/api';
 import { generatePath } from 'react-router-dom';
 import { RoutePath } from '@/constants/route.constants';
-import ImageBlock from './ImageBlock';
+import ImageBlock from '@/components/event/EventCard/ImageBlock';
 import handleAxiosError from '@/errors/axiosErrors';
 
 // Props interface for the EventCard component

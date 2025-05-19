@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react';
-import { discussionApi, messageApi } from '../constants/api';
-import handleAxiosError from '../errors/axiosErrors';
-import { groupApi, userApi } from '../constants/api';
+import { discussionApi, messageApi } from '@/constants/api';
+import handleAxiosError from '@/errors/axiosErrors';
+import { groupApi, userApi } from '@/constants/api';
 
 interface Organizer {
   _id: string;

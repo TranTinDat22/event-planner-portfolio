@@ -1,6 +1,6 @@
 import Banner from "@/components/layout/Banner";
 import { useInviteForm } from "@/hooks/useInviteForm";
-import UserInvitation from "../../components/event/UserInvitation";
+import UserInvitation from "@/components/event/UserInvitation";
 
 // InviteAttendeeForm allows an organizer to invite a user to an event by username
 const InviteAttendeeForm = () => {
