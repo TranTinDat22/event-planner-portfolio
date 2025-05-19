@@ -18,4 +18,4 @@ We confirm that all team members contributed equally to this project. Each membe
 | Nguyen Dinh Khoi             | s4010228   | 5                   |
 | Dan Nguyen Thanh Truc        | s3980630   | 5                   |
 | Tran Tin Dat                 | s4012480   | 5                   |
-| Cao Ngoc Phuong Uyen         | s3919659   | 5                   |
+| Tran Dong Nghi               | s3914633   | 5                   |
