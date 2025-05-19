@@ -3,7 +3,7 @@ import { useEffect, useState } from 'react';
 import { useParams } from 'react-router-dom';
 import { useAppSelector } from '@/hooks/useAuth';
 import Banner from '@/components/layout/Banner';
-import EventDetailButtons from '@/pages/events/EventDetailButtons';
+import EventDetailButtons from '@/components/event/EventDetailButtons';
 import {
   eventsApi,
   userApi,
@@ -13,12 +13,18 @@ import {
   notificationApi,
 } from '@/constants/api';
 import { Event } from '@/types/eventTypes';
-import AttendeeTable from '@/pages/events/AttendeeTable';
+import AttendeeTable from '@/components/event/AttendeeTable';
 import handleAxiosError from '@/errors/axiosErrors';
+import CalendarIconCircle from '@/components/common/CalendarIconCircle';
+import DateTimeText from '@/components/common/DatenTimeText';
 
 const EventDetails = () => {
+  // Get event ID from URL params
   const { id } = useParams();
+  // Get current user from Redux store
   const { user } = useAppSelector((state) => state.auth);
+
+  // State for event details, organizer, attendee status, invitations, and requests
   const [event, setEvent] = useState<Event | null>(null);
   const [organizer, setOrganizer] = useState<any>(null);
   // const [avatar, setAvatar] = useState<string | null>(null);
@@ -26,6 +32,7 @@ const EventDetails = () => {
   const [invitations, setInvitations] = useState<any[]>([]);
   const [requests, setRequests] = useState<any[]>([]);
 
+  // Fetch invitations for this event
   const fetchInvitations = async () => {
     try {
       const invitationsRes = await invitationsApi.get(`/event/${id}`, {
@@ -40,6 +47,7 @@ const EventDetails = () => {
     }
   };
 
+  // Fetch join requests for this event
   const fetchRequests = async () => {
     try {
       const requestsRes = await requestsApi.get(`/event/${id}`, {
@@ -57,6 +65,7 @@ const EventDetails = () => {
   useEffect(() => {
     if (!id) return;
 
+    // Fetch event details and organizer info
     const getEventAndOrganizer = async () => {
       try {
         const eventRes = await eventsApi.get(`/${id}`);
@@ -73,6 +82,7 @@ const EventDetails = () => {
       }
     };
 
+    // Check if current user is an attendee of this event
     const checkIfUserIsAttendee = async () => {
       try {
         const groupRes = await groupApi.get(`/${id}`);
@@ -85,19 +95,23 @@ const EventDetails = () => {
       }
     };
 
+    // Fetch all necessary data on mount or when id/user changes
     fetchInvitations();
     fetchRequests();
     getEventAndOrganizer();
     checkIfUserIsAttendee();
   }, [id, user?._id]);
 
+  // Show loading states
   if (!event) return <div className="text-center mt-8">Loading event...</div>;
   if (!organizer)
     return <div className="text-center mt-8">Loading organizer...</div>;
 
+  // Determine event type and user role
   const isPublic = event.type === 'Public';
   const isOrganizer = user?._id === organizer._id;
 
+  // Handle RSVP status change for requests (accept/decline)
   const handleRSVPStatusChange = async (requestId: any, decision: any, userId: any) => {
     try {
       // Step 1: Update request status
@@ -153,8 +167,9 @@ const EventDetails = () => {
 
   return (
     <section className="event-details-container">
+      {/* Banner/Header */}
       <Banner title="View Event Details" />
-      {/* Edit Event Button */}
+      {/* Edit Event Button (Organizer only) */}
       {isOrganizer && <EventDetailButtons type="Edit Event" event={event} />}
 
       <div className="event-detail-header">
@@ -177,37 +192,10 @@ const EventDetails = () => {
           <div className="w-full flex justify-center">
             <div className="event-date-time px-6 inline-flex items-center gap-6">
               {/* Calendar Icon Circle */}
-              <div className="flex items-center justify-center w-8 h-8 rounded-[100px] bg-cyan-500/30 outline-[10px] outline-cyan-500/30">
-                <svg
-                  xmlns="http://www.w3.org/2000/svg"
-                  viewBox="0 0 24 24"
-                  fill="#FFFFFF"
-                  className="size-6"
-                >
-                  <path d="M12.75 12.75a.75.75 0 1 1-1.5 0 .75.75 0 0 1 1.5 0ZM7.5 15.75a.75.75 0 1 0 0-1.5.75.75 0 0 0 0 1.5ZM8.25 17.25a.75.75 0 1 1-1.5 0 .75.75 0 0 1 1.5 0ZM9.75 15.75a.75.75 0 1 0 0-1.5.75.75 0 0 0 0 1.5ZM10.5 17.25a.75.75 0 1 1-1.5 0 .75.75 0 0 1 1.5 0ZM12 15.75a.75.75 0 1 0 0-1.5.75.75 0 0 0 0 1.5ZM12.75 17.25a.75.75 0 1 1-1.5 0 .75.75 0 0 1 1.5 0ZM14.25 15.75a.75.75 0 1 0 0-1.5.75.75 0 0 0 0 1.5ZM15 17.25a.75.75 0 1 1-1.5 0 .75.75 0 0 1 1.5 0ZM16.5 15.75a.75.75 0 1 0 0-1.5.75.75 0 0 0 0 1.5ZM15 12.75a.75.75 0 1 1-1.5 0 .75.75 0 0 1 1.5 0ZM16.5 13.5a.75.75 0 1 0 0-1.5.75.75 0 0 0 0 1.5Z" />
-                  <path
-                    fillRule="evenodd"
-                    d="M6.75 2.25A.75.75 0 0 1 7.5 3v1.5h9V3A.75.75 0 0 1 18 3v1.5h.75a3 3 0 0 1 3 3v11.25a3 3 0 0 1-3 3H5.25a3 3 0 0 1-3-3V7.5a3 3 0 0 1 3-3H6V3a.75.75 0 0 1 .75-.75Zm13.5 9a1.5 1.5 0 0 0-1.5-1.5H5.25a1.5 1.5 0 0 0-1.5 1.5v7.5a1.5 1.5 0 0 0 1.5 1.5h13.5a1.5 1.5 0 0 0 1.5-1.5v-7.5Z"
-                    clipRule="evenodd"
-                  />
-                </svg>
-              </div>
+              <CalendarIconCircle />
 
               {/* Date and Time Text */}
-              <div className="flex flex-col text-zinc-500 text-xl leading-relaxed">
-                <div>
-                  <span className="font-bold">Date:</span>
-                  <span className="ml-1 font-normal">
-                    {new Date(event.date).toLocaleDateString()}
-                  </span>
-                </div>
-                <div>
-                  <span className="font-bold">Time:</span>
-                  <span className="ml-1 font-normal">
-                    {event.startTime} - {event.endTime}
-                  </span>
-                </div>
-              </div>
+              <DateTimeText event={event} />
             </div>
           </div>
         </div>
@@ -216,7 +204,7 @@ const EventDetails = () => {
         <div className="w-6" />
       </div>
 
-      {/* Image with Tag */}
+      {/* Event Image with Public/Private Tag */}
       <div className="w-full flex justify-center">
         <div className="relative w-[80vw]">
           {/* Tag on top-left */}
@@ -232,16 +220,17 @@ const EventDetails = () => {
 
           {/* Event Image */}
           <div className="w-full aspect-[2.2] object-cover rounded-[20px]">
-            {/* Event Image */}
-              <img
-                src={event.imageUrl}
-                loading="lazy"
-                alt={event.title}
-                className="w-full aspect-[2.2] object-cover rounded-[20px]"
-              />
+            <img
+              src={event.imageUrl}
+              loading="lazy"
+              alt={event.title}
+              className="w-full aspect-[2.2] object-cover rounded-[20px]"
+            />
           </div>
         </div>
       </div>
+
+      {/* Event Description, Location, Theme */}
       <div className="w-[80vw] pt-5 mx-auto lg:text-xl text-justify space-y-5">
         <p>
           <span className="text-cyan-500 font-bold">Description:</span>
@@ -321,7 +310,7 @@ const EventDetails = () => {
         </div>
       )}
 
-      {/* Buttons */}
+      {/* Action Buttons */}
       <div className="w-[80vw] mx-auto space-y-5 mb-5">
         {isOrganizer && (
           <div className="flex flex-wrap gap-2 lg:flex-nowrap">
@@ -335,7 +324,7 @@ const EventDetails = () => {
             <EventDetailButtons type="Delete" event={event} />
           </div>
         )}
-        {/* Request to Join Event button */}
+        {/* Request to Join Event button (for non-attendee, non-organizer, public events) */}
         {!isOrganizer && isPublic && !isAttendee && (
           <EventDetailButtons type="Request" event={event} />
         )}
