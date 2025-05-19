@@ -12,6 +12,7 @@ import {
   validateRegisterForm,
 } from "@/validation/registerValidation";
 
+// Define the fields for the registration form
 const fields = [
   { id: "username", label: "Username", type: "text" },
   { id: "name", label: "Full Name", type: "text" },
@@ -26,17 +27,23 @@ const fields = [
 ];
 
 export default function FormRegister() {
+  // State for form data
   const [formData, setFormData] = useState(initialFormData);
 
+  // State for validation errors
   const [errors, setErrors] = useState<ValidationErrors>({});
+  // State for API/general errors
   const [error, setError] = useState("");
+  // State for loading indicator
   const [isLoading, setIsLoading] = useState(false);
 
+  // Handle input field changes
   const handleChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     const { name, value } = e.target;
     setFormData((prev) => ({ ...prev, [name]: value }));
   };
 
+  // Handle avatar file upload and convert to base64
   const handleAvatarChange = async (e: React.ChangeEvent<HTMLInputElement>) => {
     const file = e.target.files?.[0];
     if (file) {
@@ -57,10 +64,12 @@ export default function FormRegister() {
     }
   };
 
+  // Handle form submission
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     localStorage.clear();
 
+    // Validate form data
     const errors = validateRegisterForm(formData);
     if (Object.keys(errors).length > 0) {
       setErrors(errors); 
@@ -81,12 +90,15 @@ export default function FormRegister() {
         avatar: formData.avatar || undefined,
       };
 
+      // Send registration request to backend
       await authApi.post("/register", payload, {
         headers: { "Content-Type": "application/json" },
       });
 
+      // Navigate to login page on success
       navigate(RoutePath.LOGIN);
 
+      // Reset form data
       setFormData({
         username: "",
         name: "",
@@ -97,6 +109,7 @@ export default function FormRegister() {
         avatar: "",
       });
     } catch (err: any) {
+      // Handle API errors
       const { message } = handleAxiosError(err);
       setError(message);
     } finally {
@@ -106,23 +119,27 @@ export default function FormRegister() {
 
   return (
     <div className="bg-white bg-opacity-80 backdrop-blur-md rounded-2xl shadow-lg p-8 max-w-md w-full">
+      {/* Title */}
       <h1 className="text-4xl text-center text-blue-400 font-bold mb-6">
         PlanBro?
       </h1>
 
+      {/* Display error message if any */}
       {error && (
         <div className="mb-6 p-3 text-red-500 text-center bg-red-50 rounded-lg">
           {error}
         </div>
       )}
 
+      {/* Registration form */}
       <form onSubmit={handleSubmit} className="space-y-4">
+        {/* Avatar upload field */}
         <AvatarUpload
           avatar={formData.avatar}
           handleAvatarChange={handleAvatarChange}
         />
 
-        {/* Input Fields */}
+        {/* Render input fields dynamically */}
         {fields.map((field) => (
           <TextInput
             key={field.id}
@@ -135,6 +152,7 @@ export default function FormRegister() {
           />
         ))}
 
+        {/* Submit button */}
         <button
           type="submit"
           disabled={isLoading}
@@ -146,6 +164,7 @@ export default function FormRegister() {
         </button>
       </form>
 
+      {/* Link to login page */}
       <p className="text-center text-sm text-gray-600 mt-6">
         Already have an account?{" "}
         <a
