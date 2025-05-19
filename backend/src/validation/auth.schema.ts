@@ -126,10 +126,15 @@ export const verificationCodeSchema = z.string().min(1).max(512);
 const dobSchema = z.coerce.date().refine(
     (date) => {
         const today = new Date();
-        return date < today;
+        const minDate = new Date(
+            today.getFullYear() - 16,
+            today.getMonth(),
+            today.getDate()
+        );
+        return date <= minDate;
     },
     {
-        message: "Date of birth must be in the past.",
+        message: "You must be at least 16 years old.",
     }
 );
 

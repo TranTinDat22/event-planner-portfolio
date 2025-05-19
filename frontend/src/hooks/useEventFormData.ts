@@ -178,6 +178,7 @@ export function useEventForm({ organizerId, onSuccess }: UseEventFormOptions) {
         alert("Upload failed: Image exceeds backend size limit (100KB).");
       } else {
         const { message } = handleAxiosError(err);
+        setError(message);
         alert(message);
       }
     } finally {
