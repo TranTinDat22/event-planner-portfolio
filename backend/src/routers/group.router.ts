@@ -64,6 +64,16 @@ router.delete(
  * @access  Public
  */
 router.get(
+    "/users/:userId/all-events-from-groups",
+    groupController.getAllEventsFromGroupsController
+);
+
+/**
+ * @route   GET /groups/users/:userId/events-from-groups
+ * @desc    Get events for a user from groups
+ * @access  Public
+ */
+router.get(
     "/users/:userId/events-from-groups",
     groupController.getEventsForUserController
 );

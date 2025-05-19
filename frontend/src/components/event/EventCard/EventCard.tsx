@@ -11,6 +11,7 @@ import handleAxiosError from '@/errors/axiosErrors';
 // Props interface for the EventCard component
 interface EventCardProps {
   event: EventType;
+  isAttendee?: boolean;
 }
 
 export const EventCard: React.FC<EventCardProps> = ({ event }) => {

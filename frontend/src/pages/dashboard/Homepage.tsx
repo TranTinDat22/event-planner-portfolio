@@ -1,18 +1,18 @@
-import React, { useEffect, useState } from "react";
-import { EventCard } from "@/components/event/EventCard/EventCard";
-import WelcomeBanner from "@/components/layout/WelcomeBanner";
-import InvitationCard from "@/pages/dashboard/InvitationCard";
+import React, { useEffect, useState } from 'react';
+import { EventCard } from '@/components/event/EventCard/EventCard';
+import WelcomeBanner from '@/components/layout/WelcomeBanner';
+import InvitationCard from '@/pages/dashboard/InvitationCard';
 // import { Invitation } from '@/types/invitationTypes';
-import { groupApi, invitationsApi } from "@/constants/api";
-import { useAppSelector } from "@/hooks/useAuth";
-import pageRibbon from "@/assets/Page_Ribbon.png";
-import HomepageButtons from "@/pages/dashboard/HomepageButtons";
-import DatePicker from "@/pages/dashboard/DatePicker";
-import { parseISO, isSameDay } from "date-fns";
-import { EventType } from "@/types/eventTypes";
-import { useDispatch, useSelector } from "react-redux";
-import { fetchStatistics } from "@/redux/slices/statisticsSlice";
-import { RootState, AppDispatch } from "@/redux/store";
+import { groupApi, invitationsApi } from '@/constants/api';
+import { useAppSelector } from '@/hooks/useAuth';
+import pageRibbon from '@/assets/Page_Ribbon.png';
+import HomepageButtons from '@/pages/dashboard/HomepageButtons';
+import DatePicker from '@/pages/dashboard/DatePicker';
+import { parseISO, isSameDay } from 'date-fns';
+import { EventType } from '@/types/eventTypes';
+import { useDispatch, useSelector } from 'react-redux';
+import { fetchStatistics } from '@/redux/slices/statisticsSlice';
+import { RootState, AppDispatch } from '@/redux/store';
 interface Invitation {
   _id: string;
   title: string;
@@ -41,10 +41,10 @@ const Homepage: React.FC = () => {
       const res = await invitationsApi.get(`/user/${userId}`, {
         withCredentials: true,
       });
-      console.log("Fetched invitation:", res.data, Array.isArray(res.data));
+      console.log('Fetched invitation:', res.data, Array.isArray(res.data));
       setInvitations(res.data);
     } catch (error) {
-      console.error("Failed to fetch invitations", error);
+      console.error('Failed to fetch invitations', error);
     } finally {
       setLoadingInvitations(false);
     }
@@ -57,7 +57,7 @@ const Homepage: React.FC = () => {
   useEffect(() => {
     if (!userId) return;
     groupApi
-      .get(`/users/${userId}/events-from-groups`, {
+      .get(`/users/${userId}/all-events-from-groups`, {
         withCredentials: true,
       })
       .then((res) => {
@@ -81,7 +81,7 @@ const Homepage: React.FC = () => {
 
   const handleRSVP = async (
     invitationId: string,
-    decision: "accept" | "deny" // explicitly define allowed values
+    decision: 'accept' | 'deny' // explicitly define allowed values
   ) => {
     try {
       await invitationsApi.patch(
@@ -91,13 +91,13 @@ const Homepage: React.FC = () => {
       );
       alert(
         `You have ${
-          decision === "accept" ? "accepted" : "declined"
+          decision === 'accept' ? 'accepted' : 'declined'
         } the invitation.`
       );
       fetchInvitations();
     } catch (error) {
-      console.error("RSVP failed:", error);
-      alert("Something went wrong while submitting your RSVP.");
+      console.error('RSVP failed:', error);
+      alert('Something went wrong while submitting your RSVP.');
     }
   };
 
@@ -115,7 +115,7 @@ const Homepage: React.FC = () => {
     const fetchAttendeeStatuses = async () => {
       try {
         // Assuming your API accepts multiple event IDs comma separated
-        const eventIds = events.map((e) => e._id).join(",");
+        const eventIds = events.map((e) => e._id).join(',');
         const response = await groupApi.get(
           `/attendee-status?userId=${userId}&eventIds=${eventIds}`,
           { withCredentials: true }
@@ -132,7 +132,7 @@ const Homepage: React.FC = () => {
 
         setAttendeeStatusMap(statusMap);
       } catch (error) {
-        console.error("Failed to fetch attendee statuses", error);
+        console.error('Failed to fetch attendee statuses', error);
       }
     };
 
@@ -160,7 +160,7 @@ const Homepage: React.FC = () => {
             src={pageRibbon}
             alt="Decorative ribbon"
             className="absolute z-0 -top-10 w-full pointer-events-none select-none"
-            style={{ height: "100%", objectFit: "cover" }}
+            style={{ height: '100%', objectFit: 'cover' }}
           />
           <div className="w-full overflow-x-auto">
             <div className="grid grid-flow-col auto-cols-max gap-6 px-3 lg:px-10 pb-4">
@@ -248,8 +248,8 @@ const Homepage: React.FC = () => {
           <div className="w-1/3 lg:w-1/5 min-w-[90px] h-20 sm:h-30 bg-cyan-500 rounded-[15px] flex flex-col justify-center items-center px-1">
             <div className="text-white text-2xl sm:text-5xl font-bold tracking-wide leading-none">
               {acceptedRate !== undefined
-                ? Math.round(acceptedRate * 100) + "%"
-                : "50%"}
+                ? Math.round(acceptedRate * 100) + '%'
+                : '50%'}
             </div>
             <div className="text-white text-xs sm:text-base font-normal text-center leading-tight">
               Accepted

@@ -157,6 +157,37 @@ export default class GroupService {
     };
   }
 
+  static async getAllEventsFromGroupForUserService(userId: string) {
+    if (!Types.ObjectId.isValid(userId)) {
+      throw new Error('Invalid user ID');
+    }
+
+    const userObjectId = new Types.ObjectId(userId);
+
+    // Find all groups the user is a member of
+    const groups = await GroupModel.find({ userIds: userObjectId });
+    const eventIdsFromGroups = groups.map((group) => group.eventId);
+
+    // Build filter for events
+    const eventFilter = {
+      $or: [
+        { type: EventType.PUBLIC },
+        { type: EventType.PRIVATE, organizerId: userObjectId },
+        { type: EventType.PRIVATE, _id: { $in: eventIdsFromGroups } },
+      ],
+    };
+
+    // Fetch events and total count in parallel
+    const [events] = await Promise.all([
+      EventModel.find(eventFilter).sort({ date: -1 }),
+      EventModel.countDocuments(eventFilter),
+    ]);
+
+    return {
+      events,
+    };
+  }
+
   /**
    * Deletes a group associated with a specific event.
    * @param eventId - The ID of the event.

@@ -1,4 +1,3 @@
-import React from "react";
 import Logo from "@/components/layout/Navbar/Logo";
 import landingpage1 from "@/assets/landingpage1.jpg";
 import landingpage2 from "@/assets/landingpage2.jpg";
