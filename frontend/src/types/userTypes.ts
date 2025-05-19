@@ -10,3 +10,10 @@ export interface User {
     updatedAt: string;
     __v: number;
 }
+
+export interface Organizer {
+  _id: string;
+  username: string;
+  name: string;
+  email: string;
+}

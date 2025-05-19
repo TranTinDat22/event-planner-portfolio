@@ -2,53 +2,36 @@ import { useEffect, useState } from 'react';
 import { discussionApi, messageApi } from '@/constants/api';
 import handleAxiosError from '@/errors/axiosErrors';
 import { groupApi, userApi } from '@/constants/api';
+import { Discussion } from '@/types/discussionTypes';
+import { Message } from '@/types/messageTypes';
 
-interface Organizer {
-  _id: string;
-  username: string;
-  name: string;
-  email: string;
-}
-interface Discussion {
-  _id: string;
-  title: string;
-  content?: string;
-  eventId: string;
-  organizerId: Organizer;
-  createdAt: Date;
-  is_locked?: boolean;
-}
-interface Message {
-  messageId: string;
-  discussionId: string;
-  parentMessageId?: string;
-  authorId: string;
-  content: string;
-  createdAt: Date;
-  authorName?: string;
-}
-
+// Custom hook to manage discussion data for a user
 export function useDiscussionData(userId: string) {
+  // State for all discussions the user is involved in
   const [discussions, setDiscussions] = useState<Discussion[]>([]);
+  // State for the currently selected discussion ID
   const [selectedDiscussionId, setSelectedDiscussionId] = useState<string>('');
+  // State for root messages (organizer messages without parent)
   const [rootMessages, setRootMessages] = useState<Message[]>([]);
-  const [repliesMap, setRepliesMap] = useState<{ [key: string]: Message[] }>(
-    {}
-  );
+  // State for replies, mapped by parent message ID
+  const [repliesMap, setRepliesMap] = useState<{ [key: string]: Message[] }>({});
+  // State for error messages
   const [error, setError] = useState('');
+  // State for loading indicator
   const [loading, setLoading] = useState(false);
 
+  // Find the selected discussion object by ID
   const selectedDiscussion = discussions.find(
     (d) => d._id === selectedDiscussionId
   );
 
-  // Fetch discussions for both organizer and attendee
-  // A faster method to fetch all discussions by using Promise.all
+  // Fetch all discussions for the user (as organizer and attendee) using Promise.all
   const fetchAllDiscussions = async () => {
     setLoading(true);
     setError('');
 
     try {
+      // Fetch organizer discussions and attendee event IDs in parallel
       const [organizerRes, attendeeEventIds] = await Promise.all([
         // Organizer's own discussions
         discussionApi.get(`/organizer/${userId}`).catch((err) => {
@@ -63,15 +46,14 @@ export function useDiscussionData(userId: string) {
         }),
       ]);
 
-      console.log('Attendee Event IDs:', attendeeEventIds);
-      console.log('Organizer Discussions:', organizerRes.data);
-
+      // Fetch discussions for each event the user attends
       const attendeeDiscussionsResults = await Promise.allSettled(
         attendeeEventIds.map((eventId) =>
           discussionApi.get(`/event/${eventId}`)
         )
       );
 
+      // Collect fulfilled attendee discussions
       const attendeeDiscussions = attendeeDiscussionsResults
         .filter(
           (res): res is PromiseFulfilledResult<any> =>
@@ -79,9 +61,8 @@ export function useDiscussionData(userId: string) {
         )
         .flatMap((res) => res.value.data);
 
+      // Combine and deduplicate discussions by _id
       const allDiscussionsRaw = [...organizerRes.data, ...attendeeDiscussions];
-
-      // Deduplicate using _id
       const uniqueMap = new Map<string, Discussion>();
       allDiscussionsRaw.forEach((d) => uniqueMap.set(d._id, d));
       const allDiscussions = Array.from(uniqueMap.values());
@@ -95,7 +76,7 @@ export function useDiscussionData(userId: string) {
     }
   };
 
-  // A fallback method to fetch discussions if Promise.all fails
+  // Fallback method to fetch discussions if Promise.all fails
   const fetchDiscussions = async () => {
     setLoading(true);
     let organizerDiscussions: Discussion[] = [];
@@ -110,7 +91,7 @@ export function useDiscussionData(userId: string) {
     } catch (err: any) {
       const { message } = handleAxiosError(err);
       console.warn('Failed to fetch organizer discussions:', message);
-      // Don't setError here — you want to continue fetching attendee discussions
+      // Continue to fetch attendee discussions even if organizer fails
     }
 
     try {
@@ -133,11 +114,11 @@ export function useDiscussionData(userId: string) {
     } catch (err: any) {
       const { message } = handleAxiosError(err);
       console.warn('Failed to fetch attendee discussions:', message);
-      // Again, don't interrupt entire function — just skip attendee part
+      // Continue even if attendee fetch fails
     }
 
     try {
-      // Combine and deduplicate
+      // Combine and deduplicate discussions
       const allDiscussionsRaw = [
         ...organizerDiscussions,
         ...attendeeDiscussions,
@@ -163,6 +144,7 @@ export function useDiscussionData(userId: string) {
       });
 
       const messagesRaw: Message[] = res.data;
+      // Attach author names to each message
       const messages: Message[] = await Promise.all(
         messagesRaw.map(async (m) => {
           const name = await getAuthorName(m.authorId);
@@ -175,8 +157,7 @@ export function useDiscussionData(userId: string) {
 
       if (!selectedDiscussion) return;
 
-      // Filter messages to get only those from the selected discussion
-      // Organizer messages without parent → root messages
+      // Filter for root messages (organizer messages without parent)
       const roots = messages.filter(
         (m) =>
           !m.parentMessageId &&
@@ -185,17 +166,17 @@ export function useDiscussionData(userId: string) {
 
       const replies: { [key: string]: Message[] } = {};
 
-      // If no roots exist, create a dummy synthetic root
+      // If no roots exist, create a synthetic root
       let rootIdToUse: string | undefined = roots[0]?.messageId;
       if (!rootIdToUse && messages.length > 0) {
-        // Create a synthetic root using the first message"s ID
+        // Create a synthetic root using a dummy ID
         rootIdToUse = '__synthetic_root__';
         replies[rootIdToUse] = messages.map((m) => ({
           ...m,
           parentMessageId: rootIdToUse,
         }));
       } else {
-        // Otherwise assign attendees to real roots
+        // Otherwise, assign replies to real roots
         messages.forEach((m) => {
           if (
             m.parentMessageId ||
@@ -210,6 +191,7 @@ export function useDiscussionData(userId: string) {
         });
       }
 
+      // Set root messages, using a synthetic root if needed
       setRootMessages(
         roots.length > 0
           ? roots
@@ -231,12 +213,11 @@ export function useDiscussionData(userId: string) {
     }
   };
 
-  // Fetch events for the attendee
+  // Fetch event IDs for the attendee
   const getAttendeeEvents = async (): Promise<string[]> => {
     try {
       const res = await groupApi.get(`/events/${userId}`);
       const eventIds = res.data?.events?.map((e: any) => e._id) || [];
-      console.log(eventIds);
       return eventIds;
     } catch (err: any) {
       console.warn('Failed to get attendee events:', err.message);
@@ -244,6 +225,7 @@ export function useDiscussionData(userId: string) {
     }
   };
 
+  // Fetch the author's username by user ID
   const getAuthorName = async (userId: string) => {
     try {
       const res = await userApi.get(`/id/${userId}`);
@@ -254,14 +236,12 @@ export function useDiscussionData(userId: string) {
     }
   };
 
-  // Create a new message
-  // This function is used to create a new message in the discussion
+  // Create a new message in the current discussion
   const createNewMessage = async (
     content: string,
     parentMessageId?: string
   ) => {
     setLoading(true); // Set loading to true
-    console.log(content);
     try {
       const res = await messageApi.post(
         `/newMessage`,
@@ -274,9 +254,7 @@ export function useDiscussionData(userId: string) {
         { withCredentials: true }
       );
 
-      const newMessage: Message = res.data;
-      console.log(newMessage);
-
+      // After creating a new message, refresh the messages list
       await fetchMessages(selectedDiscussionId);
     } catch (err: any) {
       const { message } = handleAxiosError(err);
@@ -284,19 +262,21 @@ export function useDiscussionData(userId: string) {
     } finally {
       setLoading(false);
     }
-    console.log(content);
   };
 
+  // Fetch discussions when userId changes
   useEffect(() => {
     if (userId) fetchAllDiscussions().catch(() => fetchDiscussions());
   }, [userId]);
 
+  // Fetch messages when selected discussion changes
   useEffect(() => {
     if (selectedDiscussionId && discussions.length > 0) {
       fetchMessages(selectedDiscussionId);
     }
   }, [selectedDiscussionId, discussions]);
 
+  // Return state and actions for use in components
   return {
     discussions,
     selectedDiscussionId,
