@@ -3,33 +3,8 @@ import axios from "axios";
 import { discussionApi, eventsApi, groupApi } from "../constants/api";
 import handleAxiosError from "../errors/axiosErrors";
 import { convertToBase64 } from "@/helpers/base64";
-
-// Define a Theme enum
-export enum EventTheme {
-    Party = "Party",
-    Competition = "Competition",
-    Anniversary = "Anniversary",
-    Wedding = "Wedding",
-    Webinar = "Webinar",
-    Meeting = "Meeting",
-    Conference = "Conference",
-    Other = "Other",
-}
-
-// Type definitions included here
-export interface EventData {
-    title: string;
-    location: string;
-    description: string;
-    startTime: string;
-    endTime: string;
-    date: string;
-    theme: EventTheme;
-    type: "Public" | "Private";
-    status?: "Ongoing" | "Completed" | "Coming Soon";
-    imageUrl?: string;
-    attendees?: string[];
-}
+import { EventData } from "@/types/eventTypes";
+import { EventTheme } from "@/enums/event.enums";
 
 interface ValidationErrors {
     [key: string]: string;
