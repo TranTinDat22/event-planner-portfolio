@@ -1,4 +1,4 @@
-import { User } from "./userTypes";
+import { User } from "@/types/userTypes";
   
   export interface Invitation {
     _id: string;

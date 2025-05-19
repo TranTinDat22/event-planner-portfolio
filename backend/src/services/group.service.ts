@@ -1,7 +1,7 @@
-import GroupModel from "@/models/group.model";
-import EventModel from "@/models/events.model";
-import { Types } from "mongoose";
-import { EventType } from "@/enums/event.enums";
+import GroupModel from '@/models/group.model';
+import EventModel from '@/models/events.model';
+import { Types } from 'mongoose';
+import { EventType } from '@/enums/event.enums';
 
 /**
  * Service class for managing groups and related operations.
@@ -26,9 +26,9 @@ export default class GroupService {
    */
   static async addUserToGroup(eventId: string, userId: string) {
     console.log(
-      "Adding user to group with eventId:",
+      'Adding user to group with eventId:',
       eventId,
-      "userId:",
+      'userId:',
       userId
     );
     const updatedGroup = await GroupModel.findOneAndUpdate(
@@ -36,7 +36,7 @@ export default class GroupService {
       { $addToSet: { userIds: new Types.ObjectId(userId) } },
       { new: true }
     );
-    console.log("Updated Group:", updatedGroup);
+    console.log('Updated Group:', updatedGroup);
     return updatedGroup;
   }
 
@@ -49,8 +49,8 @@ export default class GroupService {
     const groups = await GroupModel.find({
       userIds: new Types.ObjectId(userId),
       eventId: { $in: eventIdArray.map((id) => new Types.ObjectId(id)) },
-    }).select("eventId")
-    
+    }).select('eventId');
+
     return groups.map((group) => group.eventId.toString());
   }
 
@@ -60,7 +60,7 @@ export default class GroupService {
    */
   static async getGroupByEventId(eventId: string) {
     return GroupModel.findOne({ eventId: new Types.ObjectId(eventId) })
-      .populate("userIds", "-password") // Exclude password field
+      .populate('userIds', '-password') // Exclude password field
       .lean();
   }
 
@@ -75,16 +75,6 @@ export default class GroupService {
       { $pull: { userIds: new Types.ObjectId(userId) } },
       { new: true }
     );
-  }
-
-  /**
-   * Deletes a group associated with a specific event.
-   * @param eventId - The ID of the event.
-   */
-  static async deleteGroup(eventId: string) {
-    return GroupModel.findOneAndDelete({
-      eventId: new Types.ObjectId(eventId),
-    });
   }
 
   /**
@@ -108,7 +98,7 @@ export default class GroupService {
     limit: number = 6
   ) {
     if (!Types.ObjectId.isValid(userId)) {
-      throw new Error("Invalid user ID");
+      throw new Error('Invalid user ID');
     }
 
     const skip = (page - 1) * limit;
@@ -139,5 +129,41 @@ export default class GroupService {
       currentPage: page,
       totalPages: Math.ceil(total / limit),
     };
+  }
+
+  /**
+   * Retrieves paginated events for a user, including public events,
+   * private events organized by the user, and private events the user is a member of.
+   * @param userId - The ID of the user.
+   */
+  static async getAllEventsForUserService(userId: string) {
+    if (!Types.ObjectId.isValid(userId)) {
+      throw new Error('Invalid user ID');
+    }
+
+    const userObjectId = new Types.ObjectId(userId);
+
+    // Find all groups the user is a member of
+    const groups = await GroupModel.find({ userIds: userObjectId });
+    const eventIdsFromGroups = groups.map((group) => group.eventId);
+
+    // Fetch events and total count in parallel
+    const events = await EventModel.find({
+      _id: { $in: eventIdsFromGroups.map((id) => new Types.ObjectId(id)) },
+    });
+
+    return {
+      events,
+    };
+  }
+
+  /**
+   * Deletes a group associated with a specific event.
+   * @param eventId - The ID of the event.
+   */
+  static async deleteGroup(eventId: string) {
+    return GroupModel.findOneAndDelete({
+      eventId: new Types.ObjectId(eventId),
+    });
   }
 }

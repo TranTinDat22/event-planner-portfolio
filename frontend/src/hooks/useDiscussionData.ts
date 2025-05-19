@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react';
-import { discussionApi, messageApi } from '../constants/api';
-import handleAxiosError from '../errors/axiosErrors';
-import { groupApi, userApi } from '../constants/api';
+import { discussionApi, messageApi } from '@/constants/api';
+import handleAxiosError from '@/errors/axiosErrors';
+import { groupApi, userApi } from '@/constants/api';
 
 interface Organizer {
   _id: string;
@@ -62,6 +62,9 @@ export function useDiscussionData(userId: string) {
           return [];
         }),
       ]);
+
+      console.log('Attendee Event IDs:', attendeeEventIds);
+      console.log('Organizer Discussions:', organizerRes.data);
 
       const attendeeDiscussionsResults = await Promise.allSettled(
         attendeeEventIds.map((eventId) =>
@@ -231,7 +234,7 @@ export function useDiscussionData(userId: string) {
   // Fetch events for the attendee
   const getAttendeeEvents = async (): Promise<string[]> => {
     try {
-      const res = await groupApi.get(`/users/${userId}/events-from-groups`);
+      const res = await groupApi.get(`/events/${userId}`);
       const eventIds = res.data?.events?.map((e: any) => e._id) || [];
       console.log(eventIds);
       return eventIds;

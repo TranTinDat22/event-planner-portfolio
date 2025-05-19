@@ -1,12 +1,12 @@
 import React, { useEffect, useState } from 'react';
 import { useSelector } from 'react-redux';
 import { RootState } from '@/redux/store';
-import NotificationCard from '../components/notification/NotificationCard';
+import NotificationCard from '@/components/notification/NotificationCard';
 import { notificationApi } from '@/constants/api';
 import {
   NotificationType,
   NotificationStatus,
-} from '../components/notification/notification.enums';
+} from '@/components/notification/notification.enums';
 import handleAxiosError from '@/errors/axiosErrors';
 
 type Notification = {

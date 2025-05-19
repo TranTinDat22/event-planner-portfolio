@@ -1,6 +1,6 @@
 // "_id": "681cd7863a62258ad279fea9",
 
-import { User } from "./userTypes";
+import { User } from "@/types/userTypes";
 
 export interface RequestType {
   _id: string;

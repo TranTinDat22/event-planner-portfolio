@@ -1,5 +1,11 @@
 import React from 'react';
 
+/**
+ * A panel component that displays filter options for events, grouped by categories such as Theme, Type, Location, and Status.
+ *
+ * @param filters - An object representing the currently selected filter options, where the key is the filter category and the value is the selected option.
+ * @param onChange - Callback function invoked when a filter option is toggled. Receives the filter category, the option, and the checked state as arguments.
+ */
 export const FiltersPanel: React.FC<{
   filters: Record<string, string>;
   onChange: (filterKey: string, option: string, checked: boolean) => void;

@@ -7,7 +7,7 @@ import {
     getNotificationsByUser,
     markNotificationAsRead,
     getAllNotifications
-} from "../controllers/notification.controller";
+} from "@/controllers/notification.controller";
 import authenticate from "@/middleware/authenticate";
 
 const router = express.Router();
