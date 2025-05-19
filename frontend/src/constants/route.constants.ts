@@ -2,6 +2,7 @@ export const RoutePath = {
     // Auth
     LOGIN: "/login",
     REGISTER: "/register",
+    LANDINGPAGE: "/",
 
     // User
     DASHBOARD: "/dashboard",

@@ -24,6 +24,7 @@ import EventManagementPage from "@/pages/admin/EventManagementPage";
 import InvitationManagement from "@/pages/admin/InvitationManagementPage";
 import NotificationManagement from "@/pages/admin/NotificationManagementPage";
 import StatisticManagementPage from "@/pages/admin/StatisticManagementPage";
+import LandingPage from "./pages/LandingPage";
 
 function App() {
     const navigate = useNavigate();
@@ -32,6 +33,7 @@ function App() {
     return (
         <Provider store={store}>
             <Routes>
+                <Route path={RoutePath.LANDINGPAGE} element= {<LandingPage/>}/>
                 {/* Public/Auth Pages */}
                 <Route path={RoutePath.LOGIN} element={<Login />} />
                 <Route path={RoutePath.REGISTER} element={<Register />} />
