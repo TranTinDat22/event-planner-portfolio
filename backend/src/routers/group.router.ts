@@ -68,4 +68,14 @@ router.get(
     groupController.getEventsForUserController
 );
 
+/**
+ * @route   GET /groups/events/:userId
+ * @desc    Get all events for a user
+ * @access  Private
+ */
+router.get(
+    "/events/:userId",
+    groupController.getAllEventsForUserController
+);
+
 export default router;
