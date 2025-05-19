@@ -1,5 +1,5 @@
-import React, { useState, useEffect } from "react";
-import { FiMenu, FiX } from "react-icons/fi";
+import React, { useState } from "react";
+import { FiMenu } from "react-icons/fi";
 import Logo from "@/components/layout/Navbar/Logo";
 import PageNavigation from "@/components/layout/Navbar/PageNavigation";
 import UserSection from "@/components/layout/Navbar/UserSection";

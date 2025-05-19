@@ -12,6 +12,21 @@ type PageNavigationProps = {
 type NavChild = { label: string; path: string };
 type NavItem = { label: string; path: string; children?: NavChild[] };
 
+/**
+ * Renders the main page navigation bar with support for user and admin roles.
+ * Displays navigation items based on the current user's role and highlights the active route.
+ * Supports dropdown submenus for navigation items with children, with mouse hover interactions.
+ *
+ * @param className - Optional additional CSS classes for the navigation container.
+ * @param role - The current user's role, used to determine which navigation items to display.
+ *
+ * @returns The navigation bar component with role-based navigation and dropdown support.
+ *
+ * @remarks
+ * - Uses `useLocation` from `react-router-dom` to determine the current path for active highlighting.
+ * - Dropdown menus are shown on mouse hover and hidden with a short delay to improve UX.
+ * - Navigation items and their children are defined by `AdminNavigation` and `UserNavigation` objects.
+ */
 const PageNavigation: React.FC<PageNavigationProps> = ({
     className = "",
     role,

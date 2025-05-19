@@ -1,12 +1,12 @@
 import { Route, Routes, useNavigate } from "react-router-dom";
-import Login from "@/pages/auth/login";
-import Register from "@/pages/auth/register";
+import Login from "@/pages/auth/Login";
+import Register from "@/pages/auth/Register";
 import { Provider } from "react-redux";
 import { store } from "@/redux/store";
 import EventForm from "@/components/event/CreateEvent/EventForm";
 import MyEventsPage from "@/pages/events/MyEventPage";
 import EventView from "@/components/event/CreateEvent/EventView";
-import ProfilePage from "@/components/user/ProfilePage";
+import ProfilePage from "@/pages/user/ProfilePage";
 import Layout from "@/pages/layout";
 import InviteAttendeeForm from "@/pages/events/InviteAttendeeForm";
 import LayoutWithoutFooter from "@/pages/LayoutWithoutFooter";

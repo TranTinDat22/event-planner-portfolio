@@ -76,7 +76,7 @@ const MyInvitation: React.FC = () => {
             </h2>
 
             {/* Display list of invitation cards if data is valid */}
-            <div className="max-w-4xl mx-auto flex justify-center gap-5">
+            <div className="max-w-4xl mx-auto flex flex-col items-center gap-5">
                 {Array.isArray(invitations) ? (
                     invitations.map((invitation) => (
                         // <EventInvitationCard

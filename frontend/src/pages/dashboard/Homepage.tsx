@@ -101,38 +101,6 @@ const Homepage: React.FC = () => {
     }
   };
 
-  // const fetchStats = async () => {
-  //     try {
-  //         setLoadingStats(true);
-  //         setErrorStats(null);
-
-  //         const res = await statApi.get("/all", { withCredentials: true });
-
-  //         const newStats = {
-  //             totalEventsCreated:
-  //                 res.data.events?.total ?? res.data.events?.length ?? 0,
-  //             totalInvitationsSent: res.data.invitations?.total ?? 0,
-  //             declinedRate: res.data.invitations?.declined ?? 0,
-  //             acceptedRate:
-  //                 res.data.invitations && res.data.invitations.total
-  //                     ? res.data.invitations.accepted /
-  //                       res.data.invitations.total
-  //                     : 0,
-  //         };
-
-  //         setStats(newStats);
-  //         console.log("Fetched stats:", newStats);
-  //     } catch (error: any) {
-  //         setErrorStats(error.message || "Failed to load stats");
-  //     } finally {
-  //         setLoadingStats(false);
-  //     }
-  // };
-
-  // useEffect(() => {
-  //     fetchStats();
-  // }, []);
-
   const dispatch = useDispatch<AppDispatch>();
 
   const { data } = useSelector((state: RootState) => state.statistics);

@@ -1,7 +1,7 @@
 import React, { useEffect, useState } from "react";
 import { userApi, notificationApi } from "@/constants/api";
 import NotificationModal from "@/components/notification/notificationDetailModal";
-import {NotificationType, NotificationStatus} from "@/components/notification/notification.enums"
+import {NotificationType, NotificationStatus} from "@/enums/notification.enums"
 import handleAxiosError from "@/errors/axiosErrors";
 
 type Notification = {
