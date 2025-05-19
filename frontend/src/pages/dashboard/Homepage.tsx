@@ -200,7 +200,7 @@ const Homepage: React.FC = () => {
                 <EventCard
                   key={event._id}
                   event={event}
-                  isAttendee={attendeeStatusMap[event._id] || false}
+                  // isAttendee={attendeeStatusMap[event._id] || false}
                 />
               ))}
             </div>

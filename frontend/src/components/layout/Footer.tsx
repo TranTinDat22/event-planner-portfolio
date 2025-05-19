@@ -1,4 +1,6 @@
+import { RoutePath } from '@/constants/route.constants';
 import React from 'react';
+import {Link} from 'react-router-dom'
 
 const Footer = () => {
   return (
@@ -16,19 +18,19 @@ const Footer = () => {
             <h4 className="font-semibold text-white">Main</h4>
             <ul className="space-y-1 text-white text-sm">
               <li>
-                <a href="#">Home</a>
+                <Link to={RoutePath.DASHBOARD}>Home</Link>
               </li>
               <li>
-                <a href="#">Manage Events</a>
+                <Link to={RoutePath.EVENTS}>Manage Events</Link>
               </li>
               <li>
-                <a href="#">Invitations</a>
+                <Link to={RoutePath.INVITATIONS}>Invitations</Link>
               </li>
               <li>
-                <a href="#">Discussion Board</a>
+                <Link to={RoutePath.DISCUSSIONS}>Discussion Board</Link>
               </li>
               <li>
-                <a href="#">Notifications</a>
+                <Link to={RoutePath.NOTIFICATIONS}>Notifications</Link>
               </li>
             </ul>
           </div>
