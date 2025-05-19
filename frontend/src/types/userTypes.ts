@@ -17,3 +17,10 @@ export interface Organizer {
   name: string;
   email: string;
 }
+
+export interface UserManagement {
+  _id: string;
+  username: string;
+  email: string;
+  dateOfBirth: string;
+}

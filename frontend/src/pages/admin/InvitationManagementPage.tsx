@@ -1,20 +1,20 @@
 import React, { useEffect, useState } from "react";
 import { invitationsApi, userApi } from "@/constants/api";
+import { InvitationManagement as Invitation } from "@/types/invitationTypes";
+import { ExtendedInvitation } from "@/types/invitationTypes";
 
-interface Invitation {
-  _id: string;
-  title: string;
-  receiverId: string;
-  senderId: string;
-  rsvpStatus: string;
-  createdAt: string;
-}
-
-interface ExtendedInvitation extends Invitation {
-  senderName: string;
-  receiverName: string;
-}
-
+/**
+ * InvitationListPage component displays a list of all invitations in the admin panel.
+ *
+ * - Fetches all invitations from the backend API.
+ * - For each invitation, retrieves the sender and receiver user names.
+ * - Displays the invitations in a table with columns for event title, inviter, invitee, status, and sent date.
+ * - Applies row coloring based on the invitation's RSVP status (pending, accepted, declined).
+ * - Shows loading and empty states as appropriate.
+ *
+ * @component
+ * @returns {JSX.Element} The rendered invitation management page.
+ */
 export default function InvitationListPage() {
   const [invitations, setInvitations] = useState<ExtendedInvitation[]>([]);
   const [loading, setLoading] = useState(true);

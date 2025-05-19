@@ -1,17 +1,19 @@
 import { useEffect, useState } from "react";
 import { notificationApi, userApi } from "@/constants/api";
+import {Notification} from "@/types/notificationTypes"; 
 
-interface Notification {
-  _id: string;
-  title: string;
-  description: string;
-  status: string;
-  type: string;
-  senderId: string;
-  receiverId: string;
-  createdAt?: string;
-}
-
+/**
+ * NotificationListPage component displays a list of all notifications for the admin panel.
+ *
+ * - Fetches notifications from the backend API on mount.
+ * - Retrieves sender and receiver usernames for each notification.
+ * - Displays notifications in a table with columns for title, description, type, status, sender, receiver, and creation date.
+ * - Highlights rows based on notification status (e.g., unread, read).
+ * - Shows loading and empty states as appropriate.
+ *
+ * @component
+ * @returns {JSX.Element} The rendered notification management page.
+ */
 export default function NotificationListPage() {
   const [notifications, setNotifications] = useState<Notification[]>([]);
   const [usernames, setUsernames] = useState<Record<string, string>>({});
