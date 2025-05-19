@@ -47,10 +47,15 @@ export default function FormRegister() {
   const handleAvatarChange = async (e: React.ChangeEvent<HTMLInputElement>) => {
     const file = e.target.files?.[0];
     if (file) {
-      const maxSizeInMB = 5;
-      const maxSizeInBytes = maxSizeInMB * 1024 * 1024;
+      // 100KB limit based on backend
+      const maxSizeInKB = 100;
+      const maxSizeInBytes = maxSizeInKB * 1024;
+
       if (file.size > maxSizeInBytes) {
-        alert(`Image too large! Maximum size is ${maxSizeInMB}MB.`);
+        const sizeInKB = (file.size / 1024).toFixed(2);
+        alert(
+          `Image too large! Your image is ${sizeInKB}KB. Maximum allowed is ${maxSizeInKB}KB.`
+        );
         return;
       }
 
@@ -110,8 +115,13 @@ export default function FormRegister() {
       });
     } catch (err: any) {
       // Handle API errors
-      const { message } = handleAxiosError(err);
-      setError(message);
+      if (err.response?.data?.type === "entity.too.large") {
+        alert("Upload failed: Image exceeds backend size limit (100KB).");
+      } else {
+        const { message } = handleAxiosError(err);
+        setError(message);
+        alert(message);
+      }
     } finally {
       setIsLoading(false);
     }
