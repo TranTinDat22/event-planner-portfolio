@@ -149,11 +149,11 @@
 //   );
 // };
 
-import React from 'react';
+import React, {useState, useEffect} from 'react';
 import { navigate } from '@/helpers/navigate'
 import { EventType } from '@/types/eventTypes';
 import { useAppSelector } from '@/hooks/useAuth';
-import { requestsApi, notificationApi } from '@/constants/api';
+import { requestsApi, notificationApi, groupApi } from '@/constants/api';
 import { generatePath } from 'react-router-dom';
 import { RoutePath } from '@/constants/route.constants';
 import ImageBlock from './ImageBlock';
@@ -161,15 +161,33 @@ import handleAxiosError from '@/errors/axiosErrors';
 
 interface EventCardProps {
   event: EventType;
-  isAttendee?: boolean;
 }
 
-export const EventCard: React.FC<EventCardProps> = ({ event, isAttendee }) => {
+export const EventCard: React.FC<EventCardProps> = ({ event }) => {
   const { user } = useAppSelector((state) => state.auth);
+  const [isAttendee, setIsAttendee] = useState<boolean>(false);
 
   const isPublic = event.type === 'Public';
   const userId = user?._id;
   const isOrganizer = event.organizerId === userId;
+
+  useEffect(() => {
+    if (!event._id) return;
+
+    const checkIfUserIsAttendee = async () => {
+      try {
+        const groupRes = await groupApi.get(`/${event._id}`);
+        const userIds = groupRes.data.userIds;
+        const isAttendee = userIds.some((u: any) => u._id === user?._id);
+        setIsAttendee(isAttendee);
+      } catch (err) {
+        const { message } = handleAxiosError(err);
+        alert(message);
+      }
+    };
+
+    checkIfUserIsAttendee();
+  }, [event._id, userId]);
 
   const handleViewEventDetails = () => {
     navigate(generatePath(RoutePath.EVENT_DETAILS, { id: event._id }));

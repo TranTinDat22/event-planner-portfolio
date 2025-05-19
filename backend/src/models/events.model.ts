@@ -32,7 +32,7 @@ const EventSchema: Schema<IEvent> = new Schema<IEvent>(
     type: { type: String, enum: Object.values(EventType), required: true },
     location: { type: String, required: true },
     description: { type: String, required: true },
-    imageUrl: String,
+    imageUrl: { type: String, required: true },
     organizerId: {
       type: mongoose.Schema.Types.ObjectId,
       ref: 'User',

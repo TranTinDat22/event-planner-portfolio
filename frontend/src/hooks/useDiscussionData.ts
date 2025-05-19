@@ -233,6 +233,7 @@ export function useDiscussionData(userId: string) {
     try {
       const res = await groupApi.get(`/users/${userId}/events-from-groups`);
       const eventIds = res.data?.events?.map((e: any) => e._id) || [];
+      console.log(eventIds);
       return eventIds;
     } catch (err: any) {
       console.warn('Failed to get attendee events:', err.message);
