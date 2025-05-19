@@ -46,7 +46,7 @@ export type LoginAccountParams = {
  */
 export const createAccount = async (data: CreateAccountParams) => {
   // Check for existing username
-  const existingUsername = await UserModel.exists({ name: data.name });
+  const existingUsername = await UserModel.exists({ username: data.username });
   if (existingUsername) {
     throw new Error('Username already exists');
   }
@@ -56,8 +56,7 @@ export const createAccount = async (data: CreateAccountParams) => {
   if (existingUser) {
     throw new Error('This email already exists');
   }
-
-  console.log(data);
+  
   // Create new user
   const user = await UserModel.create({
     username: data.username,
