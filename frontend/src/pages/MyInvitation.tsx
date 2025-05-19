@@ -55,7 +55,7 @@ const MyInvitation: React.FC = () => {
             <h2 className="text-3xl font-bold text-sky-600 text-center mb-8">
                 Invitations
             </h2>
-            <div className="max-w-4xl mx-auto flex justify-center gap-5">
+            <div className="max-w-4xl mx-auto flex flex-col items-center gap-5">
                 {Array.isArray(invitations) ? (
                     invitations.map((invitation) => (
                         <EventInvitationCard

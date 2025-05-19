@@ -15,7 +15,7 @@ interface CreateEventData {
   theme: string;
   location: string;
   description: string;
-  imageUrl?: string;
+  imageUrl: string;
   organizerId: Types.ObjectId;
   date: Date;
   status?: string;

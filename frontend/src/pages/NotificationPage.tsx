@@ -59,7 +59,7 @@ const NotificationPage: React.FC = () => {
         Notifications
       </h2>
 
-      <div className="max-w-4xl mx-auto flex justify-center gap-5">
+      <div className="max-w-4xl mx-auto flex flex-col items-center gap-5">
         {Array.isArray(notifications) && notifications.length > 0 ? (
           notifications.map((notification) => (
             <NotificationCard
