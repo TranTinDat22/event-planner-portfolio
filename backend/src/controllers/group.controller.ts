@@ -100,6 +100,20 @@ export const getEventsForUserController = catchError(
 );
 
 /**
+ * Controller to get events for user from groups without pagination.
+ */
+export const getAllEventsForUserController = catchError(
+  async (req: Request, res: Response) => {
+    const { userId } = req.params;
+
+    const result = await GroupService.getAllEventsForUserService(
+      userId,
+    );
+    res.status(OK).json(result);
+  }
+);
+
+/**
  * Controller to delete a group by event ID.
  */
 export const deleteGroupController = catchError(

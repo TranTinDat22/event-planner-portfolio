@@ -63,6 +63,9 @@ export function useDiscussionData(userId: string) {
         }),
       ]);
 
+      console.log('Attendee Event IDs:', attendeeEventIds);
+      console.log('Organizer Discussions:', organizerRes.data);
+
       const attendeeDiscussionsResults = await Promise.allSettled(
         attendeeEventIds.map((eventId) =>
           discussionApi.get(`/event/${eventId}`)
@@ -231,7 +234,7 @@ export function useDiscussionData(userId: string) {
   // Fetch events for the attendee
   const getAttendeeEvents = async (): Promise<string[]> => {
     try {
-      const res = await groupApi.get(`/users/${userId}/events-from-groups`);
+      const res = await groupApi.get(`/events/${userId}`);
       const eventIds = res.data?.events?.map((e: any) => e._id) || [];
       return eventIds;
     } catch (err: any) {
