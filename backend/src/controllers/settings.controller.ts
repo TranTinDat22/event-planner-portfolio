@@ -1,61 +1,62 @@
 import { Request, Response } from "express";
 import SettingService from "@/services/settings.service";
-import { OK } from "@/constants/http";
+import { OK } from "@/constants/http"; 
+import catchError from "@/utils/catchErrors";
 
 export const getSettingsController = async (_req: Request, res: Response) => {
     const settings = await SettingService.getSettings();
     res.status(OK).json(settings);
 };
 
-export const updateMaxEventsPerUserController = async (
+export const updateMaxEventsPerUserController = catchError(async (
     req: Request,
     res: Response
 ) => {
     const { value } = req.body;
     const updated = await SettingService.updateMaxEventsPerUser(value);
     res.status(OK).json(updated);
-};
+});
 
-export const updateMaxInvitationsPerEventController = async (
+export const updateMaxInvitationsPerEventController = catchError(async (
     req: Request,
     res: Response
 ) => {
     const { value } = req.body;
     const updated = await SettingService.updateMaxInvitationsPerEvent(value);
     res.status(OK).json(updated);
-};
+});
 
-export const updateAllowPublicEventsController = async (
+export const updateAllowPublicEventsController = catchError(async (
     req: Request,
     res: Response
 ) => {
     const { value } = req.body;
     const updated = await SettingService.updateAllowPublicEvents(value);
     res.status(OK).json(updated);
-};
+});
 
-export const updateAllowPrivateEventsController = async (
+export const updateAllowPrivateEventsController = catchError(async (
     req: Request,
     res: Response
 ) => {
     const { value } = req.body;
     const updated = await SettingService.updateAllowPrivateEvents(value);
     res.status(OK).json(updated);
-};
+});
 
-export const disableAccount = async (req: Request, res: Response) => {
+export const disableAccount = catchError(async (req: Request, res: Response) => {
     const { userId } = req.params;
     const updated = await SettingService.disableAccount(userId);
     res.json({ message: `User ${userId} disabled`, setting: updated });
-};
+});
 
-export const enableAccount = async (req: Request, res: Response) => {
+export const enableAccount = catchError(async (req: Request, res: Response) => {
     const { userId } = req.params;
     const updated = await SettingService.enableAccount(userId);
     res.json({ message: `User ${userId} enabled`, setting: updated });
-};
+});
 
-export const getDisabledUsers = async (req: Request, res: Response) => {
+export const getDisabledUsers = catchError(async (req: Request, res: Response) => {
     const setting = await SettingService.getSettings();
     res.json({ disabledAccounts: setting.disabledAccounts });
-};
+});

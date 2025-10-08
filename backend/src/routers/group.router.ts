@@ -1,5 +1,5 @@
 import express from "express";
-import * as groupController from "@/controllers/group.controller";
+import * as groupController from "@/controllers/eventGroup.controller";
 import authenticate from "@/middleware/authenticate";
 
 const router = express.Router();
